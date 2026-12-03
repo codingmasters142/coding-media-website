@@ -1,0 +1,87 @@
+import { ROUTES } from './site'
+import { servicePath } from './services/index'
+
+// Homepage services, in the order the user asked for: AI Agent Development
+// first, then Graphic Design, Website Development and the rest. Each
+// sub-service chip links to its own page (at most four per card).
+export const SERVICES = [
+  {
+    id: 'ai-agents',
+    icon: 'Robot',
+    title: 'AI Agent Development',
+    summary:
+      'AI chatbots and agents for your website that answer common customer questions, collect enquiries and take repetitive tasks off your team.',
+    more: ROUTES.contact,
+    moreLabel: 'Talk to us',
+    links: [
+      { label: 'AI chatbot', to: servicePath('ai-chatbot') },
+      { label: 'WhatsApp AI agent', to: servicePath('whatsapp-ai-agent') },
+      { label: 'Business automation', to: servicePath('business-automation') },
+      { label: 'Lead generation agent', to: servicePath('lead-generation-agent') },
+    ],
+  },
+  {
+    id: 'graphic-design',
+    icon: 'PaintBrush',
+    title: 'Graphic Design',
+    summary:
+      'Catalogs, brochures, packaging and book covers, all designed to look like one brand.',
+    links: [
+      { label: 'Catalog design', to: servicePath('catalog-design') },
+      { label: 'Brochure design', to: servicePath('brochure-design') },
+      { label: 'Packaging design', to: servicePath('packaging-design') },
+      { label: 'Book design', to: ROUTES.bookCoverDesign },
+    ],
+  },
+  {
+    id: 'website-development',
+    icon: 'Code',
+    title: 'Website Development',
+    summary:
+      'Business websites that load fast, work well on phones and make it easy for visitors to contact you. We build on WordPress or custom code.',
+    links: [
+      { label: 'WordPress websites', to: ROUTES.wordpressWebsites },
+      { label: 'Hospital websites', to: ROUTES.hospitalWebsites },
+      { label: 'Furniture websites', to: ROUTES.furnitureWebsites },
+      { label: 'Custom websites', to: servicePath('custom-website') },
+    ],
+  },
+  {
+    id: 'digital-marketing',
+    icon: 'Megaphone',
+    title: 'Digital Marketing and SEO',
+    summary:
+      'SEO, social media and paid ads planned around the enquiries and sales you want, with reports you can follow.',
+    links: [
+      { label: 'SEO', to: servicePath('seo') },
+      { label: 'Social media marketing', to: servicePath('social-media') },
+      { label: 'Google Ads', to: servicePath('google-ads') },
+      { label: 'Content marketing', to: servicePath('content-marketing') },
+    ],
+  },
+  {
+    id: 'ecommerce',
+    icon: 'ShoppingCart',
+    title: 'E-commerce Website Development',
+    summary:
+      'Online stores with clear product pages, a simple checkout and an admin panel you can update yourself.',
+    links: [
+      { label: 'Shopify', to: servicePath('shopify') },
+      { label: 'WooCommerce', to: servicePath('woocommerce') },
+      { label: 'Custom store', to: servicePath('custom-ecommerce') },
+      { label: 'Catalog website', to: servicePath('catalog-website') },
+    ],
+  },
+  {
+    id: 'ui-ux',
+    icon: 'Layout',
+    title: 'UI/UX Design',
+    summary: 'Page layouts, wireframes and screen designs planned before development starts.',
+    links: [
+      { label: 'Website UI design', to: servicePath('website-ui') },
+      { label: 'App UI design', to: servicePath('app-ui') },
+      { label: 'UX audit', to: servicePath('ux-audit') },
+      { label: 'Landing page design', to: servicePath('landing-page') },
+    ],
+  },
+]

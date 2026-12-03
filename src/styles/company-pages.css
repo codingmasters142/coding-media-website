@@ -1,0 +1,120 @@
+.company-page-title {
+  font-size: clamp(1.9rem, 1.45rem + 1.7vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.about-page {
+  background: var(--c-white);
+}
+
+.about-page__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+.about-page__lead {
+  max-width: 56ch;
+  margin-top: 1rem;
+}
+
+.about-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.about-page__location {
+  min-height: 210px;
+  padding: 1.5rem 1.5rem 5rem;
+  border: 1px solid var(--c-line);
+  border-radius: 16px;
+  background: #f7fbff url('/brand/about-jaipur-skyline.svg') center bottom / auto 62px repeat-x;
+}
+
+.about-page__location svg {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #17658e;
+}
+
+.about-page__location strong {
+  font-size: 1.2rem;
+}
+
+.about-page__approach {
+  padding-block: 1.75rem clamp(2.5rem, 6vw, 5rem);
+  border-top: 1px solid var(--c-line);
+}
+
+.about-page__approach h2 {
+  margin-bottom: 0.65rem;
+  font-size: clamp(1.35rem, 1.15rem + 0.65vw, 1.8rem);
+}
+
+.about-page__approach p {
+  max-width: 70ch;
+}
+
+.cd.services-page {
+  --cd-y: clamp(1.75rem, 4vw, 3rem);
+  background: var(--c-white);
+  font-size: 1rem;
+}
+
+.services-page .cd-hero {
+  background: var(--c-white);
+}
+
+.services-page .cd-hero::before {
+  content: none;
+}
+
+.services-page .cd-hub__hero,
+.services-page .cd-head {
+  max-width: none;
+  margin-inline: 0;
+  text-align: left;
+}
+
+.services-page .cd-hero__intro {
+  margin-inline: 0;
+}
+
+.services-page .cd-hub__jump {
+  justify-content: flex-start;
+}
+
+.services-page .cd-sec {
+  scroll-margin-top: 5rem;
+}
+
+.services-page .cd-sec > .cd-wrap::before {
+  display: block;
+  margin-bottom: 1.5rem;
+  border-top: 1px solid var(--c-line);
+  content: '';
+}
+
+.services-page .cd-head {
+  margin-bottom: 1.25rem;
+}
+
+.services-page .cd-head__title {
+  font-size: clamp(1.35rem, 1.15rem + 0.65vw, 1.8rem);
+}
+
+.services-page .cd-card,
+.services-page .cd-card:hover {
+  box-shadow: none;
+}
+
+@media (max-width: 700px) {
+  .about-page__hero {
+    grid-template-columns: 1fr;
+  }
+}

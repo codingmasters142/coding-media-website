@@ -1,0 +1,91 @@
+// Runs after `vite build`. Writes a static copy of dist/index.html for each
+// listed page, with that page's title, description, canonical, Open Graph,
+// Twitter and JSON-LD already in <head>, so crawlers and link previews that
+// do not run JavaScript still see the right metadata. React takes over as
+// usual once the page loads (the page removes #ld-static-page and renders its
+// own JSON-LD).
+//
+// Pages: /online-catalog-designing-service/ and every service page in
+// src/data/services (3 Dec 2026). Add a page by giving it the same fields
+// (seo + schema + noscript text).
+import { readFile, writeFile, mkdir } from 'node:fs/promises'
+import { createServer } from 'vite'
+
+const DIST = new URL('../dist/', import.meta.url)
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
+function setTag(html, pattern, replacement, label) {
+  if (!pattern.test(html)) throw new Error(`prerender-head: ${label} not found in dist/index.html`)
+  return html.replace(pattern, () => replacement)
+}
+
+function pageHtml(base, { siteUrl, seo, schema, noscript }) {
+  const url = `${siteUrl}${seo.path}`
+  const image = `${siteUrl}${seo.image}`
+  let html = base
+  html = setTag(html, /<title>[\s\S]*?<\/title>/, `<title>${esc(seo.title)}</title>`, 'title')
+  const metas = [
+    [/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${esc(seo.description)}" />`, 'description'],
+    [/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${esc(url)}" />`, 'canonical'],
+    [/<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${esc(url)}" />`, 'og:url'],
+    [/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${esc(seo.title)}" />`, 'og:title'],
+    [/<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${esc(seo.description)}" />`, 'og:description'],
+    [/<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${esc(image)}" />`, 'og:image'],
+    [/<meta property="og:image:alt" content="[^"]*" \/>/, `<meta property="og:image:alt" content="${esc(seo.imageAlt)}" />`, 'og:image:alt'],
+    [/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${esc(seo.title)}" />`, 'twitter:title'],
+    [/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${esc(seo.description)}" />`, 'twitter:description'],
+    [/<meta name="twitter:image" content="[^"]*" \/>/, `<meta name="twitter:image" content="${esc(image)}" />`, 'twitter:image'],
+    [/<meta name="twitter:image:alt" content="[^"]*" \/>/, `<meta name="twitter:image:alt" content="${esc(seo.imageAlt)}" />`, 'twitter:image:alt'],
+  ]
+  for (const [re, tag, label] of metas) html = setTag(html, re, tag, label)
+  const ld = JSON.stringify(schema).replace(/</g, '\\u003c')
+  html = setTag(html, /<\/head>/, `  <script type="application/ld+json" id="ld-static-page">${ld}</script>\n  </head>`, '</head>')
+  html = setTag(html, /<noscript>[\s\S]*?<\/noscript>/, `<noscript>${noscript}</noscript>`, 'noscript')
+  return html
+}
+
+const server = await createServer({ logLevel: 'error', server: { middlewareMode: true }, appType: 'custom' })
+try {
+  const { SITE } = await server.ssrLoadModule('/src/data/site.js')
+  const cat = await server.ssrLoadModule('/src/data/catalogDesign.js')
+  const { ALL_SERVICES } = await server.ssrLoadModule('/src/data/services/index.js')
+  const { serviceSchema } = await server.ssrLoadModule('/src/data/services/schema.js')
+  const contact = `<p>WhatsApp or call ${esc(SITE.phone)}. Email ${esc(SITE.email)}.</p>`
+  const box = (inner) => `<div style="padding:24px;font-family:sans-serif;max-width:760px">${inner}</div>`
+  const h1Text = (h1) => h1.filter(Boolean).join(' ')
+  const base = await readFile(new URL('index.html', DIST), 'utf8')
+
+  const pages = [
+    {
+      siteUrl: SITE.url,
+      seo: cat.CATALOG_SEO,
+      schema: cat.catalogSchema(),
+      noscript: [
+        '<div style="padding:24px;font-family:sans-serif;max-width:760px">',
+        `<h1>${esc(cat.CATALOG_NAME)}</h1>`,
+        `<p>${esc(cat.CATALOG_HERO.intro)}</p>`,
+        ...cat.CATALOG_ABOUT.paras.map((p) => `<p>${esc(p)}</p>`),
+        contact,
+        '</div>',
+      ].join(''),
+    },
+    ...ALL_SERVICES.map((s) => ({
+      siteUrl: SITE.url,
+      seo: { path: s.path, title: s.seo.title, description: s.seo.description, image: s.ogImage, imageAlt: s.ogAlt },
+      schema: serviceSchema(s),
+      noscript: box(
+        [`<h1>${esc(h1Text(s.h1))}</h1>`, `<p>${esc(s.intro)}</p>`, ...s.about.paras.map((p) => `<p>${esc(p)}</p>`), contact].join(''),
+      ),
+    })),
+  ]
+
+  for (const page of pages) {
+    const dir = new URL(`.${page.seo.path}`, DIST)
+    await mkdir(dir, { recursive: true })
+    await writeFile(new URL('index.html', dir), pageHtml(base, page))
+  }
+  console.log(`prerender-head: wrote ${pages.length} pages`)
+} finally {
+  await server.close()
+}

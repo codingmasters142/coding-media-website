@@ -1,0 +1,108 @@
+import { Link } from 'react-router-dom'
+import Wordmark from '../ui/Wordmark'
+import Icon from '../ui/Icon'
+import { NAV_LINKS, ROUTES, SITE } from '../../data/site'
+import { servicePath } from '../../data/services/index'
+
+const SERVICE_LINKS = [
+  { label: 'Catalog design', to: servicePath('catalog-design') },
+  { label: 'Brochure design', to: servicePath('brochure-design') },
+  { label: 'Packaging design', to: servicePath('packaging-design') },
+  { label: 'WordPress websites', to: ROUTES.wordpressWebsites },
+  { label: 'SEO', to: servicePath('seo') },
+  { label: 'AI chatbots', to: servicePath('ai-chatbot') },
+]
+
+export default function Footer() {
+  const year = new Date().getFullYear()
+  return (
+    <footer className="site-footer">
+      <div className="container site-footer__grid">
+        <div className="site-footer__brand">
+          <div className="site-footer__logo">
+            <Wordmark />
+          </div>
+          <p>
+            A Jaipur agency for website development, digital marketing and creative design, working with businesses
+            since 2017.
+          </p>
+          <a className="site-footer__wa" href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer">
+            <Icon name="WhatsappLogo" size={20} />
+            WhatsApp
+          </a>
+          <ul className="site-footer__social" aria-label="Social media">
+            {SITE.social.map((s) => (
+              <li key={s.name}>
+                {s.href ? (
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`Coding Media on ${s.name}`}>
+                    <Icon name={s.icon} size={18} />
+                  </a>
+                ) : (
+                  <span title={`${s.name} link coming soon`}>
+                    <Icon name={s.icon} size={18} />
+                    <span className="sr-only">{s.name}</span>
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <nav className="site-footer__col" aria-label="Footer">
+          <h2 className="site-footer__title">Quick links</h2>
+          <ul>
+            <li>
+              <Link to={ROUTES.home}>Home</Link>
+            </li>
+            {NAV_LINKS.map((l) => (
+              <li key={l.to}>
+                <Link to={l.to}>{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="site-footer__col">
+          <h2 className="site-footer__title">Services</h2>
+          <ul>
+            {SERVICE_LINKS.map((l) => (
+              <li key={l.to}>
+                <Link to={l.to}>{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="site-footer__col">
+          <h2 className="site-footer__title">Contact</h2>
+          <ul className="site-footer__contact">
+            <li>
+              <span className="site-footer__ci">
+                <Icon name="Phone" size={16} />
+              </span>
+              <a href={SITE.phoneHref}>{SITE.phone}</a>
+            </li>
+            <li>
+              <span className="site-footer__ci">
+                <Icon name="Envelope" size={16} />
+              </span>
+              <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            </li>
+            <li>
+              <span className="site-footer__ci">
+                <Icon name="MapPin" size={16} />
+              </span>
+              <span>
+                {SITE.locality}, {SITE.region}, {SITE.countryName}
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="container site-footer__bottom">
+        <p>© {year} Coding Media. All rights reserved.</p>
+      </div>
+    </footer>
+  )
+}

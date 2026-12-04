@@ -1,5 +1,16 @@
 # Changelog
 
+## 4 Dec 2026: grayscale client logos
+
+**Task:** owner asked for a #F3F3F3 background behind the homepage client logos, logos in grayscale, and their real colours on hover.
+
+**Files changed**
+- `src/styles/home.css`: `.clients__item` background #f3f3f3; logos grayscale at 75% opacity with `mix-blend-mode: multiply` so logo files with white boxes blend into the tile; colour on hover (only on devices that can hover, so a tap never leaves a logo stuck in colour) and while pressed on touch screens. Shared with the About page logo grid.
+
+- `src/styles/catalog-page.css`, `src/pages/CatalogDesignPage.jsx`: the light tint `#eef6fc` (`--tint`) is now `#f3f3f3` across the whole site, on the owner's request. It colours the tinted sections, price box, glance icons and hero glow on the catalog and service pages, the case study and portfolio pages that share those styles, and two shapes in the catalog hero illustration.
+
+**Tests run:** `npm run lint` clean; `npm run build` wrote 33 pages; Playwright screenshots at 1366px (default and hover) and 390px with touch emulation; no `#eef6fc` left in `src/` or `public/`.
+
 ## 4 Dec 2026: live websites in the portfolio
 
 **Task:** add six live client websites to the portfolio with a screenshot and a link each.

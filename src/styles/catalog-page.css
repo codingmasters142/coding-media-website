@@ -1935,6 +1935,7 @@
 
 @media (max-width: 640px) {
   .cd-hero__lottie { width: 64px; height: 64px; border-radius: 16px; top: -12px; }
+}
 
 /* Quick answers for AI search, under "What is" on service pages (4 Dec 2026) */
 .cd-qa {

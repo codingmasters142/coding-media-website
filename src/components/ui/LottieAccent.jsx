@@ -19,8 +19,20 @@ export default function LottieAccent({ name, className = '' }) {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     const start = async () => {
-      const [{ default: lottie }, data] = await Promise.all([import('lottie-web/build/player/lottie_light'), load()])
-      if (cancelled || !box.current) return
+      // If anything fails, the picture simply shows without the animation.
+      let data
+      let lottie
+      try {
+        // lottie-web 5.13.0 light player (MIT), kept in src/vendor so the site
+        // needs no extra npm package. The build bundles it as a module; the dev
+        // server runs it as a script that sets window.lottie.
+        let mod
+        ;[mod, data] = await Promise.all([import('../../vendor/lottie_light.min.js'), load()])
+        lottie = mod?.default?.loadAnimation ? mod.default : window.lottie
+      } catch {
+        return
+      }
+      if (cancelled || !box.current || !lottie) return
       anim = lottie.loadAnimation({ container: box.current, renderer: 'svg', loop: !still, autoplay: false, animationData: data })
       if (still) {
         anim.goToAndStop(60, true)

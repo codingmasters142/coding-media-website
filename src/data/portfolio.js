@@ -8,6 +8,7 @@
 import { PROJECTS } from './projects'
 import { CLIENTS } from './clients'
 import { ROUTES } from './site'
+import { MOCKUPS } from './mockups'
 
 // Single cover page of each project, from public/projects/<folder>/page-01-cover.webp.
 const coverOf = (p) => p.cover.src.replace('/cover.webp', '/page-01-cover.webp')
@@ -139,17 +140,30 @@ const HOME_SITE_TITLES = {
   taskriders: 'Bike Rental Website for Task Riders',
 }
 
-const homeProjectCards = PROJECT_ORDER.map((slug) => PROJECTS.find((p) => p.slug === slug))
-  .filter(Boolean)
-  .map((p) => ({
-    key: p.slug,
-    type: p.page?.kind === 'Brochure' ? 'brochure' : 'catalog',
-    shape: 'stack',
-    title: p.title,
-    line: p.industry,
-    to: ROUTES.caseStudy(p.slug),
-    image: p.cover,
-  }))
+// Catalogue and brochure cards use the owner's printed mockups (src/data/mockups.js).
+// Cards with a case study open it; the rest open the matching service page.
+const projectBySlug = (slug) => PROJECTS.find((p) => p.slug === slug)
+const caseCard = (slug, image, type = 'catalog') => {
+  const p = projectBySlug(slug)
+  return p && { key: p.slug, type, shape: 'photo', title: p.title, line: p.industry, to: ROUTES.caseStudy(p.slug), image }
+}
+const workCard = (key, type, title, line, to, image) => ({ key, type, shape: 'photo', title, line, to, image })
+const CATALOG_PATH = '/online-catalog-designing-service/'
+const BROCHURE_PATH = '/brochure-design-service/'
+
+const homeProjectCards = [
+  caseCard('led-lighting-catalogue-design', MOCKUPS.agLight),
+  workCard('nakhtal-living', 'catalog', 'Living Collection Catalogue for Nakhtal Furniture', 'Sofas, recliners and chairs', CATALOG_PATH, MOCKUPS.nakhtalLiving),
+  caseCard('facade-panel-catalogue-design', MOCKUPS.adarshUdyog),
+  caseCard('textile-fabric-catalogue-design', MOCKUPS.breathable),
+  workCard('nakhtal-home-office', 'catalog', 'Home & Office Catalogue for Nakhtal Furniture', 'TV units, storage, bedroom and office furniture', CATALOG_PATH, MOCKUPS.nakhtalHomeOffice),
+  caseCard('bath-rug-catalogue-design', MOCKUPS.tri6),
+  caseCard('pharma-packaging-brochure-design', MOCKUPS.heliumFoils, 'brochure'),
+  workCard('intellibyte', 'brochure', 'Company Profile Design for Intellibyte Digital Systems', 'AI platform for public safety and retail security', BROCHURE_PATH, MOCKUPS.intellibyte),
+  workCard('microtek', 'brochure', 'Transformer Brochure Design for Microtek Transformers', 'Power distribution transformers', BROCHURE_PATH, MOCKUPS.microtek),
+  workCard('roadrock', 'brochure', 'Equipment Rental Brochure Design for Roadrock', 'Heavy equipment on rent', BROCHURE_PATH, MOCKUPS.roadrock),
+  workCard('robotek', 'brochure', 'STEM Education Brochure Design for Robotek Science', 'Robotics and coding programs for children', BROCHURE_PATH, MOCKUPS.robotek),
+].filter(Boolean)
 
 const homeSiteCards = websiteCards.map((s) => ({
   key: s.key,
@@ -189,7 +203,7 @@ export const HOME_PORTFOLIO = {
   filters: [
     { id: 'all', label: 'All' },
     { id: 'catalog', label: 'Catalogue' },
-    { id: 'brochure', label: 'Brochure' },
+    { id: 'brochure', label: 'Brochure & Company Profile' },
     { id: 'website', label: 'Website' },
     { id: 'packaging', label: 'Packaging & Labels' },
   ],
@@ -199,8 +213,8 @@ export const HOME_PORTFOLIO = {
     'jaipurplotsdekho',
     'pharma-packaging-brochure-design',
     'cleome',
-    'jewellery-machinery-catalogue-design',
-    'astechnology',
+    'nakhtal-living',
+    'roadrock',
   ]),
   items: homeCards,
 }

@@ -1,5 +1,16 @@
 # Changelog
 
+## 4 Dec 2026: Homepage laptop hero option and comparison section
+
+**Task:** owner asked for one more homepage hero option like the AI chatbot page hero, with our services on the laptop screen, and a new comparison section.
+
+**Files changed**
+- `src/components/home/HeroLaptop.jsx` (new), `src/components/home/Hero.jsx` (`visual` prop), `src/components/home/HeroSwitch.jsx` (`laptop` variant), `src/data/hero.js` (`HERO_SCREEN`, `HERO_CHIPS`), `src/styles/home.css` (`.hl__*`).
+- `src/components/home/Compare.jsx`, `src/data/compare.js` (new), `src/pages/HomePage.jsx`, `src/styles/home.css` (`.compare__*`).
+- `CLAUDE.md`, `docs/FILE_MAPPING.md`.
+
+**Tests run:** lint clean; build OK; Playwright on /?hero=laptop at 1366, 820 and 390px: one H1, no horizontal overflow, no console errors.
+
 ## 4 Dec 2026: Homepage content and headings rewritten for buyers and AI search
 
 **Task:** owner asked to change the homepage content and headings. Rewritten in the same way as the service pages: buyer search terms, who/what/where/price up front, question FAQs, no "Worldwide".

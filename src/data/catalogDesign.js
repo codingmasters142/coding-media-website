@@ -17,9 +17,9 @@ import { PROJECTS } from './projects'
 // and /catalog-website-development-service/ (catalog as a website).
 export const CATALOG_SEO = {
   path: '/online-catalog-designing-service/',
-  title: 'Online Catalog Design Service | From ₹799 | Coding Media',
+  title: 'Online Catalog Design Service | From ₹959 | Coding Media',
   description:
-    'Hire an online catalog designer for print-ready catalogs and WhatsApp PDFs. Catalog design starts from ₹799, delivered from 1 week. Get a quote on WhatsApp.',
+    'Hire an online catalog designer for print-ready catalogs and WhatsApp PDFs. Catalog design starts from ₹959, delivered from 1 week. Get a quote on WhatsApp.',
   // Real catalogue from the AG Light case study, cropped to 1200x630.
   image: '/brand/og/online-catalog-designing-service.jpg',
   imageAlt: 'AG Light LED lighting catalogue designed by Coding Media: cover page between two product table pages',
@@ -28,13 +28,13 @@ export const CATALOG_SEO = {
 export const CATALOG_NAME = 'Online Catalog Designing Service'
 
 // Starting price and delivery time (owner, 4 Dec 2026).
-export const CATALOG_PRICE = { from: 799, label: 'Starts from ₹799', timeLabel: 'Delivery from 1 week' }
+export const CATALOG_PRICE = { from: 959, label: 'Starts from ₹959', timeLabel: 'Delivery from 1 week' }
 
 export const CATALOG_HERO = {
   // Kept short on purpose (owner, 3 Dec 2026): one short paragraph, three points.
   intro:
     'Coding Media designs product catalogs online, as a print-ready file and a PDF you can send on WhatsApp. For manufacturers, wholesalers and exporters anywhere in India or abroad.',
-  points: ['Starts from ₹799, delivery from 1 week', 'Print-ready file and WhatsApp PDF', 'Product pages with codes, sizes and prices'],
+  points: ['Starts from ₹959, delivery from 1 week', 'Print-ready file and WhatsApp PDF', 'Product pages with codes, sizes and prices'],
   image: {
     src: '/brand/catalog-hero-mockup.webp',
     srcSmall: '/brand/catalog-hero-mockup-600.webp',
@@ -176,7 +176,7 @@ export const CATALOG_COST = {
   t: ['How Much Does', 'Catalog Design', 'Cost?'],
   sub: 'How catalog design is priced, and what changes the cost of your catalog.',
   paras: [
-    'Catalog design at Coding Media starts from ₹799, and a short catalog is delivered from 1 week. The final price depends on your catalog: a short price list costs less than a large export catalog with hundreds of products.',
+    'Catalog design at Coding Media starts from ₹959, and a short catalog is delivered from 1 week. The final price depends on your catalog: a short price list costs less than a large export catalog with hundreds of products.',
     'Send us the details on the right and we will give you a clear quote before any work starts, wherever you are.',
     'When you compare quotes for a catalog design service, check what each one includes. Ours covers the print file, the WhatsApp PDF, the cover and back cover, basic photo cleanup and the editable source files.',
   ],
@@ -199,7 +199,7 @@ export const CATALOG_FAQS = {
     },
     {
       q: 'How much does catalog design cost?',
-      a: 'Catalog design starts from ₹799. The final price changes with the number of pages and products, how much photo editing is needed, print or digital, and your deadline. Send your details on WhatsApp and you get a fixed quote before any work starts.',
+      a: 'Catalog design starts from ₹959. The final price changes with the number of pages and products, how much photo editing is needed, print or digital, and your deadline. Send your details on WhatsApp and you get a fixed quote before any work starts.',
     },
     {
       q: 'How long does it take to design a product catalog?',

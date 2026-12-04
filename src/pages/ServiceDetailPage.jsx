@@ -65,7 +65,7 @@ function HeroPhoto({ v }) {
     <figure className="cd-hero__photo">
       <img
         src={v.src}
-        srcSet={`${v.srcSmall} 640w, ${v.src} 1120w`}
+        srcSet={`${v.srcSmall} 640w, ${v.src} ${v.width}w`}
         sizes="(max-width: 640px) 92vw, 560px"
         width={v.width}
         height={v.height}

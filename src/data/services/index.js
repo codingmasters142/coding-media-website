@@ -9,6 +9,7 @@ import { UIUX_SERVICES } from './uiux'
 import { LIVE_SERVICES } from './live'
 import { SERVICE_EXTRAS } from './extras'
 import { SERVICE_PRICING, inr, priceLabel, timeLabel } from './pricing'
+import { quickAnswers, brandFaq } from './answers'
 
 const CATALOG = {
   id: 'catalog-design',
@@ -87,9 +88,20 @@ const withPricing = (s) => {
   }
 }
 
+// Quick answers for AI search (answers.js, 4 Dec 2026) and one conversational
+// brand FAQ, added before the "outside India" FAQ that closes each list.
+const ANSWER_CAT = { ecommerce: 'web', 'video-editing': 'design' }
+const withAnswers = (s) => {
+  const cat = ANSWER_CAT[s.id] || ANSWER_CAT[s.group] || s.group
+  const items = [...s.faq.items]
+  items.splice(Math.max(items.length - 1, 0), 0, brandFaq(s))
+  return { ...s, answers: quickAnswers(s, cat), faq: { ...s.faq, items } }
+}
+
 export const ALL_SERVICES = [...LIVE_SERVICES, ...DESIGN_SERVICES, ...WEB_SERVICES, ...MARKETING_SERVICES, ...AI_SERVICES, ...UIUX_SERVICES]
   .map(withExtras)
   .map(withPricing)
+  .map(withAnswers)
 
 const inGroup = (g) => ALL_SERVICES.filter((s) => s.group === g)
 

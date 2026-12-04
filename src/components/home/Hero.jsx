@@ -10,7 +10,9 @@ const canAnimate = () =>
   window.matchMedia('(pointer: fine)').matches &&
   !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export default function Hero() {
+// `visual` swaps the right column: the photo panel (default) or the laptop
+// mockup used by the 'laptop' hero option.
+export default function Hero({ visual = <HeroVisual /> }) {
   const heroRef = useRef(null)
   const magnetRef = useRef(null)
 
@@ -101,7 +103,7 @@ export default function Hero() {
             ))}
           </ul>
         </div>
-        <HeroVisual />
+        {visual}
       </div>
       <a href="#clients-title" className="hero__scroll" aria-label="Scroll to the next section">
         <span className="hero__mouse" aria-hidden="true" />

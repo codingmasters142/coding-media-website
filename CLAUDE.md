@@ -994,7 +994,7 @@ existing `/humanize` tool only after inspecting its actual instructions.
 The goal is a professional Coding Media website that generates qualified
 enquiries, communicates services clearly, maintains search visibility
 and remains easy to develop and maintain.
--   The homepage has two hero designs. `HERO_VARIANT` in `src/data/hero.js` picks `'classic'` (default) or `'centered'`; `?hero=` in the address previews either. Keep both working and keep the content in `src/data/hero.js` shared. The user asked for this on 25 Nov 2026.
+-   The homepage has three hero designs. `HERO_VARIANT` in `src/data/hero.js` picks `'classic'` (default), `'centered'` or `'laptop'` (added 4 Dec 2026: classic left column with a CSS laptop whose screen lists our services, `HeroLaptop.jsx`); `?hero=` in the address previews any of them. Keep both working and keep the content in `src/data/hero.js` shared. The user asked for this on 25 Nov 2026.
 -   The homepage FAQ shows 5 questions; its FAQPage JSON-LD is built from the same list. The user asked for this on 26 Nov 2026.
 -   Write all site copy for the buyer: the person who searches for and lands on the page. Use the words they search with, answer what they want to know before they enquire (what they get, cost, time, process), and run the copy through the humanizer skill. The user asked for this on 27 Nov 2026.
 -   SEO, AEO and GEO content is the main focus for every page. Use the keywords and questions buyers type into Google and ask AI tools, open each section with a direct answer sentence, write headings as keyword or question phrases, and keep FAQs and their FAQPage schema built from the same list. The user asked for this on 27 Nov 2026.

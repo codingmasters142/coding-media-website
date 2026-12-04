@@ -5,6 +5,7 @@ import ClientLogos from '../components/home/ClientLogos'
 import OurWork from '../components/home/OurWork'
 import Services from '../components/home/Services'
 import About from '../components/home/About'
+import Compare from '../components/home/Compare'
 import CaseStudies from '../components/home/CaseStudies'
 import GoogleReviews from '../components/home/GoogleReviews'
 import FAQ from '../components/home/FAQ'
@@ -24,6 +25,7 @@ export default function HomePage() {
       <ClientLogos />
       <OurWork />
       <About />
+      <Compare />
       <CaseStudies />
       <GoogleReviews />
       <FAQ />

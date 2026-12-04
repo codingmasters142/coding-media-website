@@ -3,8 +3,8 @@
 //
 // - from: starting price in INR as given by the owner. null = no price given,
 //   the page asks for a quote instead. Never invent a price here.
-//     Catalog design ₹799, websites ₹20,000, SEO and GEO ₹15,000 a month,
-//     AI agents ₹80,000.
+//     Catalog design ₹959, websites ₹24,000, SEO and GEO ₹18,000 a month,
+//     AI agents ₹96,000.
 // - per: 'month' for monthly plans.
 // - time: shortest delivery time for a simple project ("from 1 week").
 //   start: true means it is when the monthly work starts, not a delivery date.
@@ -14,34 +14,34 @@
 
 export const inr = (n) => `₹${n.toLocaleString('en-IN')}`
 
-const WEB = 20000
-const AI = 80000
+const WEB = 24000
+const AI = 96000
 
 export const SERVICE_PRICING = {
   'website-development': {
     from: WEB, time: '1 week',
-    title: 'Website Development Company in Jaipur | From ₹20,000',
-    desc: 'Hire a website development company in Jaipur. Mobile-friendly business websites from ₹20,000, delivered from 1 week. Get a free quote on WhatsApp today.',
+    title: 'Website Development Company in Jaipur | From ₹24,000',
+    desc: 'Hire a website development company in Jaipur. Mobile-friendly business websites from ₹24,000, delivered from 1 week. Get a free quote on WhatsApp today.',
   },
   'static-website': {
     from: WEB, time: '1 week',
-    title: 'Static Website Design Service | From ₹20,000 | Coding Media',
-    desc: 'Static website design for small businesses: fast, secure sites of a few pages from ₹20,000, ready from 1 week. Send your page list on WhatsApp for a quote.',
+    title: 'Static Website Design Service | From ₹24,000 | Coding Media',
+    desc: 'Static website design for small businesses: fast, secure sites of a few pages from ₹24,000, ready from 1 week. Send your page list on WhatsApp for a quote.',
   },
   'website-redesign': {
     from: WEB, time: '1 week',
-    title: 'Website Redesign Service in India | From ₹20,000',
-    desc: 'Redesign your old or slow website without losing Google rankings. Website redesign from ₹20,000, delivered from 1 week. Share your site on WhatsApp for a quote.',
+    title: 'Website Redesign Service in India | From ₹24,000',
+    desc: 'Redesign your old or slow website without losing Google rankings. Website redesign from ₹24,000, delivered from 1 week. Share your site on WhatsApp for a quote.',
   },
   'fashion-website': {
     from: WEB, time: '2 weeks',
-    title: 'Fashion Website Design Company | From ₹20,000 | Coding Media',
-    desc: 'Fashion and clothing website design with size, colour and collection pages. Online stores from ₹20,000, ready from 2 weeks. Get a quote on WhatsApp.',
+    title: 'Fashion Website Design Company | From ₹24,000 | Coding Media',
+    desc: 'Fashion and clothing website design with size, colour and collection pages. Online stores from ₹24,000, ready from 2 weeks. Get a quote on WhatsApp.',
   },
   'e-commerce-website-design': {
     from: WEB, time: '2 weeks',
-    title: 'E-commerce Website Design Company | From ₹20,000',
-    desc: 'Start selling online with an e-commerce website: products, cart, payments and shipping set up for you. From ₹20,000, live from 2 weeks. Get a quote on WhatsApp.',
+    title: 'E-commerce Website Design Company | From ₹24,000',
+    desc: 'Start selling online with an e-commerce website: products, cart, payments and shipping set up for you. From ₹24,000, live from 2 weeks. Get a quote on WhatsApp.',
   },
   'graphic-design': {
     from: null, time: '1 week',
@@ -80,49 +80,49 @@ export const SERVICE_PRICING = {
   },
   'custom-website': {
     from: WEB, time: '3 weeks',
-    title: 'Custom Website Development Company | From ₹20,000',
-    desc: 'Custom website development built around how your business works, with no template limits. From ₹20,000, delivered from 3 weeks. Share your needs for a quote.',
+    title: 'Custom Website Development Company | From ₹24,000',
+    desc: 'Custom website development built around how your business works, with no template limits. From ₹24,000, delivered from 3 weeks. Share your needs for a quote.',
   },
   'wordpress-website': {
     from: WEB, time: '1 week',
-    title: 'WordPress Website Development | From ₹20,000 | Coding Media',
-    desc: 'WordPress website development for businesses: a site you can update yourself, built for speed and SEO. From ₹20,000, live from 1 week. Get a quote on WhatsApp.',
+    title: 'WordPress Website Development | From ₹24,000 | Coding Media',
+    desc: 'WordPress website development for businesses: a site you can update yourself, built for speed and SEO. From ₹24,000, live from 1 week. Get a quote on WhatsApp.',
   },
   'hospital-website': {
     from: WEB, time: '2 weeks',
-    title: 'Hospital Website Development Company | From ₹20,000',
-    desc: 'Hospital and clinic website development with doctor profiles, departments and appointment booking. From ₹20,000, ready from 2 weeks. Get a quote on WhatsApp.',
+    title: 'Hospital Website Development Company | From ₹24,000',
+    desc: 'Hospital and clinic website development with doctor profiles, departments and appointment booking. From ₹24,000, ready from 2 weeks. Get a quote on WhatsApp.',
   },
   'furniture-website': {
     from: WEB, time: '2 weeks',
-    title: 'Furniture Website Development | From ₹20,000 | Coding Media',
-    desc: 'Furniture website development for makers, showrooms and exporters: catalogs, enquiries or an online store. From ₹20,000, ready from 2 weeks. Get a quote.',
+    title: 'Furniture Website Development | From ₹24,000 | Coding Media',
+    desc: 'Furniture website development for makers, showrooms and exporters: catalogs, enquiries or an online store. From ₹24,000, ready from 2 weeks. Get a quote.',
   },
   shopify: {
     from: WEB, time: '2 weeks',
-    title: 'Shopify Website Development Agency | From ₹20,000',
-    desc: 'Hire a Shopify developer to set up your store: theme, products, payments and shipping. Shopify stores from ₹20,000, live from 2 weeks. Get a quote on WhatsApp.',
+    title: 'Shopify Website Development Agency | From ₹24,000',
+    desc: 'Hire a Shopify developer to set up your store: theme, products, payments and shipping. Shopify stores from ₹24,000, live from 2 weeks. Get a quote on WhatsApp.',
   },
   woocommerce: {
     from: WEB, time: '2 weeks',
-    title: 'WooCommerce Website Development | From ₹20,000',
-    desc: 'WooCommerce development on WordPress: an online store you fully own and control. Stores from ₹20,000, live from 2 weeks. Share your range for a quote.',
+    title: 'WooCommerce Website Development | From ₹24,000',
+    desc: 'WooCommerce development on WordPress: an online store you fully own and control. Stores from ₹24,000, live from 2 weeks. Share your range for a quote.',
   },
   'custom-ecommerce': {
     from: WEB, time: '4 weeks',
-    title: 'Custom E-commerce Development Company | From ₹20,000',
-    desc: 'Custom e-commerce development for products or processes that ready platforms cannot handle. From ₹20,000, from 4 weeks. Share your requirements for a quote.',
+    title: 'Custom E-commerce Development Company | From ₹24,000',
+    desc: 'Custom e-commerce development for products or processes that ready platforms cannot handle. From ₹24,000, from 4 weeks. Share your requirements for a quote.',
   },
   'catalog-website': {
     from: WEB, time: '2 weeks',
-    title: 'Catalog Website Development | From ₹20,000 | Coding Media',
-    desc: 'Catalog website for manufacturers and wholesalers: show your range online and collect enquiries, no cart needed. From ₹20,000, ready from 2 weeks. Get a quote.',
+    title: 'Catalog Website Development | From ₹24,000 | Coding Media',
+    desc: 'Catalog website for manufacturers and wholesalers: show your range online and collect enquiries, no cart needed. From ₹24,000, ready from 2 weeks. Get a quote.',
   },
   seo: {
-    from: 15000, per: 'month', time: '1 week', start: true,
-    costLine: 'SEO and GEO plans start from ₹15,000 a month.',
-    title: 'SEO and GEO Services in Jaipur | From ₹15,000 a Month',
-    desc: 'Hire an SEO company in Jaipur to rank on Google and show up in AI answers. SEO and GEO plans from ₹15,000 a month, work starts within 1 week. Get a free review.',
+    from: 18000, per: 'month', time: '1 week', start: true,
+    costLine: 'SEO and GEO plans start from ₹18,000 a month.',
+    title: 'SEO and GEO Services in Jaipur | From ₹18,000 a Month',
+    desc: 'Hire an SEO company in Jaipur to rank on Google and show up in AI answers. SEO and GEO plans from ₹18,000 a month, work starts within 1 week. Get a free review.',
   },
   'social-media': {
     from: null, time: '1 week', start: true,
@@ -141,23 +141,23 @@ export const SERVICE_PRICING = {
   },
   'ai-chatbot': {
     from: AI, time: '2 weeks',
-    title: 'AI Chatbot Development Company | From ₹80,000',
-    desc: 'AI chatbot development for your website, trained on your products and FAQs to answer customers and capture leads. From ₹80,000, live from 2 weeks. Get a quote.',
+    title: 'AI Chatbot Development Company | From ₹96,000',
+    desc: 'AI chatbot development for your website, trained on your products and FAQs to answer customers and capture leads. From ₹96,000, live from 2 weeks. Get a quote.',
   },
   'whatsapp-ai-agent': {
     from: AI, time: '2 weeks',
-    title: 'WhatsApp AI Agent for Business | From ₹80,000',
-    desc: 'A WhatsApp AI agent that replies to customers in seconds, any time of day, on the official WhatsApp Business API. From ₹80,000, live from 2 weeks. Get a quote.',
+    title: 'WhatsApp AI Agent for Business | From ₹96,000',
+    desc: 'A WhatsApp AI agent that replies to customers in seconds, any time of day, on the official WhatsApp Business API. From ₹96,000, live from 2 weeks. Get a quote.',
   },
   'business-automation': {
     from: AI, time: '3 weeks',
-    title: 'AI Business Automation Services | From ₹80,000',
-    desc: 'AI business automation for repeated office work: data entry, reports, follow-ups and approvals between your apps. From ₹80,000, ready from 3 weeks. Get a quote.',
+    title: 'AI Business Automation Services | From ₹96,000',
+    desc: 'AI business automation for repeated office work: data entry, reports, follow-ups and approvals between your apps. From ₹96,000, ready from 3 weeks. Get a quote.',
   },
   'lead-generation-agent': {
     from: AI, time: '2 weeks',
-    title: 'Lead Generation AI Agent | From ₹80,000 | Coding Media',
-    desc: 'A lead generation AI agent that replies to new enquiries in seconds, qualifies them and sends hot leads to your sales team. From ₹80,000, live from 2 weeks.',
+    title: 'Lead Generation AI Agent | From ₹96,000 | Coding Media',
+    desc: 'A lead generation AI agent that replies to new enquiries in seconds, qualifies them and sends hot leads to your sales team. From ₹96,000, live from 2 weeks.',
   },
   'website-ui': {
     from: null, time: '1 week',

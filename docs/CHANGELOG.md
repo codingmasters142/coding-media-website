@@ -239,3 +239,10 @@
 - Homepage Catalogue tab: three more cards (TSS Vision CCTV and LED TV catalogue, Seizo Technology company profile and capability catalogue, Intellibyte company profile), so the grid is full at 9. Roadrock and Nakhtal Home & Office stay off the homepage (owner).
 - Files: `src/data/mockups.js`, `src/data/portfolio.js`, `src/data/projects.js`, 7 images in `public/portfolio/mockups/`.
 - Checks: lint, build, Playwright (9 Catalogue cards, all images load, no overflow, no console errors).
+
+## 4 Dec 2026 — Homepage portfolio: 6 cards, sharper pictures
+
+- Owner removed Adarsh Udyog, Nakhtal Living and TSS Vision from the homepage Catalogue tab. It now shows 6: AG Light, Breathable, Tri6, AS Technology, Seizo and Intellibyte.
+- Blurry pictures: AG Light, Helium Foils, Breathable, AS Technology and Intellibyte mockups re-exported from the owner's 1536px originals at higher quality, with an 800px file for normal screens (`srcSet`/`sizes` on the homepage cards via `hi()` in `src/data/mockups.js`). Seizo re-exported from its original with light sharpening (its source is only 800px). The hover zoom on the card pictures was removed because scaling softened them.
+- Files: `src/data/mockups.js`, `src/data/portfolio.js`, `src/components/home/OurWork.jsx`, `src/styles/home.css`, `public/portfolio/mockups/`.
+- Checks: lint, build, Playwright at 1x and 2x (right file picked, no console errors).

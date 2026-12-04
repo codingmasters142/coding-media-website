@@ -44,14 +44,14 @@ function PageAnatomy() {
           <stop offset="1" stopColor="#194075" />
         </linearGradient>
       </defs>
-      <circle cx="120" cy="190" r="150" fill="#eef6fc" />
+      <circle cx="120" cy="190" r="150" fill="#f3f3f3" />
       <rect x="30" y="20" width="200" height="320" rx="14" fill="#fff" stroke="#e3e8ef" />
       <rect x="48" y="38" width="164" height="110" rx="10" fill="url(#cdA)" />
       <path d="M110 70 h40 l-8 30 h-24z M128 100 h4 v28 h-4z M116 128 h28 v5 h-28z" fill="#fff" />
       <rect x="48" y="160" width="70" height="9" rx="4" fill="#194075" />
       <rect x="48" y="180" width="140" height="7" rx="3.5" fill="#e3e8ef" />
       <rect x="48" y="196" width="110" height="7" rx="3.5" fill="#e3e8ef" />
-      <rect x="48" y="216" width="60" height="12" rx="6" fill="#eef6fc" />
+      <rect x="48" y="216" width="60" height="12" rx="6" fill="#f3f3f3" />
       <rect x="48" y="244" width="164" height="1" fill="#e3e8ef" />
       <rect x="48" y="258" width="150" height="7" rx="3.5" fill="#e3e8ef" />
       <rect x="48" y="274" width="120" height="7" rx="3.5" fill="#e3e8ef" />

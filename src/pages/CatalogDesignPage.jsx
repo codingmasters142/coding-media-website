@@ -177,11 +177,10 @@ export default function CatalogDesignPage() {
                 PDF for WhatsApp
               </span>
               <img
+                className="cd-hero__work"
                 src={CATALOG_HERO.image.src}
-                srcSet={`${CATALOG_HERO.image.srcSmall} 600w, ${CATALOG_HERO.image.src} 894w`}
-                sizes="(max-width: 900px) 100vw, 45vw"
-                width="894"
-                height="765"
+                width={CATALOG_HERO.image.width}
+                height={CATALOG_HERO.image.height}
                 alt={CATALOG_HERO.image.alt}
                 loading="eager"
                 fetchPriority="high"
@@ -450,7 +449,7 @@ export default function CatalogDesignPage() {
               </div>
             </Reveal>
             <Reveal className="cd-cta__media" delay={150} aria-hidden="true">
-              <img src={CATALOG_HERO.image.srcSmall} width="600" height="513" loading="lazy" decoding="async" alt="" />
+              <img className="cd-cta__work" src={CATALOG_HERO.ctaImage.src} width={CATALOG_HERO.ctaImage.width} height={CATALOG_HERO.ctaImage.height} loading="lazy" decoding="async" alt="" />
             </Reveal>
           </div>
         </div>

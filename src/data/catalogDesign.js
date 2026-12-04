@@ -36,9 +36,17 @@ export const CATALOG_HERO = {
     'Coding Media designs product catalogs online, as a print-ready file and a PDF you can send on WhatsApp. For manufacturers, wholesalers and exporters anywhere in India or abroad.',
   points: ['Starts from ₹959, delivery from 1 week', 'Print-ready file and WhatsApp PDF', 'Product pages with codes, sizes and prices'],
   image: {
-    src: '/brand/catalog-hero-mockup.webp',
-    srcSmall: '/brand/catalog-hero-mockup-600.webp',
-    alt: 'Catalog design service for businesses worldwide: three printed copies of a designed catalog cover by Coding Media',
+    // Real client work (owner, 4 Dec 2026: the old magazine mockup was not a catalog).
+    src: '/portfolio/mockups/ag-light-catalogue.webp',
+    width: 800,
+    height: 533,
+    alt: 'AG Light LED lighting product catalogue designed by Coding Media: printed catalogue covers',
+  },
+  // Closing CTA picture: another real catalogue from our portfolio.
+  ctaImage: {
+    src: '/portfolio/mockups/nakhtal-living.webp',
+    width: 800,
+    height: 533,
   },
 }
 

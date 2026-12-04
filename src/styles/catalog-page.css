@@ -2022,3 +2022,16 @@
 .cd-cta__media.cta-work--site img { max-width: none; border-radius: 0; }
 /* every CTA picture stays still */
 .cd-cta__media img { animation: none; }
+
+/* Catalog design page: real catalogue mockups in the hero and CTA (4 Dec 2026) */
+.cd-hero__media img.cd-hero__work {
+  aspect-ratio: 800 / 533;
+  border-radius: 18px;
+  filter: none;
+  box-shadow: 0 26px 40px -24px rgba(18, 48, 74, 0.4);
+}
+.cd-cta__media img.cd-cta__work {
+  max-width: 440px;
+  border-radius: 14px;
+  filter: none;
+}

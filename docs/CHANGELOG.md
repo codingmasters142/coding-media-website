@@ -1,5 +1,13 @@
 # Changelog
 
+## 4 Dec 2026: No "All" tab in the homepage portfolio; still CTA picture on case studies
+
+**Task:** owner asked to remove the first "All" tab from the homepage portfolio, and the motion on the picture in the case study CTA panel.
+
+**Files changed:** `src/data/portfolio.js` (no `all` filter or mixed list), `src/components/home/OurWork.jsx` (opens on the first type, Catalogue); `src/pages/CaseStudyPage.jsx` (CTA picture no longer fades in), `src/styles/catalog-page.css` (no float on `.cd-cs .cd-cta__media img`; service pages keep theirs).
+
+**Tests run:** lint clean; build OK; Playwright: homepage tabs are Catalogue (selected), Brochure & Company Profile, Website, Packaging & Labels; on /case-studies/jewellery-machinery-catalogue-design/ the CTA picture has no animation and does not move.
+
 ## 4 Dec 2026: Homepage hero buttons without motion
 
 **Task:** owner asked to remove the button effects in the homepage hero.

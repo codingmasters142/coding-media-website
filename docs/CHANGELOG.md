@@ -1,5 +1,13 @@
 # Changelog
 
+## 4 Dec 2026: Shorter Services dropdown
+
+**Task:** owner asked to remove the dropdown's last strip (the "Not sure which service you need?" line and its WhatsApp button) and to show fewer links with a button.
+
+**Files changed:** `src/components/layout/Header.jsx` (footer strip removed; each group shows its first 4 pages and a View all button that opens the rest in place), `src/styles/layout.css` (`.mega__all`; footer strip styles removed).
+
+**Tests run:** lint clean; build OK; Playwright at 1366px and 390px: 24 links shown, View all on Graphic Design adds the rest.
+
 ## 4 Dec 2026: Different picture in the case study CTA box
 
 **Task:** owner asked for another picture in the "Need a Similar ..." box, which repeated the cover collage.

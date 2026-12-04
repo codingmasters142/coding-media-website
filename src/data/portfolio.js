@@ -154,16 +154,13 @@ const BROCHURE_PATH = '/brochure-design-service/'
 
 const homeProjectCards = [
   caseCard('led-lighting-catalogue-design', MOCKUPS.agLight),
-  workCard('nakhtal-living', 'catalog', 'Living Collection Catalogue for Nakhtal Furniture', 'Sofas, recliners and chairs', CATALOG_PATH, MOCKUPS.nakhtalLiving),
-  caseCard('facade-panel-catalogue-design', MOCKUPS.adarshUdyog),
   caseCard('textile-fabric-catalogue-design', MOCKUPS.breathable),
   caseCard('bath-rug-catalogue-design', MOCKUPS.tri6),
   // Sixth catalogue card (owner, 4 Dec 2026), printed mockup supplied the same day.
   caseCard('jewellery-machinery-catalogue-design', MOCKUPS.asTechnology),
-  // Owner-supplied mockups, 4 Dec 2026: three more cards keep the grid full (9).
-  workCard('tss-vision', 'catalog', 'CCTV and LED TV Catalogue Design for TSS Vision', 'CCTV, networking and LED TVs', CATALOG_PATH, MOCKUPS.tssVision),
+  // Owner-supplied mockups, 4 Dec 2026. Adarsh Udyog, Nakhtal and TSS Vision
+  // removed from the homepage by the owner the same day (6 cards).
   workCard('seizo', 'catalog', 'Company Profile and Capability Catalogue for Seizo Technology', 'Precision sheet metal parts', CATALOG_PATH, MOCKUPS.seizo),
-  // Ninth card: Intellibyte (owner keeps Roadrock and Nakhtal Home & Office off the homepage).
   workCard('intellibyte-catalog', 'catalog', 'Company Profile Design for Intellibyte Digital Systems', 'AI platform for public safety and retail security', BROCHURE_PATH, MOCKUPS.intellibyte),
   caseCard('pharma-packaging-brochure-design', MOCKUPS.heliumFoils, 'brochure'),
   workCard('intellibyte', 'brochure', 'Company Profile Design for Intellibyte Digital Systems', 'AI platform for public safety and retail security', BROCHURE_PATH, MOCKUPS.intellibyte),

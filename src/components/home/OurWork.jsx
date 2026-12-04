@@ -13,7 +13,7 @@ function WorkCard({ card }) {
   const body = (
     <figure className="pf-home__fig">
       <span className={`pf-home__media pf-home__media--${shape}`}>
-        <img src={image.src} width={image.width} height={image.height} alt={image.alt} loading="lazy" decoding="async" />
+        <img src={image.src} srcSet={image.srcSet} sizes={image.srcSet ? '(max-width: 560px) 92vw, (max-width: 900px) 46vw, 384px' : undefined} width={image.width} height={image.height} alt={image.alt} loading="lazy" decoding="async" />
       </span>
       <figcaption className="pf-home__cap">
         <h3>{title}</h3>

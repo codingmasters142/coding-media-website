@@ -1,5 +1,19 @@
 # Changelog
 
+## 4 Dec 2026: homepage portfolio section
+
+**Task:** owner asked for a portfolio on the homepage like the catalog design page's case study cards, with websites, catalogues, brochures and logo/packaging work.
+
+**Files changed**
+- `src/components/home/OurWork.jsx`: rewritten as "Our Portfolio" with filter chips (All, Catalogue, Brochure, Website, Packaging & Labels), cards in the catalog page style and a View full portfolio button. Replaces the drawn-sample gallery.
+- `src/data/portfolio.js`: `HOME_PORTFOLIO` built from `PROJECTS`, the live website screenshots and the two packaging designs already used on the packaging page.
+- `src/styles/home.css`: `.pf-home__*` styles replace the old `.work-tile` gallery styles.
+- `docs/FILE_MAPPING.md`.
+
+**Not included:** a logo design tab. The repo only has client logos, which the portfolio page labels as client brands, not our designs.
+
+**Tests run:** `npm run build` (33 pages), eslint on the changed files clean, Playwright screenshots at 1366, 820 and 390px for All, Website and Packaging chips; no horizontal overflow.
+
 ## 4 Dec 2026: grayscale client logos
 
 **Update:** owner swapped the colours: logo cards are white again and the homepage clients section behind them is `#f3f3f3`. The white-box blending was removed because it is no longer needed.

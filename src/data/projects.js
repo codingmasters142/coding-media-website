@@ -679,7 +679,7 @@ export const CTA_IMAGES = {
   'pharma-packaging-brochure-design': mockupImg('helium-foils'),
   'steel-fabrication-catalogue-design': spreadImg('aditya-enterprises'),
   'led-lighting-catalogue-design': mockupImg('ag-light-catalogue'),
-  'jewellery-machinery-catalogue-design': spreadImg('as-technology'),
+  'jewellery-machinery-catalogue-design': mockupImg('as-technology'),
   'facade-panel-catalogue-design': mockupImg('adarsh-udyog'),
   'textile-fabric-catalogue-design': mockupImg('breathable'),
   'bath-rug-catalogue-design': mockupImg('tri6'),

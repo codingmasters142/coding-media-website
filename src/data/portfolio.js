@@ -158,13 +158,12 @@ const homeProjectCards = [
   caseCard('facade-panel-catalogue-design', MOCKUPS.adarshUdyog),
   caseCard('textile-fabric-catalogue-design', MOCKUPS.breathable),
   caseCard('bath-rug-catalogue-design', MOCKUPS.tri6),
-  // Sixth catalogue card (owner, 4 Dec 2026): no printed mockup, so two inside pages side by side.
-  caseCard('jewellery-machinery-catalogue-design', {
-    src: '/projects/as-technology/spread.webp',
-    alt: 'AS Technology jewellery machinery catalogue design: WaxJet 510 3D printer and Plempire PL3000 pages with product specification tables',
-    width: 1600,
-    height: 1000,
-  }),
+  // Sixth catalogue card (owner, 4 Dec 2026), printed mockup supplied the same day.
+  caseCard('jewellery-machinery-catalogue-design', MOCKUPS.asTechnology),
+  // Owner-supplied mockups, 4 Dec 2026: three more cards keep the grid full (9).
+  workCard('tss-vision', 'catalog', 'CCTV and LED TV Catalogue Design for TSS Vision', 'CCTV, networking and LED TVs', CATALOG_PATH, MOCKUPS.tssVision),
+  workCard('seizo', 'catalog', 'Company Profile and Capability Catalogue for Seizo Technology', 'Precision sheet metal parts', CATALOG_PATH, MOCKUPS.seizo),
+  workCard('nakhtal-home-office', 'catalog', 'Home and Office Catalogue for Nakhtal Furniture', 'Home and office furniture', CATALOG_PATH, MOCKUPS.nakhtalHomeOffice),
   caseCard('pharma-packaging-brochure-design', MOCKUPS.heliumFoils, 'brochure'),
   workCard('intellibyte', 'brochure', 'Company Profile Design for Intellibyte Digital Systems', 'AI platform for public safety and retail security', BROCHURE_PATH, MOCKUPS.intellibyte),
   workCard('microtek', 'brochure', 'Transformer Brochure Design for Microtek Transformers', 'Power distribution transformers', BROCHURE_PATH, MOCKUPS.microtek),

@@ -231,3 +231,11 @@
 - Checked the other 31 service page heroes: each matches its service (design pages show real client work; website, marketing and AI pages show Figma-made device scenes).
 - Files: `src/data/catalogDesign.js`, `src/pages/CatalogDesignPage.jsx`, `src/styles/catalog-page.css`.
 - Checks: lint, build, Playwright desktop and mobile (images load, no overflow, no console errors).
+
+## 4 Dec 2026 — New owner mockups (portfolio, case studies, CTA boxes)
+
+- Owner supplied new cover-and-inside-page mockups. Replaced `public/portfolio/mockups/` ag-light-catalogue, helium-foils, breathable and intellibyte (now 1200x800), and added as-technology, seizo and tss-vision. They show wherever those mockups are used: homepage portfolio, case study CTA boxes, service page portfolios and CTA boxes, and the catalog design page hero.
+- AS Technology now uses its printed mockup on the homepage card and its case study CTA box (was a two-page spread).
+- Homepage Catalogue tab: three more cards (TSS Vision CCTV and LED TV catalogue, Seizo Technology company profile and capability catalogue, Nakhtal Home and Office catalogue), so the grid is full at 9.
+- Files: `src/data/mockups.js`, `src/data/portfolio.js`, `src/data/projects.js`, 7 images in `public/portfolio/mockups/`.
+- Checks: lint, build, Playwright (9 Catalogue cards, all images load, no overflow, no console errors).

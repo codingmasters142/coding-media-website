@@ -24,29 +24,52 @@ function Schema() {
   return <script type="application/ld+json">{JSON.stringify(data)}</script>
 }
 
+function Frame({ item, shape }) {
+  return (
+    <span className={`pf-card__frame pf-card__frame--${shape}`}>
+      {item.mock ? (
+        <PortfolioMock {...item.mock} />
+      ) : (
+        <img
+          src={item.image.src}
+          alt={item.image.alt}
+          width={item.image.width}
+          height={item.image.height}
+          loading="lazy"
+          decoding="async"
+        />
+      )}
+    </span>
+  )
+}
+
 function WorkCard({ item, shape }) {
+  const body = (
+    <span className="pf-card__body">
+      <span className="pf-card__name">{item.name}</span>
+      <span className="pf-card__type">{item.type}</span>
+      {item.domain && (
+        <span className="pf-card__visit">
+          {item.domain}
+          <Line name="ArrowUpRight" size={16} />
+        </span>
+      )}
+    </span>
+  )
   return (
     <li className="pf-card">
-      <Link to={item.to} className="pf-card__link">
-        <span className={`pf-card__frame pf-card__frame--${shape}`}>
-          {item.mock ? (
-            <PortfolioMock {...item.mock} />
-          ) : (
-            <img
-              src={item.image.src}
-              alt={item.image.alt}
-              width={item.image.width}
-              height={item.image.height}
-              loading="lazy"
-              decoding="async"
-            />
-          )}
-        </span>
-        <span className="pf-card__body">
-          <span className="pf-card__name">{item.name}</span>
-          <span className="pf-card__type">{item.type}</span>
-        </span>
-      </Link>
+      {item.href ? (
+        <a href={item.href} className="pf-card__link" target="_blank" rel="noopener noreferrer">
+          <Frame item={item} shape={shape} />
+          {body}
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      ) : (
+        <Link to={item.to} className="pf-card__link">
+          <Frame item={item} shape={shape} />
+          {body}
+        </Link>
+      )}
     </li>
   )
 }

@@ -14,14 +14,14 @@ const samples = CATALOG_PORTFOLIO.filter(({ slug }) => sampleSlugs.includes(slug
   action: 'Explore catalog examples',
 }))
 
-const projects = PROJECTS.slice(0, 4).map((project) => ({
+const projects = PROJECTS.slice(0, 3).map((project) => ({
   ...project,
   text: project.summary,
   to: ROUTES.caseStudy(project.slug),
   action: 'View case study',
 }))
 
-const cards = [...projects, ...samples].slice(0, 4)
+const cards = [...projects, ...samples].slice(0, 3)
 
 export default function CaseStudies() {
   return (

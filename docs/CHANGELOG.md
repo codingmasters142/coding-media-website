@@ -1,5 +1,17 @@
 # Changelog
 
+## 4 Dec 2026: live websites in the portfolio
+
+**Task:** add six live client websites to the portfolio with a screenshot and a link each.
+
+**Files changed**
+- `src/data/portfolio.js`: the Websites group now lists Jaipur Plots Dekho, AS Technology, Aditya Enterprises, Soft Comfort Mattress, Advance Engineers and Task Riders in place of the four sample layouts.
+- `src/pages/PortfolioPage.jsx`: cards with `href` open the live site in a new tab (`rel="noopener noreferrer"`, screen-reader note) and show the domain.
+- `src/styles/portfolio.css`: `site` frame (16:10 screenshot under a browser bar), 3/2/1 columns.
+- `public/projects/websites/*.webp` (new, six 800x500 WebP, 19 to 42 kB): home page top at a 1366px desktop viewport, captured 4 Dec 2026.
+
+**Tests run:** `npm run build` and eslint on the changed files clean. Playwright check of /portfolio/ at 1366, 820 and 390px: six cards, links open the right sites with noopener.
+
 ## 3 Dec 2026: service pages SEO rollout
 
 **Task:** apply the master service page prompt (full section set, SEO, GEO, schema) to the catalog design page, then to every service page, with a shorter hero.

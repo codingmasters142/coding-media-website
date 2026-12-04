@@ -1984,7 +1984,8 @@
 
 /* live website screenshots on the website service pages: show the top of the page */
 .cd-work__item img.cd-work__shot {
-  aspect-ratio: 16 / 10;
+  /* a little wider than 16:10 so full-width captures keep their logo and menu */
+  aspect-ratio: 9 / 5;
   object-position: top;
 }
 

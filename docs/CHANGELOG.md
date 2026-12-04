@@ -1,5 +1,16 @@
 # Changelog
 
+## 4 Dec 2026: cleaner website screenshots
+
+**Task:** owner sent browser captures of jaipurplotsdekho.com and advanceengineers.org and asked for website-only images.
+
+**Files changed**
+- `public/projects/websites/jaipurplotsdekho.webp`, `advanceengineers.webp`: cropped to the page itself (no browser bar, tabs or taskbar); the Windows activation watermark removed. Jaipur Plots Dekho shows its current hero; Advance Engineers now shows its hero photo.
+- `src/styles/catalog-page.css`: service page website cards use a 9:5 picture so the wider captures keep their logo and menu. `src/styles/home.css`: homepage website cards crop from the left, never the logo.
+- The other four screenshots were already page-only. They could not be recaptured here because this environment cannot reach the client sites.
+
+**Tests run:** `npm run build`, screenshots of the website service pages and the homepage Website tab at 1366px.
+
 ## 4 Dec 2026: Shorter Services dropdown
 
 **Task:** owner asked to remove the dropdown's last strip (the "Not sure which service you need?" line and its WhatsApp button) and to show fewer links with a button.

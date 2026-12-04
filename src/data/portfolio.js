@@ -62,7 +62,8 @@ const mock = (key, kind, tone, label, name, to) => ({
   mock: { kind, tone, label, alt: `${name}: sample layout` },
 })
 
-// Live client websites. Screenshots captured 4 Dec 2026; recapture when a site changes.
+// Live client websites. Screenshots captured 4 Dec 2026 (Jaipur Plots Dekho and Advance Engineers
+// cropped from the owner's own browser captures the same day); recapture when a site changes.
 const site = (key, name, type, url) => ({
   key,
   name,

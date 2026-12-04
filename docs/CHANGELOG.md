@@ -1,5 +1,15 @@
 # Changelog
 
+## 4 Dec 2026: lighter About band, grey cover backdrops, full-width portfolio pictures
+
+**Task:** owner asked for a lighter About section, the logo section's grey behind case study images, and portfolio card pictures that fill the card.
+
+**Files changed**
+- `src/styles/home.css`: About band is flat `#f3f3f3` (was a light blue gradient), skyline and motion kept. Case study cards lose the blue shade over the image and get a `#f3f3f3` image area. Portfolio cards: website screenshots fill the picture area from the top of the page; stacked covers are zoomed so the pages fill the card width.
+- `public/projects/*/cover.webp` (7 files): the light blue backdrop and its shadows recoloured to neutral `#f3f3f3`. Only backdrop pixels joined to the image edge changed; the pages are untouched. These covers also show on the catalog page, the case study pages and /portfolio/.
+
+**Tests run:** `npm run lint` clean, `npm run build` (33 pages), screenshots at 1366 and 390px; no horizontal overflow.
+
 ## 4 Dec 2026: homepage portfolio section
 
 **Task:** owner asked for a portfolio on the homepage like the catalog design page's case study cards, with websites, catalogues, brochures and logo/packaging work.

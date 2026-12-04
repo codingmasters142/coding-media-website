@@ -32,7 +32,7 @@ const withExtras = (s) => {
     problem: x.problem,
     ogImage: x.ogImage || `/brand/og/${s.id}.jpg`,
     ogAlt: x.ogAlt || `${s.name} by Coding Media`,
-    portfolio: x.portfolio ? { ...s.portfolio, items: [...x.portfolio, ...s.portfolio.items.slice(x.portfolio.length)] } : s.portfolio,
+    portfolio: x.portfolio ? { ...s.portfolio, ...(x.portfolioSub && { sub: x.portfolioSub }), items: [...x.portfolio, ...s.portfolio.items.slice(x.portfolio.length)] } : s.portfolio,
   }
 }
 

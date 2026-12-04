@@ -200,13 +200,26 @@ export default function ServiceDetailPage({ s }) {
           <ul className="cd-grid cd-grid--3 cd-work">
             {s.portfolio.items.map((w) => (
               <li key={w.alt} className="cd-work__item">
-                <figure>
-                  {w.src ? (
-                    <img src={w.src} width="640" height="480" loading="lazy" decoding="async" alt={w.alt} />
-                  ) : (
-                    <PortfolioMock kind={w.kind} tone={w.tone} label={w.label} alt={w.alt} />
-                  )}
-                </figure>
+                {w.href ? (
+                  // Live client website: screenshot plus name, opens the site in a new tab
+                  <a className="cd-work__link" href={w.href} target="_blank" rel="noopener noreferrer">
+                    <figure>
+                      <img className="cd-work__shot" src={w.src} width="800" height="500" loading="lazy" decoding="async" alt={w.alt} />
+                      <figcaption>
+                        <h3>{w.name}</h3>
+                        <p>{w.domain}<span className="sr-only"> (opens in a new tab)</span></p>
+                      </figcaption>
+                    </figure>
+                  </a>
+                ) : (
+                  <figure>
+                    {w.src ? (
+                      <img src={w.src} width="640" height="480" loading="lazy" decoding="async" alt={w.alt} />
+                    ) : (
+                      <PortfolioMock kind={w.kind} tone={w.tone} label={w.label} alt={w.alt} />
+                    )}
+                  </figure>
+                )}
               </li>
             ))}
           </ul>

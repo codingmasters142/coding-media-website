@@ -9,12 +9,25 @@
 // No statistics or guarantees. Prices and delivery times live in pricing.js.
 
 import { MOCKUPS as M } from '../mockups'
+import { LIVE_SITES } from '../portfolio'
+
+// Live client websites for every website service page (owner, 4 Dec 2026),
+// most relevant first. Each card opens the live site in a new tab.
+const SITE_ORDER = ['jaipurplotsdekho', 'astechnology', 'adityaaem', 'softcomfort', 'advanceengineers', 'taskriders']
+const sites = (...first) =>
+  [...first, ...SITE_ORDER.filter((k) => !first.includes(k))].map((k) => {
+    const w = LIVE_SITES.find((x) => x.key === k)
+    return { src: w.image.src, alt: w.image.alt, href: w.href, name: w.name, domain: w.domain }
+  })
+const SITES_SUB = 'Live websites we have built for clients in real estate, manufacturing, engineering and travel. Open any site to see it working.'
+const web = (...first) => ({ portfolio: sites(...first), portfolioSub: SITES_SUB })
 
 const P = (t, sub, paras, results) => ({ t, sub, paras, results })
 const r = (icon, label) => ({ icon, label })
 
 export const SERVICE_EXTRAS = {
   'website-development': {
+    ...web(),
     title: 'Website Development Service in Jaipur, India | Coding Media',
     intro: 'Coding Media builds business websites that load fast, work well on phones and turn visitors into enquiries, for companies in Jaipur, across India and abroad.',
     problem: P(['Is Your Website', 'Bringing In Enquiries', '?'], 'Many business websites get visits but no calls. Here is why, and what a rebuilt site changes.', [
@@ -24,6 +37,7 @@ export const SERVICE_EXTRAS = {
     ], [r('Lightning', 'Pages that load quickly on mobile data'), r('ListChecks', 'Services explained in plain words'), r('WhatsappLogo', 'WhatsApp, call and form on every page'), r('ArrowsClockwise', 'A site you can keep up to date')]),
   },
   'static-website': {
+    ...web('advanceengineers'),
     title: 'Static Website Designing Service | Coding Media',
     intro: 'Coding Media designs static websites: small, fast sites of a few pages for businesses that want a clean online presence without heavy upkeep.',
     problem: P(['Paying for a Website', 'You Barely Use', '?'], 'Not every business needs a big website. Here is when a simple static site is the better fit.', [
@@ -33,6 +47,7 @@ export const SERVICE_EXTRAS = {
     ], [r('Lightning', 'Fast loading pages'), r('CheckCircle', 'Fewer parts that can break'), r('Clock', 'Low upkeep after launch'), r('Phone', 'Clear contact buttons on every page')]),
   },
   'website-redesign': {
+    ...web('adityaaem'),
     title: 'Website Redesigning Service in India | Coding Media',
     intro: 'Coding Media redesigns old, slow or hard-to-use websites so they look current and work on phones, while keeping the page addresses Google already knows.',
     problem: P(['Is Your Old Website', 'Turning Buyers Away', '?'], 'An outdated site costs trust before anyone reads a word. Here is how a redesign fixes it.', [
@@ -42,6 +57,7 @@ export const SERVICE_EXTRAS = {
     ], [r('DeviceMobile', 'A modern design that works on phones'), r('Link', 'Existing page addresses kept'), r('Lightning', 'Faster pages'), r('ArrowsClockwise', 'Easy updates from now on')]),
   },
   'fashion-website': {
+    ...web('softcomfort'),
     title: 'Fashion Website Designing Service | Coding Media',
     intro: 'Coding Media designs fashion websites and online stores for clothing, saree and accessory brands, with large photos, size guides and a quick checkout on phones.',
     problem: P(['Are Shoppers Leaving', 'Before They Buy', '?'], 'Fashion buyers decide on looks and fit. Here is why many fashion sites lose them.', [
@@ -51,6 +67,7 @@ export const SERVICE_EXTRAS = {
     ], [r('Image', 'Large, zoomable product photos'), r('TShirt', 'Clear size guides and colour options'), r('ShoppingCart', 'A short checkout on mobile'), r('Sparkle', 'A store that matches your brand')]),
   },
   'e-commerce-website-design': {
+    ...web('softcomfort', 'astechnology'),
     title: 'E Commerce Website Design Service | Coding Media',
     intro: 'Coding Media designs e-commerce websites that make it easy to find a product, trust the store and pay, for retailers, brands and wholesalers.',
     problem: P(['Visitors Add to Cart but', 'Do Not Buy', '?'], 'Abandoned carts usually have a design cause. Here is what goes wrong and how store design helps.', [
@@ -143,6 +160,7 @@ export const SERVICE_EXTRAS = {
     ], [r('MagnifyingGlass', 'Title readable at thumbnail size'), r('BookOpen', 'A look that fits your genre'), r('Printer', 'Spine and back cover sized correctly'), r('FilePdf', 'Files for print and ebook stores')]),
   },
   'custom-website': {
+    ...web('jaipurplotsdekho', 'taskriders'),
     title: 'Custom Website Development Service | Coding Media',
     intro: 'Coding Media builds custom websites around your business process, with the pages, forms and features a ready-made template cannot handle.',
     problem: P(['Has Your Business', 'Outgrown Its Template', '?'], 'Templates are fine until your business needs something they cannot do.', [
@@ -152,6 +170,7 @@ export const SERVICE_EXTRAS = {
     ], [r('Gear', 'Features built for your process'), r('CheckCircle', 'Fewer plugins and workarounds'), r('Lightning', 'Lean, fast pages'), r('Plus', 'Room to add features later')]),
   },
   'wordpress-website': {
+    ...web(),
     title: 'WordPress Website Development Service | Coding Media',
     intro: 'Coding Media builds WordPress websites you can update yourself, with fast pages, mobile layouts and security basics set up from day one.',
     problem: P(['Is Your WordPress Site', 'Slow or Hard to Update', '?'], 'WordPress is easy to start with and easy to overload. Here is how to keep it fast and simple.', [
@@ -161,6 +180,7 @@ export const SERVICE_EXTRAS = {
     ], [r('Lightning', 'A light theme and fewer plugins'), r('PencilSimple', 'Easy editing for your team'), r('CheckCircle', 'Security basics set up'), r('ArrowsClockwise', 'A clear routine for updates')]),
   },
   'hospital-website': {
+    ...web('advanceengineers'),
     title: 'Hospital Website Development Service | Coding Media',
     intro: 'Coding Media builds hospital and clinic websites where patients can find doctors, departments, timings and appointment details quickly on a phone.',
     problem: P(['Can Patients Find', 'What They Need', '?'], 'Patients often open a hospital website in a hurry. Here is why many leave without the answer.', [
@@ -170,6 +190,7 @@ export const SERVICE_EXTRAS = {
     ], [r('MagnifyingGlass', 'Doctors and departments easy to find'), r('Phone', 'Tap-to-call and emergency numbers'), r('CalendarCheck', 'Appointment requests online'), r('ArrowsClockwise', 'Easy updates for your staff')]),
   },
   'furniture-website': {
+    ...web('softcomfort'),
     title: 'Furniture Website Development Service | Coding Media',
     intro: 'Coding Media builds furniture websites with large photos, finishes and dimensions for every piece, so buyers can shortlist online and enquire or order.',
     problem: P(['Can Buyers Picture', 'Your Furniture', '?'], 'Furniture is a big purchase. Buyers need detail before they visit or order.', [
@@ -179,6 +200,7 @@ export const SERVICE_EXTRAS = {
     ], [r('Image', 'Large photos from several angles'), r('ListChecks', 'Dimensions and finishes on every product'), r('WhatsappLogo', 'Quick WhatsApp enquiries'), r('SquaresFour', 'Collections that are easy to browse')]),
   },
   shopify: {
+    ...web('softcomfort', 'astechnology'),
     title: 'Shopify Website Development Services | Coding Media',
     intro: 'Coding Media sets up and designs Shopify stores with your products, payments and shipping ready, so you can start selling and manage orders yourself.',
     problem: P(['Is Your Shopify Store', 'Getting Visits but Few Sales', '?'], 'Shopify makes a store easy to launch. Making it sell takes setup and design.', [
@@ -188,6 +210,7 @@ export const SERVICE_EXTRAS = {
     ], [r('Storefront', 'A store design that fits your brand'), r('ListChecks', 'Complete product pages'), r('ShoppingCart', 'Payments and shipping set up'), r('Lightning', 'Fewer apps, a faster store')]),
   },
   woocommerce: {
+    ...web('softcomfort', 'astechnology'),
     title: 'WooCommerce Website Development | Coding Media',
     intro: 'Coding Media builds WooCommerce stores on WordPress, so you own your store and its data and can grow it with your own content and plugins.',
     problem: P(['Is Your WooCommerce Store', 'Slowing Down Sales', '?'], 'WooCommerce is flexible, which also makes it easy to overload.', [
@@ -197,6 +220,7 @@ export const SERVICE_EXTRAS = {
     ], [r('Lightning', 'Faster product and checkout pages'), r('CheckCircle', 'Fewer, well-chosen plugins'), r('ListChecks', 'Easy product and order management'), r('TrendUp', 'A store that grows with your range')]),
   },
   'custom-ecommerce': {
+    ...web('astechnology', 'softcomfort'),
     title: 'Custom E-commerce Website Development | Coding Media',
     intro: 'Coding Media builds custom e-commerce websites for businesses whose pricing, catalog or order flow does not fit Shopify or WooCommerce.',
     problem: P(['Does Your Store Platform', 'Fight Your Business', '?'], 'Some businesses need ordering rules no ready-made platform supports.', [
@@ -206,6 +230,7 @@ export const SERVICE_EXTRAS = {
     ], [r('Receipt', 'Pricing rules built in'), r('UsersThree', 'Dealer and customer logins'), r('CheckCircle', 'Fewer manual order fixes'), r('Link', 'Links to your other systems')]),
   },
   'catalog-website': {
+    ...web('astechnology', 'adityaaem', 'softcomfort'),
     title: 'Catalog Website Development Service | Coding Media',
     intro: 'Coding Media builds catalog websites that show your full product range online with search, filters and enquiry buttons, without needing online payments.',
     problem: P(['Are Buyers Asking for', 'the Latest Catalog', '?'], 'A PDF catalog goes out of date the day you send it. A catalog website stays current.', [

@@ -6,7 +6,7 @@ import Reveal from '../components/ui/Reveal'
 import { Head, Faq } from '../components/catalog/CdBlocks'
 import { ROUTES, SITE } from '../data/site'
 import {
-  CATALOG_ABOUT, CATALOG_CASE_STUDIES, CATALOG_COST, CATALOG_PRICE, CATALOG_CTA, CATALOG_DELIVERABLES, CATALOG_FAQS, CATALOG_HERO,
+  CATALOG_ABOUT, CATALOG_ANSWERS, CATALOG_CASE_STUDIES, CATALOG_COST, CATALOG_PRICE, CATALOG_CTA, CATALOG_DELIVERABLES, CATALOG_FAQS, CATALOG_HERO,
   CATALOG_INDUSTRIES, CATALOG_OFFERS, CATALOG_PROBLEM, CATALOG_QUOTE_HREF, CATALOG_RELATED, CATALOG_SEO, CATALOG_STEPS,
   CATALOG_WHY, catalogSchema,
 } from '../data/catalogDesign'
@@ -204,6 +204,21 @@ export default function CatalogDesignPage() {
             </div>
             <div className="cd-split__art">
               <PageAnatomy />
+            </div>
+          </div>
+          <div className="cd-qa">
+            <Head
+              id="cd-qa"
+              t={['Quick Answers About', 'Catalog Design', '']}
+              sub="Who provides it, what it costs, how long it takes and how to choose, in short answers."
+            />
+            <div className="cd-qa__grid">
+              {CATALOG_ANSWERS.map((a) => (
+                <article key={a.q} className="cd-qa__item">
+                  <h3>{a.q}</h3>
+                  <p>{a.a}</p>
+                </article>
+              ))}
             </div>
           </div>
         </div>

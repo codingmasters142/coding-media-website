@@ -1,50 +1,79 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Reveal from '../ui/Reveal'
 import Icon from '../ui/Icon'
-import { CATALOG_PORTFOLIO, CATALOG_SEO } from '../../data/catalogDesign'
+import { HOME_PORTFOLIO } from '../../data/portfolio'
 import { ROUTES } from '../../data/site'
 
-// Gallery of real catalog and brochure work. Each tile opens the catalog
-// examples on the catalog design page; the button opens the full portfolio
-// (logos, websites and AI agents too).
-const workHref = `${CATALOG_SEO.path}#cd-work`
+// Homepage portfolio: real catalogue, brochure, website and packaging work in
+// the card style of the catalog design page's portfolio grid. Filter chips
+// switch between kinds of work; the button opens the full /portfolio/ page.
+function WorkCard({ card }) {
+  const { title, line, image, shape, to, href } = card
+  const body = (
+    <figure className="pf-home__fig">
+      <span className={`pf-home__media pf-home__media--${shape}`}>
+        <img src={image.src} width={image.width} height={image.height} alt={image.alt} loading="lazy" decoding="async" />
+      </span>
+      <figcaption className="pf-home__cap">
+        <h3>{title}</h3>
+        <p>{line}</p>
+      </figcaption>
+    </figure>
+  )
+  return (
+    <li className="pf-home__item">
+      {href ? (
+        <a className="pf-home__link" href={href} target="_blank" rel="noopener noreferrer">
+          {body}
+          <span className="sr-only"> (opens the live website in a new tab)</span>
+        </a>
+      ) : (
+        <Link className="pf-home__link" to={to}>{body}</Link>
+      )}
+    </li>
+  )
+}
 
 export default function OurWork() {
+  const [filter, setFilter] = useState('all')
+  const cards = filter === 'all' ? HOME_PORTFOLIO.all : HOME_PORTFOLIO.items.filter((c) => c.type === filter)
+
   return (
     <section className="section our-work" aria-labelledby="work-title">
       <div className="container">
         <Reveal className="section-head">
           <h2 id="work-title" className="section-head__title">
-            Our <span className="text-accent">Work</span>
+            Our <span className="text-accent">Portfolio</span>
           </h2>
-          <p className="section-head__desc">Catalogs and brochures we have designed for manufacturers and suppliers.</p>
+          <p className="section-head__desc">
+            Catalogues, brochures, websites and packaging we have designed for our clients. Pick a type to see more.
+          </p>
         </Reveal>
 
-        <ul className="work-grid">
-          {CATALOG_PORTFOLIO.map(({ slug, title, text, alt }) => (
-            <li key={slug} className="work-tile">
-              <Link to={workHref} className="work-tile__link">
-                <img
-                  className="work-tile__img"
-                  src={`/portfolio/${slug}.webp`}
-                  alt={alt}
-                  width="640"
-                  height="480"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span className="work-tile__caption">
-                  <strong>{title}</strong>
-                  <span>{text}</span>
-                </span>
-              </Link>
-            </li>
+        <div className="pf-home__chips" role="group" aria-label="Show work by type">
+          {HOME_PORTFOLIO.filters.map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              className="pf-home__chip"
+              aria-pressed={filter === f.id}
+              onClick={() => setFilter(f.id)}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+
+        <ul className="pf-home__grid" aria-live="polite">
+          {cards.map((card) => (
+            <WorkCard key={card.key} card={card} />
           ))}
         </ul>
 
         <div className="cs-more">
           <Link to={ROUTES.portfolio} className="btn btn--secondary btn--md">
-            See more of our work <Icon name="ArrowRight" size={18} />
+            View full portfolio <Icon name="ArrowRight" size={18} />
           </Link>
         </div>
       </div>

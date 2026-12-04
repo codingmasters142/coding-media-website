@@ -1,6 +1,56 @@
 # Changelog
 
+## 4 Dec 2026: printed mockups in the portfolios
+
+**Task:** owner supplied printed mockups of client catalogues and brochures for the design service pages and the homepage portfolio, with 4 to 5 or more images per page.
+
+**Files changed**
+- `public/portfolio/mockups/` (11 webp, 800x533, from the owner's PNGs) and `src/data/mockups.js` (paths and alt text).
+- `src/data/services/extras.js`: graphic design and brochure design pages show 6 mockups each instead of 3 drawn samples.
+- `src/data/portfolio.js`: homepage catalogue and brochure cards use the mockups; added Nakhtal Furniture (2 catalogues), Intellibyte (company profile), Microtek, Roadrock and Robotek Science (brochures). The Brochure chip is now Brochure & Company Profile.
+- `src/styles/home.css`: removed the zoom for stacked covers (no longer used on the homepage).
+
+**Not used:** the single flat covers (portrait, they do not suit the 16:10 cards) and the 800x267 wide banner (too small for a hero). The catalog design page keeps its six case study cards. PPT, company profile and pitch deck pages do not exist yet.
+
+**Tests run:** `npm run lint` clean, `npm run build` (33 pages), screenshots of the homepage portfolio (1366 and 390px) and both service page portfolios.
+
+## 4 Dec 2026: darker grey behind cover images
+
+**Task:** owner asked to change the image background of the case study cards; on the catalog page the `#f3f3f3` cover backdrop blended into the `#f3f3f3` section.
+
+**Files changed**
+- `public/projects/*/cover.webp` (7): backdrop recoloured from the original files to `#e7e7e7` (pages untouched).
+- `src/styles/home.css`: `.cs-card__media` and `.pf-home__media` background `#e7e7e7` to match.
+
+**Tests run:** `npm run build` (33 pages), screenshots of the catalog page portfolio and homepage at 1366 and 390px; no horizontal overflow.
+
+## 4 Dec 2026: lighter About band, grey cover backdrops, full-width portfolio pictures
+
+**Task:** owner asked for a lighter About section, the logo section's grey behind case study images, and portfolio card pictures that fill the card.
+
+**Files changed**
+- `src/styles/home.css`: About band is flat `#f3f3f3` (was a light blue gradient), skyline and motion kept. Case study cards lose the blue shade over the image and get a `#f3f3f3` image area. Portfolio cards: website screenshots fill the picture area from the top of the page; stacked covers are zoomed so the pages fill the card width.
+- `public/projects/*/cover.webp` (7 files): the light blue backdrop and its shadows recoloured to neutral `#f3f3f3`. Only backdrop pixels joined to the image edge changed; the pages are untouched. These covers also show on the catalog page, the case study pages and /portfolio/.
+
+**Tests run:** `npm run lint` clean, `npm run build` (33 pages), screenshots at 1366 and 390px; no horizontal overflow.
+
+## 4 Dec 2026: homepage portfolio section
+
+**Task:** owner asked for a portfolio on the homepage like the catalog design page's case study cards, with websites, catalogues, brochures and logo/packaging work.
+
+**Files changed**
+- `src/components/home/OurWork.jsx`: rewritten as "Our Portfolio" with filter chips (All, Catalogue, Brochure, Website, Packaging & Labels), cards in the catalog page style and a View full portfolio button. Replaces the drawn-sample gallery.
+- `src/data/portfolio.js`: `HOME_PORTFOLIO` built from `PROJECTS`, the live website screenshots and the two packaging designs already used on the packaging page.
+- `src/styles/home.css`: `.pf-home__*` styles replace the old `.work-tile` gallery styles.
+- `docs/FILE_MAPPING.md`.
+
+**Not included:** a logo design tab. The repo only has client logos, which the portfolio page labels as client brands, not our designs.
+
+**Tests run:** `npm run build` (33 pages), eslint on the changed files clean, Playwright screenshots at 1366, 820 and 390px for All, Website and Packaging chips; no horizontal overflow.
+
 ## 4 Dec 2026: grayscale client logos
+
+**Update:** owner swapped the colours: logo cards are white again and the homepage clients section behind them is `#f3f3f3`. The white-box blending was removed because it is no longer needed.
 
 **Task:** owner asked for a #F3F3F3 background behind the homepage client logos, logos in grayscale, and their real colours on hover.
 

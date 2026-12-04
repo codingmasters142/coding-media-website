@@ -1,5 +1,44 @@
 # Changelog
 
+## 4 Dec 2026: Privacy Policy, Terms, Cookie Policy, cookie notice and FAQ page
+
+**Task:** owner asked for privacy policy, terms and conditions, cookie and cache information, and an FAQ page.
+
+**Files changed:** `src/data/legal.js` (new: text of the three legal pages, `legalSchema()`), `src/data/faqPage.js` (new: 18 questions in 5 groups, `faqSchema()`, prices read from `pricing.js` and `CATALOG_PRICE`), `src/pages/LegalPage.jsx`, `src/pages/FaqPage.jsx`, `src/styles/legal.css` (new), `src/components/layout/CookieNotice.jsx` (new), `src/components/layout/Layout.jsx`, `src/components/layout/Footer.jsx` (FAQ in quick links; FAQ and legal links in the bottom bar), `src/components/catalog/CdBlocks.jsx` (`Faq` takes an optional `link` per item and `firstOpen`), `src/styles/layout.css`, `src/data/site.js` (`ROUTES.faq`, `privacy`, `terms`, `cookies`), `src/App.jsx`, `scripts/prerender-head.mjs` (static head, JSON-LD and noscript text for the four pages; llms.txt links), `public/sitemap.xml`.
+
+**URLs added:** `/faq/`, `/privacy-policy/`, `/terms-and-conditions/`, `/cookie-policy/` (new pages, not on the old site).
+
+**Notes:** the legal text describes only what the site does today (no analytics or tracking cookies, WhatsApp form, Google reviews cached in sessionStorage). Retention periods, the 60-day on-hold rule, refund rule, portfolio rule and Jaipur jurisdiction are drafts for the owner to confirm; a lawyer should review before launch. If analytics or ad tags are added, the cookie notice must become a real consent choice and the policies must be updated.
+
+**Tests run:** lint clean; `npm run build` OK (prerender wrote 38 pages); Playwright at 1366px and 390px on all four pages: one H1 each, no horizontal overflow, no console errors; cookie notice hides after OK and stays hidden on reload.
+
+## 4 Dec 2026: Shorter Services dropdown
+
+**Task:** owner asked to remove the dropdown's last strip (the "Not sure which service you need?" line and its WhatsApp button) and to show fewer links with a button.
+
+**Files changed:** `src/components/layout/Header.jsx` (footer strip removed; each group shows its first 4 pages and a View all button that opens the rest in place), `src/styles/layout.css` (`.mega__all`; footer strip styles removed).
+
+**Tests run:** lint clean; build OK; Playwright at 1366px and 390px: 24 links shown, View all on Graphic Design adds the rest.
+
+## 4 Dec 2026: Different picture in the case study CTA box
+
+**Task:** owner asked for another picture in the "Need a Similar ..." box, which repeated the cover collage.
+
+**Files changed:** `src/data/projects.js` (`CTA_IMAGES`: the owner's printed mockup for Helium Foils, AG Light, Adarsh Udyog, Maral Overseas and Tri6; two inside pages side by side for Aditya Enterprises and AS Technology), `public/projects/aditya-enterprises/spread.webp`, `public/projects/as-technology/spread.webp` (new, 1600x1000, from the page renders), `src/pages/CaseStudyPage.jsx`, `src/styles/catalog-page.css` (rounded corners on that picture).
+
+**Tests run:** lint clean; build OK; Playwright: the CTA picture loads on all seven case study pages.
+
+## 4 Dec 2026: 404 page redesigned
+
+**Task:** owner opened /admin/ and asked to design the plain "Page not found" page.
+
+**Files changed**
+- `src/pages/NotFoundPage.jsx`: new layout. H1 "Sorry, we can't find that page", the missing path shown in the intro, Back to Home and Chat on WhatsApp buttons, a browser-window 404 illustration (CSS and the Phosphor MagnifyingGlass icon), and a "Popular Pages on Coding Media" section with six cards (Website Development, Online Catalog Design, SEO Services, AI Agent Development, Portfolio, Contact Us). Meta title "Page Not Found | Coding Media", noindex, follow; canonical now the requested path instead of `/`.
+- `src/styles/not-found.css` (new).
+- `docs/FILE_MAPPING.md`.
+
+**Tests run:** eslint on the page, `vite build` OK; Playwright on /admin/ at 1366, 820 and 390px: one H1, noindex meta set, no horizontal overflow, no console errors. Copy run through the humanizer skill.
+
 ## 4 Dec 2026: No "All" tab in the homepage portfolio; still CTA picture on case studies
 
 **Task:** owner asked to remove the first "All" tab from the homepage portfolio, and the motion on the picture in the case study CTA panel.
@@ -55,6 +94,21 @@
 
 **Tests run:** lint clean; build OK (33 pages, homepage noscript, llms.txt); Playwright at 1366px and 390px: one H1, new H2s, page title correct, no horizontal overflow.
 
+## 4 Dec 2026: Logo Design service page
+
+**Task:** owner asked for a Logo Design page using their own logo work (The Wonder Horse, VMT Fashion House, SRK Jurispath LLP, Cut & Gloww), plus a Logo tab in the homepage portfolio.
+
+**Files changed**
+- `src/data/services/design.js`: new `logo-design` page at `/logo-design-service/` (types, industries, what's included, cost factors, 6 page FAQs). Same section order and shared FAQs, process and CTA as the other design pages.
+- `src/data/services/extras.js` (meta title, short hero intro, customer problem section, share image), `pricing.js` (no owner price, so "Custom quote"; delivery from 1 week like the other design pages; buyer-intent meta description).
+- `public/portfolio/logos/` (6 webp, 1200x800) rendered from the owner's PDFs and PNG: logos on white, brand-colour and dark backgrounds, and the Cut & Gloww signboard mockups from the owner's file. `public/brand/og/logo-design.jpg` share image.
+- `src/data/portfolio.js` and `src/components/home/OurWork.jsx`: Logo chip with the 6 logo cards.
+- `src/data/services.js`: Logo design chip on the homepage Graphic Design card. The Services menu and the sitemap list it through the registry; `public/sitemap.xml` has the new URL.
+- `src/components/ui/Icon.jsx`: added PenNib, Scales and Scissors.
+
+**Not changed:** the /portfolio/ page still shows client brands in its Logo block.
+
+**Tests run:** eslint clean on changed files, `npm run build` (34 pages, static head written for /logo-design-service/), Playwright screenshots of the page, homepage Logo tab, services card and menu at 1366 and 390px; no console errors; JSON-LD graph has WebPage, BreadcrumbList, Service and FAQPage.
 ## 4 Dec 2026: AI search optimisation for all 33 service pages
 
 **Task:** owner's brief to optimise every service page for ChatGPT, Google AI Overviews, Gemini, Perplexity, Claude and Copilot: conversational queries, entity clarity, question headings with short self-contained answers, pricing and timelines, comparisons, schema and AI crawler access. Also removed "Worldwide" from service headings and titles (owner).

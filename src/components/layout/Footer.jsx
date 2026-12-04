@@ -13,6 +13,13 @@ const SERVICE_LINKS = [
   { label: 'AI chatbots', to: servicePath('ai-chatbot') },
 ]
 
+const LEGAL_LINKS = [
+  { label: 'FAQ', to: ROUTES.faq },
+  { label: 'Privacy Policy', to: ROUTES.privacy },
+  { label: 'Terms and Conditions', to: ROUTES.terms },
+  { label: 'Cookie Policy', to: ROUTES.cookies },
+]
+
 export default function Footer() {
   const year = new Date().getFullYear()
   return (
@@ -59,6 +66,9 @@ export default function Footer() {
                 <Link to={l.to}>{l.label}</Link>
               </li>
             ))}
+            <li>
+              <Link to={ROUTES.faq}>FAQ</Link>
+            </li>
           </ul>
         </nav>
 
@@ -101,7 +111,16 @@ export default function Footer() {
       </div>
 
       <div className="container site-footer__bottom">
-        <p>© {year} Coding Media. All rights reserved.</p>
+        <div className="site-footer__bottom-inner">
+          <p>© {year} Coding Media. All rights reserved.</p>
+          <ul className="site-footer__legal" aria-label="Legal">
+            {LEGAL_LINKS.map((l) => (
+              <li key={l.to}>
+                <Link to={l.to}>{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </footer>
   )

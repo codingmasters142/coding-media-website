@@ -25,8 +25,9 @@ export const SERVICES = [
     icon: 'PaintBrush',
     title: 'Graphic Design',
     summary:
-      'Catalogs, brochures, packaging and book covers in one brand style, as print-ready files and WhatsApp PDFs.',
+      'Logos, catalogs, brochures, packaging and book covers in one brand style, as print-ready files and WhatsApp PDFs.',
     links: [
+      { label: 'Logo design', to: servicePath('logo-design') },
       { label: 'Catalog design', to: servicePath('catalog-design') },
       { label: 'Brochure design', to: servicePath('brochure-design') },
       { label: 'Packaging design', to: servicePath('packaging-design') },

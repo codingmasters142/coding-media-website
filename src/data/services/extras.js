@@ -26,6 +26,17 @@ const P = (t, sub, paras, results) => ({ t, sub, paras, results })
 const r = (icon, label) => ({ icon, label })
 
 export const SERVICE_EXTRAS = {
+  'logo-design': {
+    title: 'Logo Design Service in Jaipur, India | Coding Media',
+    intro: 'Coding Media designs custom logos for shops, startups and companies, with colour versions, an icon and files for signboards, print, websites and social media.',
+    ogImage: '/brand/og/logo-design.jpg',
+    ogAlt: 'Cut & Gloww salon logo designed by Coding Media, shown on a shop signboard',
+    problem: P(['Does Your Logo', 'Work Everywhere You Use It', '?'], 'Many logos look fine on screen and fall apart on a board, a stamp or a profile picture. Here is why, and how to fix it.', [
+      'Many businesses start with a logo made in a hurry: a name typed in a fancy font, or a free template with a few changes.',
+      'Problems show up later. The logo turns blurry when the sign maker enlarges it, fine details disappear on a visiting card, the colours print differently each time and there is no version that works on a dark background or as a small Instagram profile picture. Some template logos also look like other businesses in the same trade.',
+      'A logo designed for your business is planned for every place it will appear. You get a version for light and dark backgrounds, an icon for small spaces, exact colour codes and vector files that print sharp at any size.',
+    ], [r('PenNib', 'A logo made only for your business'), r('MagnifyingGlass', 'Clear at small and large sizes'), r('SquaresFour', 'Versions for light and dark backgrounds'), r('FolderOpen', 'Vector files for print and signboards')]),
+  },
   'website-development': {
     ...web(),
     title: 'Website Development Service in Jaipur, India | Coding Media',

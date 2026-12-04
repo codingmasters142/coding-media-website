@@ -1,4 +1,5 @@
 import { useId, useState } from 'react'
+import { Link } from 'react-router-dom'
 import Icon from '../ui/Icon'
 
 // Shared pieces of the catalog page design (.cd), used by the service pages
@@ -30,8 +31,9 @@ export function Head({ id, t, sub }) {
   )
 }
 
-export function Faq({ items }) {
-  const [open, setOpen] = useState(0)
+// An item may carry link: { to, label } (used on the /faq/ page).
+export function Faq({ items, firstOpen = true }) {
+  const [open, setOpen] = useState(firstOpen ? 0 : -1)
   const base = useId()
   return (
     <div className="cd-faq">
@@ -52,6 +54,12 @@ export function Faq({ items }) {
             <div id={panel} role="region" aria-labelledby={btn} className="cd-faq__panel" inert={!isOpen}>
               <div>
                 <p>{f.a}</p>
+                {f.link && (
+                  <Link to={f.link.to} className="cd-faq__link">
+                    {f.link.label}
+                    <Line name="ArrowRight" size={16} />
+                  </Link>
+                )}
               </div>
             </div>
           </div>

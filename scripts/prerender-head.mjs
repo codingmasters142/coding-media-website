@@ -6,7 +6,8 @@
 // own JSON-LD).
 //
 // Pages: /online-catalog-designing-service/ and every service page in
-// src/data/services (3 Dec 2026). Add a page by giving it the same fields
+// src/data/services (3 Dec 2026), plus /faq/ and the three legal pages
+// (4 Dec 2026). Add a page by giving it the same fields
 // (seo + schema + noscript text).
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { createServer } from 'vite'
@@ -60,6 +61,8 @@ try {
     items.length ? [`<h2>${esc(title)}</h2>`, ...items.map((x) => `<h3>${esc(x.q)}</h3><p>${esc(x.a)}</p>`)].join('') : ''
   const priceLine = (p) => (p ? `<p>${esc(p.label)}. ${esc(p.timeLabel)}.</p>` : '')
   const base = await readFile(new URL('index.html', DIST), 'utf8')
+  const faqMod = await server.ssrLoadModule('/src/data/faqPage.js')
+  const legal = await server.ssrLoadModule('/src/data/legal.js')
 
   const pages = [
     {
@@ -94,6 +97,34 @@ try {
         ].join(''),
       ),
     })),
+    // FAQ page (4 Dec 2026): every question and answer as plain HTML.
+    {
+      siteUrl: SITE.url,
+      seo: faqMod.FAQ_SEO,
+      schema: faqMod.faqSchema(),
+      noscript: box(
+        [
+          '<h1>Frequently Asked Questions</h1>',
+          `<p>${esc(faqMod.FAQ_INTRO)}</p>`,
+          ...faqMod.FAQ_GROUPS.map((g) => qa(h1Text(g.title), g.items)),
+          contact,
+        ].join(''),
+      ),
+    },
+    // Privacy Policy, Terms and Conditions, Cookie Policy (4 Dec 2026).
+    ...legal.LEGAL_PAGES.map((doc) => ({
+      siteUrl: SITE.url,
+      seo: { path: doc.path, title: doc.title, description: doc.description, image: '/og-image.png', imageAlt: 'Coding Media: website development, digital marketing and creative design in Jaipur' },
+      schema: legal.legalSchema(doc),
+      noscript: box(
+        [
+          `<h1>${esc(doc.name)}</h1>`,
+          `<p>Last updated: ${esc(legal.LEGAL_UPDATED)}</p>`,
+          `<p>${esc(doc.intro)}</p>`,
+          ...doc.sections.map((sec) => `<h2>${esc(sec.h)}</h2>` + sec.body.flatMap(legal.bodyText).map((t) => `<p>${esc(t)}</p>`).join('')),
+        ].join(''),
+      ),
+    })),
   ]
 
   for (const page of pages) {
@@ -124,6 +155,9 @@ try {
     `- [About Coding Media](${SITE.url}/about-us/)`,
     `- [Portfolio](${SITE.url}/portfolio/)`,
     `- [Contact](${SITE.url}/contact-us/)`,
+    `- [FAQ](${SITE.url}/faq/)`,
+    `- [Privacy Policy](${SITE.url}/privacy-policy/)`,
+    `- [Terms and Conditions](${SITE.url}/terms-and-conditions/)`,
     '',
   ].join('\n')
   // Homepage (dist/index.html): noscript text with the H1, intro, services

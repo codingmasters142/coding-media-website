@@ -63,6 +63,11 @@ export const SERVICE_PRICING = {
     title: 'UI UX Design Company in India | Coding Media',
     desc: 'Hire a UI/UX design company for websites and apps: wireframes, screen designs and developer-ready files. Designs from 1 week. Share your idea for a quote.',
   },
+  'logo-design': {
+    from: null, time: '1 week',
+    title: 'Logo Design Company in Jaipur, India | Coding Media',
+    desc: 'Hire a logo design company in Jaipur for a custom logo, icon and brand colours, with vector and web files. Logos from 1 week. Send your brief for a quote.',
+  },
   'brochure-design': {
     from: null, time: '1 week',
     title: 'Brochure Design Company in Jaipur, India | Coding Media',

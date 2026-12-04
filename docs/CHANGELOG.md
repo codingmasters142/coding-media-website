@@ -1,5 +1,14 @@
 # Changelog
 
+## 4 Dec 2026: grayscale client logos
+
+**Task:** owner asked for a #F3F3F3 background behind the homepage client logos, logos in grayscale, and their real colours on hover.
+
+**Files changed**
+- `src/styles/home.css`: `.clients__item` background #f3f3f3; logos grayscale at 75% opacity with `mix-blend-mode: multiply` so logo files with white boxes blend into the tile; colour on hover (only on devices that can hover, so a tap never leaves a logo stuck in colour) and while pressed on touch screens. Shared with the About page logo grid.
+
+**Tests run:** `npm run lint` clean; `npm run build` wrote 33 pages; Playwright screenshots at 1366px (default and hover) and 390px with touch emulation.
+
 ## 4 Dec 2026: starting prices, delivery times and buyer-intent meta tags
 
 **Task:** owner asked for "starts from" prices on the service pages (catalog design ₹799, websites ₹20,000, SEO and GEO ₹15,000 a month, AI agents ₹80,000), a delivery timeline from 1 week, and copy aimed at buyers ready to hire.

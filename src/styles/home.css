@@ -694,15 +694,41 @@
   place-items: center;
   border: 1px solid var(--c-line);
   border-radius: 12px;
-  background: var(--c-white);
+  background: #f3f3f3;
 }
 
+/* Logos sit in grayscale and show their real colours on hover. Hover only
+   counts on devices with a real pointer, so a tap on a phone never leaves a
+   logo stuck in colour; touch users see the colour while pressing. */
 .clients__item img {
   max-width: 100%;
   max-height: 46px;
   width: auto;
   height: auto;
   object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.75;
+  /* blends the white boxes some logo files carry into the grey tile */
+  mix-blend-mode: multiply;
+  transition: filter 0.3s var(--ease), opacity 0.3s var(--ease);
+}
+
+.clients__item:active img {
+  filter: none;
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .clients__item:hover img {
+    filter: none;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clients__item img {
+    transition: none;
+  }
 }
 
 .clients__item--total {

@@ -1316,7 +1316,7 @@
 }
 
 .cd-work__item figure:hover img {
-  transform: scale(1.04);
+  transform: none; /* no zoom: scaling made pictures look soft (owner, 4 Dec 2026) */
 }
 
 @media (prefers-reduced-motion: reduce) {

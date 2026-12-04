@@ -216,7 +216,7 @@ export default function ServiceDetailPage({ s }) {
                 ) : (
                   <figure>
                     {w.src ? (
-                      <img src={w.src} width="640" height="480" loading="lazy" decoding="async" alt={w.alt} />
+                      <img src={w.src} srcSet={w.srcSet} sizes={w.srcSet ? '(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 380px' : undefined} width="640" height="480" loading="lazy" decoding="async" alt={w.alt} />
                     ) : (
                       <PortfolioMock kind={w.kind} tone={w.tone} label={w.label} alt={w.alt} />
                     )}

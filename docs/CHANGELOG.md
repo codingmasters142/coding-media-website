@@ -1,5 +1,19 @@
 # Changelog
 
+## 4 Dec 2026: starting prices, delivery times and buyer-intent meta tags
+
+**Task:** owner asked for "starts from" prices on the service pages (catalog design ₹799, websites ₹20,000, SEO and GEO ₹15,000 a month, AI agents ₹80,000), a delivery timeline from 1 week, and copy aimed at buyers ready to hire.
+
+**Files changed**
+- `src/data/services/pricing.js` (new): price, delivery time, meta title and description per service. Pages without an owner price show "Custom quote".
+- `src/data/services/index.js`: `withPricing()` adds the price and time to the hero points, the at-a-glance box, the first paragraph of the cost section and the cost and timing FAQ answers (cost question moved first). The SEO page gets a GEO FAQ.
+- `src/data/services/schema.js`, `src/data/catalogDesign.js`: Offer with UnitPriceSpecification (INR, monthly for SEO) where a price exists.
+- `src/data/catalogDesign.js`, `src/pages/CatalogDesignPage.jsx`, `src/pages/ServiceDetailPage.jsx`, `src/styles/catalog-page.css`: price box above "The price depends on". `src/components/ui/Icon.jsx`: CurrencyInr.
+
+**Tests run:** `npm run lint` clean; `npm run build` wrote 33 pages; all 33 titles unique and 40 to 60 characters, descriptions 140 to 160; Playwright on catalog, SEO, graphic design and WhatsApp AI pages at 1366px and 390px: price box shows, cost FAQ first where priced, one H1, no overflow, no console errors.
+
+**To confirm with the owner:** delivery times other than 1 week (2 to 4 weeks for stores, custom builds and AI agents) are estimates; whether ₹799 for catalogs is per page or per catalog; prices for the services without one.
+
 ## 3 Dec 2026: service pages SEO rollout
 
 **Task:** apply the master service page prompt (full section set, SEO, GEO, schema) to the catalog design page, then to every service page, with a shorter hero.

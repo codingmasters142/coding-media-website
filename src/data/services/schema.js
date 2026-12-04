@@ -55,6 +55,24 @@ export function serviceSchema(s) {
           serviceUrl: SITE.whatsappHref,
           servicePhone: { '@type': 'ContactPoint', telephone: SITE.phone.replace(/\s/g, ''), contactType: 'sales' },
         },
+        // Starting price, only where the owner has given one (pricing.js).
+        ...(s.price?.from && {
+          offers: {
+            '@type': 'Offer',
+            url,
+            priceCurrency: 'INR',
+            price: s.price.from,
+            availability: 'https://schema.org/InStock',
+            priceSpecification: {
+              '@type': 'UnitPriceSpecification',
+              priceCurrency: 'INR',
+              price: s.price.from,
+              minPrice: s.price.from,
+              ...(s.price.per === 'month' && { unitCode: 'MON', unitText: 'month' }),
+              description: s.price.label,
+            },
+          },
+        }),
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
           name: s.types.t.filter(Boolean).join(' '),

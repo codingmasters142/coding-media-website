@@ -1859,3 +1859,30 @@
 .cd-work__link { display: block; height: 100%; color: inherit; text-decoration: none; border-radius: 18px; }
 .cd-work__link:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .cd-work__link img { aspect-ratio: 16 / 10; }
+
+/* Starting price and delivery time above the cost factors (4 Dec 2026) */
+.cd-price {
+  margin: 0 0 20px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--tint);
+}
+
+.cd-price__amount {
+  margin: 0 0 6px;
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.cd-price__time {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--text);
+}
+
+.cd-price__time svg {
+  color: var(--accent);
+}

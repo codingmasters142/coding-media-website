@@ -16,9 +16,9 @@ import { PROJECTS } from './projects'
 // and /catalog-website-development-service/ (catalog as a website).
 export const CATALOG_SEO = {
   path: '/online-catalog-designing-service/',
-  title: 'Online Catalog Designing Service in India | Coding Media',
+  title: 'Online Catalog Design Service | From ₹799 | Coding Media',
   description:
-    'Online catalog designing for print and WhatsApp PDF. Product pages with codes, sizes and prices for manufacturers and exporters. Get a quote on WhatsApp.',
+    'Hire an online catalog designer for print-ready catalogs and WhatsApp PDFs. Catalog design starts from ₹799, delivered from 1 week. Get a quote on WhatsApp.',
   // Real catalogue from the AG Light case study, cropped to 1200x630.
   image: '/brand/og/online-catalog-designing-service.jpg',
   imageAlt: 'AG Light LED lighting catalogue designed by Coding Media: cover page between two product table pages',
@@ -26,11 +26,14 @@ export const CATALOG_SEO = {
 
 export const CATALOG_NAME = 'Online Catalog Designing Service'
 
+// Starting price and delivery time (owner, 4 Dec 2026).
+export const CATALOG_PRICE = { from: 799, label: 'Starts from ₹799', timeLabel: 'Delivery from 1 week' }
+
 export const CATALOG_HERO = {
   // Kept short on purpose (owner, 3 Dec 2026): one short paragraph, three points.
   intro:
     'Coding Media designs product catalogs online, as a print-ready file and a PDF you can send on WhatsApp. For manufacturers, wholesalers and exporters anywhere in India or abroad.',
-  points: ['Print-ready file and WhatsApp PDF', 'Product pages with codes, sizes and prices', "Revisions until you're happy"],
+  points: ['Starts from ₹799, delivery from 1 week', 'Print-ready file and WhatsApp PDF', 'Product pages with codes, sizes and prices'],
   image: {
     src: '/brand/catalog-hero-mockup.webp',
     srcSmall: '/brand/catalog-hero-mockup-600.webp',
@@ -172,7 +175,7 @@ export const CATALOG_COST = {
   t: ['How Much Does', 'Catalog Design', 'Cost?'],
   sub: 'How catalog design is priced, and what changes the cost of your catalog.',
   paras: [
-    'There is no fixed price for a catalog, because no two catalogs are the same. A short price list costs less than a large export catalog with hundreds of products.',
+    'Catalog design at Coding Media starts from ₹799, and a short catalog is delivered from 1 week. The final price depends on your catalog: a short price list costs less than a large export catalog with hundreds of products.',
     'Send us the details on the right and we will give you a clear quote before any work starts, wherever you are.',
     'When you compare quotes for a catalog design service, check what each one includes. Ours covers the print file, the WhatsApp PDF, the cover and back cover, basic photo cleanup and the editable source files.',
   ],
@@ -195,11 +198,11 @@ export const CATALOG_FAQS = {
     },
     {
       q: 'How much does catalog design cost?',
-      a: 'It depends on your catalog. The price changes with the number of pages and products, how much photo editing is needed, print or digital, and your deadline. There are no fixed packages. Send your details on WhatsApp and you get a quote before any work starts.',
+      a: 'Catalog design starts from ₹799. The final price changes with the number of pages and products, how much photo editing is needed, print or digital, and your deadline. Send your details on WhatsApp and you get a fixed quote before any work starts.',
     },
     {
       q: 'How long does it take to design a product catalog?',
-      a: 'It depends mostly on the number of pages and products, and on how quickly content and feedback come in. A short price list moves faster than a catalog with hundreds of products. The timeline is agreed with you before the work starts.',
+      a: 'A short catalog is ready from 1 week. Beyond that, it depends mostly on the number of pages and products, and on how quickly content and feedback come in. A short price list moves faster than a catalog with hundreds of products. The timeline is agreed with you before the work starts.',
     },
     {
       q: 'What do I need to send to get started?',
@@ -322,6 +325,20 @@ export function catalogSchema() {
           name: 'WhatsApp and phone',
           serviceUrl: SITE.whatsappHref,
           servicePhone: { '@type': 'ContactPoint', telephone: SITE.phone.replace(/\s/g, ''), contactType: 'sales' },
+        },
+        offers: {
+          '@type': 'Offer',
+          url,
+          priceCurrency: 'INR',
+          price: CATALOG_PRICE.from,
+          availability: 'https://schema.org/InStock',
+          priceSpecification: {
+            '@type': 'UnitPriceSpecification',
+            priceCurrency: 'INR',
+            price: CATALOG_PRICE.from,
+            minPrice: CATALOG_PRICE.from,
+            description: CATALOG_PRICE.label,
+          },
         },
         hasOfferCatalog: {
           '@type': 'OfferCatalog',

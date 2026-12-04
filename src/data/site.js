@@ -18,14 +18,18 @@ export const SITE = {
   // Not yet supplied by the business. Do not fill with guesses.
   streetAddress: null,
   logo: '/brand/coding-media-logo.webp',
-  socialProfiles: [],
-  // Footer social icons. href stays null until the business sends the real
-  // profile links; the icon then shows but is not clickable.
+  // Official profiles (owner, 4 Dec 2026). Used for the footer icons and
+  // the Organization schema sameAs.
+  socialProfiles: [
+    'https://www.youtube.com/@CodingMediain',
+    'https://www.instagram.com/coding_media_/',
+    'https://www.linkedin.com/in/coding-media/',
+  ],
+  // Footer social icons. No Facebook (owner, 4 Dec 2026).
   social: [
-    { name: 'Facebook', icon: 'FacebookLogo', href: null },
-    { name: 'Instagram', icon: 'InstagramLogo', href: null },
-    { name: 'LinkedIn', icon: 'LinkedinLogo', href: null },
-    { name: 'YouTube', icon: 'YoutubeLogo', href: null },
+    { name: 'YouTube', icon: 'YoutubeLogo', href: 'https://www.youtube.com/@CodingMediain' },
+    { name: 'Instagram', icon: 'InstagramLogo', href: 'https://www.instagram.com/coding_media_/' },
+    { name: 'LinkedIn', icon: 'LinkedinLogo', href: 'https://www.linkedin.com/in/coding-media/' },
   ],
 }
 

@@ -209,3 +209,10 @@
 - Services dropdown: more space under the last row of cards (`.mega__inner` bottom padding 2rem).
 - Files: `src/data/ctaImages.js` (new), `src/pages/AboutStudioPage.jsx`, `src/pages/ServiceDetailPage.jsx`, `src/styles/catalog-page.css`, `src/styles/about-studio.css`, `src/styles/layout.css`.
 - Checks: lint, build, Playwright on About and four service pages (image loads, no animation, no horizontal overflow, no console errors).
+
+## 4 Dec 2026 — Social profile links
+
+- Footer social icons now link to YouTube (@CodingMediain), Instagram (coding_media_) and LinkedIn (coding-media). Facebook removed (owner, 4 Dec 2026).
+- `SITE.socialProfiles` holds the three URLs; the site-wide Organization JSON-LD in `index.html` and the About page Organization now carry them as `sameAs`.
+- Files: `src/data/site.js`, `index.html`, `src/pages/AboutStudioPage.jsx`.
+- Checks: lint, build, Playwright (footer links point to the three URLs; About JSON-LD includes sameAs).

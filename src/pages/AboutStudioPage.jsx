@@ -111,7 +111,7 @@ function AboutSchema() {
     '@graph': [
       {
         '@type': 'Organization', '@id': organization, name: SITE.name, url: home,
-        logo: `${SITE.url}${SITE.logo}`, email: SITE.email, telephone: SITE.phone,
+        logo: `${SITE.url}${SITE.logo}`, email: SITE.email, telephone: SITE.phone, sameAs: SITE.socialProfiles,
         address: { '@type': 'PostalAddress', addressLocality: SITE.locality, addressRegion: SITE.region, addressCountry: SITE.country },
         areaServed: { '@type': 'Country', name: SITE.countryName },
       },

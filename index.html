@@ -28,7 +28,7 @@
     <meta name="twitter:image" content="https://codingmedia.in/og-image.png" />
     <meta name="twitter:image:alt" content="Coding Media: website development, digital marketing and creative design in Jaipur" />
 
-    <!-- Site-wide entity data. Only verified facts; see docs/HOMEPAGE_CONTENT_NEEDED.md before adding logo, phone, email or street address. -->
+    <!-- Site-wide entity data. Only verified facts. Logo, phone and email match src/data/site.js (shown in the site footer, 4 Dec 2026). Street address and social profiles (sameAs) stay out until the business supplies them; see docs/HOMEPAGE_CONTENT_NEEDED.md. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -38,7 +38,18 @@
             "@id": "https://codingmedia.in/#organization",
             "name": "Coding Media",
             "url": "https://codingmedia.in/",
-            "description": "Digital agency in Jaipur providing website development, digital marketing and creative design services.",
+            "description": "Coding Media is a design, website development and digital marketing company in Jaipur, Rajasthan, India, working with businesses across India.",
+            "logo": { "@type": "ImageObject", "url": "https://codingmedia.in/brand/coding-media-logo.webp" },
+            "image": "https://codingmedia.in/og-image.png",
+            "email": "codingmediain@gmail.com",
+            "telephone": "+918306471487",
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+918306471487",
+              "email": "codingmediain@gmail.com",
+              "contactType": "sales",
+              "areaServed": "IN"
+            },
             "address": {
               "@type": "PostalAddress",
               "addressLocality": "Jaipur",

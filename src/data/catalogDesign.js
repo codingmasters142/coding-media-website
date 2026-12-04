@@ -4,6 +4,7 @@
 // through the humanizer skill. Facts only from the business brief and the real
 // case studies in projects.js: since 2017, Jaipur, WhatsApp number, what is
 // included. No prices, timelines, reviews or client counts.
+import { quickAnswers } from './services/answers'
 import { ROUTES, SITE } from './site'
 import { PROJECTS } from './projects'
 
@@ -263,6 +264,23 @@ export const CATALOG_CTA = {
     { icon: 'MapPin', label: 'India and worldwide' },
   ],
 }
+
+// Quick answers for AI search (4 Dec 2026), from the same generator as the
+// other service pages (src/data/services/answers.js).
+export const CATALOG_ANSWERS = quickAnswers(
+  {
+    name: 'Catalog Design',
+    faqName: 'catalog design',
+    audience: 'Manufacturers, wholesalers, distributors and exporters',
+    types: CATALOG_OFFERS,
+    get: CATALOG_DELIVERABLES,
+    cost: CATALOG_COST,
+    steps: CATALOG_STEPS,
+    industries: CATALOG_INDUSTRIES,
+    price: { ...CATALOG_PRICE, time: '1 week' },
+  },
+  'design',
+)
 
 export const CATALOG_QUOTE_HREF = `${SITE.whatsappHref}?text=${encodeURIComponent('Hi Coding Media, I have an enquiry about catalog design.')}`
 

@@ -151,6 +151,23 @@ export default function ServiceDetailPage({ s }) {
               </dl>
             </div>
           </div>
+          {s.answers && (
+            <div className="cd-qa">
+              <Head
+                id="cd-qa"
+                t={['Quick Answers About', s.name, '']}
+                sub="Who provides it, what it costs, how long it takes and how to choose, in short answers."
+              />
+              <div className="cd-qa__grid">
+                {s.answers.map((a) => (
+                  <article key={a.q} className="cd-qa__item">
+                    <h3>{a.q}</h3>
+                    <p>{a.a}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 

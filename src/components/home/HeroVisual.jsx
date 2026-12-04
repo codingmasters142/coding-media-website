@@ -47,7 +47,7 @@ export default function HeroVisual() {
         <img
           className="hv__person"
           src="/brand/hero-man-laptop.webp"
-          alt="Man working on a laptop, for Coding Media website and design services in Jaipur"
+          alt="Man working on a laptop, for Coding Media website and design services across India"
           width="881"
           height="900"
           fetchPriority="high"

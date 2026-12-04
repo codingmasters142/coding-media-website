@@ -6,7 +6,7 @@ import { ROUTES } from './site'
 export const FAQS = [
   {
     q: 'What does Coding Media do?',
-    a: 'Coding Media is a website development, design and digital marketing company in Jaipur, Rajasthan. We build business websites and online stores, design catalogs, brochures and packaging, run SEO, GEO, social media and Google Ads, and build AI chatbots and WhatsApp agents. We have worked with 100+ businesses since 2017.',
+    a: 'Coding Media is a website development, design and digital marketing company working with businesses across India. We build business websites and online stores, design catalogs, brochures and packaging, run SEO, GEO, social media and Google Ads, and build AI chatbots and WhatsApp agents. We have worked with 100+ businesses since 2017.',
     link: { to: ROUTES.services, label: 'See all services' },
   },
   {
@@ -18,8 +18,8 @@ export const FAQS = [
     a: 'Tell us what you need, who it is for and when you need it. Add your current website, logo, product list or any designs you like. Send it on WhatsApp or email, and we will reply with a quote and the timeline for your project.',
   },
   {
-    q: 'Do you work with businesses outside Jaipur?',
-    a: 'Yes. We are based in Jaipur and take projects from Delhi, Mumbai and the rest of India. Briefs, feedback and approvals happen over WhatsApp, email and video calls, so you never need to visit our office.',
+    q: 'Do you work with businesses across India?',
+    a: 'Yes. We take projects from Delhi, Mumbai and every other part of India. Briefs, feedback and approvals happen over WhatsApp, email and video calls, so you never need to visit us.',
   },
   {
     q: 'Why choose Coding Media?',

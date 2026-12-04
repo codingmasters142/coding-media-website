@@ -137,25 +137,15 @@
   animation-delay: calc(0.4s + var(--in, 0) * 120ms);
 }
 
-/* Magnetic main button */
-.hero__magnet {
-  display: inline-flex;
-  transition: transform 0.35s var(--ease);
-}
-
-.hero__cta {
-  position: relative;
-  overflow: hidden;
-}
-
-/* light sweep across the main button every few seconds */
-.hero__cta::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
-  transform: translateX(-120%);
-  animation: hero-sheen 4.5s 2s ease-in-out infinite;
+/* Hero buttons stay still: no sweep, lift or moving arrow (owner, 4 Dec 2026).
+   Hover only changes the colour. */
+.hero__actions .btn,
+.hero__actions .btn:hover,
+.hero-c__actions .btn,
+.hero-c__actions .btn:hover,
+.hero__actions .btn:hover svg,
+.hero-c__actions .btn:hover svg {
+  transform: none;
 }
 
 /* Scroll cue */
@@ -400,11 +390,6 @@
   to { opacity: 1; translate: 0 0; filter: blur(0); }
 }
 
-@keyframes hero-sheen {
-  0%, 60% { transform: translateX(-120%); }
-  100% { transform: translateX(120%); }
-}
-
 @keyframes hero-scroll {
   0% { opacity: 0; transform: translateY(0); }
   30% { opacity: 1; }
@@ -467,7 +452,6 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-in,
   .hero__word,
-  .hero__cta::before,
   .hero__mouse::after,
   .hero__visual *,
   .hero__visual *::before,
@@ -551,7 +535,6 @@
     grid-row: 1;
   }
 
-  .hero__magnet,
   .hero__actions .btn {
     width: 100%;
   }

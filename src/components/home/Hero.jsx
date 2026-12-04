@@ -14,7 +14,6 @@ const canAnimate = () =>
 // mockup used by the 'laptop' hero option.
 export default function Hero({ visual = <HeroVisual /> }) {
   const heroRef = useRef(null)
-  const magnetRef = useRef(null)
 
   // Cursor parallax: writes --mx / --my (-1 to 1) on the hero. CSS moves the
   // panel, photo and badges by different amounts. Mouse only, never on touch.
@@ -43,19 +42,6 @@ export default function Hero({ visual = <HeroVisual /> }) {
     }
   }, [])
 
-  // Magnetic main button: it leans a little towards the cursor.
-  const onMagnetMove = (e) => {
-    const el = magnetRef.current
-    if (!el || !canAnimate()) return
-    const r = el.getBoundingClientRect()
-    const x = (e.clientX - r.left - r.width / 2) * 0.25
-    const y = (e.clientY - r.top - r.height / 2) * 0.35
-    el.style.transform = `translate(${x}px, ${y}px)`
-  }
-  const onMagnetLeave = () => {
-    if (magnetRef.current) magnetRef.current.style.transform = ''
-  }
-
   return (
     <section className="hero" ref={heroRef} aria-labelledby="hero-title">
       <div className="hero__light" aria-hidden="true" />
@@ -83,12 +69,10 @@ export default function Hero({ visual = <HeroVisual /> }) {
             {HERO_LEAD}
           </p>
           <div className="hero__actions hero-in" style={{ '--in': 2 }}>
-            <span className="hero__magnet" ref={magnetRef} onPointerMove={onMagnetMove} onPointerLeave={onMagnetLeave}>
-              <Button to={ROUTES.contact} size="lg" className="hero__cta">
-                Get a Free Quote
-                <Icon name="ArrowRight" size={18} />
-              </Button>
-            </span>
+            <Button to={ROUTES.contact} size="lg" className="hero__cta">
+              Get a Free Quote
+              <Icon name="ArrowRight" size={18} />
+            </Button>
             <Button href={SITE.whatsappHref} variant="secondary" size="lg" className="hero__wa" target="_blank" rel="noopener noreferrer">
               <Icon name="WhatsappLogo" size={20} />
               Chat on WhatsApp

@@ -237,6 +237,7 @@ confirmed official colour.
     `public/brand/hero-man-laptop.webp` (man holding a laptop). Do not
     remove or replace it unless the user asks. The user asked for this on
     22 Nov 2026.
+-   Client logo tiles (homepage and About page) have a `#F3F3F3` background; logos show in grayscale and in their real colours on hover (pressed on touch screens). The user asked for this on 4 Dec 2026.
 -   Avoid excessive gradients, clutter, unnecessary animations and
     overcomplicated layouts.
 -   Reuse existing components and design tokens.

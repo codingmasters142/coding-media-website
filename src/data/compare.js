@@ -1,38 +1,35 @@
-// Homepage comparison (Compare.jsx), redesigned 4 Dec 2026 at the owner's
-// request: three cards with yes / no / partly marks instead of a text table.
-// General, fair points only: no prices, no statistics, no named competitors.
-// mark: 'yes' | 'no' | 'part'
-
-export const COMPARE_POINTS = [
-  'A full team on your project',
-  'Website, design, SEO and AI in one place',
-  'Talk directly to the people doing the work',
-  'Work carries on when someone is away',
-  'Help after launch from the same team',
-  'Quick decisions, no long approval chain',
-]
-
-export const COMPARE_OPTIONS = [
+// Homepage "What you get" section (Compare.jsx). Started as a comparison on
+// 4 Dec 2026; the owner then asked for it to talk about Coding Media only.
+// No prices, delivery times or statistics.
+export const STRENGTHS = [
   {
-    id: 'freelancer',
-    icon: 'User',
-    name: 'Freelancer',
-    bestFor: 'Good for small one-time tasks',
-    marks: ['no', 'no', 'yes', 'no', 'part', 'yes'],
-  },
-  {
-    id: 'us',
     icon: 'UsersThree',
-    name: 'Coding Media',
-    bestFor: 'For businesses that want one partner for their website and marketing',
-    marks: ['yes', 'yes', 'yes', 'yes', 'yes', 'yes'],
-    highlight: true,
+    title: 'A full team on your project',
+    text: 'Designers, developers and marketers work on your project together.',
   },
   {
-    id: 'agency',
-    icon: 'Buildings',
-    name: 'Large agency',
-    bestFor: 'Good for large companies with big in-house teams',
-    marks: ['yes', 'part', 'no', 'yes', 'part', 'no'],
+    icon: 'SquaresFour',
+    title: 'Every service in one place',
+    text: 'Website, design, SEO, marketing and AI agents from the same team.',
+  },
+  {
+    icon: 'ChatCircleDots',
+    title: 'Talk to the people doing the work',
+    text: 'Share feedback directly with them on WhatsApp, calls or email.',
+  },
+  {
+    icon: 'ArrowsClockwise',
+    title: 'Your project keeps moving',
+    text: 'If someone is away, another team member picks up the work.',
+  },
+  {
+    icon: 'Handshake',
+    title: 'Help after launch',
+    text: 'We show you how to update your site and stay available for changes.',
+  },
+  {
+    icon: 'Lightning',
+    title: 'Quick decisions',
+    text: 'Short approval steps, so your changes do not sit in a queue.',
   },
 ]

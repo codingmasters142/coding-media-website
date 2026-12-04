@@ -15,10 +15,10 @@ export const DESIGN_SERVICES = [
     icon: 'Books',
     short: 'Company profiles and product brochures for print and PDF.',
     seo: {
-      title: 'Brochure Design Service for Businesses Worldwide | Coding Media',
+      title: 'Brochure Design Service for Businesses | Coding Media',
       description: 'Brochure and company profile design for print and PDF. Bi-fold, tri-fold and multi-page brochures for businesses in India and abroad. Quote on WhatsApp.',
     },
-    h1: ['Brochure Design Service for', 'Businesses Worldwide', ''],
+    h1: ['Brochure Design Service for', 'Businesses', ''],
     intro: 'We design company profiles, product brochures and folded leaflets for print and PDF. Each brochure tells buyers who you are, what you offer and how to reach you, in a few well-organised pages.',
     points: ['Print-ready and WhatsApp PDF files', 'Bi-fold, tri-fold and multi-page layouts', "Revisions until you're happy"],
     badges: [
@@ -101,10 +101,10 @@ export const DESIGN_SERVICES = [
     icon: 'Package',
     short: 'Boxes, labels and pouches that look good on the shelf.',
     seo: {
-      title: 'Packaging Design Service for Brands Worldwide | Coding Media',
+      title: 'Packaging Design Service for Brands | Coding Media',
       description: 'Product packaging design for boxes, labels and pouches, set up on your printer’s dieline. For food, cosmetics, pharma and FMCG brands in India and abroad.',
     },
-    h1: ['Packaging Design Service for', 'Brands Worldwide', ''],
+    h1: ['Packaging Design Service for', 'Brands', ''],
     intro: 'We design boxes, labels, pouches and cartons that stand out on the shelf and carry every detail your product needs, from ingredients to barcodes. Files are set up on your printer’s dieline, ready to print.',
     points: ['Designed on your printer’s dieline', 'Room for MRP, barcode and legal text', "Revisions until you're happy"],
     badges: [

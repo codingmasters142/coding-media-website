@@ -56,10 +56,10 @@ export const WEB_SERVICES = [
     group: 'web',
     short: 'Business websites built from your own design.',
     seo: {
-      title: 'Custom Website Development Company for Businesses Worldwide | Coding Media',
+      title: 'Custom Website Development Company for Businesses | Coding Media',
       description: 'Custom website development with fast, mobile-first pages, enquiry forms and SEO basics. Built from your own design for businesses in India and abroad.',
     },
-    h1: ['Custom Website Development for', 'Businesses Worldwide', ''],
+    h1: ['Custom Website Development for', 'Businesses', ''],
     intro: 'We build custom websites from your own design, with fast pages, clear enquiry forms and the SEO basics in place from day one. You get a site that fits your business instead of a template that fits everyone.',
     points: ['Fast, mobile-first pages', 'Enquiry forms to email and WhatsApp', 'SEO basics from day one'],
     badges: [
@@ -124,7 +124,7 @@ export const WEB_SERVICES = [
     short: 'Websites you can update yourself, built on WordPress.',
     whyFor: 'WordPress Websites',
     seo: {
-      title: 'WordPress Website Development Company for Businesses Worldwide | Coding Media',
+      title: 'WordPress Website Development Company for Businesses | Coding Media',
       description: 'WordPress website development with custom design, fast hosting setup, SEO basics and easy editing. For businesses in India and abroad. Quote on WhatsApp.',
     },
     h1: ['', 'WordPress Website Development', 'Service'],
@@ -358,7 +358,7 @@ export const WEB_SERVICES = [
     short: 'Shopify stores set up, designed and ready to sell.',
     whyFor: 'Shopify Stores',
     seo: {
-      title: 'Shopify Website Development Company for Brands Worldwide | Coding Media',
+      title: 'Shopify Website Development Company for Brands | Coding Media',
       description: 'Shopify store development with theme design, product upload, payments, shipping and apps. For D2C brands and retailers in India and abroad.',
     },
     h1: ['', 'Shopify Website Development', 'Service'],

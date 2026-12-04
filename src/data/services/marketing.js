@@ -34,10 +34,10 @@ export const MARKETING_SERVICES = [
     whyFor: 'SEO',
     faqName: 'SEO services',
     seo: {
-      title: 'SEO Services Company for Businesses Worldwide | Coding Media',
+      title: 'SEO Services Company for Businesses | Coding Media',
       description: 'SEO services that help your website rank on Google and show up in AI answers. Keyword research, on-page SEO, local SEO and monthly reports.',
     },
-    h1: ['SEO Services for', 'Businesses Worldwide', ''],
+    h1: ['SEO Services for', 'Businesses', ''],
     intro: 'SEO services help your website show up when buyers search Google for what you sell. We fix your pages, write content around real search terms and track rankings every month, so more of the right people find you.',
     points: ['Keyword research for your buyers', 'On-page, technical and local SEO', 'Monthly ranking and traffic reports'],
     badges: [
@@ -99,7 +99,7 @@ export const MARKETING_SERVICES = [
     icon: 'ShareNetwork',
     short: 'Posts, reels and ads on Instagram, Facebook and LinkedIn.',
     seo: {
-      title: 'Social Media Marketing Agency for Businesses Worldwide | Coding Media',
+      title: 'Social Media Marketing Agency for Businesses | Coding Media',
       description: 'Social media marketing for Instagram, Facebook and LinkedIn. Monthly content calendar, post and reel design, paid ads and reports.',
     },
     h1: ['', 'Social Media Marketing', 'Service'],
@@ -163,10 +163,10 @@ export const MARKETING_SERVICES = [
     icon: 'Target',
     short: 'Paid search ads that bring calls and enquiries.',
     seo: {
-      title: 'Google Ads Management Agency for Businesses Worldwide | Coding Media',
+      title: 'Google Ads Management Agency for Businesses | Coding Media',
       description: 'Google Ads management for search, display, shopping and YouTube. Keyword setup, ad copy, conversion tracking and monthly reports.',
     },
-    h1: ['Google Ads Management for', 'Businesses Worldwide', ''],
+    h1: ['Google Ads Management for', 'Businesses', ''],
     intro: 'Google Ads puts your business at the top of Google when buyers search for what you sell, and you pay only when someone clicks. We set up the campaigns, write the ads, track every call and form, and cut spend that does not bring enquiries.',
     points: ['Keyword and campaign setup', 'Call and form conversion tracking', 'Weekly tuning and monthly reports'],
     badges: [
@@ -227,10 +227,10 @@ export const MARKETING_SERVICES = [
     icon: 'Article',
     short: 'Blogs and website content that rank and convert.',
     seo: {
-      title: 'Content Marketing and Content Writing Services Worldwide | Coding Media',
+      title: 'Content Marketing and Content Writing Services | Coding Media',
       description: 'Content marketing and SEO content writing: website pages, blog posts, FAQs and guides that answer buyer questions on Google and AI search.',
     },
-    h1: ['Content Marketing and Writing for', 'Businesses Worldwide', ''],
+    h1: ['Content Marketing and Writing for', 'Businesses', ''],
     intro: 'Content marketing means writing pages, blogs and guides that answer the questions your buyers search for. Good content brings visitors from Google and AI tools, and helps them decide to contact you.',
     points: ['Topics from real buyer searches', 'SEO-ready blogs and service pages', 'Written for Google and AI answers'],
     badges: [

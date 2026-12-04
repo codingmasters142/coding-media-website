@@ -38,7 +38,7 @@ export const LIVE_SERVICES = [
     group: 'web',
     short: 'Business websites, online stores and web portals.',
     seo: {
-      title: 'Website Development Services for Businesses Worldwide | Coding Media',
+      title: 'Website Development Services for Businesses | Coding Media',
       description: 'Website development services: business websites, WordPress, e-commerce and custom builds. Mobile-first, fast and SEO-ready, for businesses in India and abroad.',
     },
     h1: ['', 'Website Development', 'Service'],
@@ -104,7 +104,7 @@ export const LIVE_SERVICES = [
     group: 'web',
     short: 'Small, fast websites with no admin panel to maintain.',
     seo: {
-      title: 'Static Website Design and Development Service Worldwide | Coding Media',
+      title: 'Static Website Design and Development Service | Coding Media',
       description: 'Static website design and development: fast, secure, low-maintenance websites for small businesses, professionals and launches, with WhatsApp enquiry buttons.',
     },
     h1: ['', 'Static Website Development', 'Service'],
@@ -170,7 +170,7 @@ export const LIVE_SERVICES = [
     short: 'A modern, faster version of your current website.',
     whyFor: 'Website Redesign',
     seo: {
-      title: 'Website Redesign Services for Businesses Worldwide | Coding Media',
+      title: 'Website Redesign Services for Businesses | Coding Media',
       description: 'Website redesign services: a modern, mobile-first and faster version of your current site, with your URLs and Google rankings protected during the move.',
     },
     h1: ['', 'Website Redesign', 'Services'],
@@ -235,7 +235,7 @@ export const LIVE_SERVICES = [
     group: 'ecommerce',
     short: 'Online stores and lookbook sites for fashion brands.',
     seo: {
-      title: 'Fashion Website Designing Service for Brands Worldwide | Coding Media',
+      title: 'Fashion Website Designing Service for Brands | Coding Media',
       description: 'Fashion website design for clothing, ethnic wear and accessories brands: lookbooks, size and colour options, easy checkout and WhatsApp orders.',
     },
     h1: ['', 'Fashion Website Designing', 'Service'],
@@ -300,7 +300,7 @@ export const LIVE_SERVICES = [
     group: 'ecommerce',
     short: 'Online stores designed to sell, on any platform.',
     seo: {
-      title: 'E-commerce Website Design Service for Businesses Worldwide | Coding Media',
+      title: 'E-commerce Website Design Service for Businesses | Coding Media',
       description: 'E-commerce website design and development on Shopify, WooCommerce or custom code. Product pages, payments, shipping and WhatsApp orders, for stores worldwide.',
     },
     h1: ['', 'E Commerce Website Design', 'Service'],
@@ -365,7 +365,7 @@ export const LIVE_SERVICES = [
     icon: 'PaintBrush',
     short: 'Logos, catalogs, brochures, packaging and social posts.',
     seo: {
-      title: 'Graphic Design Services for Businesses Worldwide | Coding Media',
+      title: 'Graphic Design Services for Businesses | Coding Media',
       description: 'Graphic design services: logos, catalogs, brochures, packaging, labels, social media posts and ads, delivered as print-ready and digital files.',
     },
     h1: ['', 'Graphic Design', 'Service'],
@@ -429,7 +429,7 @@ export const LIVE_SERVICES = [
     icon: 'Receipt',
     short: 'Product labels that meet print and packaging rules.',
     seo: {
-      title: 'Label Design Service for Product Brands Worldwide | Coding Media',
+      title: 'Label Design Service for Product Brands | Coding Media',
       description: 'Product label design for food, cosmetics, pharma, beverages and FMCG. Shelf-ready designs with mandatory details, barcodes and print-ready dielines.',
     },
     h1: ['', 'Label Design', 'Service'],
@@ -494,7 +494,7 @@ export const LIVE_SERVICES = [
     short: 'Reels, ads, product and YouTube videos edited for you.',
     whyFor: 'Video Editing',
     seo: {
-      title: 'Digital Video Editing Services for Businesses Worldwide | Coding Media',
+      title: 'Digital Video Editing Services for Businesses | Coding Media',
       description: 'Digital video editing for reels, YouTube, ads, product videos and corporate films. Cuts, captions, music, motion graphics and every size you need.',
     },
     h1: ['Digital', 'Video Editing', 'Company'],
@@ -573,7 +573,7 @@ export const LIVE_SERVICES = [
     icon: 'Layout',
     short: 'Website and app designs that are easy to use.',
     seo: {
-      title: 'UI/UX Design Services for Websites and Apps Worldwide | Coding Media',
+      title: 'UI/UX Design Services for Websites and Apps | Coding Media',
       description: 'UI/UX design services for websites, web apps and mobile apps: research, wireframes, Figma designs, prototypes and developer-ready handover.',
     },
     h1: ['', 'UI & UX', 'Design'],

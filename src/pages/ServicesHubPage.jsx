@@ -93,7 +93,7 @@ export default function ServicesHubPage() {
   return (
     <div className="cd services-page">
       <Seo
-        title="Design, Website, Marketing and AI Services Worldwide | Coding Media"
+        title="Design, Website, Marketing and AI Services | Coding Media"
         description="All Coding Media services: catalog and packaging design, websites and online stores, SEO and digital marketing, AI chatbots and UI/UX design, for businesses worldwide."
         path={ROUTES.services}
       />

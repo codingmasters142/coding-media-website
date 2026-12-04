@@ -31,10 +31,10 @@ export const UIUX_SERVICES = [
     icon: 'Browser',
     short: 'Website page designs in Figma, ready for development.',
     seo: {
-      title: 'Website UI Design Services for Businesses Worldwide | Coding Media',
+      title: 'Website UI Design Services for Businesses | Coding Media',
       description: 'Website UI design in Figma: wireframes, page designs for desktop and mobile, and developer handover. Designs built to turn visitors into enquiries.',
     },
-    h1: ['Website UI Design for', 'Businesses Worldwide', ''],
+    h1: ['Website UI Design for', 'Businesses', ''],
     intro: 'Website UI design is the visual design of every page on your website, from the layout to the buttons, done before any code is written. We design in Figma for desktop and mobile, revise until you approve, and hand files to your developers.',
     points: ['Wireframes, then full page designs', 'Desktop and mobile versions', 'Figma files ready for developers'],
     badges: [
@@ -95,10 +95,10 @@ export const UIUX_SERVICES = [
     icon: 'DeviceMobile',
     short: 'iOS and Android app screens designed in Figma.',
     seo: {
-      title: 'Mobile App UI/UX Design Services Worldwide | Coding Media',
+      title: 'Mobile App UI/UX Design Services | Coding Media',
       description: 'Mobile app UI/UX design for iOS and Android: user flows, wireframes, screen designs, prototypes and developer-ready Figma files.',
     },
-    h1: ['Mobile App UI/UX Design for', 'Businesses Worldwide', ''],
+    h1: ['Mobile App UI/UX Design for', 'Businesses', ''],
     intro: 'Mobile app UI design is the design of every screen in your iOS or Android app, from sign-up to checkout. We map the user flows, design the screens in Figma, build a clickable prototype and hand everything to your developers.',
     points: ['User flows and wireframes', 'iOS and Android screen designs', 'Clickable prototype for testing'],
     badges: [
@@ -162,10 +162,10 @@ export const UIUX_SERVICES = [
     whyFor: 'UX Audits',
     faqName: 'UX audits',
     seo: {
-      title: 'UX Audit Services for Websites and Apps Worldwide | Coding Media',
+      title: 'UX Audit Services for Websites and Apps | Coding Media',
       description: 'A UX audit of your website or app. We find what stops visitors from enquiring or buying, and give you a clear, prioritised list of fixes.',
     },
-    h1: ['UX Audit for Websites and Apps', 'Worldwide', ''],
+    h1: ['UX Audit for', 'Websites and Apps', ''],
     intro: 'A UX audit is a review of your website or app to find what confuses visitors or stops them from buying or enquiring. You get a report with screenshots, the problems we found and a prioritised list of fixes.',
     points: ['Page-by-page usability review', 'Analytics and heatmap check', 'Prioritised list of fixes'],
     badges: [
@@ -241,10 +241,10 @@ export const UIUX_SERVICES = [
     icon: 'RocketLaunch',
     short: 'Single pages built to turn ad clicks into enquiries.',
     seo: {
-      title: 'Landing Page Design Services Worldwide | Coding Media',
+      title: 'Landing Page Design Services | Coding Media',
       description: 'Landing page design for Google Ads, Meta ads and launches. One focused page, built to turn clicks into calls, form fills and WhatsApp enquiries.',
     },
-    h1: ['Landing Page Design for', 'Businesses Worldwide', ''],
+    h1: ['Landing Page Design for', 'Businesses', ''],
     intro: 'A landing page is a single page with one goal, usually turning ad visitors into enquiries. We write, design and build the page around your offer, add forms and WhatsApp buttons, and set up tracking so you know what each click returns.',
     points: ['Copy, design and build in one', 'Forms, calls and WhatsApp tracked', 'Fast-loading and mobile-first'],
     badges: [

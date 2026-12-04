@@ -31,10 +31,10 @@ export const AI_SERVICES = [
     icon: 'Robot',
     short: 'Website chatbots that answer from your own information.',
     seo: {
-      title: 'AI Chatbot Development Company for Businesses Worldwide | Coding Media',
+      title: 'AI Chatbot Development Company for Businesses | Coding Media',
       description: 'AI chatbot development for websites. Chatbots trained on your products, prices and policies that answer visitors, capture leads and hand over to your team.',
     },
-    h1: ['AI Chatbot Development for', 'Businesses Worldwide', ''],
+    h1: ['AI Chatbot Development for', 'Businesses', ''],
     intro: 'An AI chatbot answers visitors on your website any time of day, using your own products, prices and policies. We build it, train it on your business, connect it to your tools and hand difficult chats to your team.',
     points: ['Trained on your business information', 'Captures leads into email or your CRM', 'Hands over to a person when needed'],
     badges: [
@@ -98,10 +98,10 @@ export const AI_SERVICES = [
     whyFor: 'WhatsApp AI Agents',
     faqName: 'WhatsApp AI agents',
     seo: {
-      title: 'WhatsApp AI Agent and Chatbot Development Worldwide | Coding Media',
+      title: 'WhatsApp AI Agent and Chatbot Development | Coding Media',
       description: 'WhatsApp AI agents built on the WhatsApp Business API. Reply to customers instantly, share catalogs, take bookings and pass hot leads to your team.',
     },
-    h1: ['WhatsApp AI Agent for', 'Businesses Worldwide', ''],
+    h1: ['WhatsApp AI Agent for', 'Businesses', ''],
     intro: 'A WhatsApp AI agent replies to your customers on WhatsApp in seconds, any time of day. It answers questions from your own information, shares catalogs and prices, books appointments and passes serious buyers to your team.',
     points: ['Built on the official WhatsApp Business API', 'Answers from your products and policies', 'Passes hot leads to your team'],
     badges: [
@@ -163,10 +163,10 @@ export const AI_SERVICES = [
     short: 'Automate repeat tasks between your apps and teams.',
     whyFor: 'Business Automation',
     seo: {
-      title: 'AI Business Automation Services Worldwide | Coding Media',
+      title: 'AI Business Automation Services | Coding Media',
       description: 'AI business automation for leads, follow-ups, invoices, reports and data entry. Connect your apps so repeat tasks run on their own.',
     },
-    h1: ['AI Business Automation for', 'Businesses Worldwide', ''],
+    h1: ['AI Business Automation for', 'Businesses', ''],
     intro: 'Business automation connects your apps so repeat tasks run on their own. Leads go into your CRM, follow-ups send on time, reports build themselves and AI reads documents, so your team spends less time copying data.',
     points: ['Connects the apps you already use', 'AI reads emails, forms and documents', 'Fewer manual steps and fewer errors'],
     badges: [
@@ -230,10 +230,10 @@ export const AI_SERVICES = [
     whyFor: 'Lead Generation AI Agents',
     faqName: 'lead generation AI agents',
     seo: {
-      title: 'Lead Generation AI Agent for Businesses Worldwide | Coding Media',
+      title: 'Lead Generation AI Agent for Businesses | Coding Media',
       description: 'An AI agent that replies to new leads in seconds, asks qualifying questions, books calls and follows up, so your sales team talks to serious buyers.',
     },
-    h1: ['Lead Generation AI Agent for', 'Businesses Worldwide', ''],
+    h1: ['Lead Generation AI Agent for', 'Businesses', ''],
     intro: 'A lead generation AI agent replies to every new lead within seconds, asks the questions your sales team would ask, and books a call with the serious ones. It follows up with the rest, so fewer enquiries go cold.',
     points: ['Instant reply to every new lead', 'Qualifies by budget, need and timing', 'Books calls and follows up'],
     badges: [

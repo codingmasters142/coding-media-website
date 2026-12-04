@@ -36,8 +36,8 @@ function WorkCard({ card }) {
 }
 
 export default function OurWork() {
-  const [filter, setFilter] = useState('all')
-  const cards = filter === 'all' ? HOME_PORTFOLIO.all : HOME_PORTFOLIO.items.filter((c) => c.type === filter)
+  const [filter, setFilter] = useState(HOME_PORTFOLIO.filters[0].id)
+  const cards = HOME_PORTFOLIO.items.filter((c) => c.type === filter)
 
   return (
     <section className="section our-work" aria-labelledby="work-title">

@@ -195,24 +195,14 @@ const homePackagingCards = [
 ]
 
 const homeCards = [...homeProjectCards, ...homeSiteCards, ...homePackagingCards]
-const pickHome = (keys) => keys.map((k) => homeCards.find((c) => c.key === k)).filter(Boolean)
 
 export const HOME_PORTFOLIO = {
   filters: [
-    { id: 'all', label: 'All' },
     { id: 'catalog', label: 'Catalogue' },
     { id: 'brochure', label: 'Brochure & Company Profile' },
     { id: 'website', label: 'Website' },
     { id: 'packaging', label: 'Packaging & Labels' },
   ],
-  // "All" shows a short mix of every kind of work; each chip shows all of its kind.
-  all: pickHome([
-    'led-lighting-catalogue-design',
-    'jaipurplotsdekho',
-    'pharma-packaging-brochure-design',
-    'cleome',
-    'nakhtal-living',
-    'astechnology',
-  ]),
+  // No "All" tab (owner, 4 Dec 2026): the section opens on the first type.
   items: homeCards,
 }

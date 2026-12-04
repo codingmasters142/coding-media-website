@@ -243,9 +243,10 @@ export default function CaseStudyPage() {
                 </a>
               </div>
             </Reveal>
-            <Reveal className="cd-cta__media" delay={150} aria-hidden="true">
+            {/* Static picture: no fade-in or float (owner, 4 Dec 2026) */}
+            <div className="cd-cta__media" aria-hidden="true">
               <img src={p.cover.src} width={p.cover.width} height={p.cover.height} loading="lazy" decoding="async" alt="" />
-            </Reveal>
+            </div>
           </div>
         </div>
       </section>

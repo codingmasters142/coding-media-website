@@ -663,7 +663,7 @@
   display: block;
   overflow: hidden;
   aspect-ratio: 16 / 10;
-  background: #f3f3f3;
+  background: #e7e7e7;
 }
 
 .pf-home__media img {
@@ -1320,8 +1320,8 @@
   height: 200px;
   max-height: 200px;
   overflow: hidden;
-  /* same grey as the client logos section; the cover images use it too */
-  background: #f3f3f3;
+  /* same grey as the backdrop baked into the cover images (#e7e7e7) */
+  background: #e7e7e7;
 }
 
 .cs-card__img {

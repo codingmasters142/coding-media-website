@@ -1,5 +1,20 @@
 # Changelog
 
+## 4 Dec 2026: Homepage content and headings rewritten for buyers and AI search
+
+**Task:** owner asked to change the homepage content and headings. Rewritten in the same way as the service pages: buyer search terms, who/what/where/price up front, question FAQs, no "Worldwide".
+
+**Files changed**
+- `src/data/hero.js`: new H1 "Website Development & Digital Marketing Company in Jaipur" (replaces "AI + Human Intelligence for Smarter Business Growth"), `HERO_LEAD` intro, price points, `HOME_SEO` title and description. Both hero designs read from it.
+- `src/components/home/Hero.jsx`, `HeroCentered.jsx`, `HeroVisual.jsx`: shared intro, "Get a Free Quote" and "Chat on WhatsApp" buttons, "Global Expertise" badge replaced by "Delivery from 1 Week".
+- `src/data/services.js`: card summaries now carry the starting price and time from `pricing.js`.
+- `Services.jsx`, `ClientLogos.jsx`, `OurWork.jsx`, `About.jsx` (now "Why Businesses Choose Coding Media"), `CaseStudies.jsx`, `GoogleReviews.jsx`, `FAQ.jsx`: new H2s and description lines.
+- `src/data/faqs.js`: five buyer questions (what we do, website cost, time, outside Jaipur, why choose us). FAQPage JSON-LD follows.
+- `src/pages/HomePage.jsx`, `index.html`: new meta title and description; Organization schema gets foundingDate 2017, prices in the description, SEO, GEO and AI agents in knowsAbout.
+- `scripts/prerender-head.mjs`: writes the homepage noscript text (H1, intro, services with prices, FAQs) into `dist/index.html`.
+
+**Tests run:** lint clean; build OK (33 pages, homepage noscript, llms.txt); Playwright at 1366px and 390px: one H1, new H2s, page title correct, no horizontal overflow.
+
 ## 4 Dec 2026: AI search optimisation for all 33 service pages
 
 **Task:** owner's brief to optimise every service page for ChatGPT, Google AI Overviews, Gemini, Perplexity, Claude and Copilot: conversational queries, entity clarity, question headings with short self-contained answers, pricing and timelines, comparisons, schema and AI crawler access. Also removed "Worldwide" from service headings and titles (owner).

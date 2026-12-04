@@ -164,7 +164,7 @@ and H1: /online-catalog-designing-service/,
 /fashion-website-designing-service/, /label-design-service/,
 /static-website-designing-service/, /website-redesigning-service/. The user
 asked on 27 Nov 2026 that every indexed inner page keep the same URL and the
-same heading. The home page is the exception: it keeps the new hero H1. Full table in `docs/REDIRECT_MAPPING.md`. The live post sitemap is
+same heading. The home page is the exception: its H1 is "Website Development & Digital Marketing Company in Jaipur" (owner, 4 Dec 2026), set in `src/data/hero.js`. Full table in `docs/REDIRECT_MAPPING.md`. The live post sitemap is
 all casino spam (see `docs/HACKED_URLS.md`).
 
 ### Migration rules

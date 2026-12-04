@@ -22,10 +22,10 @@ export default function FAQ() {
       <div className="container">
         <Reveal className="section-head">
           <h2 id="faq-title" className="section-head__title">
-            Frequently Asked <span className="text-accent">Questions</span>
+            Questions About Our <span className="text-accent">Services and Prices</span>
           </h2>
           <p className="section-head__desc">
-            Find out what we do, how projects work, and what to share when you ask for a quote.
+            Straight answers on cost, delivery time and how to start, before you hire us.
           </p>
         </Reveal>
 

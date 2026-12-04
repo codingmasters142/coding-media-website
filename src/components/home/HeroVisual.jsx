@@ -5,7 +5,7 @@ import useCountUp from '../../lib/useCountUp'
 const BADGES = [
   { icon: 'UsersThree', className: 'hv__badge--a', count: 10, text: (n) => `${n} Years' Experience` },
   { icon: 'Handshake', className: 'hv__badge--b', count: 100, text: (n) => `${n}+ Clients` },
-  { icon: 'Globe', className: 'hv__badge--c', text: () => 'Global Expertise' },
+  { icon: 'Clock', className: 'hv__badge--c', text: () => 'Delivery from 1 Week' },
 ]
 
 function Badge({ badge, index }) {

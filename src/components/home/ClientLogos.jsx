@@ -34,7 +34,7 @@ export default function ClientLogos() {
       <div className="container">
         <Reveal className="section-head">
           <h2 id="clients-title" className="section-head__title">
-            Businesses That <span className="text-accent">Trust Us</span>
+            Trusted by <span className="text-accent">100+ Businesses</span>
           </h2>
           <GoogleRating className="clients__rating" />
         </Reveal>

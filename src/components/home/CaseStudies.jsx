@@ -29,9 +29,9 @@ export default function CaseStudies() {
       <div className="container">
         <Reveal className="section-head">
           <h2 id="cs-title" className="section-head__title">
-            Case Studies <span className="text-accent">&amp; Design Samples</span>
+            Catalogue and Brochure <span className="text-accent">Case Studies</span>
           </h2>
-          <p className="section-head__desc">See how we approach client projects and explore examples of our catalog design work.</p>
+          <p className="section-head__desc">Read the brief, how we planned the pages and what each client received.</p>
         </Reveal>
 
         <ul className="cs-track">

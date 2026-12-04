@@ -7,9 +7,9 @@
 // ?hero=classic or ?hero=centered to the homepage address.
 export const HERO_VARIANT = 'classic'
 
-export const HERO_POINTS = ['Websites from ₹20,000', 'Catalog design from ₹799', 'SEO & GEO from ₹15,000/month']
+export const HERO_POINTS = ['Website development', 'Catalog & graphic design', 'SEO, GEO & AI agents']
 
-// Intro under the H1 (4 Dec 2026): who we are, what we do, where, price and time.
+// Intro under the H1 (4 Dec 2026). No prices or delivery times on the homepage (owner).
 export const HERO_LEAD =
   'Coding Media builds business websites, designs product catalogs, runs SEO and GEO, and sets up AI agents for companies in Jaipur and across India.'
 
@@ -17,7 +17,7 @@ export const HERO_LEAD =
 export const HOME_SEO = {
   title: 'Website & Digital Marketing Company in Jaipur | Coding Media',
   description:
-    'Jaipur company for websites from ₹20,000, catalog design from ₹799, SEO & GEO from ₹15,000/month and AI agents. 100+ clients since 2017. Get a free quote.',
+    'Jaipur company for website development, catalog and graphic design, SEO, GEO and AI agents. Working with 100+ clients across India since 2017. Get a free quote.',
 }
 
 // Headline split into words so each one rises in on load.

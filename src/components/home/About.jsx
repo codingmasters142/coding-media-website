@@ -88,8 +88,7 @@ export default function About() {
           </div>
           <p className="about__text">
             One team handles your website, design, SEO and AI work, so you deal with one contact and your brand looks
-            the same everywhere. Starting prices are listed on every service, so you know the budget before you ask.
-            We use AI tools to work faster, and our designers and developers check each file before it reaches
+            the same everywhere. We use AI tools to work faster, and our designers and developers check each file before it reaches
             you. Briefs, feedback and approvals all happen on WhatsApp.
           </p>
           <Button to={ROUTES.about} className="about__btn">

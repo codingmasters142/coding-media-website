@@ -163,7 +163,8 @@ const homeProjectCards = [
   // Owner-supplied mockups, 4 Dec 2026: three more cards keep the grid full (9).
   workCard('tss-vision', 'catalog', 'CCTV and LED TV Catalogue Design for TSS Vision', 'CCTV, networking and LED TVs', CATALOG_PATH, MOCKUPS.tssVision),
   workCard('seizo', 'catalog', 'Company Profile and Capability Catalogue for Seizo Technology', 'Precision sheet metal parts', CATALOG_PATH, MOCKUPS.seizo),
-  workCard('nakhtal-home-office', 'catalog', 'Home and Office Catalogue for Nakhtal Furniture', 'Home and office furniture', CATALOG_PATH, MOCKUPS.nakhtalHomeOffice),
+  // Ninth card: Intellibyte (owner keeps Roadrock and Nakhtal Home & Office off the homepage).
+  workCard('intellibyte-catalog', 'catalog', 'Company Profile Design for Intellibyte Digital Systems', 'AI platform for public safety and retail security', BROCHURE_PATH, MOCKUPS.intellibyte),
   caseCard('pharma-packaging-brochure-design', MOCKUPS.heliumFoils, 'brochure'),
   workCard('intellibyte', 'brochure', 'Company Profile Design for Intellibyte Digital Systems', 'AI platform for public safety and retail security', BROCHURE_PATH, MOCKUPS.intellibyte),
   workCard('microtek', 'brochure', 'Transformer Brochure Design for Microtek Transformers', 'Power distribution transformers', BROCHURE_PATH, MOCKUPS.microtek),

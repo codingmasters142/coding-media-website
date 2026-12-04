@@ -238,6 +238,7 @@ confirmed official colour.
     remove or replace it unless the user asks. The user asked for this on
     22 Nov 2026.
 -   Client logo cards are white on a `#F3F3F3` homepage section background; logos show in grayscale and in their real colours on hover (pressed on touch screens). The user asked for this on 4 Dec 2026.
+-   The closing CTA box on the About page and every service page shows a real piece of our work (live client website screenshot or print mockup, `src/data/ctaImages.js`), never a drawn placeholder, and it does not animate. The user asked for this on 4 Dec 2026.
 -   Light tinted backgrounds use `#F3F3F3` (the `--tint` token in `src/styles/catalog-page.css`), not the old `#eef6fc`. The user asked for this on 4 Dec 2026.
 -   Avoid excessive gradients, clutter, unnecessary animations and
     overcomplicated layouts.

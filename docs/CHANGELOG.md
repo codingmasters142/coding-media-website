@@ -1,5 +1,16 @@
 # Changelog
 
+## 4 Dec 2026: live websites in the portfolio
+
+**Task:** add six live client websites to the portfolio with a screenshot and a link each.
+
+**Files changed**
+- `src/data/portfolio.js`: the Websites group now lists Jaipur Plots Dekho, AS Technology, Aditya Enterprises, Soft Comfort Mattress, Advance Engineers and Task Riders in place of the four sample layouts.
+- `src/pages/PortfolioPage.jsx`: cards with `href` open the live site in a new tab (`rel="noopener noreferrer"`, screen-reader note) and show the domain.
+- `src/styles/portfolio.css`: `site` frame (16:10 screenshot under a browser bar), 3/2/1 columns.
+- `public/projects/websites/*.webp` (new, six 800x500 WebP, 19 to 42 kB): home page top at a 1366px desktop viewport, captured 4 Dec 2026.
+
+**Tests run:** `npm run build` and eslint on the changed files clean. Playwright check of /portfolio/ at 1366, 820 and 390px: six cards, links open the right sites with noopener.
 ## 4 Dec 2026: starting prices, delivery times and buyer-intent meta tags
 
 **Task:** owner asked for "starts from" prices on the service pages (catalog design ₹799, websites ₹20,000, SEO and GEO ₹15,000 a month, AI agents ₹80,000), a delivery timeline from 1 week, and copy aimed at buyers ready to hire.
@@ -13,6 +24,7 @@
 **Tests run:** `npm run lint` clean; `npm run build` wrote 33 pages; all 33 titles unique and 40 to 60 characters, descriptions 140 to 160; Playwright on catalog, SEO, graphic design and WhatsApp AI pages at 1366px and 390px: price box shows, cost FAQ first where priced, one H1, no overflow, no console errors.
 
 **To confirm with the owner:** delivery times other than 1 week (2 to 4 weeks for stores, custom builds and AI agents) are estimates; whether ₹799 for catalogs is per page or per catalog; prices for the services without one.
+
 
 ## 3 Dec 2026: service pages SEO rollout
 

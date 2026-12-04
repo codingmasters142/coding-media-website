@@ -1,8 +1,10 @@
 // Portfolio page (/portfolio/): one block per kind of work.
 // Catalogue and brochure cards are real client projects and open their case study.
 // Logo cards show client brands we work with (not claimed as our logo designs).
-// Website and AI agent cards are drawn sample layouts (PortfolioMock) until real
-// screenshots are supplied; they open the matching service page.
+// Website cards are screenshots of live client sites (public/projects/websites/,
+// 1366px desktop view, top of the home page) and open the live site in a new tab.
+// AI agent cards are drawn sample layouts (PortfolioMock) until real screenshots
+// are supplied; they open the matching service page.
 import { PROJECTS } from './projects'
 import { CLIENTS } from './clients'
 import { ROUTES } from './site'
@@ -59,6 +61,25 @@ const mock = (key, kind, tone, label, name, to) => ({
   mock: { kind, tone, label, alt: `${name}: sample layout` },
 })
 
+// Live client websites. Screenshots captured 4 Dec 2026; recapture when a site changes.
+const site = (key, name, type, url) => ({
+  key,
+  name,
+  type,
+  href: url,
+  domain: new URL(url).hostname.replace(/^www\./, ''),
+  image: { src: `/projects/websites/${key}.webp`, alt: `${name} website home page`, width: 800, height: 500 },
+})
+
+const websiteCards = [
+  site('jaipurplotsdekho', 'Jaipur Plots Dekho', 'Real estate listing website', 'https://jaipurplotsdekho.com/'),
+  site('astechnology', 'AS Technology', 'Jewellery machinery website', 'https://astechnology.org/'),
+  site('adityaaem', 'Aditya Enterprises', 'Steel fabrication website', 'https://adityaaem.in/'),
+  site('softcomfort', 'Soft Comfort Mattress', 'Mattress manufacturer website', 'https://softcomfort.in/'),
+  site('advanceengineers', 'Advance Engineers', 'MEP engineering website', 'https://www.advanceengineers.org/'),
+  site('taskriders', 'Task Riders', 'Bike rental website', 'https://taskriders.in/'),
+]
+
 export const PORTFOLIO_GROUPS = [
   {
     id: 'catalogues',
@@ -85,14 +106,9 @@ export const PORTFOLIO_GROUPS = [
     icon: 'Browser',
     jump: 'Websites',
     title: ['Website', 'Design & Development'],
-    sub: 'The kinds of websites we build, shown as sample layouts.',
-    shape: 'screen',
-    items: [
-      mock('hospital', 'browser', '#0b84c6', 'Care you can trust', 'Hospital website', ROUTES.hospitalWebsites),
-      mock('furniture', 'shop', '#f08a24', 'Living room sets', 'Furniture website', ROUTES.furnitureWebsites),
-      mock('business', 'browser', '#1f9d6b', 'Built for business', 'Business website', ROUTES.wordpressWebsites),
-      mock('store', 'shop', '#0b84c6', 'New arrivals', 'Online store', '/e-commerce-website-design/'),
-    ],
+    sub: 'Live websites we have designed and built for businesses in real estate, manufacturing, engineering and travel.',
+    shape: 'site',
+    items: websiteCards,
     more: { to: '/website-development-services/', label: 'Explore website development' },
   },
   {

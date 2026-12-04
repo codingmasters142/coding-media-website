@@ -10,7 +10,7 @@ export const SERVICES = [
     icon: 'Robot',
     title: 'AI Agent Development',
     summary:
-      'AI chatbots and WhatsApp agents that answer customer questions, collect enquiries and handle repeated office tasks. From ₹80,000, live from 2 weeks.',
+      'AI chatbots and WhatsApp agents that answer customer questions, collect enquiries and handle repeated office tasks. From ₹80,000.',
     more: ROUTES.contact,
     moreLabel: 'Talk to us',
     links: [
@@ -38,7 +38,7 @@ export const SERVICES = [
     icon: 'Code',
     title: 'Website Development',
     summary:
-      'Fast, mobile-friendly business websites on WordPress or custom code, built so visitors call or enquire. From ₹20,000, ready from 1 week.',
+      'Fast, mobile-friendly business websites on WordPress or custom code, built so visitors call or enquire. From ₹20,000.',
     links: [
       { label: 'WordPress websites', to: ROUTES.wordpressWebsites },
       { label: 'Hospital websites', to: ROUTES.hospitalWebsites },
@@ -64,7 +64,7 @@ export const SERVICES = [
     icon: 'ShoppingCart',
     title: 'E-commerce Website Development',
     summary:
-      'Shopify, WooCommerce or custom online stores with payments and an admin panel you run yourself. From ₹20,000, live from 2 weeks.',
+      'Shopify, WooCommerce or custom online stores with payments and an admin panel you run yourself. From ₹20,000.',
     links: [
       { label: 'Shopify', to: servicePath('shopify') },
       { label: 'WooCommerce', to: servicePath('woocommerce') },

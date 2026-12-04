@@ -2,7 +2,7 @@ import { ROUTES } from './site'
 
 // Homepage FAQ (5 questions, rewritten 4 Dec 2026 for buyer and AI search).
 // The FAQPage JSON-LD and the static noscript text are built from this list.
-// Prices and times must match src/data/services/pricing.js and CATALOG_PRICE.
+// Prices must match src/data/services/pricing.js and CATALOG_PRICE.
 export const FAQS = [
   {
     q: 'What does Coding Media do?',
@@ -14,8 +14,8 @@ export const FAQS = [
     a: 'Business websites start from ₹20,000. Catalog design starts from ₹799, SEO and GEO plans from ₹15,000 a month, and AI agents from ₹80,000. Your final price depends on the number of pages, the features and the content you already have. Send your requirements on WhatsApp and we will share a quote before any work starts.',
   },
   {
-    q: 'How long does a website or design project take?',
-    a: 'Simple websites and catalog designs are delivered from 1 week. Online stores and AI agents usually take from 2 weeks, and custom builds take 3 to 4 weeks or more. SEO and marketing work starts within 1 week. We confirm the timeline in your quote.',
+    q: 'What should I send to get a quote?',
+    a: 'Tell us what you need, who it is for and when you need it. Add your current website, logo, product list or any designs you like. Send it on WhatsApp or email, and we will reply with a quote and the timeline for your project.',
   },
   {
     q: 'Do you work with businesses outside Jaipur?',
@@ -23,7 +23,7 @@ export const FAQS = [
   },
   {
     q: 'Why choose Coding Media?',
-    a: 'You get one team for your website, design, SEO and AI work, so there is one person to talk to. Starting prices are listed upfront, simple projects are ready from 1 week, and our designers and developers check every file before you see it. We have done this for 100+ clients since 2017.',
+    a: 'You get one team for your website, design, SEO and AI work, so there is one person to talk to. Starting prices are listed upfront, and our designers and developers check every file before you see it. We have done this for 100+ clients since 2017.',
     link: { to: ROUTES.contact, label: 'Get a free quote' },
   },
 ]

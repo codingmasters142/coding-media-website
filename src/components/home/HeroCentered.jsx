@@ -83,7 +83,7 @@ export default function HeroCentered() {
           <ul className="hc-stage__badges">
             <StageBadge index={0} icon="UsersThree" count={10} text={(n) => `${n} Years' Experience`} className="hc-badge--a" />
             <StageBadge index={1} icon="Handshake" count={100} text={(n) => `${n}+ Clients`} className="hc-badge--b" />
-            <StageBadge index={2} icon="Clock" text={() => 'Delivery from 1 Week'} className="hc-badge--c" />
+            <StageBadge index={2} icon="CalendarCheck" text={() => 'Since 2017'} className="hc-badge--c" />
           </ul>
         </div>
       <p className="sr-only">{HERO_POINTS.join(', ')}</p>

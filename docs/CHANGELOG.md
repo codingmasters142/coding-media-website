@@ -6,7 +6,7 @@
 
 **Files changed**
 - `src/data/hero.js`: new H1 "Website Development & Digital Marketing Company in Jaipur" (replaces "AI + Human Intelligence for Smarter Business Growth"), `HERO_LEAD` intro, price points, `HOME_SEO` title and description. Both hero designs read from it.
-- `src/components/home/Hero.jsx`, `HeroCentered.jsx`, `HeroVisual.jsx`: shared intro, "Get a Free Quote" and "Chat on WhatsApp" buttons, "Global Expertise" badge replaced by "Delivery from 1 Week".
+- `src/components/home/Hero.jsx`, `HeroCentered.jsx`, `HeroVisual.jsx`: shared intro, "Get a Free Quote" and "Chat on WhatsApp" buttons, "Global Expertise" badge replaced by "Since 2017". Owner later asked for no delivery times or the "Websites start at" sentence on the homepage (prices stay on the cards and in the FAQ).
 - `src/data/services.js`: card summaries now carry the starting price and time from `pricing.js`.
 - `Services.jsx`, `ClientLogos.jsx`, `OurWork.jsx`, `About.jsx` (now "Why Businesses Choose Coding Media"), `CaseStudies.jsx`, `GoogleReviews.jsx`, `FAQ.jsx`: new H2s and description lines.
 - `src/data/faqs.js`: five buyer questions (what we do, website cost, time, outside Jaipur, why choose us). FAQPage JSON-LD follows.

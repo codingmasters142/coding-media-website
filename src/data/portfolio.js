@@ -156,12 +156,10 @@ const homeProjectCards = [
   workCard('nakhtal-living', 'catalog', 'Living Collection Catalogue for Nakhtal Furniture', 'Sofas, recliners and chairs', CATALOG_PATH, MOCKUPS.nakhtalLiving),
   caseCard('facade-panel-catalogue-design', MOCKUPS.adarshUdyog),
   caseCard('textile-fabric-catalogue-design', MOCKUPS.breathable),
-  workCard('nakhtal-home-office', 'catalog', 'Home & Office Catalogue for Nakhtal Furniture', 'TV units, storage, bedroom and office furniture', CATALOG_PATH, MOCKUPS.nakhtalHomeOffice),
   caseCard('bath-rug-catalogue-design', MOCKUPS.tri6),
   caseCard('pharma-packaging-brochure-design', MOCKUPS.heliumFoils, 'brochure'),
   workCard('intellibyte', 'brochure', 'Company Profile Design for Intellibyte Digital Systems', 'AI platform for public safety and retail security', BROCHURE_PATH, MOCKUPS.intellibyte),
   workCard('microtek', 'brochure', 'Transformer Brochure Design for Microtek Transformers', 'Power distribution transformers', BROCHURE_PATH, MOCKUPS.microtek),
-  workCard('roadrock', 'brochure', 'Equipment Rental Brochure Design for Roadrock', 'Heavy equipment on rent', BROCHURE_PATH, MOCKUPS.roadrock),
   workCard('robotek', 'brochure', 'STEM Education Brochure Design for Robotek Science', 'Robotics and coding programs for children', BROCHURE_PATH, MOCKUPS.robotek),
 ].filter(Boolean)
 
@@ -214,7 +212,7 @@ export const HOME_PORTFOLIO = {
     'pharma-packaging-brochure-design',
     'cleome',
     'nakhtal-living',
-    'roadrock',
+    'astechnology',
   ]),
   items: homeCards,
 }

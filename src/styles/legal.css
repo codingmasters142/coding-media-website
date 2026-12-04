@@ -2,20 +2,10 @@
    Built on the .cd catalog page tokens (catalog-page.css). */
 
 /* ---------- legal pages ---------- */
-.legal__hero {
-  padding-bottom: 32px;
-  border-bottom: 1px solid var(--border);
-}
-
 .legal__updated {
-  margin: 10px 0 0;
+  margin: 12px 0 0;
   font-size: 0.875rem;
   color: var(--muted);
-}
-
-.legal__intro {
-  max-width: 720px;
-  margin: 14px 0 0;
 }
 
 .legal__grid {
@@ -25,16 +15,11 @@
   align-items: start;
 }
 
-.legal__aside {
-  position: sticky;
-  top: calc(var(--header-h) + 24px);
-}
-
 .legal__toc {
   padding: 20px;
   border: 1px solid var(--border);
   border-radius: 16px;
-  background: var(--tint);
+  background: #fff;
 }
 
 .legal__toc-title {
@@ -65,7 +50,17 @@
 }
 
 .legal__content {
-  max-width: 760px;
+  max-width: 820px;
+  padding: 40px 44px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: #fff;
+}
+
+@media (max-width: 640px) {
+  .legal__content {
+    padding: 28px 20px;
+  }
 }
 
 .legal__section {
@@ -180,10 +175,6 @@
   .legal__grid {
     grid-template-columns: 1fr;
     gap: 32px;
-  }
-
-  .legal__aside {
-    position: static;
   }
 }
 

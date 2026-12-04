@@ -2,10 +2,10 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import Seo from '../components/ui/Seo'
 import Icon from '../components/ui/Icon'
+import { T } from '../components/catalog/CdBlocks'
 import { ROUTES, SITE } from '../data/site'
 import { LEGAL_PAGES, LEGAL_UPDATED, LEGAL_UPDATED_ISO, legalSchema } from '../data/legal'
 import '../styles/catalog-page.css'
-import '../styles/company-pages.css'
 import '../styles/legal.css'
 
 // Privacy Policy, Terms and Conditions and Cookie Policy. Text lives in
@@ -61,7 +61,7 @@ export default function LegalPage({ doc }) {
       <Seo title={doc.title} description={doc.description} path={doc.path} />
       <Schema doc={doc} />
 
-      <section className="cd-hero legal__hero" aria-labelledby="legal-title">
+      <section className="cd-hero" aria-labelledby="legal-title">
         <div className="cd-wrap">
           <nav aria-label="Breadcrumb" className="cd-crumbs">
             <ol>
@@ -71,17 +71,19 @@ export default function LegalPage({ doc }) {
               <li aria-current="page">{doc.name}</li>
             </ol>
           </nav>
-          <h1 id="legal-title" className="company-page-title">
-            {doc.name}
-          </h1>
-          <p className="legal__updated">
-            Last updated: <time dateTime={LEGAL_UPDATED_ISO}>{LEGAL_UPDATED}</time>
-          </p>
-          <p className="cd-hero__intro legal__intro">{doc.intro}</p>
+          <div className="cd-hub__hero">
+            <h1 id="legal-title" className="cd-hero__title">
+              <T t={doc.h1} />
+            </h1>
+            <p className="cd-hero__intro">{doc.intro}</p>
+            <p className="legal__updated">
+              Last updated: <time dateTime={LEGAL_UPDATED_ISO}>{LEGAL_UPDATED}</time>
+            </p>
+          </div>
         </div>
       </section>
 
-      <section className="cd-sec legal__main" aria-label={doc.name}>
+      <section className="cd-sec cd-sec--tint legal__main" aria-label={doc.name}>
         <div className="cd-wrap legal__grid">
           <aside className="legal__aside">
             <nav className="legal__toc" aria-labelledby="legal-toc-title">

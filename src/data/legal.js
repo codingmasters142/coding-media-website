@@ -25,6 +25,7 @@ export const PRIVACY = {
   id: 'privacy',
   path: ROUTES.privacy,
   name: 'Privacy Policy',
+  h1: ['Privacy', 'Policy', ''],
   title: 'Privacy Policy | Coding Media Jaipur',
   description:
     'How Coding Media collects, uses and protects your personal data when you visit codingmedia.in or hire us, and your rights under the DPDP Act, 2023.',
@@ -163,6 +164,7 @@ export const TERMS = {
   id: 'terms',
   path: ROUTES.terms,
   name: 'Terms and Conditions',
+  h1: ['Terms and', 'Conditions', ''],
   title: 'Terms and Conditions | Coding Media Jaipur',
   description:
     'Terms for using codingmedia.in and hiring Coding Media for websites, design, SEO and AI work: quotes, payments, revisions, ownership and liability.',
@@ -271,6 +273,7 @@ export const COOKIES = {
   id: 'cookies',
   path: ROUTES.cookies,
   name: 'Cookie Policy',
+  h1: ['Cookie', 'Policy', ''],
   title: 'Cookie Policy | Coding Media',
   description:
     'Which cookies, browser storage and cache codingmedia.in uses. No advertising or tracking cookies. How to clear stored data and cache in your browser.',

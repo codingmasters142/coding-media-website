@@ -678,23 +678,20 @@
   transform: scale(1.04);
 }
 
-/* Website screenshot framed under a thin browser bar on the grey area */
-.pf-home__media--site {
-  padding: 7% 8% 0;
-}
-
+/* Every picture fills the card edge to edge (owner, 4 Dec 2026).
+   Website screenshots show the top of the page. */
 .pf-home__media--site img {
-  height: 100%;
-  border: 1px solid #dfe5ec;
-  border-top-width: 16px;
-  border-bottom: 0;
-  border-radius: 6px 6px 0 0;
   object-position: top;
-  box-shadow: 0 10px 24px -16px rgba(18, 48, 74, 0.45);
 }
 
-.pf-home__link:hover .pf-home__media--site img {
-  transform: translateY(-4px);
+/* Stacked cover images have a grey margin around the pages: zoom in so the
+   pages fill the card width */
+.pf-home__media--stack img {
+  transform: scale(1.14);
+}
+
+.pf-home__link:hover .pf-home__media--stack img {
+  transform: scale(1.18);
 }
 
 .pf-home__cap {
@@ -749,6 +746,10 @@
   .pf-home__link:hover .pf-home__fig,
   .pf-home__link:hover .pf-home__media img {
     transform: none;
+  }
+
+  .pf-home__link:hover .pf-home__media--stack img {
+    transform: scale(1.14);
   }
 }
 
@@ -964,15 +965,16 @@
 }
 
 /* ========== About ========== */
-/* Full-width light blue band with a pale Jaipur skyline background; content
+/* Full-width light grey (#f3f3f3, same as the client logos section, owner
+   4 Dec 2026) band with a pale Jaipur skyline background; content
    stays in the normal container. Large numbers on hairline dividers. */
 .about {
   position: relative;
   overflow: hidden;
-  /* Jaipur skyline line-up in pale logo blue along the bottom, over a soft gradient */
+  /* Jaipur skyline line-up in pale logo blue along the bottom, over flat #f3f3f3 */
   background:
     url('/brand/about-jaipur-skyline.svg') center bottom / auto var(--page-section-padding) repeat-x,
-    linear-gradient(180deg, #f4fbfe 0%, var(--c-primary-tint) 100%);
+    #f3f3f3;
 }
 
 /* Brand motion (original): logo-diamond shapes turning, a morphing blob
@@ -1318,14 +1320,8 @@
   height: 200px;
   max-height: 200px;
   overflow: hidden;
-}
-
-.cs-card__media::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(25, 64, 117, 0) 55%, rgba(25, 64, 117, 0.35) 100%);
-  pointer-events: none;
+  /* same grey as the client logos section; the cover images use it too */
+  background: #f3f3f3;
 }
 
 .cs-card__img {

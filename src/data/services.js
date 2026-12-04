@@ -10,7 +10,7 @@ export const SERVICES = [
     icon: 'Robot',
     title: 'AI Agent Development',
     summary:
-      'AI chatbots and WhatsApp agents that answer customer questions, collect enquiries and handle repeated office tasks. From ₹80,000.',
+      'AI chatbots and WhatsApp agents that answer customer questions, collect enquiries and handle repeated office tasks.',
     more: ROUTES.contact,
     moreLabel: 'Talk to us',
     links: [
@@ -25,7 +25,7 @@ export const SERVICES = [
     icon: 'PaintBrush',
     title: 'Graphic Design',
     summary:
-      'Catalogs, brochures, packaging and book covers in one brand style, as print-ready files and WhatsApp PDFs. Catalog design from ₹799.',
+      'Catalogs, brochures, packaging and book covers in one brand style, as print-ready files and WhatsApp PDFs.',
     links: [
       { label: 'Catalog design', to: servicePath('catalog-design') },
       { label: 'Brochure design', to: servicePath('brochure-design') },
@@ -38,7 +38,7 @@ export const SERVICES = [
     icon: 'Code',
     title: 'Website Development',
     summary:
-      'Fast, mobile-friendly business websites on WordPress or custom code, built so visitors call or enquire. From ₹20,000.',
+      'Fast, mobile-friendly business websites on WordPress or custom code, built so visitors call or enquire.',
     links: [
       { label: 'WordPress websites', to: ROUTES.wordpressWebsites },
       { label: 'Hospital websites', to: ROUTES.hospitalWebsites },
@@ -51,7 +51,7 @@ export const SERVICES = [
     icon: 'Megaphone',
     title: 'Digital Marketing and SEO',
     summary:
-      'SEO, GEO (showing up in ChatGPT and Google AI answers), social media and Google Ads, with a report every month. SEO and GEO from ₹15,000 a month.',
+      'SEO, GEO (showing up in ChatGPT and Google AI answers), social media and Google Ads, with a report every month.',
     links: [
       { label: 'SEO', to: servicePath('seo') },
       { label: 'Social media marketing', to: servicePath('social-media') },
@@ -64,7 +64,7 @@ export const SERVICES = [
     icon: 'ShoppingCart',
     title: 'E-commerce Website Development',
     summary:
-      'Shopify, WooCommerce or custom online stores with payments and an admin panel you run yourself. From ₹20,000.',
+      'Shopify, WooCommerce or custom online stores with payments and an admin panel you run yourself.',
     links: [
       { label: 'Shopify', to: servicePath('shopify') },
       { label: 'WooCommerce', to: servicePath('woocommerce') },
@@ -76,7 +76,7 @@ export const SERVICES = [
     id: 'ui-ux',
     icon: 'Layout',
     title: 'UI/UX Design',
-    summary: 'Wireframes and screen designs for websites and apps, approved by you before any code is written. Custom quote.',
+    summary: 'Wireframes and screen designs for websites and apps, approved by you before any code is written.',
     links: [
       { label: 'Website UI design', to: servicePath('website-ui') },
       { label: 'App UI design', to: servicePath('app-ui') },

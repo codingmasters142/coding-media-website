@@ -1819,7 +1819,7 @@
 .cd-cs-list .cd-sec--tint { background: #f6f7f9; }
 .cd-cs .cd-head__bar,
 .cd-cs-list .cd-head__bar { background: #1fa4dd; }
-.cd-cs .cd-cta__media img { filter: none; animation: none; transform: none; }
+.cd-cs .cd-cta__media img { filter: none; animation: none; transform: none; border-radius: 16px; }
 
 /* case study: tighter spacing, compact fact cards (owner, 27 Nov 2026) */
 .cd-cs .cd-cs__sec { padding-block: 64px; }

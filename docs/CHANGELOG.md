@@ -1,5 +1,13 @@
 # Changelog
 
+## 4 Dec 2026: Different picture in the case study CTA box
+
+**Task:** owner asked for another picture in the "Need a Similar ..." box, which repeated the cover collage.
+
+**Files changed:** `src/data/projects.js` (`CTA_IMAGES`: the owner's printed mockup for Helium Foils, AG Light, Adarsh Udyog, Maral Overseas and Tri6; two inside pages side by side for Aditya Enterprises and AS Technology), `public/projects/aditya-enterprises/spread.webp`, `public/projects/as-technology/spread.webp` (new, 1600x1000, from the page renders), `src/pages/CaseStudyPage.jsx`, `src/styles/catalog-page.css` (rounded corners on that picture).
+
+**Tests run:** lint clean; build OK; Playwright: the CTA picture loads on all seven case study pages.
+
 ## 4 Dec 2026: No "All" tab in the homepage portfolio; still CTA picture on case studies
 
 **Task:** owner asked to remove the first "All" tab from the homepage portfolio, and the motion on the picture in the case study CTA panel.

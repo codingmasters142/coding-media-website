@@ -5,7 +5,7 @@ import Reveal from '../components/ui/Reveal'
 import NotFoundPage from './NotFoundPage'
 import { Head, Faq } from '../components/catalog/CdBlocks'
 import { serviceById } from '../data/services/index'
-import { PROJECTS } from '../data/projects'
+import { CTA_IMAGES, PROJECTS } from '../data/projects'
 import { ROUTES, SITE } from '../data/site'
 import '../styles/catalog-page.css'
 
@@ -63,6 +63,7 @@ export default function CaseStudyPage() {
   const p = PROJECTS.find((x) => x.slug === slug)
   if (!p?.page) return <NotFoundPage />
   const pg = p.page
+  const ctaImg = CTA_IMAGES[p.slug] || p.cover
   const [h1a, h1b, h1c] = pg.h1
   const related = (pg.related || []).map(serviceById).filter(Boolean)
   // 'Brochure' or 'Catalogue': the kind of document the case study is about.
@@ -245,7 +246,7 @@ export default function CaseStudyPage() {
             </Reveal>
             {/* Static picture: no fade-in or float (owner, 4 Dec 2026) */}
             <div className="cd-cta__media" aria-hidden="true">
-              <img src={p.cover.src} width={p.cover.width} height={p.cover.height} loading="lazy" decoding="async" alt="" />
+              <img src={ctaImg.src} width={ctaImg.width} height={ctaImg.height} loading="lazy" decoding="async" alt="" />
             </div>
           </div>
         </div>

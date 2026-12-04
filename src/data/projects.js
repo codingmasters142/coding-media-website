@@ -668,3 +668,19 @@ export const PROJECTS = [
 
 // Layout of placeholder slots in the editorial grid while PROJECTS is empty.
 export const PROJECT_PLACEHOLDER_LAYOUT = ['wide', 'tall', 'standard', 'standard', 'wide']
+
+// Picture in the "Need a Similar ..." CTA box on each case study page. Not the
+// cover collage again (owner, 4 Dec 2026): the owner's printed mockup where
+// there is one (src/data/mockups.js), otherwise two inside pages side by side
+// (public/projects/<client>/spread.webp, made from the page renders).
+const spreadImg = (folder) => ({ src: `/projects/${folder}/spread.webp`, width: 1600, height: 1000 })
+const mockupImg = (file) => ({ src: `/portfolio/mockups/${file}.webp`, width: 800, height: 533 })
+export const CTA_IMAGES = {
+  'pharma-packaging-brochure-design': mockupImg('helium-foils'),
+  'steel-fabrication-catalogue-design': spreadImg('aditya-enterprises'),
+  'led-lighting-catalogue-design': mockupImg('ag-light-catalogue'),
+  'jewellery-machinery-catalogue-design': spreadImg('as-technology'),
+  'facade-panel-catalogue-design': mockupImg('adarsh-udyog'),
+  'textile-fabric-catalogue-design': mockupImg('breathable'),
+  'bath-rug-catalogue-design': mockupImg('tri6'),
+}

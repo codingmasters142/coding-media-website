@@ -246,3 +246,11 @@
 - Blurry pictures: AG Light, Helium Foils, Breathable, AS Technology and Intellibyte mockups re-exported from the owner's 1536px originals at higher quality, with an 800px file for normal screens (`srcSet`/`sizes` on the homepage cards via `hi()` in `src/data/mockups.js`). Seizo re-exported from its original with light sharpening (its source is only 800px). The hover zoom on the card pictures was removed because scaling softened them.
 - Files: `src/data/mockups.js`, `src/data/portfolio.js`, `src/components/home/OurWork.jsx`, `src/styles/home.css`, `public/portfolio/mockups/`.
 - Checks: lint, build, Playwright at 1x and 2x (right file picked, no console errors).
+
+## 4 Dec 2026 — Sharper portfolio pictures site-wide
+
+- Owner: pictures looked blurry on every page. All portfolio mockups (`public/portfolio/mockups/`) and packaging pictures (`public/portfolio/packaging/`) re-exported: from the owner's full-size originals where we have them (AG Light, Helium Foils, Breathable, Intellibyte, AS Technology, TSS Vision; 1536px plus a sharpened 800px file), the rest re-encoded at higher quality with light sharpening. Every page that uses these files gets the sharper versions, including pages built in other threads.
+- Service page portfolios now pass `srcSet`/`sizes` so normal screens get the 800px file and sharp screens the full one.
+- Hover zoom removed from service page and /portfolio/ cards (scaling softened the pictures).
+- Files: `src/pages/ServiceDetailPage.jsx`, `src/styles/catalog-page.css`, `src/styles/portfolio.css`, images above.
+- Checks: lint, build, Playwright (brochure design and /portfolio/ pages: correct files load, no broken images, no console errors).

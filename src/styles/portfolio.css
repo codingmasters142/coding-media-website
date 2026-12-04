@@ -63,7 +63,7 @@
 }
 
 .pf-card__link:hover .pf-card__frame--cover img {
-  transform: scale(1.03);
+  transform: none; /* no zoom: it softened the pictures (owner, 4 Dec 2026) */
 }
 
 .pf-card__frame--logo {
@@ -127,7 +127,7 @@
 }
 
 .pf-card__link:hover .pf-card__frame--site img {
-  transform: scale(1.03);
+  transform: none;
 }
 
 .pf-card__visit {

@@ -72,7 +72,7 @@ const site = (key, name, type, url) => ({
   image: { src: `/projects/websites/${key}.webp`, alt: `${name} website home page`, width: 800, height: 500 },
 })
 
-const websiteCards = [
+export const LIVE_SITES = [
   site('jaipurplotsdekho', 'Jaipur Plots Dekho', 'Real estate listing website', 'https://jaipurplotsdekho.com/'),
   site('astechnology', 'AS Technology', 'Jewellery machinery website', 'https://astechnology.org/'),
   site('adityaaem', 'Aditya Enterprises', 'Steel fabrication website', 'https://adityaaem.in/'),
@@ -109,7 +109,7 @@ export const PORTFOLIO_GROUPS = [
     title: ['Website', 'Design & Development'],
     sub: 'Live websites we have designed and built for businesses in real estate, manufacturing, engineering and travel.',
     shape: 'site',
-    items: websiteCards,
+    items: LIVE_SITES,
     more: { to: '/website-development-services/', label: 'Explore website development' },
   },
   {
@@ -163,7 +163,7 @@ const homeProjectCards = [
   workCard('robotek', 'brochure', 'STEM Education Brochure Design for Robotek Science', 'Robotics and coding programs for children', BROCHURE_PATH, MOCKUPS.robotek),
 ].filter(Boolean)
 
-const homeSiteCards = websiteCards.map((s) => ({
+const homeSiteCards = LIVE_SITES.map((s) => ({
   key: s.key,
   type: 'website',
   shape: 'site',

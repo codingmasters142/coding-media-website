@@ -1,5 +1,18 @@
 # Changelog
 
+## 4 Dec 2026: live website portfolio on every website service page
+
+**Task:** owner asked for a website portfolio on every website page.
+
+**Files changed**
+- `src/data/portfolio.js`: the six live client sites are exported as `LIVE_SITES`.
+- `src/data/services/extras.js`: `web()` gives the 13 website and e-commerce service pages all six sites, most relevant first (Soft Comfort first on furniture and e-commerce pages, AS Technology first on catalog websites), and one shared description.
+- `src/data/services/index.js`: an extras `portfolioSub` replaces the portfolio description.
+- `src/pages/ServiceDetailPage.jsx`, `src/styles/catalog-page.css`: website cards show the screenshot (top of the page), the client name and domain, and open the live site in a new tab.
+- Also on 4 Dec: homepage portfolio drops Roadrock and Nakhtal Home & Office; homepage case studies show 3 cards.
+
+**Tests run:** `npm run lint` clean, `npm run build`, screenshots of four website service pages at 1366 and 390px; no horizontal overflow.
+
 ## 4 Dec 2026: Homepage laptop hero option and comparison section
 
 **Task:** owner asked for one more homepage hero option like the AI chatbot page hero, with our services on the laptop screen, and a new comparison section.

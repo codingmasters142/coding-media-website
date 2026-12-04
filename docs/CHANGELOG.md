@@ -2,6 +2,8 @@
 
 ## 4 Dec 2026: grayscale client logos
 
+**Update:** owner swapped the colours: logo cards are white again and the homepage clients section behind them is `#f3f3f3`. The white-box blending was removed because it is no longer needed.
+
 **Task:** owner asked for a #F3F3F3 background behind the homepage client logos, logos in grayscale, and their real colours on hover.
 
 **Files changed**

@@ -216,3 +216,11 @@
 - `SITE.socialProfiles` holds the three URLs; the site-wide Organization JSON-LD in `index.html` and the About page Organization now carry them as `sameAs`.
 - Files: `src/data/site.js`, `index.html`, `src/pages/AboutStudioPage.jsx`.
 - Checks: lint, build, Playwright (footer links point to the three URLs; About JSON-LD includes sameAs).
+
+## 4 Dec 2026 — Homepage: India, not Jaipur
+
+- Owner: "dont use jaipur we serve india". Homepage H1 is now "Website Development & Digital Marketing Company in India" (India accented and underlined, all three hero designs).
+- Homepage title, meta and social tags, hero intro, chip ("Serving All of India"), Services H2 ("…Services in India"), About stat ("Pan India") and description, What you get description, FAQs (first answer and "Do you work with businesses across India?"), hero image alt text, Organization schema description and noscript text no longer mention Jaipur.
+- Kept: the Jaipur office address and areaServed in the Organization schema, and the Helium Foils case study line (a client fact).
+- Files: `src/data/hero.js`, `src/data/faqs.js`, `src/components/home/{About,Services,Compare,HeroCentered,HeroVisual}.jsx`, `index.html`, `CLAUDE.md`.
+- Checks: lint, build, Playwright on all three hero variants (one H1, new title, no horizontal overflow) and mobile.

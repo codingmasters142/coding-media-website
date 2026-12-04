@@ -10,7 +10,7 @@ const FACTS = [
   { value: '2017', label: 'Working with businesses since' },
   { count: 10, suffix: 'Yrs', label: 'Team experience' },
   { count: 100, suffix: '+', label: 'Clients served' },
-  { value: 'Jaipur', label: 'Based here, working across India' },
+  { value: 'Pan India', label: 'Clients all over the country' },
 ]
 
 function useInView(ref) {
@@ -84,7 +84,7 @@ export default function About() {
             <h2 id="about-title" className="section-head__title">
               Why Businesses Choose <span className="text-accent">Coding Media</span>
             </h2>
-            <p className="section-head__desc">A Jaipur team working with businesses across India since 2017.</p>
+            <p className="section-head__desc">One team working with businesses across India since 2017.</p>
           </div>
           <p className="about__text">
             One team handles your website, design, SEO and AI work, so you deal with one contact and your brand looks

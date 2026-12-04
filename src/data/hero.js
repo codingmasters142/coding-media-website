@@ -13,13 +13,13 @@ export const HERO_POINTS = ['Website development', 'Catalog & graphic design', '
 
 // Intro under the H1 (4 Dec 2026). No prices or delivery times on the homepage (owner).
 export const HERO_LEAD =
-  'Coding Media builds business websites, designs product catalogs, runs SEO and GEO, and sets up AI agents for companies in Jaipur and across India.'
+  'Coding Media builds business websites, designs product catalogs, runs SEO and GEO, and sets up AI agents for companies across India.'
 
 // Homepage title and description (also in index.html for crawlers).
 export const HOME_SEO = {
-  title: 'Website & Digital Marketing Company in Jaipur | Coding Media',
+  title: 'Website Development & Digital Marketing Company in India | Coding Media',
   description:
-    'Jaipur company for website development, catalog and graphic design, SEO, GEO and AI agents. Working with 100+ clients across India since 2017. Get a free quote.',
+    'Website development, catalog and graphic design, SEO, GEO and AI agents for businesses across India. 100+ clients since 2017. Get a free quote.',
 }
 
 // Headline split into words so each one rises in on load.
@@ -31,7 +31,7 @@ export const HERO_WORDS = [
   { t: 'Marketing' },
   { t: 'Company' },
   { t: 'in' },
-  { t: 'Jaipur', accent: true, underline: true },
+  { t: 'India', accent: true, underline: true },
 ]
 
 
@@ -52,5 +52,5 @@ export const HERO_CHIPS = [
   { icon: 'UsersThree', text: "10 Years' Experience" },
   { icon: 'Handshake', text: '100+ Clients' },
   { icon: 'CalendarCheck', text: 'Since 2017' },
-  { icon: 'MapPin', text: 'Based in Jaipur' },
+  { icon: 'MapPin', text: 'Serving All of India' },
 ]

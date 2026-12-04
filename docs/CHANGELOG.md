@@ -190,3 +190,11 @@
 **Tests run:** `npm run lint` clean. `npm run build` wrote 33 prerendered pages. Titles unique at 40 to 59 characters. Every og:image file exists. No em dashes in the new copy. Sitemap covers every service URL. Playwright check of the packaging, SEO and hospital pages at 1366px and 390px: one H1, 8 to 9 FAQs, static JSON-LD removed on load, no overflow, no console errors.
 
 **Not done:** full-body prerendering. Organization schema still lacks logo, contactPoint and sameAs. Main JS chunk is about 859 kB.
+
+## 4 Dec 2026 — Real work in CTA boxes, About industry cards, menu spacing
+
+- The closing "Tell us about your project" box on the About page and every service page now shows real work instead of the drawn placeholder: live client website screenshots (in a simple browser frame) or printed catalogue/packaging mockups. Mapping in `src/data/ctaImages.js`. All CTA pictures are static (float animation removed, including the catalog design page).
+- About page industry cards: icons now use the logo-blue circle with a white icon, the same as the service cards; "Explore …" links have no underline.
+- Services dropdown: more space under the last row of cards (`.mega__inner` bottom padding 2rem).
+- Files: `src/data/ctaImages.js` (new), `src/pages/AboutStudioPage.jsx`, `src/pages/ServiceDetailPage.jsx`, `src/styles/catalog-page.css`, `src/styles/about-studio.css`, `src/styles/layout.css`.
+- Checks: lint, build, Playwright on About and four service pages (image loads, no animation, no horizontal overflow, no console errors).

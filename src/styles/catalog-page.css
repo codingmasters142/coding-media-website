@@ -1987,3 +1987,37 @@
   aspect-ratio: 16 / 10;
   object-position: top;
 }
+
+/* ---------- CTA picture: real work, static (owner, 4 Dec 2026) ---------- */
+.cd-cta__media.cta-work img {
+  max-width: 440px;
+  filter: none;
+  animation: none;
+  transform: none;
+  border-radius: 14px;
+}
+.cta-work--site {
+  max-width: 440px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--border, #e3e8ef);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 24px 40px -28px rgba(18, 48, 74, 0.45);
+}
+.cta-work--site .cta-work__bar {
+  display: flex;
+  gap: 6px;
+  padding: 10px 14px;
+  background: #f3f3f3;
+  border-bottom: 1px solid var(--border, #e3e8ef);
+}
+.cta-work--site .cta-work__bar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #cfd6de;
+}
+.cd-cta__media.cta-work--site img { max-width: none; border-radius: 0; }
+/* every CTA picture stays still */
+.cd-cta__media img { animation: none; }

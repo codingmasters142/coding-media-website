@@ -10,6 +10,7 @@ import { ROUTES, SITE } from '../data/site'
 import { serviceById } from '../data/services/index'
 import { serviceSchema } from '../data/services/schema'
 import { heroVisualFor } from '../data/services/heroVisuals'
+import { ctaImageFor } from '../data/ctaImages'
 import '../styles/catalog-page.css'
 
 // Shared service page in the same design as the catalog design page.
@@ -93,6 +94,7 @@ export default function ServiceDetailPage({ s }) {
   const related = s.related.items.map(serviceById).filter(Boolean)
   const badgeClass = ['a', 'c', 'b']
   const heroVisual = heroVisualFor(s)
+  const ctaImg = ctaImageFor(s.id)
 
   return (
     <div className="cd">
@@ -456,9 +458,10 @@ export default function ServiceDetailPage({ s }) {
                 </a>
               </div>
             </Reveal>
-            <Reveal className="cd-cta__media" delay={150} aria-hidden="true">
-              <HeroArt s={s} small />
-            </Reveal>
+            <div className={`cd-cta__media cta-work cta-work--${ctaImg.kind}`} aria-hidden="true">
+              {ctaImg.kind === 'site' && <span className="cta-work__bar"><i /><i /><i /></span>}
+              <img src={ctaImg.src} width={ctaImg.width} height={ctaImg.height} loading="lazy" decoding="async" alt="" />
+            </div>
           </div>
         </div>
       </section>

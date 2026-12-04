@@ -9,6 +9,7 @@ import { ROUTES, SITE } from '../data/site'
 import '../styles/catalog-page.css'
 import '../styles/company-pages.css'
 import '../styles/about-studio.css'
+import { ABOUT_CTA_IMAGE } from '../data/ctaImages'
 
 const title = 'About Coding Media | Jaipur Digital Agency Since 2017'
 const description = 'Get to know Coding Media, a Jaipur agency for website development, catalog design and digital marketing, serving businesses across India since 2017.'
@@ -90,25 +91,12 @@ function StoryGraphic() {
   )
 }
 
-// Decorative stack of three cards (website, catalog, marketing) for the closing CTA.
+// Closing CTA picture: real work from our portfolio (src/data/ctaImages.js).
 function EndGraphic() {
+  const img = ABOUT_CTA_IMAGE
   return (
-    <div className="cd-cta__media end-art" aria-hidden="true">
-      <div className="end-art__card end-art__card--web">
-        <div className="end-art__bar"><i /><i /><i /></div>
-        <div className="end-art__web">
-          <span className="end-art__hero"><Icon name="Browser" size={28} /></span>
-          <span className="end-art__line" /><span className="end-art__line end-art__line--short" />
-        </div>
-      </div>
-      <div className="end-art__card end-art__card--book">
-        <span className="end-art__cover"><Icon name="BookOpen" size={30} /></span>
-        <span className="end-art__line" /><span className="end-art__line end-art__line--short" />
-      </div>
-      <div className="end-art__card end-art__card--chart">
-        <span className="end-art__chip"><Icon name="TrendUp" size={16} /> Growth</span>
-        <div className="end-art__bars"><i /><i /><i /><i /><i /></div>
-      </div>
+    <div className="cd-cta__media cta-work" aria-hidden="true">
+      <img src={img.src} width={img.width} height={img.height} loading="lazy" decoding="async" alt="" />
     </div>
   )
 }

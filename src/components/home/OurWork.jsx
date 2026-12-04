@@ -44,10 +44,10 @@ export default function OurWork() {
       <div className="container">
         <Reveal className="section-head">
           <h2 id="work-title" className="section-head__title">
-            Our <span className="text-accent">Portfolio</span>
+            Catalogue, Brochure and Website <span className="text-accent">Portfolio</span>
           </h2>
           <p className="section-head__desc">
-            Catalogues, brochures, websites and packaging we have designed for our clients. Pick a type to see more.
+            Real work for our clients, from product catalogues and company profiles to live websites and packaging. Pick a type to filter.
           </p>
         </Reveal>
 

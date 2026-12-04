@@ -2,7 +2,7 @@ import Button from '../ui/Button'
 import Icon from '../ui/Icon'
 import useCountUp from '../../lib/useCountUp'
 import { ROUTES, SITE } from '../../data/site'
-import { HERO_POINTS, HERO_WORDS } from '../../data/hero'
+import { HERO_LEAD, HERO_POINTS, HERO_WORDS } from '../../data/hero'
 
 // Second hero design: big centred headline on white, then a wide blue
 // "stage" with the man photo rising out of it and fact badges on both sides.
@@ -44,18 +44,16 @@ export default function HeroCentered() {
           ))}
         </h1>
         <p className="hero-c__lead hero-in" style={{ '--in': 1 }}>
-          Coding Media is a website development, digital marketing and catalog design company in Jaipur, working with
-          businesses across India since 2017. We use AI tools, and our own designers and developers check every piece
-          of work.
+          {HERO_LEAD}
         </p>
         <div className="hero-c__actions hero-in" style={{ '--in': 2 }}>
           <Button to={ROUTES.contact} size="lg">
-            Free Quote
+            Get a Free Quote
             <Icon name="ArrowRight" size={18} />
           </Button>
           <Button href={SITE.whatsappHref} variant="secondary" size="lg" className="hero__wa" target="_blank" rel="noopener noreferrer">
             <Icon name="WhatsappLogo" size={20} />
-            WhatsApp
+            Chat on WhatsApp
           </Button>
         </div>
       </div>
@@ -85,7 +83,7 @@ export default function HeroCentered() {
           <ul className="hc-stage__badges">
             <StageBadge index={0} icon="UsersThree" count={10} text={(n) => `${n} Years' Experience`} className="hc-badge--a" />
             <StageBadge index={1} icon="Handshake" count={100} text={(n) => `${n}+ Clients`} className="hc-badge--b" />
-            <StageBadge index={2} icon="Globe" text={() => 'Global Expertise'} className="hc-badge--c" />
+            <StageBadge index={2} icon="Clock" text={() => 'Delivery from 1 Week'} className="hc-badge--c" />
           </ul>
         </div>
       <p className="sr-only">{HERO_POINTS.join(', ')}</p>

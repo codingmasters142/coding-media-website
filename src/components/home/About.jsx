@@ -82,17 +82,18 @@ export default function About() {
         <Reveal className="about__copy">
           <div className="section-head section-head--left">
             <h2 id="about-title" className="section-head__title">
-              About <span className="text-accent">Coding Media</span>
+              Why Businesses Choose <span className="text-accent">Coding Media</span>
             </h2>
-            <p className="section-head__desc">A digital agency in Jaipur, Rajasthan, working with businesses across India since 2017.</p>
+            <p className="section-head__desc">A Jaipur team working with businesses across India since 2017.</p>
           </div>
           <p className="about__text">
-            We build websites, run digital marketing and design brand material for businesses in Jaipur and
-            across India. We use AI tools to work faster, and our own designers and developers check every
-            piece of work before it goes to you.
+            One team handles your website, design, SEO and AI work, so you deal with one contact and your brand looks
+            the same everywhere. Starting prices are listed on every service, and simple projects are delivered from
+            1 week. We use AI tools to work faster, and our designers and developers check each file before it reaches
+            you. Briefs, feedback and approvals all happen on WhatsApp.
           </p>
           <Button to={ROUTES.about} className="about__btn">
-            About Us
+            More About Us
             <Icon name="ArrowRight" size={18} />
           </Button>
         </Reveal>

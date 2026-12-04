@@ -3,7 +3,7 @@ import Button from '../ui/Button'
 import Icon from '../ui/Icon'
 import HeroVisual from './HeroVisual'
 import { ROUTES, SITE } from '../../data/site'
-import { HERO_POINTS as POINTS, HERO_WORDS as WORDS } from '../../data/hero'
+import { HERO_LEAD, HERO_POINTS as POINTS, HERO_WORDS as WORDS } from '../../data/hero'
 
 const canAnimate = () =>
   typeof window !== 'undefined' &&
@@ -78,20 +78,18 @@ export default function Hero() {
             ))}
           </h1>
           <p className="hero__lead hero-in" style={{ '--in': 1 }}>
-            Coding Media is a website development, digital marketing and catalog design company in Jaipur,
-            working with businesses across India since 2017. We use AI tools, and our own designers and developers
-            check every piece of work.
+            {HERO_LEAD}
           </p>
           <div className="hero__actions hero-in" style={{ '--in': 2 }}>
             <span className="hero__magnet" ref={magnetRef} onPointerMove={onMagnetMove} onPointerLeave={onMagnetLeave}>
               <Button to={ROUTES.contact} size="lg" className="hero__cta">
-                Free Quote
+                Get a Free Quote
                 <Icon name="ArrowRight" size={18} />
               </Button>
             </span>
             <Button href={SITE.whatsappHref} variant="secondary" size="lg" className="hero__wa" target="_blank" rel="noopener noreferrer">
               <Icon name="WhatsappLogo" size={20} />
-              WhatsApp
+              Chat on WhatsApp
             </Button>
           </div>
           <ul className="hero__points hero-in" style={{ '--in': 3 }}>

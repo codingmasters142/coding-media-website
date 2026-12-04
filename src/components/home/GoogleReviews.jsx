@@ -18,9 +18,9 @@ export default function GoogleReviews() {
       <div className="container">
         <Reveal className="section-head">
           <h2 id="reviews-title" className="section-head__title">
-            What Clients Say on <span className="text-accent">Google</span>
+            Coding Media Reviews on <span className="text-accent">Google</span>
           </h2>
-          <p className="section-head__desc">Reviews left by our clients on the Coding Media Google listing.</p>
+          <p className="section-head__desc">What our clients wrote about us on our Google Business Profile.</p>
         </Reveal>
 
         <Reveal className="reviews__summary">

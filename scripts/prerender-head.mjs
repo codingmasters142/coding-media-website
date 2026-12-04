@@ -126,6 +126,26 @@ try {
     `- [Contact](${SITE.url}/contact-us/)`,
     '',
   ].join('\n')
+  // Homepage (dist/index.html): noscript text with the H1, intro, services
+  // with starting prices and the five FAQs, from the same data the page uses.
+  const hero = await server.ssrLoadModule('/src/data/hero.js')
+  const { SERVICES } = await server.ssrLoadModule('/src/data/services.js')
+  const { FAQS } = await server.ssrLoadModule('/src/data/faqs.js')
+  const homeNoscript = box(
+    [
+      `<h1>${esc(h1Text(hero.HERO_WORDS.map((w) => w.t)))}</h1>`,
+      `<p>${esc(hero.HERO_LEAD)}</p>`,
+      '<h2>Services</h2><ul>',
+      ...SERVICES.map((s) => `<li><strong>${esc(s.title)}</strong>: ${esc(s.summary)}</li>`),
+      '</ul>',
+      qa('Questions about our services and prices', FAQS),
+      contact,
+    ].join(''),
+  )
+  const homeHtml = setTag(base, /<noscript>[\s\S]*?<\/noscript>/, `<noscript>${homeNoscript}</noscript>`, 'noscript')
+  await writeFile(new URL('index.html', DIST), homeHtml)
+  console.log('prerender-head: wrote homepage noscript')
+
   await writeFile(new URL('llms.txt', DIST), llms)
   console.log('prerender-head: wrote llms.txt')
 } finally {

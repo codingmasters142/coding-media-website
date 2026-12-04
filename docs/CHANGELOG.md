@@ -1,5 +1,15 @@
 # Changelog
 
+## 4 Dec 2026: darker grey behind cover images
+
+**Task:** owner asked to change the image background of the case study cards; on the catalog page the `#f3f3f3` cover backdrop blended into the `#f3f3f3` section.
+
+**Files changed**
+- `public/projects/*/cover.webp` (7): backdrop recoloured from the original files to `#e7e7e7` (pages untouched).
+- `src/styles/home.css`: `.cs-card__media` and `.pf-home__media` background `#e7e7e7` to match.
+
+**Tests run:** `npm run build` (33 pages), screenshots of the catalog page portfolio and homepage at 1366 and 390px; no horizontal overflow.
+
 ## 4 Dec 2026: lighter About band, grey cover backdrops, full-width portfolio pictures
 
 **Task:** owner asked for a lighter About section, the logo section's grey behind case study images, and portfolio card pictures that fill the card.

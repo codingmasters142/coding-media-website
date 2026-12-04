@@ -8,6 +8,8 @@
 // Written in plain buyer language and checked with the humanizer rules.
 // No statistics or guarantees. Prices and delivery times live in pricing.js.
 
+import { MOCKUPS as M } from '../mockups'
+
 const P = (t, sub, paras, results) => ({ t, sub, paras, results })
 const r = (icon, label) => ({ icon, label })
 
@@ -59,6 +61,7 @@ export const SERVICE_EXTRAS = {
   },
   'graphic-design': {
     title: 'Graphic Design Service in Jaipur, India | Coding Media',
+    portfolio: [M.roadrock, M.nakhtalLiving, M.robotek, M.microtek, M.agLight, M.intellibyte],
     intro: 'Coding Media designs logos, social posts, brochures, banners and print material that keep your brand looking the same everywhere it appears.',
     problem: P(['Does Your Brand Look', 'Different Everywhere', '?'], 'Mixed designs make a business look smaller than it is. Here is how consistent graphic design helps.', [
       'Many businesses get their visiting card from one printer, their social posts from a freelancer and their banners from whoever is free that week.',
@@ -95,6 +98,7 @@ export const SERVICE_EXTRAS = {
   },
   'brochure-design': {
     title: 'Brochure Design Service in Jaipur, India | Coding Media',
+    portfolio: [M.heliumFoils, M.intellibyte, M.microtek, M.roadrock, M.robotek, M.adarshUdyog],
     intro: 'Coding Media designs company profiles and product brochures for print and PDF, so buyers understand your business before the first meeting.',
     ogImage: '/brand/og/brochure-design.jpg',
     ogAlt: 'Helium Foils product brochure designed by Coding Media: cover page between two inside pages',

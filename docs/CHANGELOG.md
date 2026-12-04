@@ -1,5 +1,19 @@
 # Changelog
 
+## 4 Dec 2026: printed mockups in the portfolios
+
+**Task:** owner supplied printed mockups of client catalogues and brochures for the design service pages and the homepage portfolio, with 4 to 5 or more images per page.
+
+**Files changed**
+- `public/portfolio/mockups/` (11 webp, 800x533, from the owner's PNGs) and `src/data/mockups.js` (paths and alt text).
+- `src/data/services/extras.js`: graphic design and brochure design pages show 6 mockups each instead of 3 drawn samples.
+- `src/data/portfolio.js`: homepage catalogue and brochure cards use the mockups; added Nakhtal Furniture (2 catalogues), Intellibyte (company profile), Microtek, Roadrock and Robotek Science (brochures). The Brochure chip is now Brochure & Company Profile.
+- `src/styles/home.css`: removed the zoom for stacked covers (no longer used on the homepage).
+
+**Not used:** the single flat covers (portrait, they do not suit the 16:10 cards) and the 800x267 wide banner (too small for a hero). The catalog design page keeps its six case study cards. PPT, company profile and pitch deck pages do not exist yet.
+
+**Tests run:** `npm run lint` clean, `npm run build` (33 pages), screenshots of the homepage portfolio (1366 and 390px) and both service page portfolios.
+
 ## 4 Dec 2026: darker grey behind cover images
 
 **Task:** owner asked to change the image background of the case study cards; on the catalog page the `#f3f3f3` cover backdrop blended into the `#f3f3f3` section.

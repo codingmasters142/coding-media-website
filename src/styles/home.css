@@ -684,15 +684,6 @@
   object-position: top;
 }
 
-/* Stacked cover images have a grey margin around the pages: zoom in so the
-   pages fill the card width */
-.pf-home__media--stack img {
-  transform: scale(1.14);
-}
-
-.pf-home__link:hover .pf-home__media--stack img {
-  transform: scale(1.18);
-}
 
 .pf-home__cap {
   padding: 16px 20px 20px;
@@ -746,10 +737,6 @@
   .pf-home__link:hover .pf-home__fig,
   .pf-home__link:hover .pf-home__media img {
     transform: none;
-  }
-
-  .pf-home__link:hover .pf-home__media--stack img {
-    transform: scale(1.14);
   }
 }
 

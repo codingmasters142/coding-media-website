@@ -127,3 +127,80 @@ export const PORTFOLIO_GROUPS = [
     more: { to: '/ai-chatbot-development-service/', label: 'Explore AI agents' },
   },
 ]
+
+// Homepage portfolio section (src/components/home/OurWork.jsx): real work only,
+// in the card style of the catalog design page. `type` drives the filter chips.
+const HOME_SITE_TITLES = {
+  jaipurplotsdekho: 'Real Estate Website Design for Jaipur Plots Dekho',
+  astechnology: 'Jewellery Machinery Website for AS Technology',
+  adityaaem: 'Steel Fabrication Website for Aditya Enterprises',
+  softcomfort: 'Mattress Brand Website for Soft Comfort',
+  advanceengineers: 'MEP Engineering Website for Advance Engineers',
+  taskriders: 'Bike Rental Website for Task Riders',
+}
+
+const homeProjectCards = PROJECT_ORDER.map((slug) => PROJECTS.find((p) => p.slug === slug))
+  .filter(Boolean)
+  .map((p) => ({
+    key: p.slug,
+    type: p.page?.kind === 'Brochure' ? 'brochure' : 'catalog',
+    shape: 'stack',
+    title: p.title,
+    line: p.industry,
+    to: ROUTES.caseStudy(p.slug),
+    image: p.cover,
+  }))
+
+const homeSiteCards = websiteCards.map((s) => ({
+  key: s.key,
+  type: 'website',
+  shape: 'site',
+  title: HOME_SITE_TITLES[s.key],
+  line: `Live site: ${s.domain}`,
+  href: s.href,
+  image: s.image,
+}))
+
+const homePackagingCards = [
+  {
+    key: 'cleome',
+    type: 'packaging',
+    shape: 'photo',
+    title: 'Skincare Packaging Design for Cleome',
+    line: 'Gift box, bottle, tube and cream jar',
+    to: '/packaging-design-service/',
+    image: { src: '/portfolio/packaging/cleome-skincare-gift-box-packaging.webp', alt: 'Cleome skincare packaging design: green gift box with matching sunscreen bottle, face wash tube and anti-ageing cream jar', width: 1200, height: 800 },
+  },
+  {
+    key: 'earth-shine',
+    type: 'packaging',
+    shape: 'photo',
+    title: 'Hair Treatment Label Design for Earth Shine',
+    line: 'Bottle labels in three colour versions',
+    to: '/packaging-design-service/',
+    image: { src: '/portfolio/packaging/earth-shine-hair-treatment-bottle-labels.webp', alt: 'Earth Shine Nanoplastia hair treatment bottle label design in three colour versions', width: 1200, height: 800 },
+  },
+]
+
+const homeCards = [...homeProjectCards, ...homeSiteCards, ...homePackagingCards]
+const pickHome = (keys) => keys.map((k) => homeCards.find((c) => c.key === k)).filter(Boolean)
+
+export const HOME_PORTFOLIO = {
+  filters: [
+    { id: 'all', label: 'All' },
+    { id: 'catalog', label: 'Catalogue' },
+    { id: 'brochure', label: 'Brochure' },
+    { id: 'website', label: 'Website' },
+    { id: 'packaging', label: 'Packaging & Labels' },
+  ],
+  // "All" shows a short mix of every kind of work; each chip shows all of its kind.
+  all: pickHome([
+    'led-lighting-catalogue-design',
+    'jaipurplotsdekho',
+    'pharma-packaging-brochure-design',
+    'cleome',
+    'jewellery-machinery-catalogue-design',
+    'astechnology',
+  ]),
+  items: homeCards,
+}

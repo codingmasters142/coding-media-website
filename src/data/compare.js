@@ -1,52 +1,38 @@
-// Homepage comparison section (Compare.jsx), added 4 Dec 2026 at the owner's
-// request. General, fair differences only: no prices, no statistics and no
-// named competitors.
-export const COMPARE = {
-  columns: ['Coding Media', 'Freelancer', 'Large agency'],
-  rows: [
-    {
-      label: 'Who does the work',
-      values: [
-        'A team of designers, developers and marketers',
-        'One person',
-        'Several teams and departments',
-      ],
-    },
-    {
-      label: 'Services in one place',
-      values: [
-        'Website, design, SEO, marketing and AI agents',
-        'Usually one skill, such as design or coding',
-        'Most services, split across teams',
-      ],
-    },
-    {
-      label: 'Who you talk to',
-      values: [
-        'The people working on your project, on WhatsApp, calls and email',
-        'The freelancer directly',
-        'Usually an account manager',
-      ],
-    },
-    {
-      label: 'When someone is away',
-      values: ['Another team member carries on', 'Work often waits', 'Another team member carries on'],
-    },
-    {
-      label: 'Help after launch',
-      values: [
-        'Training and changes from the same team',
-        'Depends on their time',
-        'Often through a support contract',
-      ],
-    },
-    {
-      label: 'Best for',
-      values: [
-        'Businesses in Jaipur and across India that want one partner for their website and marketing',
-        'Small one-time tasks',
-        'Large companies with long approval processes',
-      ],
-    },
-  ],
-}
+// Homepage comparison (Compare.jsx), redesigned 4 Dec 2026 at the owner's
+// request: three cards with yes / no / partly marks instead of a text table.
+// General, fair points only: no prices, no statistics, no named competitors.
+// mark: 'yes' | 'no' | 'part'
+
+export const COMPARE_POINTS = [
+  'A full team on your project',
+  'Website, design, SEO and AI in one place',
+  'Talk directly to the people doing the work',
+  'Work carries on when someone is away',
+  'Help after launch from the same team',
+  'Quick decisions, no long approval chain',
+]
+
+export const COMPARE_OPTIONS = [
+  {
+    id: 'freelancer',
+    icon: 'User',
+    name: 'Freelancer',
+    bestFor: 'Good for small one-time tasks',
+    marks: ['no', 'no', 'yes', 'no', 'part', 'yes'],
+  },
+  {
+    id: 'us',
+    icon: 'UsersThree',
+    name: 'Coding Media',
+    bestFor: 'For businesses that want one partner for their website and marketing',
+    marks: ['yes', 'yes', 'yes', 'yes', 'yes', 'yes'],
+    highlight: true,
+  },
+  {
+    id: 'agency',
+    icon: 'Buildings',
+    name: 'Large agency',
+    bestFor: 'Good for large companies with big in-house teams',
+    marks: ['yes', 'part', 'no', 'yes', 'part', 'no'],
+  },
+]

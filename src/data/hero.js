@@ -11,7 +11,7 @@ export const HERO_POINTS = ['Websites from ₹20,000', 'Catalog design from ₹7
 
 // Intro under the H1 (4 Dec 2026): who we are, what we do, where, price and time.
 export const HERO_LEAD =
-  'Coding Media builds business websites, designs product catalogs, runs SEO and GEO, and sets up AI agents for companies in Jaipur and across India. Websites start at ₹20,000, and simple projects are ready in 1 week.'
+  'Coding Media builds business websites, designs product catalogs, runs SEO and GEO, and sets up AI agents for companies in Jaipur and across India.'
 
 // Homepage title and description (also in index.html for crawlers).
 export const HOME_SEO = {

@@ -1,5 +1,21 @@
 # Changelog
 
+## 4 Dec 2026: AI search optimisation for all 33 service pages
+
+**Task:** owner's brief to optimise every service page for ChatGPT, Google AI Overviews, Gemini, Perplexity, Claude and Copilot: conversational queries, entity clarity, question headings with short self-contained answers, pricing and timelines, comparisons, schema and AI crawler access. Also removed "Worldwide" from service headings and titles (owner).
+
+**Files changed**
+- `src/data/services/answers.js` (new): `quickAnswers()` builds 8 question-and-answer blocks per page (who provides it in Jaipur, what is included, price, time, who it suits, how to choose, a comparison, why Coding Media) from the page's own data; `brandFaq()` adds "Is Coding Media a good choice for ...?" to each FAQ list.
+- `src/data/services/index.js`: `withAnswers()`. `src/pages/ServiceDetailPage.jsx`, `src/pages/CatalogDesignPage.jsx`, `src/data/catalogDesign.js` (`CATALOG_ANSWERS`), `src/styles/catalog-page.css` (`.cd-qa`): Quick Answers block under "What is".
+- `scripts/prerender-head.mjs`: static HTML (noscript) now carries the price, quick answers and FAQs for crawlers that do not run JavaScript; writes `dist/llms.txt` from the same data.
+- `index.html`: Organization schema now has logo, image, email, telephone and contactPoint (same values as the site footer).
+- `public/robots.txt`: AI crawlers (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, Google-Extended, Bingbot) allowed by name.
+- `docs/AI_SEARCH_QUERIES.md` (new): 20 conversational queries per service.
+
+**Tests run:** lint clean; build wrote 33 pages and llms.txt; every quick answer 40 to 85 words; JSON-LD parses on the built SEO and catalog pages; Playwright on catalog, hospital, SEO, AI chatbot and packaging pages at 1366px and 390px: one H1, 8 quick answers, 8 to 12 FAQs, no overflow, no console errors.
+
+**Not done / needs the owner:** street address and social profile links for the Organization schema (sameAs); real project examples for services with no portfolio yet; full-body prerendering (only head and noscript are static).
+
 ## 4 Dec 2026: printed mockups in the portfolios
 
 **Task:** owner supplied printed mockups of client catalogues and brochures for the design service pages and the homepage portfolio, with 4 to 5 or more images per page.

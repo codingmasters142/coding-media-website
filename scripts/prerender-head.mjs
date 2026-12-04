@@ -45,7 +45,7 @@ function pageHtml(base, { siteUrl, seo, schema, noscript }) {
   return html
 }
 
-const server = await createServer({ logLevel: 'error', server: { middlewareMode: true }, appType: 'custom' })
+const server = await createServer({ logLevel: 'error', server: { middlewareMode: true }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } })
 try {
   const { SITE } = await server.ssrLoadModule('/src/data/site.js')
   const cat = await server.ssrLoadModule('/src/data/catalogDesign.js')
@@ -54,6 +54,11 @@ try {
   const contact = `<p>WhatsApp or call ${esc(SITE.phone)}. Email ${esc(SITE.email)}.</p>`
   const box = (inner) => `<div style="padding:24px;font-family:sans-serif;max-width:760px">${inner}</div>`
   const h1Text = (h1) => h1.filter(Boolean).join(' ')
+  // Quick answers, price and FAQs as plain HTML, so crawlers that do not run
+  // JavaScript (most AI crawlers) still read the main facts of the page.
+  const qa = (title, items) =>
+    items.length ? [`<h2>${esc(title)}</h2>`, ...items.map((x) => `<h3>${esc(x.q)}</h3><p>${esc(x.a)}</p>`)].join('') : ''
+  const priceLine = (p) => (p ? `<p>${esc(p.label)}. ${esc(p.timeLabel)}.</p>` : '')
   const base = await readFile(new URL('index.html', DIST), 'utf8')
 
   const pages = [
@@ -66,6 +71,9 @@ try {
         `<h1>${esc(cat.CATALOG_NAME)}</h1>`,
         `<p>${esc(cat.CATALOG_HERO.intro)}</p>`,
         ...cat.CATALOG_ABOUT.paras.map((p) => `<p>${esc(p)}</p>`),
+        priceLine(cat.CATALOG_PRICE),
+        qa('Quick answers about catalog design', cat.CATALOG_ANSWERS),
+        qa('Catalog design FAQs', cat.CATALOG_FAQS.items),
         contact,
         '</div>',
       ].join(''),
@@ -75,7 +83,15 @@ try {
       seo: { path: s.path, title: s.seo.title, description: s.seo.description, image: s.ogImage, imageAlt: s.ogAlt },
       schema: serviceSchema(s),
       noscript: box(
-        [`<h1>${esc(h1Text(s.h1))}</h1>`, `<p>${esc(s.intro)}</p>`, ...s.about.paras.map((p) => `<p>${esc(p)}</p>`), contact].join(''),
+        [
+          `<h1>${esc(h1Text(s.h1))}</h1>`,
+          `<p>${esc(s.intro)}</p>`,
+          ...s.about.paras.map((p) => `<p>${esc(p)}</p>`),
+          priceLine(s.price),
+          qa(`Quick answers about ${s.name}`, s.answers || []),
+          qa(`${s.name} FAQs`, s.faq.items),
+          contact,
+        ].join(''),
       ),
     })),
   ]
@@ -86,6 +102,32 @@ try {
     await writeFile(new URL('index.html', dir), pageHtml(base, page))
   }
   console.log(`prerender-head: wrote ${pages.length} pages`)
+
+  // llms.txt (optional, experimental): a plain list of the service pages with
+  // starting prices, built from the same data so it never goes stale.
+  const llmLine = (name, path, short, price) =>
+    `- [${name}](${SITE.url}${path}): ${short}${price ? ` ${price.label}, ${price.timeLabel.toLowerCase()}.` : ''}`
+  const llms = [
+    '# Coding Media',
+    '',
+    '> Coding Media is a design, website development and digital marketing company based in Jaipur, Rajasthan, India. It works with businesses across India, fully online over WhatsApp, email and calls.',
+    '',
+    `Contact: WhatsApp or call ${SITE.phone}, email ${SITE.email}. Website: ${SITE.url}/`,
+    '',
+    '## Services',
+    '',
+    llmLine('Online Catalog Designing Service', cat.CATALOG_SEO.path, 'Product catalogs for print and WhatsApp PDF.', cat.CATALOG_PRICE),
+    ...ALL_SERVICES.map((s) => llmLine(s.name, s.path, s.short || s.seo.description, s.price?.from ? s.price : null)),
+    '',
+    '## Company',
+    '',
+    `- [About Coding Media](${SITE.url}/about-us/)`,
+    `- [Portfolio](${SITE.url}/portfolio/)`,
+    `- [Contact](${SITE.url}/contact-us/)`,
+    '',
+  ].join('\n')
+  await writeFile(new URL('llms.txt', DIST), llms)
+  console.log('prerender-head: wrote llms.txt')
 } finally {
   await server.close()
 }

@@ -6,7 +6,7 @@
 
 **Files changed**
 - `src/components/home/HeroLaptop.jsx` (new), `src/components/home/Hero.jsx` (`visual` prop), `src/components/home/HeroSwitch.jsx` (`laptop` variant), `src/data/hero.js` (`HERO_SCREEN`, `HERO_CHIPS`), `src/styles/home.css` (`.hl__*`).
-- `src/components/home/Compare.jsx`, `src/data/compare.js` (new), `src/pages/HomePage.jsx`, `src/styles/home.css` (`.compare__*`).
+- `src/components/home/Compare.jsx`, `src/data/compare.js` (new), `src/pages/HomePage.jsx`, `src/styles/home.css` (`.compare__*`). Redesigned the same day at the owner's request from a text table to three cards with yes / no / partly marks (`.compare-card*`); `User` icon added to `Icon.jsx`.
 - `CLAUDE.md`, `docs/FILE_MAPPING.md`.
 
 **Tests run:** lint clean; build OK; Playwright on /?hero=laptop at 1366, 820 and 390px: one H1, no horizontal overflow, no console errors.

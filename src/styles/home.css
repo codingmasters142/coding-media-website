@@ -2407,126 +2407,147 @@ a.contact__channel:hover {
 }
 
 /* ========== Comparison (Compare.jsx) ========== */
-.compare__wrap {
+.compare__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.compare-card {
+  padding: 1.75rem;
   border: 1px solid var(--c-line);
   border-radius: 20px;
-  overflow: hidden;
   background: #fff;
 }
 
-.compare__table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
-}
-
-.compare__table th,
-.compare__table td {
-  padding: 1rem 1.25rem;
+.compare-card__head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.25rem;
   border-bottom: 1px solid var(--c-line);
-  vertical-align: top;
-  line-height: 1.55;
 }
 
-.compare__table tbody tr:last-child th,
-.compare__table tbody tr:last-child td {
-  border-bottom: 0;
+.compare-card__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #f3f3f3;
+  color: var(--c-text);
 }
 
-.compare__table thead th {
-  font-size: 1.0625rem;
-  font-weight: 700;
+.compare-card__name {
+  margin: 0;
+  font-size: 1.25rem;
 }
 
-.compare__table tbody th {
-  width: 20%;
-  font-weight: 700;
+.compare-card__for {
+  margin: 0.2rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
 }
 
-.compare__table td {
-  width: 26.6%;
+.compare-card__list {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.compare__table .compare__us {
-  background: var(--c-primary-tint);
+.compare-card__point {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  line-height: 1.45;
 }
 
-.compare__table thead .compare__us {
+.compare-card__mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 50%;
+}
+
+.compare-card__point--yes .compare-card__mark {
   background: var(--c-primary);
   color: #fff;
 }
 
-.compare__table td.compare__us {
-  display: table-cell;
-  font-weight: 600;
+.compare-card__point--no .compare-card__mark {
+  background: #f3f3f3;
+  color: var(--c-text);
 }
 
-.compare__table td.compare__us svg {
-  float: left;
-  margin: 0.2rem 0.5rem 0 0;
-  color: var(--c-primary);
+.compare-card__point--part .compare-card__mark {
+  border: 1.5px solid var(--c-primary);
+  color: var(--c-primary-strong);
 }
 
-@media (max-width: 760px) {
-  .compare__wrap {
-    border: 0;
-    border-radius: 0;
-    background: none;
+.compare-card__point--no {
+  opacity: 0.75;
+}
+
+/* Coding Media card: dark blue, a little taller, in the middle */
+.compare-card--us {
+  padding: 2.25rem 1.75rem;
+  border-color: var(--c-cta);
+  background: var(--c-cta);
+  color: #fff;
+  box-shadow: 0 30px 50px -30px rgba(18, 48, 74, 0.6);
+}
+
+.compare-card--us .compare-card__head {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.compare-card--us .compare-card__icon {
+  background: var(--c-primary);
+  color: #fff;
+}
+
+.compare-card--us .compare-card__name,
+.compare-card--us .compare-card__for {
+  color: #fff;
+}
+
+.compare-card--us .compare-card__point--yes .compare-card__mark {
+  background: #fff;
+  color: var(--c-cta);
+}
+
+.compare-card__cta {
+  width: 100%;
+  margin-top: 1.75rem;
+  justify-content: center;
+}
+
+@media (max-width: 960px) {
+  .compare__grid {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+    margin-inline: auto;
   }
 
-  .compare__table thead {
-    display: none;
+  .compare-card--us {
+    order: -1;
   }
+}
 
-  .compare__table,
-  .compare__table tbody,
-  .compare__table tr,
-  .compare__table th,
-  .compare__table td,
-  .compare__table td.compare__us {
-    display: block;
-    width: auto;
-  }
-
-  .compare__table tr {
-    margin-bottom: 1rem;
-    border: 1px solid var(--c-line);
-    border-radius: 16px;
-    overflow: hidden;
-    background: #fff;
-  }
-
-  .compare__table tbody th {
-    width: auto;
-    padding: 0.9rem 1rem;
-    background: #f3f3f3;
-  }
-
-  .compare__table td {
-    padding: 0.75rem 1rem;
-  }
-
-  .compare__table td::before {
-    content: attr(data-label);
-    display: block;
-    margin-bottom: 0.15rem;
-    font-size: 0.8125rem;
-    font-weight: 700;
-  }
-
-  .compare__table td.compare__us::before {
-    color: var(--c-primary-strong);
-  }
-
-  .compare__table td.compare__us svg {
-    display: none;
-  }
-
-  .compare__table tbody tr:last-child td {
-    border-bottom: 0;
-  }
-
-  .compare__table tbody tr td:last-child {
-    border-bottom: 0;
+@media (max-width: 520px) {
+  .compare-card,
+  .compare-card--us {
+    padding: 1.5rem 1.25rem;
   }
 }

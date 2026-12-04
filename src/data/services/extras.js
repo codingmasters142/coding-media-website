@@ -71,6 +71,14 @@ export const SERVICE_EXTRAS = {
   },
   'label-design': {
     title: 'Label Design Service for Products | Coding Media',
+    portfolio: [
+      { src: '/portfolio/packaging/one-mint-mouth-freshener-sachets.webp', alt: 'One Mint Punjabi Mint mouth freshener sachet label design, printed sachets with mint leaves' },
+      { src: '/portfolio/packaging/one-mint-sachet-label-artwork.webp', alt: 'One Mint sachet label artwork laid flat: front panel and back panel' },
+      { src: '/portfolio/packaging/one-mint-label-back-panel-ingredients-fssai.webp', alt: 'One Mint label back panel with ingredients in English and Hindi, MRP, net weight, batch details and FSSAI number' },
+      { src: '/portfolio/packaging/earth-shine-nano-plastia-bottles-on-podium.webp', alt: 'Earth Shine Nano Plastia hair treatment bottle labels on a stone podium' },
+      { src: '/portfolio/packaging/earth-shine-hair-treatment-bottle-labels.webp', alt: 'Earth Shine Nanoplastia hair treatment bottle label design in three colour versions' },
+      { src: '/portfolio/packaging/cleome-skincare-gift-box-packaging.webp', alt: 'Cleome skincare labels and gift box: sunscreen bottle, face wash tube and anti-ageing cream jar' },
+    ],
     intro: 'Coding Media designs product labels and stickers for bottles, jars, boxes and pouches, with room for MRP, barcodes and legal text, ready to print.',
     problem: P(['Is Your Label Getting', 'Lost on the Shelf', '?'], 'A label has a second or two to get noticed. Here is why many labels fail and how better design helps.', [
       'On a crowded shelf or an online listing, buyers glance at a label for a second or two. If the product name is small and the label is packed with text, they pick up the next one.',
@@ -116,6 +124,8 @@ export const SERVICE_EXTRAS = {
     portfolio: [
       { src: '/portfolio/packaging/cleome-skincare-gift-box-packaging.webp', alt: 'Cleome skincare packaging design: green gift box with matching sunscreen bottle, face wash tube and anti-ageing cream jar' },
       { src: '/portfolio/packaging/earth-shine-hair-treatment-bottle-labels.webp', alt: 'Earth Shine Nanoplastia hair treatment bottle label design in three colour versions' },
+      { src: '/portfolio/packaging/one-mint-mouth-freshener-sachets.webp', alt: 'One Mint Punjabi Mint mouth freshener sachet packaging design' },
+      { src: '/portfolio/packaging/earth-shine-nano-plastia-bottles-on-podium.webp', alt: 'Earth Shine Nano Plastia hair treatment bottles on a stone podium' },
     ],
     problem: P(['Does Your Packaging', 'Stand Out', '?'], 'Packaging sells before anyone reads it. Here is why some packs get ignored and how design changes that.', [
       'In a shop or on Amazon, a buyer compares several products in a few seconds. Packaging that looks like everyone else’s, or looks homemade, gets passed over even when the product is better.',

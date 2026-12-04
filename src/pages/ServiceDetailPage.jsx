@@ -4,10 +4,12 @@ import Seo from '../components/ui/Seo'
 import Icon from '../components/ui/Icon'
 import Reveal from '../components/ui/Reveal'
 import PortfolioMock from '../components/ui/PortfolioMock'
+import LottieAccent from '../components/ui/LottieAccent'
 import { T, Head, Faq } from '../components/catalog/CdBlocks'
 import { ROUTES, SITE } from '../data/site'
 import { serviceById } from '../data/services/index'
 import { serviceSchema } from '../data/services/schema'
+import { heroVisualFor } from '../data/services/heroVisuals'
 import '../styles/catalog-page.css'
 
 // Shared service page in the same design as the catalog design page.
@@ -56,6 +58,26 @@ function HeroArt({ s, small = false }) {
   )
 }
 
+// Hero picture (src/data/services/heroVisuals.js) with a small Lottie
+// animation in its corner. It is the page's largest image, so it loads first.
+function HeroPhoto({ v }) {
+  return (
+    <figure className="cd-hero__photo">
+      <img
+        src={v.src}
+        srcSet={`${v.srcSmall} 640w, ${v.src} 1120w`}
+        sizes="(max-width: 640px) 92vw, 560px"
+        width={v.width}
+        height={v.height}
+        alt={v.alt}
+        fetchPriority="high"
+        decoding="async"
+      />
+      <LottieAccent name={v.lottie} className="cd-hero__lottie" />
+    </figure>
+  )
+}
+
 function QuoteBtn({ href, children = 'Get a Quote' }) {
   return (
     <a className="cd-btn cd-btn--wa" href={href} target="_blank" rel="noopener noreferrer">
@@ -70,6 +92,7 @@ export default function ServiceDetailPage({ s }) {
   const quote = `${SITE.whatsappHref}?text=${encodeURIComponent(`Hi Coding Media, I have an enquiry about ${s.waTopic}.`)}`
   const related = s.related.items.map(serviceById).filter(Boolean)
   const badgeClass = ['a', 'c', 'b']
+  const heroVisual = heroVisualFor(s)
 
   return (
     <div className="cd">
@@ -110,7 +133,7 @@ export default function ServiceDetailPage({ s }) {
                 </a>
               </div>
             </div>
-            <div className="cd-hero__media cd-hero__media--art">
+            <div className={`cd-hero__media ${heroVisual ? 'cd-hero__media--photo' : 'cd-hero__media--art'}`}>
               {s.badges.map((b, i) => (
                 <span key={b.label} className={`cd-badge cd-badge--${badgeClass[i]}`} aria-hidden="true">
                   <span className={`cd-badge__icon${b.icon === 'WhatsappLogo' ? ' cd-badge__icon--green' : ''}`}>
@@ -119,7 +142,7 @@ export default function ServiceDetailPage({ s }) {
                   {b.label}
                 </span>
               ))}
-              <HeroArt s={s} />
+              {heroVisual ? <HeroPhoto v={heroVisual} /> : <HeroArt s={s} />}
             </div>
           </div>
         </div>

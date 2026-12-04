@@ -224,3 +224,10 @@
 - Kept: the Jaipur office address and areaServed in the Organization schema, and the Helium Foils case study line (a client fact).
 - Files: `src/data/hero.js`, `src/data/faqs.js`, `src/components/home/{About,Services,Compare,HeroCentered,HeroVisual}.jsx`, `index.html`, `CLAUDE.md`.
 - Checks: lint, build, Playwright on all three hero variants (one H1, new title, no horizontal overflow) and mobile.
+
+## 4 Dec 2026 — Catalog design page: real catalogue images
+
+- Owner: the hero showed a magazine ("The Business Economist"), not a catalog. The /online-catalog-designing-service/ hero now shows the AG Light LED lighting catalogue (real client work) and the closing CTA shows the Nakhtal Living furniture catalogue. Both static, data in `CATALOG_HERO` (`src/data/catalogDesign.js`).
+- Checked the other 31 service page heroes: each matches its service (design pages show real client work; website, marketing and AI pages show Figma-made device scenes).
+- Files: `src/data/catalogDesign.js`, `src/pages/CatalogDesignPage.jsx`, `src/styles/catalog-page.css`.
+- Checks: lint, build, Playwright desktop and mobile (images load, no overflow, no console errors).

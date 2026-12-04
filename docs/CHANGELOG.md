@@ -1,5 +1,13 @@
 # Changelog
 
+## 4 Dec 2026: Homepage hero buttons without motion
+
+**Task:** owner asked to remove the button effects in the homepage hero.
+
+**Files changed:** `src/components/home/Hero.jsx` (magnetic button wrapper and its pointer code removed), `src/styles/home.css` (light sweep and `hero-sheen` keyframes removed; hero buttons in all three hero designs no longer lift or move their arrow on hover, only the colour changes).
+
+**Tests run:** lint clean; build OK; Playwright at 1366px: hovering Get a Free Quote moves it 0px.
+
 ## 4 Dec 2026: live website portfolio on every website service page
 
 **Task:** owner asked for a website portfolio on every website page.

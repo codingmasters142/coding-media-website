@@ -7,6 +7,7 @@ import { MARKETING_SERVICES } from './marketing'
 import { AI_SERVICES } from './ai'
 import { UIUX_SERVICES } from './uiux'
 import { LIVE_SERVICES } from './live'
+import { LANDING_SERVICES } from './landing'
 import { SERVICE_EXTRAS } from './extras'
 import { SERVICE_PRICING, inr, priceLabel, timeLabel } from './pricing'
 import { quickAnswers, brandFaq } from './answers'
@@ -54,7 +55,9 @@ const withPricing = (s) => {
   const time = timeLabel(pr)
   const costFaqLead = !pr.from
     ? ''
-    : pr.per
+    : pr.per === 'page'
+      ? `Design costs ${inr(pr.from)} per page. `
+      : pr.per
       ? `Plans start from ${inr(pr.from)} a ${pr.per}. `
       : s.group === 'ai'
         ? `Builds start from ${inr(pr.from)}. `
@@ -69,12 +72,14 @@ const withPricing = (s) => {
   const costFirst = [...faqItems.filter(isCost), ...faqItems.filter((f) => !isCost(f))]
   const after = pr.start ? `Work starts within ${pr.time} of saying yes.` : `A simple project is delivered from ${pr.time}.`
   const answer = pr.from
-    ? `${pr.costLine || `${s.name} at Coding Media starts from ${price.replace('Starts from ', '')}.`} ${after}`
+    ? pr.per === 'page'
+      ? `${s.name} at Coding Media costs ${inr(pr.from)} per page, so an 8-page catalogue costs ${inr(pr.from * 8)}. ${after}`
+      : `${pr.costLine || `${s.name} at Coding Media starts from ${price.replace('Starts from ', '')}.`} ${after}`
     : `${s.name} is quoted after we see your brief, so you know the price before work starts. ${after}`
   const glance = [...s.glance]
   const at = glance.findIndex((g) => g.label === 'Where we work')
   glance.splice(at < 0 ? glance.length : at, 0,
-    { icon: 'CurrencyInr', label: 'Starting price', value: pr.from ? price : 'Custom quote on WhatsApp' },
+    { icon: 'CurrencyInr', label: pr.per === 'page' ? 'Price' : 'Starting price', value: pr.from ? price : 'Custom quote on WhatsApp' },
     { icon: 'Clock', label: pr.start ? 'Start time' : 'Delivery time', value: `${pr.start ? 'Within' : 'From'} ${pr.time}` })
   const timeLower = time.charAt(0).toLowerCase() + time.slice(1)
   return {
@@ -98,12 +103,17 @@ const withAnswers = (s) => {
   return { ...s, answers: quickAnswers(s, cat), faq: { ...s.faq, items } }
 }
 
-export const ALL_SERVICES = [...LIVE_SERVICES, ...DESIGN_SERVICES, ...WEB_SERVICES, ...MARKETING_SERVICES, ...AI_SERVICES, ...UIUX_SERVICES]
+export const ALL_SERVICES = [...LIVE_SERVICES, ...DESIGN_SERVICES, ...LANDING_SERVICES, ...WEB_SERVICES, ...MARKETING_SERVICES, ...AI_SERVICES, ...UIUX_SERVICES]
   .map(withExtras)
   .map(withPricing)
   .map(withAnswers)
 
-const inGroup = (g) => ALL_SERVICES.filter((s) => s.group === g)
+// Pages with menu: false (the footer-only keyword pages in landing.js) stay
+// out of the header Services dropdown.
+const inGroup = (g) => ALL_SERVICES.filter((s) => s.group === g && s.menu !== false)
+
+// Footer-only keyword pages (owner, 4 Dec 2026): linked from the footer only.
+export const FOOTER_ONLY_SERVICES = ALL_SERVICES.filter((s) => s.menu === false)
 
 const BY_ID = Object.fromEntries([CATALOG, ...ALL_SERVICES].map((s) => [s.id, s]))
 

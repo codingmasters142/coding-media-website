@@ -16,6 +16,9 @@ export const inr = (n) => `₹${n.toLocaleString('en-IN')}`
 
 const WEB = 24000
 const AI = 96000
+// Catalogue design is priced per page (same rate as CATALOG_PRICE in
+// src/data/catalogDesign.js). The three catalogue landing pages use it.
+const CAT_PAGE = 959
 
 export const SERVICE_PRICING = {
   'website-development': {
@@ -63,10 +66,36 @@ export const SERVICE_PRICING = {
     title: 'UI UX Design Company in India | Coding Media',
     desc: 'Hire a UI/UX design company for websites and apps: wireframes, screen designs and developer-ready files. Designs from 1 week. Share your idea for a quote.',
   },
+  'logo-design': {
+    from: null, time: '1 week',
+    title: 'Logo Design Company in Jaipur, India | Coding Media',
+    desc: 'Hire a logo design company in Jaipur for a custom logo, icon and brand colours, with vector and web files. Logos from 1 week. Send your brief for a quote.',
+  },
   'brochure-design': {
     from: null, time: '1 week',
-    title: 'Brochure Design Company in Jaipur, India | Coding Media',
-    desc: 'Company brochure design for print and WhatsApp PDF: bi-fold, tri-fold and booklets. Print-ready files from 1 week. Send your content on WhatsApp for a quote.',
+    title: 'Brochure Design Company in India | Coding Media',
+    desc: 'Brochure design company for corporate brochures, company profiles and product brochures across India. Print file and WhatsApp PDF from 1 week. Get a quote.',
+  },
+  // Footer-only landing pages (owner's keyword plan, 4 Dec 2026).
+  'industrial-catalogue-design': {
+    from: CAT_PAGE, per: 'page', time: '1 week',
+    title: 'Industrial Catalogue Design for Manufacturers | ₹959/Page',
+    desc: 'Industrial catalogue design services for manufacturers: machine pages, spec tables and model charts. ₹959 per page, print file and WhatsApp PDF. Get a quote.',
+  },
+  'electrical-catalogue-design': {
+    from: CAT_PAGE, per: 'page', time: '1 week',
+    title: 'Electrical Product Catalogue Design | ₹959 per Page',
+    desc: 'Electrical product catalogue design for lighting, cable, switchgear and panel makers: product tables and specifications. ₹959 per page. Get a quote on WhatsApp.',
+  },
+  'mattress-catalogue-design': {
+    from: CAT_PAGE, per: 'page', time: '1 week',
+    title: 'Mattress Catalogue Design Services | ₹959 per Page',
+    desc: 'Mattress catalogue design for manufacturers and brands: size charts, model comparison pages and layer details. ₹959 per page, print and WhatsApp PDF. Get a quote.',
+  },
+  'company-profile-design': {
+    from: null, time: '1 week',
+    title: 'Company Profile Design Services in India | Coding Media',
+    desc: 'Company profile design services for manufacturers, exporters and service firms in India. Print-ready file and WhatsApp PDF from 1 week. Send your details for a quote.',
   },
   'packaging-design': {
     from: null, time: '1 week',
@@ -182,5 +211,6 @@ export const SERVICE_PRICING = {
 }
 
 // Short labels used on the page and in the schema.
-export const priceLabel = (p) => (p.from ? `Starts from ${inr(p.from)}${p.per ? ` a ${p.per}` : ''}` : 'Custom quote')
+export const priceLabel = (p) =>
+  p.from ? (p.per === 'page' ? `${inr(p.from)} per page` : `Starts from ${inr(p.from)}${p.per ? ` a ${p.per}` : ''}`) : 'Custom quote'
 export const timeLabel = (p) => (p.start ? `Work starts within ${p.time}` : `Delivery from ${p.time}`)

@@ -50,6 +50,13 @@ export const HERO_VISUALS = {
   'video-editing': h('video-editing', 'Video editing timeline on a laptop with captions and audio, next to a phone playing the finished reel'),
 }
 
+// Footer-only keyword pages (4 Dec 2026): real client work, cropped to 5:4
+// from the case study covers and the owner's mockups (see docs/ASSET_SOURCES.md).
+HERO_VISUALS['industrial-catalogue-design'] = h('industrial-catalogue-design', 'AS Technology jewellery machinery catalogue designed by Coding Media: cover between two machine pages')
+HERO_VISUALS['electrical-catalogue-design'] = h('electrical-catalogue-design', 'AG Light LED lighting catalogue designed by Coding Media: printed catalogue covers', { width: 666, height: 533 })
+HERO_VISUALS['mattress-catalogue-design'] = h('mattress-catalogue-design', 'Soft Comfort mattress brochure covers designed by Coding Media', { width: 600, height: 480 })
+HERO_VISUALS['company-profile-design'] = h('company-profile-design', 'Intellibyte Digital Systems company profile designed by Coding Media: printed covers', { width: 666, height: 533 })
+
 export const LOTTIE_FOR_GROUP = {
   design: 'design',
   web: 'web',

@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import Header from './Header'
 import Footer from './Footer'
+import CookieNotice from './CookieNotice'
 
 // Keeps the live site's trailing-slash URLs, handles scroll on navigation and
 // renders the shared header/footer.
@@ -39,6 +40,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <CookieNotice />
     </>
   )
 }

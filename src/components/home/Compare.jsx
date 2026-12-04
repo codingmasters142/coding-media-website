@@ -16,7 +16,7 @@ export default function Compare() {
             What You Get When You Work With <span className="text-accent">Coding Media</span>
           </h2>
           <p className="section-head__desc">
-            One Jaipur team for your website, design and marketing, and the same people from the brief to after launch.
+            One team for your website, design and marketing, and the same people from the brief to after launch.
           </p>
         </Reveal>
 

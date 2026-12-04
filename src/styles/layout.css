@@ -533,7 +533,7 @@
 .site-footer__grid {
   position: relative;
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
+  grid-template-columns: 1.4fr 1fr 1fr 1.1fr 1.3fr;
   gap: 2.5rem;
 }
 
@@ -663,6 +663,18 @@
   border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
+/* Five columns from 4 Dec 2026 (catalogue and profile design links): the
+   brand block takes its own row on laptops. */
+@media (max-width: 1200px) {
+  .site-footer__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .site-footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 1024px) {
   .site-footer__grid {
     grid-template-columns: 1fr 1fr;
@@ -673,5 +685,88 @@
   .site-footer__grid {
     grid-template-columns: 1fr;
     gap: 2rem;
+  }
+}
+
+/* Footer legal links (4 Dec 2026) */
+.site-footer__bottom-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.site-footer__bottom-inner p {
+  padding-block: 0;
+  border-top: 0;
+}
+
+.site-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer__legal a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+}
+
+.site-footer__legal a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* Cookie notice (src/components/layout/CookieNotice.jsx). Bottom left, clear
+   of the floating WhatsApp button on the right. */
+.cookie-notice {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 460px;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-white);
+  color: var(--c-text);
+  box-shadow: 0 18px 40px -18px rgba(18, 48, 74, 0.45);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+
+.cookie-notice p {
+  margin: 0;
+}
+
+.cookie-notice a {
+  color: var(--c-primary-strong);
+  font-weight: var(--fw-semibold);
+}
+
+.cookie-notice__btn {
+  flex: none;
+  padding: 0.55rem 1.3rem;
+  font-size: var(--fs-btn-sm);
+}
+
+@media (max-width: 640px) {
+  .cookie-notice {
+    left: 12px;
+    right: 88px;
+    bottom: 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    max-width: none;
   }
 }

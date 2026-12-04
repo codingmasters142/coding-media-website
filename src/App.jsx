@@ -11,6 +11,9 @@ import AboutStudioPage from './pages/AboutStudioPage'
 import PortfolioPage from './pages/PortfolioPage'
 import { ALL_SERVICES } from './data/services/index'
 import NotFoundPage from './pages/NotFoundPage'
+import FaqPage from './pages/FaqPage'
+import LegalPage from './pages/LegalPage'
+import { LEGAL_PAGES } from './data/legal'
 import { ROUTES } from './data/site'
 
 // Live URLs that must keep their exact paths. They render a temporary page until
@@ -41,6 +44,10 @@ export default function App() {
           />
         ))}
         <Route path={ROUTES.portfolio} element={<PortfolioPage />} />
+        <Route path={ROUTES.faq} element={<FaqPage />} />
+        {LEGAL_PAGES.map((doc) => (
+          <Route key={doc.path} path={doc.path} element={<LegalPage key={doc.id} doc={doc} />} />
+        ))}
         <Route path="/case-studies/" element={<CaseStudiesPage />} />
         <Route path="/case-studies/:slug/" element={<CaseStudyPage />} />
         <Route path="*" element={<NotFoundPage />} />

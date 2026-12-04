@@ -3,10 +3,10 @@ import { Link } from 'react-router-dom'
 import Seo from '../components/ui/Seo'
 import Icon from '../components/ui/Icon'
 import Reveal from '../components/ui/Reveal'
-import { Head, Faq } from '../components/catalog/CdBlocks'
+import { Head, Faq, PriceExample } from '../components/catalog/CdBlocks'
 import { ROUTES, SITE } from '../data/site'
 import {
-  CATALOG_ABOUT, CATALOG_ANSWERS, CATALOG_CASE_STUDIES, CATALOG_COST, CATALOG_PRICE, CATALOG_CTA, CATALOG_DELIVERABLES, CATALOG_FAQS, CATALOG_HERO,
+  CATALOG_ABOUT, CATALOG_ANSWERS, CATALOG_PACKAGE, CATALOG_CASE_STUDIES, CATALOG_COST, CATALOG_PRICE, CATALOG_CTA, CATALOG_DELIVERABLES, CATALOG_FAQS, CATALOG_HERO,
   CATALOG_INDUSTRIES, CATALOG_OFFERS, CATALOG_PROBLEM, CATALOG_QUOTE_HREF, CATALOG_RELATED, CATALOG_SEO, CATALOG_STEPS,
   CATALOG_WHY, catalogSchema,
 } from '../data/catalogDesign'
@@ -139,7 +139,7 @@ export default function CatalogDesignPage() {
           <div className="cd-hero__grid">
             <div className="cd-hero__copy">
               <h1 id="cd-title" className="cd-hero__title">
-                Online <span className="cd-accent">Catalog Designing</span> Service
+                Product <span className="cd-accent">Catalogue Design</span> Services in India
               </h1>
               <p className="cd-hero__intro">{CATALOG_HERO.intro}</p>
               <ul className="cd-checks cd-hero__points">
@@ -177,11 +177,10 @@ export default function CatalogDesignPage() {
                 PDF for WhatsApp
               </span>
               <img
+                className="cd-hero__work"
                 src={CATALOG_HERO.image.src}
-                srcSet={`${CATALOG_HERO.image.srcSmall} 600w, ${CATALOG_HERO.image.src} 894w`}
-                sizes="(max-width: 900px) 100vw, 45vw"
-                width="894"
-                height="765"
+                width={CATALOG_HERO.image.width}
+                height={CATALOG_HERO.image.height}
                 alt={CATALOG_HERO.image.alt}
                 loading="eager"
                 fetchPriority="high"
@@ -388,6 +387,7 @@ export default function CatalogDesignPage() {
             </div>
             <IconList title="The price depends on" items={CATALOG_COST.factors} price={CATALOG_PRICE} />
           </div>
+          <PriceExample pkg={CATALOG_PACKAGE} />
         </div>
       </section>
 
@@ -450,7 +450,7 @@ export default function CatalogDesignPage() {
               </div>
             </Reveal>
             <Reveal className="cd-cta__media" delay={150} aria-hidden="true">
-              <img src={CATALOG_HERO.image.srcSmall} width="600" height="513" loading="lazy" decoding="async" alt="" />
+              <img className="cd-cta__work" src={CATALOG_HERO.ctaImage.src} width={CATALOG_HERO.ctaImage.width} height={CATALOG_HERO.ctaImage.height} loading="lazy" decoding="async" alt="" />
             </Reveal>
           </div>
         </div>

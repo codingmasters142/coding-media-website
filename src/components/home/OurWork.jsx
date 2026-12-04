@@ -47,7 +47,7 @@ export default function OurWork() {
             Catalogue, Brochure and Website <span className="text-accent">Portfolio</span>
           </h2>
           <p className="section-head__desc">
-            Real work for our clients, from product catalogues and company profiles to live websites and packaging. Pick a type to filter.
+            Real work for our clients, from product catalogues and company profiles to live websites, packaging and logos. Pick a type to filter.
           </p>
         </Reveal>
 

@@ -573,9 +573,9 @@
 }
 
 /* ========== Client logos ========== */
-/* Same soft tint as the About page "Clients and completed work" section */
+/* Light grey section behind white logo cards (owner, 4 Dec 2026) */
 .clients {
-  background: var(--c-bg-soft);
+  background: #f3f3f3;
   overflow: hidden;
 }
 
@@ -694,7 +694,7 @@
   place-items: center;
   border: 1px solid var(--c-line);
   border-radius: 12px;
-  background: #f3f3f3;
+  background: var(--c-white);
 }
 
 /* Logos sit in grayscale and show their real colours on hover. Hover only
@@ -708,8 +708,6 @@
   object-fit: contain;
   filter: grayscale(1);
   opacity: 0.75;
-  /* blends the white boxes some logo files carry into the grey tile */
-  mix-blend-mode: multiply;
   transition: filter 0.3s var(--ease), opacity 0.3s var(--ease);
 }
 

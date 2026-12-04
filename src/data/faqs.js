@@ -2,7 +2,7 @@ import { ROUTES } from './site'
 
 // Homepage FAQ (5 questions, rewritten 4 Dec 2026 for buyer and AI search).
 // The FAQPage JSON-LD and the static noscript text are built from this list.
-// Prices must match src/data/services/pricing.js and CATALOG_PRICE.
+// No prices or delivery times on the homepage (owner, 4 Dec 2026).
 export const FAQS = [
   {
     q: 'What does Coding Media do?',
@@ -10,8 +10,8 @@ export const FAQS = [
     link: { to: ROUTES.services, label: 'See all services' },
   },
   {
-    q: 'How much does a website cost with Coding Media?',
-    a: 'Business websites start from ₹20,000. Catalog design starts from ₹799, SEO and GEO plans from ₹15,000 a month, and AI agents from ₹80,000. Your final price depends on the number of pages, the features and the content you already have. Send your requirements on WhatsApp and we will share a quote before any work starts.',
+    q: 'How much does a website or design project cost?',
+    a: 'The price depends on what you need: the number of pages, the features and the content you already have. Each service page explains what affects the cost. Send your requirements on WhatsApp and we will share a quote before any work starts.',
   },
   {
     q: 'What should I send to get a quote?',
@@ -23,7 +23,7 @@ export const FAQS = [
   },
   {
     q: 'Why choose Coding Media?',
-    a: 'You get one team for your website, design, SEO and AI work, so there is one person to talk to. Starting prices are listed upfront, and our designers and developers check every file before you see it. We have done this for 100+ clients since 2017.',
+    a: 'You get one team for your website, design, SEO and AI work, so there is one person to talk to. Our designers and developers check every file before you see it. We have done this for 100+ clients since 2017.',
     link: { to: ROUTES.contact, label: 'Get a free quote' },
   },
 ]

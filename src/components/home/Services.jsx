@@ -12,7 +12,7 @@ export default function Services() {
             Website, Design, SEO and AI Services in <span className="text-accent">Jaipur</span>
           </h2>
           <p className="section-head__desc">
-            Choose one service or combine a few. Each card shows where the price starts, so you know the budget before you ask for a quote.
+            Choose one service or combine a few. Open any service to see what is included, then ask us for a quote.
           </p>
         </Reveal>
 

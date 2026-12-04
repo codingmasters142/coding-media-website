@@ -323,6 +323,15 @@ export default function ServiceDetailPage({ s }) {
               </div>
             </div>
             <div className="cd-factors">
+              {s.price && (
+                <div className="cd-price">
+                  <p className="cd-price__amount">{s.price.label}</p>
+                  <p className="cd-price__time">
+                    <Icon name="Clock" size={16} />
+                    {s.price.timeLabel}
+                  </p>
+                </div>
+              )}
               <h3 className="cd-factors__title">The price depends on</h3>
               <ul>
                 {s.cost.factors.map((f) => (

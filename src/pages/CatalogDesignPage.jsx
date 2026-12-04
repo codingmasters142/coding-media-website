@@ -6,7 +6,7 @@ import Reveal from '../components/ui/Reveal'
 import { Head, Faq } from '../components/catalog/CdBlocks'
 import { ROUTES, SITE } from '../data/site'
 import {
-  CATALOG_ABOUT, CATALOG_CASE_STUDIES, CATALOG_COST, CATALOG_CTA, CATALOG_DELIVERABLES, CATALOG_FAQS, CATALOG_HERO,
+  CATALOG_ABOUT, CATALOG_CASE_STUDIES, CATALOG_COST, CATALOG_PRICE, CATALOG_CTA, CATALOG_DELIVERABLES, CATALOG_FAQS, CATALOG_HERO,
   CATALOG_INDUSTRIES, CATALOG_OFFERS, CATALOG_PROBLEM, CATALOG_QUOTE_HREF, CATALOG_RELATED, CATALOG_SEO, CATALOG_STEPS,
   CATALOG_WHY, catalogSchema,
 } from '../data/catalogDesign'
@@ -81,9 +81,18 @@ function QuoteBtn({ children = 'Get a Quote' }) {
   )
 }
 
-function IconList({ title, items }) {
+function IconList({ title, items, price }) {
   return (
     <div className="cd-factors">
+      {price && (
+        <div className="cd-price">
+          <p className="cd-price__amount">{price.label}</p>
+          <p className="cd-price__time">
+            <Icon name="Clock" size={16} />
+            {price.timeLabel}
+          </p>
+        </div>
+      )}
       <h3 className="cd-factors__title">{title}</h3>
       <ul>
         {items.map((f) => (
@@ -362,7 +371,7 @@ export default function CatalogDesignPage() {
                 <QuoteBtn />
               </div>
             </div>
-            <IconList title="The price depends on" items={CATALOG_COST.factors} />
+            <IconList title="The price depends on" items={CATALOG_COST.factors} price={CATALOG_PRICE} />
           </div>
         </div>
       </section>

@@ -8,6 +8,7 @@ import { AI_SERVICES } from './ai'
 import { UIUX_SERVICES } from './uiux'
 import { LIVE_SERVICES } from './live'
 import { SERVICE_EXTRAS } from './extras'
+import { SERVICE_PRICING, inr, priceLabel, timeLabel } from './pricing'
 
 const CATALOG = {
   id: 'catalog-design',
@@ -34,7 +35,61 @@ const withExtras = (s) => {
   }
 }
 
-export const ALL_SERVICES = [...LIVE_SERVICES, ...DESIGN_SERVICES, ...WEB_SERVICES, ...MARKETING_SERVICES, ...AI_SERVICES, ...UIUX_SERVICES].map(withExtras)
+// Adds the owner's starting prices and delivery times (pricing.js, 4 Dec 2026):
+// buyer-intent meta tags, a price point in the hero, price and time rows in the
+// at-a-glance box, a direct answer at the top of the cost section, and the
+// price and time in the matching FAQ answers (cost question moved first).
+const COST_Q = /^how much/i
+const TIME_Q = /^how long/i
+const GEO_FAQ = {
+  q: 'Do you offer GEO for AI search tools like ChatGPT?',
+  a: 'Yes. GEO (generative engine optimisation) is part of the same monthly plan. Your pages get clear answers, FAQs and structured data, so AI tools such as ChatGPT, Gemini and Google AI Overviews can understand your business. No one can guarantee that an AI tool will mention you, so the report shows what was done and what changed.',
+}
+
+const withPricing = (s) => {
+  const pr = SERVICE_PRICING[s.id]
+  if (!pr) return s
+  const price = priceLabel(pr)
+  const time = timeLabel(pr)
+  const costFaqLead = !pr.from
+    ? ''
+    : pr.per
+      ? `Plans start from ${inr(pr.from)} a ${pr.per}. `
+      : s.group === 'ai'
+        ? `Builds start from ${inr(pr.from)}. `
+        : `Prices start from ${inr(pr.from)}. `
+  const timeFaqLead = pr.start ? '' : `A simple project is ready from ${pr.time}. `
+  const faqItems = s.faq.items.map((f) => {
+    if (COST_Q.test(f.q) && costFaqLead) return { ...f, a: costFaqLead + f.a }
+    if (TIME_Q.test(f.q) && timeFaqLead) return { ...f, a: timeFaqLead + f.a }
+    return f
+  })
+  const isCost = (f) => pr.from && COST_Q.test(f.q)
+  const costFirst = [...faqItems.filter(isCost), ...faqItems.filter((f) => !isCost(f))]
+  const after = pr.start ? `Work starts within ${pr.time} of saying yes.` : `A simple project is delivered from ${pr.time}.`
+  const answer = pr.from
+    ? `${pr.costLine || `${s.name} at Coding Media starts from ${price.replace('Starts from ', '')}.`} ${after}`
+    : `${s.name} is quoted after we see your brief, so you know the price before work starts. ${after}`
+  const glance = [...s.glance]
+  const at = glance.findIndex((g) => g.label === 'Where we work')
+  glance.splice(at < 0 ? glance.length : at, 0,
+    { icon: 'CurrencyInr', label: 'Starting price', value: pr.from ? price : 'Custom quote on WhatsApp' },
+    { icon: 'Clock', label: pr.start ? 'Start time' : 'Delivery time', value: `${pr.start ? 'Within' : 'From'} ${pr.time}` })
+  const timeLower = time.charAt(0).toLowerCase() + time.slice(1)
+  return {
+    ...s,
+    price: { ...pr, label: price, timeLabel: time },
+    seo: { ...s.seo, title: pr.title, description: pr.desc },
+    points: [pr.from ? `${price}, ${timeLower}` : time, ...s.points.slice(0, 2)],
+    glance,
+    cost: { ...s.cost, paras: [answer, ...s.cost.paras] },
+    faq: { ...s.faq, items: s.id === 'seo' ? [...costFirst.slice(0, 1), GEO_FAQ, ...costFirst.slice(1)] : costFirst },
+  }
+}
+
+export const ALL_SERVICES = [...LIVE_SERVICES, ...DESIGN_SERVICES, ...WEB_SERVICES, ...MARKETING_SERVICES, ...AI_SERVICES, ...UIUX_SERVICES]
+  .map(withExtras)
+  .map(withPricing)
 
 const inGroup = (g) => ALL_SERVICES.filter((s) => s.group === g)
 

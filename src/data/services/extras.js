@@ -6,7 +6,7 @@
 // - ogImage / ogAlt: page share image (default: the generated card in /brand/og/<id>.jpg)
 // - portfolio: real work images, where the business has supplied them
 // Written in plain buyer language and checked with the humanizer rules.
-// No prices, timelines, statistics or guarantees.
+// No statistics or guarantees. Prices and delivery times live in pricing.js.
 
 const P = (t, sub, paras, results) => ({ t, sub, paras, results })
 const r = (icon, label) => ({ icon, label })

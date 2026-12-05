@@ -2,6 +2,15 @@
 
 
 
+
+## 5 Dec 2026: Portfolio cards no longer open case studies
+
+**Task:** owner: don't merge the case studies and the portfolio.
+
+**Files changed:** `src/data/portfolio.js`: homepage portfolio cards (AG Light, Maral Overseas, Tri6, AS Technology, Helium Foils) and the /portfolio/ catalogue cards open the catalogue or brochure design service page instead of a case study; the /portfolio/ catalogue block's button is "Explore catalogue design" instead of "View all case studies". Case studies stay in their own homepage section and at /case-studies/.
+
+**Tests run:** `npm run build`; Playwright: every homepage portfolio tab links to service pages or live sites, /portfolio/ has no case study links, no console errors.
+
 ## 5 Dec 2026: Blog posts and site-wide typography match the homepage
 
 **Task:** owner: blog post typography should match the homepage, add a picture, remove the "Blogs" link above the title; homepage typography on all pages; services cards at the bottom of every blog page.

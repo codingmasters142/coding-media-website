@@ -1,5 +1,7 @@
 // Portfolio page (/portfolio/): one block per kind of work.
-// Catalogue and brochure cards are real client projects and open their case study.
+// Catalogue and brochure cards are real client projects. Portfolio and case
+// studies stay separate (owner, 5 Dec 2026): portfolio cards open the matching
+// service page, never a case study.
 // Logo cards show client brands we work with (not claimed as our logo designs).
 // Website cards are screenshots of live client sites (public/projects/websites/,
 // 1366px desktop view, top of the home page) and open the live site in a new tab.
@@ -29,7 +31,7 @@ const projectCards = PROJECT_ORDER.map((slug) => PROJECTS.find((p) => p.slug ===
     key: p.slug,
     name: p.client === 'Maral Overseas Limited' ? 'Maral Overseas' : p.client,
     type: p.category,
-    to: ROUTES.caseStudy(p.slug),
+    to: p.servicePath,
     image: { src: coverOf(p), alt: `${p.client} ${p.category.toLowerCase()}: cover page`, width: 900, height: 1273 },
   }))
 
@@ -91,7 +93,7 @@ export const PORTFOLIO_GROUPS = [
     sub: 'Selected catalogues and brochures for lighting, machinery, packaging, steel, facades and textiles.',
     shape: 'cover',
     items: projectCards,
-    more: { to: '/case-studies/', label: 'View all case studies' },
+    more: { to: '/online-catalog-designing-service/', label: 'Explore catalogue design' },
   },
   {
     id: 'logos',
@@ -142,11 +144,11 @@ const HOME_SITE_TITLES = {
 }
 
 // Catalogue and brochure cards use the owner's printed mockups (src/data/mockups.js).
-// Cards with a case study open it; the rest open the matching service page.
+// Every card opens the matching service page, not a case study (owner, 5 Dec 2026).
 const projectBySlug = (slug) => PROJECTS.find((p) => p.slug === slug)
 const caseCard = (slug, image, type = 'catalog') => {
   const p = projectBySlug(slug)
-  return p && { key: p.slug, type, shape: 'photo', title: p.title, line: p.industry, to: ROUTES.caseStudy(p.slug), image }
+  return p && { key: p.slug, type, shape: 'photo', title: p.title, line: p.industry, to: type === 'brochure' ? BROCHURE_PATH : CATALOG_PATH, image }
 }
 const workCard = (key, type, title, line, to, image) => ({ key, type, shape: 'photo', title, line, to, image })
 const CATALOG_PATH = '/online-catalog-designing-service/'

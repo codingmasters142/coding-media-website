@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import ContactForm from '../components/home/ContactForm'
 import Services from '../components/home/Services'
+import Icon from '../components/ui/Icon'
 import { PROJECTS } from '../data/projects'
 import Seo from '../components/ui/Seo'
 import { articleSchema, blogCards, blogSeo, catalogueCost } from '../data/blog'
@@ -100,7 +101,7 @@ export function CatalogueCostPost() {
             <section>
               <h2>Get a product catalogue design quote</h2>
               <p>Share your product list and a few sample photos with Coding Media for an estimated page count and design cost.</p>
-              <Link to={CATALOG_SEO.path}>Explore catalogue design services</Link>
+              <Link className="btn btn--primary btn--md blog__cta" to={CATALOG_SEO.path}>Explore catalogue design <Icon name="ArrowRight" size={18} /></Link>
             </section>
           </div>
         </article>
@@ -138,7 +139,7 @@ export function BuyingGuidePost({ post }) {
             <section>
               <h2>Get a quote for your project</h2>
               <p>Send your requirements and any reference files so Coding Media can estimate your scope.</p>
-              <Link to={post.servicePath}>Explore {post.serviceName.toLowerCase()}</Link>
+              <Link className="btn btn--primary btn--md blog__cta" to={post.servicePath}>Explore {post.serviceName.toLowerCase()} <Icon name="ArrowRight" size={18} /></Link>
             </section>
           </div>
         </article>

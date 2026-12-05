@@ -94,6 +94,7 @@ export const PORTFOLIO_GROUPS = [
     shape: 'cover',
     items: projectCards,
     more: { to: '/online-catalog-designing-service/', label: 'Explore catalogue design' },
+    more2: { to: '/brochure-design-service/', label: 'Explore brochure design' },
   },
   {
     id: 'logos',

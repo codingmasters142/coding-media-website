@@ -6,9 +6,23 @@
 /* Typography matches the homepage (owner, 5 Dec 2026): display-size H1,
    lead-size body text, H2 and H3 from the base scale. */
 .blog h1.section-head__title {
-  font-size: var(--fs-display);
-  line-height: var(--lh-display);
-  letter-spacing: var(--ls-display);
+  font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem); /* homepage section title size (owner, 5 Dec 2026) */
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* Quote form stays in view while the post scrolls (owner, 5 Dec 2026) */
+@media (min-width: 901px) {
+  .blog__sidebar {
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+  }
+}
+
+.blog .blog__cta {
+  margin-top: 8px;
+  color: var(--c-white);
+  text-decoration: none;
 }
 
 .blog__featured {

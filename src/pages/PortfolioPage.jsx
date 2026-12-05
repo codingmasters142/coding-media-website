@@ -137,9 +137,11 @@ export default function PortfolioPage() {
               ))}
             </ul>
             <div className="pf-more">
-              <Link to={g.more.to} className="cd-btn cd-btn--ghost">
-                {g.more.label} <Line name="ArrowRight" size={18} />
-              </Link>
+              {[g.more, ...(g.more2 ? [g.more2] : [])].map((m) => (
+                <Link key={m.to} to={m.to} className="cd-btn cd-btn--ghost">
+                  {m.label} <Line name="ArrowRight" size={18} />
+                </Link>
+              ))}
             </div>
           </div>
         </section>

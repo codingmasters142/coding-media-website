@@ -3,6 +3,15 @@
 
 
 
+
+## 5 Dec 2026: Blog title size, sticky quote form, Explore buttons
+
+**Task:** owner: smaller blog title, sticky quote form on the right, an Explore brochure design button.
+
+**Files changed:** `src/styles/blog.css` (post and index H1 at the homepage section title size, 36px; quote form sticky below the header from 901px; `.blog__cta`), `src/pages/BlogPage.jsx` (the "Explore ..." link at the end of each post is now a button), `src/pages/PortfolioPage.jsx`, `src/data/portfolio.js`, `src/styles/portfolio.css` (/portfolio/ catalogue block shows Explore catalogue design and Explore brochure design buttons).
+
+**Tests run:** `npm run build`; Playwright 1366px: H1 36px, form stays 96px from the top while scrolling, button white on blue; 390px: no overflow, no console errors.
+
 ## 5 Dec 2026: Portfolio cards no longer open case studies
 
 **Task:** owner: don't merge the case studies and the portfolio.

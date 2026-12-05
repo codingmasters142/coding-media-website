@@ -2476,3 +2476,63 @@ a.contact__channel:hover {
 .cs-card:hover .cs-card__img,
 .pf-home__link:hover .pf-home__fig { transform: none; }
 .pf-home__media--photo { aspect-ratio: 3 / 2; }
+
+/* Email enquiry form (ContactForm.jsx, Web3Forms). Brand blue button on
+   every form, overriding the older green WhatsApp styles. */
+.contact__trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact .contact__submit.contact__submit--email,
+.blog__contact-form .contact__submit.contact__submit--email {
+  border-color: var(--c-cta);
+  background: var(--c-cta);
+  color: var(--c-white, #fff);
+}
+
+.contact .contact__submit.contact__submit--email:hover,
+.blog__contact-form .contact__submit.contact__submit--email:hover {
+  border-color: var(--c-cta-hover);
+  background: var(--c-cta-hover);
+}
+
+.contact__submit.contact__submit--email svg {
+  color: currentColor;
+}
+
+.contact__submit[disabled] {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.contact__status {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--c-text);
+}
+
+.contact__status svg {
+  flex: none;
+  margin-top: 3px;
+}
+
+.contact__status--ok svg {
+  color: #087a3e;
+}
+
+.contact__status--error {
+  color: #b42318;
+}
+
+.contact__status a {
+  color: var(--c-primary-strong, #248acc);
+  font-weight: var(--fw-bold, 700);
+}

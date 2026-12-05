@@ -110,7 +110,8 @@ function articleSchema(post = catalogueCost) {
 const blogCards = [
   { ...catalogueCost, label: catalogueCost.headline },
   ...guidePosts,
-  ...['industrial-catalogue-design', 'electrical-catalogue-design'].map((id) => {
+  // Real printed work on the card (not the share card, whose text gets cut).
+  ...[['industrial-catalogue-design', M.asTechnology], ['electrical-catalogue-design', M.tssVision]].map(([id, cover]) => {
     const service = serviceById(id)
     return {
       path: service.path,
@@ -118,6 +119,7 @@ const blogCards = [
       description: service.short || service.seo.description,
       image: service.ogImage,
       imageAlt: service.ogAlt,
+      cover: pic(cover.src, cover.alt, cover.width, cover.height),
     }
   }),
 ]

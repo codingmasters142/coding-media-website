@@ -15,6 +15,9 @@ export const SITE = {
   // Same number as the published phone; the user should confirm it is on WhatsApp.
   whatsapp: '+91 83064 71487',
   whatsappHref: 'https://wa.me/918306471487',
+  // Web3Forms access key (public by design: it only lets forms post to the
+  // owner's inbox). While null, enquiry forms open WhatsApp instead of emailing.
+  formKey: null,
   // Not yet supplied by the business. Do not fill with guesses.
   streetAddress: null,
   logo: '/brand/coding-media-logo.webp',
@@ -44,7 +47,6 @@ export const ROUTES = {
   careers: '/careers/',
   contact: '/contact-us/',
   blog: '/blog/', // new page, not on the old site
-  portfolio: '/portfolio/', // new page, not on the old site
   faq: '/faq/', // new page (4 Dec 2026)
   privacy: '/privacy-policy/', // new page (4 Dec 2026)
   terms: '/terms-and-conditions/', // new page (4 Dec 2026)
@@ -58,7 +60,6 @@ export const ROUTES = {
 
 export const NAV_LINKS = [
   { label: 'Services', to: ROUTES.services },
-  { label: 'Portfolio', to: ROUTES.portfolio },
   { label: 'About Us', to: ROUTES.about },
   { label: 'Blogs', to: ROUTES.blog },
   { label: 'Contact Us', to: ROUTES.contact },

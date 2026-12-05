@@ -153,7 +153,6 @@ try {
     '## Company',
     '',
     `- [About Coding Media](${SITE.url}/about-us/)`,
-    `- [Portfolio](${SITE.url}/portfolio/)`,
     `- [Contact](${SITE.url}/contact-us/)`,
     `- [FAQ](${SITE.url}/faq/)`,
     `- [Privacy Policy](${SITE.url}/privacy-policy/)`,

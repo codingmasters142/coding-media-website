@@ -181,8 +181,9 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1200 / 630;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
+  background: #f3f3f3;
   border-radius: 15px 15px 0 0;
 }
 

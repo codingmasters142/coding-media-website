@@ -32,7 +32,7 @@ export function BlogIndex() {
         {blogCards.map((card) => (
           <article className="blog__card" key={card.path}>
             <Link className="blog__card-link" to={card.path}>
-              <img src={card.cover?.src || card.image} alt="" width="1200" height="630" loading="lazy" />
+              <img src={card.cover?.src || card.image} alt="" width={card.cover?.width || 1200} height={card.cover?.height || 800} loading="lazy" decoding="async" />
               <div className="blog__card-copy">
                 <h2>{card.label}</h2>
                 <p>{card.description}</p>

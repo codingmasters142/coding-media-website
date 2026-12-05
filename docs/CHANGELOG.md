@@ -6,6 +6,14 @@
 
 
 
+## 5 Dec 2026: portfolio page removed, footer Home link removed, blog card images, email enquiry form
+
+- Removed the /portfolio/ page at the owner's request: deleted `src/pages/PortfolioPage.jsx` and `src/styles/portfolio.css`, the route in `src/App.jsx`, `ROUTES.portfolio` and the Portfolio nav link in `src/data/site.js`, the sitemap entry, the llms.txt line (`scripts/prerender-head.mjs`), the homepage "View full portfolio" button (`OurWork.jsx`), the catalog page "View Portfolio" button, the service page note link and the 404 page card. Page-only data removed from `src/data/portfolio.js`. The URL now shows the 404 page. It was a new page (2 Dec 2026), not an indexed live URL. The homepage portfolio section and service page portfolios stay.
+- Removed the Home link from the footer Quick links (`Footer.jsx`).
+- Blog list cards: pictures now use their real 3:2 shape with real width and height (`BlogPage.jsx`, `blog.css`), so they are no longer cut into a short 1200x630 strip.
+- Enquiry form (`ContactForm.jsx`): emails enquiries through Web3Forms when `SITE.formKey` is set, WhatsApp fallback otherwise; blue Send button, sent and error states, honeypot (`home.css`).
+- Tests: eslint clean; build wrote 42 pages; Playwright image audit of every sitemap page at 1366px (DPR 1) and 390px (DPR 3) using real file pixel sizes: no stretched images, no low-resolution card images; only the three small client logos (Splash, Shambhu Engineering, HBI) are below 2x on phones, and the About hero photo is cropped on purpose.
+
 ## 5 Dec 2026: Sharp card pictures site-wide, favicon
 
 **Task:** owner: card picture ratio was cropping and blurring pictures (homepage case study cards); add a favicon.

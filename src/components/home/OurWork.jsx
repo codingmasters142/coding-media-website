@@ -7,7 +7,7 @@ import { ROUTES } from '../../data/site'
 
 // Homepage portfolio: real catalogue, brochure, website and packaging work in
 // the card style of the catalog design page's portfolio grid. Filter chips
-// switch between kinds of work; the button opens the full /portfolio/ page.
+// switch between kinds of work.
 function WorkCard({ card }) {
   const { title, line, image, shape, to, href } = card
   const body = (
@@ -71,11 +71,6 @@ export default function OurWork() {
           ))}
         </ul>
 
-        <div className="cs-more">
-          <Link to={ROUTES.portfolio} className="btn btn--secondary btn--md">
-            View full portfolio <Icon name="ArrowRight" size={18} />
-          </Link>
-        </div>
       </div>
     </section>
   )

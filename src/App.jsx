@@ -8,7 +8,6 @@ import ServiceDetailPage from './pages/ServiceDetailPage'
 import CatalogDesignPage from './pages/CatalogDesignPage'
 import ContactPage from './pages/ContactPage'
 import AboutStudioPage from './pages/AboutStudioPage'
-import PortfolioPage from './pages/PortfolioPage'
 import { ALL_SERVICES } from './data/services/index'
 import NotFoundPage from './pages/NotFoundPage'
 import FaqPage from './pages/FaqPage'
@@ -49,7 +48,6 @@ export default function App() {
             element={<PendingPage title={page.title} path={page.path} />}
           />
         ))}
-        <Route path={ROUTES.portfolio} element={<PortfolioPage />} />
         <Route path={ROUTES.faq} element={<FaqPage />} />
         {LEGAL_PAGES.map((doc) => (
           <Route key={doc.path} path={doc.path} element={<LegalPage key={doc.id} doc={doc} />} />

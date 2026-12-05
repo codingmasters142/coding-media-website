@@ -472,8 +472,8 @@ export default function ServiceDetailPage({ s }) {
             ))}
           </ul>
           <p className="cd-note">
-            Want to know more first? Read <Link to={ROUTES.about}>about Coding Media</Link>, see the{' '}
-            <Link to={ROUTES.portfolio}>portfolio</Link> or <Link to={ROUTES.contact}>contact the team</Link>.
+            Want to know more first? Read <Link to={ROUTES.about}>about Coding Media</Link> or{' '}
+            <Link to={ROUTES.contact}>contact the team</Link>.
           </p>
         </div>
       </section>

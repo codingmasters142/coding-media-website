@@ -62,9 +62,6 @@ export default function Footer() {
         <nav className="site-footer__col" aria-label="Footer">
           <h2 className="site-footer__title">Quick links</h2>
           <ul>
-            <li>
-              <Link to={ROUTES.home}>Home</Link>
-            </li>
             {NAV_LINKS.map((l) => (
               <li key={l.to}>
                 <Link to={l.to}>{l.label}</Link>

@@ -11,7 +11,6 @@ const POPULAR = [
   { icon: 'BookOpen', title: 'Online Catalog Design', text: 'Product catalogs for print and WhatsApp PDF.', to: '/online-catalog-designing-service/' },
   { icon: 'MagnifyingGlass', title: 'SEO Services', text: 'Help people find your business on Google and AI search tools.', to: '/seo-service/' },
   { icon: 'Robot', title: 'AI Agent Development', text: 'Chatbots and WhatsApp agents that reply to your customers.', to: '/ai-chatbot-development-service/' },
-  { icon: 'FolderOpen', title: 'Portfolio', text: 'Websites, catalogs and designs we have made for clients.', to: ROUTES.portfolio },
   { icon: 'ChatCircleDots', title: 'Contact Us', text: 'Tell us what you need and get a quote.', to: ROUTES.contact },
 ]
 

@@ -242,11 +242,6 @@ export default function CatalogDesignPage() {
               </li>
             ))}
           </ul>
-          <div className="cd-work__cta">
-            <Link to={ROUTES.portfolio} className="cd-btn cd-btn--ghost">
-              View Portfolio <Line name="ArrowRight" size={18} />
-            </Link>
-          </div>
         </div>
       </section>
 

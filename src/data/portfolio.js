@@ -1,60 +1,8 @@
-// Portfolio page (/portfolio/): one block per kind of work.
-// Catalogue and brochure cards are real client projects. Portfolio and case
-// studies stay separate (owner, 5 Dec 2026): portfolio cards open the matching
-// service page, never a case study.
-// Logo cards show client brands we work with (not claimed as our logo designs).
-// Website cards are screenshots of live client sites (public/projects/websites/,
-// 1366px desktop view, top of the home page) and open the live site in a new tab.
-// No drawn sample layouts (owner, 5 Dec 2026): the AI agents block returns
-// when real screenshots are supplied.
+// Homepage portfolio data (src/components/home/OurWork.jsx). The separate
+// /portfolio/ page was removed (owner, 5 Dec 2026). Real work only; cards open
+// the matching service page or the live client site, never a case study.
 import { PROJECTS } from './projects'
-import { CLIENTS } from './clients'
-import { ROUTES } from './site'
 import { MOCKUPS } from './mockups'
-
-// Single cover page of each project, from public/projects/<folder>/page-01-cover.webp.
-const coverOf = (p) => p.cover.src.replace('/cover.webp', '/page-01-cover.webp')
-
-const PROJECT_ORDER = [
-  'led-lighting-catalogue-design',
-  'jewellery-machinery-catalogue-design',
-  'pharma-packaging-brochure-design',
-  'steel-fabrication-catalogue-design',
-  'facade-panel-catalogue-design',
-  'textile-fabric-catalogue-design',
-  'bath-rug-catalogue-design',
-]
-
-const projectCards = PROJECT_ORDER.map((slug) => PROJECTS.find((p) => p.slug === slug))
-  .filter(Boolean)
-  .map((p) => ({
-    key: p.slug,
-    name: p.client === 'Maral Overseas Limited' ? 'Maral Overseas' : p.client,
-    type: p.category,
-    to: p.servicePath,
-    image: { src: coverOf(p), alt: `${p.client} ${p.category.toLowerCase()}: cover page`, width: 900, height: 1273 },
-  }))
-
-const LOGO_PICK = [
-  'AG Light',
-  'AS Technology',
-  'Helium Foils',
-  'Maral Overseas Limited',
-  'Adarsh Udyog',
-  'Nakhtal Furniture',
-  'Soft Comfort Mattress',
-  'Robotek Science',
-]
-
-const logoCards = LOGO_PICK.map((name) => CLIENTS.find((c) => c.name === name))
-  .filter(Boolean)
-  .map((c) => ({
-    key: c.name,
-    name: c.name === 'Maral Overseas Limited' ? 'Maral Overseas' : c.name,
-    type: 'Client brand',
-    to: '/graphic-design-service/',
-    image: { src: c.logo, alt: `${c.name} logo`, width: c.width, height: c.height },
-  }))
 
 // Live client websites. Screenshots captured 4 Dec 2026 (Jaipur Plots Dekho and Advance Engineers
 // cropped from the owner's own browser captures the same day); recapture when a site changes.
@@ -74,40 +22,6 @@ export const LIVE_SITES = [
   site('softcomfort', 'Soft Comfort Mattress', 'Mattress manufacturer website', 'https://softcomfort.in/'),
   site('advanceengineers', 'Advance Engineers', 'MEP engineering website', 'https://www.advanceengineers.org/'),
   site('taskriders', 'Task Riders', 'Bike rental website', 'https://taskriders.in/'),
-]
-
-export const PORTFOLIO_GROUPS = [
-  {
-    id: 'catalogues',
-    icon: 'BookOpen',
-    jump: 'Catalogues & brochures',
-    title: ['Catalogue, Brochure &', 'Packaging Design'],
-    sub: 'Selected catalogues and brochures for lighting, machinery, packaging, steel, facades and textiles.',
-    shape: 'cover',
-    items: projectCards,
-    more: { to: '/online-catalog-designing-service/', label: 'Explore catalogue design' },
-    more2: { to: '/brochure-design-service/', label: 'Explore brochure design' },
-  },
-  {
-    id: 'logos',
-    icon: 'PaintBrush',
-    jump: 'Logos & branding',
-    title: ['Logo &', 'Brand Design'],
-    sub: 'Brands we design catalogues, brochures and websites for.',
-    shape: 'logo',
-    items: logoCards,
-    more: { to: '/graphic-design-service/', label: 'Explore graphic design' },
-  },
-  {
-    id: 'websites',
-    icon: 'Browser',
-    jump: 'Websites',
-    title: ['Website', 'Design & Development'],
-    sub: 'Live websites we have designed and built for businesses in real estate, manufacturing, engineering and travel.',
-    shape: 'site',
-    items: LIVE_SITES,
-    more: { to: '/website-development-services/', label: 'Explore website development' },
-  },
 ]
 
 // Homepage portfolio section (src/components/home/OurWork.jsx): real work only,

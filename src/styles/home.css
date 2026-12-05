@@ -2465,3 +2465,14 @@ a.contact__channel:hover {
     transform: none;
   }
 }
+
+/* Sharp card pictures (owner, 5 Dec 2026): the frame follows the picture's
+   own shape (16:10 covers) instead of a fixed 200px strip, and cards with
+   pictures no longer zoom or lift on hover, because the moving layer made the
+   pictures look soft. */
+.cs-card__media { height: auto; max-height: none; aspect-ratio: 16 / 10; }
+.cs-card__img { height: 100%; }
+.cs-card:hover,
+.cs-card:hover .cs-card__img,
+.pf-home__link:hover .pf-home__fig { transform: none; }
+.pf-home__media--photo { aspect-ratio: 3 / 2; }

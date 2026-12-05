@@ -2154,3 +2154,9 @@
 }
 .cd .cd-cs__sec p { font-size: var(--fs-lead); line-height: var(--lh-body); }
 .cd .cd-cs__h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); }
+
+/* Portfolio pictures at their own 3:2 shape (owner, 5 Dec 2026): the printed
+   mockups are 3:2, so a 4:3 frame cut their sides. No lift on hover. */
+.cd-work__item img { aspect-ratio: 3 / 2; }
+.cd-work__item figure:hover { transform: none; }
+.cd-cs__card:hover { transform: none; }

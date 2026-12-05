@@ -224,3 +224,6 @@
     transform: none;
   }
 }
+
+/* No lift on hover: the moving layer softened the pictures (owner, 5 Dec 2026). */
+.pf-card__link:hover { transform: none; }

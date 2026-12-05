@@ -5,6 +5,15 @@
 
 
 
+
+## 5 Dec 2026: Sharp card pictures site-wide, favicon
+
+**Task:** owner: card picture ratio was cropping and blurring pictures (homepage case study cards); add a favicon.
+
+**Files changed:** `src/styles/home.css` (case study card picture frame follows the 16:10 cover instead of a fixed 200px strip; homepage portfolio photo cards 3:2 to match the mockups; no zoom or lift on hover), `src/styles/catalog-page.css` (service page portfolio pictures 3:2 instead of 4:3; no lift on portfolio and case study list cards), `src/styles/portfolio.css` (no lift on /portfolio/ cards). Favicon: `public/favicon.svg` redrawn as the Coding Media diamond mark (was a placeholder), `public/favicon.ico` (16, 32, 48), `public/favicon-32x32.png`, `public/apple-touch-icon.png`, links in `index.html` (all 43 prerendered pages carry them).
+
+**Tests run:** `npm run build`; Playwright: case study picture frame 382 x 239 at 1366px (16:10, full cover visible), favicon served (200), no console errors.
+
 ## 5 Dec 2026: Watermark-free pictures, no dummy portfolios
 
 **Task:** owner: remove watermarked pictures across the site and use the right ones; remove the portfolio section from any page that only has dummy work.

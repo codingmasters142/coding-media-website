@@ -12,7 +12,7 @@
 - Removed the Home link from the footer Quick links (`Footer.jsx`).
 - Blog list cards: pictures now use their real 3:2 shape with real width and height (`BlogPage.jsx`, `blog.css`), so they are no longer cut into a short 1200x630 strip.
 - Enquiry form (`ContactForm.jsx`): emails enquiries through Web3Forms when `SITE.formKey` is set, WhatsApp fallback otherwise; blue Send button, sent and error states, honeypot (`home.css`).
-- Tests: eslint clean; build wrote 42 pages; Playwright image audit of every sitemap page at 1366px (DPR 1) and 390px (DPR 3) using real file pixel sizes: no stretched images, no low-resolution card images; only the three small client logos (Splash, Shambhu Engineering, HBI) are below 2x on phones, and the About hero photo is cropped on purpose.
+- Tests: eslint clean; build wrote 49 pages (the blog pages and their sitemap entries from the PC copy are now in the repo too); Playwright image audit of every sitemap page at 1366px (DPR 1) and 390px (DPR 3) using real file pixel sizes: no stretched images, no low-resolution card images; only the three small client logos (Splash, Shambhu Engineering, HBI) are below 2x on phones, and the About hero photo is cropped on purpose.
 
 ## 5 Dec 2026: Sharp card pictures site-wide, favicon
 

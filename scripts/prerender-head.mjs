@@ -63,8 +63,38 @@ try {
   const base = await readFile(new URL('index.html', DIST), 'utf8')
   const faqMod = await server.ssrLoadModule('/src/data/faqPage.js')
   const legal = await server.ssrLoadModule('/src/data/legal.js')
+  const { blogCards, blogSeo, catalogueCost, guidePosts, articleSchema } = await server.ssrLoadModule('/src/data/blog.js')
 
   const pages = [
+    {
+      siteUrl: SITE.url,
+      seo: blogSeo,
+      schema: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Coding Media Blog', url: `${SITE.url}${blogSeo.path}` },
+      noscript: box([
+        '<h1>Coding Media Blog</h1>',
+        ...blogCards.map((card) => `<h2><a href="${esc(card.path)}">${esc(card.label)}</a></h2><p>${esc(card.description)}</p>`),
+      ].join('')),
+    },
+    {
+      siteUrl: SITE.url,
+      seo: catalogueCost,
+      schema: articleSchema(),
+      noscript: box([
+        `<h1>${esc(catalogueCost.headline)}</h1><p>${esc(catalogueCost.intro)}</p>`,
+        ...catalogueCost.priceRows.map((row) => `<p>${esc(row.join(' · '))}</p>`),
+        ...catalogueCost.sections.map(({ title, items }) => qa(title, items.map(([q, a]) => ({ q, a })))),
+      ].join('')),
+    },
+    ...guidePosts.map((post) => ({
+      siteUrl: SITE.url,
+      seo: post,
+      schema: articleSchema(post),
+      noscript: box([
+        `<h1>${esc(post.headline)}</h1><p>${esc(post.intro)}</p>`,
+        ...post.sections.map(([title, copy]) => `<h2>${esc(title)}</h2><p>${esc(copy)}</p>`),
+        `<a href="${esc(post.servicePath)}">${esc(post.serviceName)}</a>`,
+      ].join('')),
+    })),
     {
       siteUrl: SITE.url,
       seo: cat.CATALOG_SEO,

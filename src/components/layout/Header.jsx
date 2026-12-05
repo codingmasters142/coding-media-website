@@ -95,7 +95,10 @@ export default function Header() {
     if (!a) return
     setOpen(false)
     setServicesOpen(false)
-    setServicesHeld(true)
+    // Keep the dropdown shut only when the clicked link is inside it (the
+    // pointer is still over the menu). A click on About, Blogs or Contact must
+    // not block the next hover on Services.
+    setServicesHeld(Boolean(a.closest('.site-nav__item--menu')))
     a.blur()
   }
   const location = useLocation()
@@ -104,6 +107,7 @@ export default function Header() {
   useEffect(() => {
     setOpen(false)
     setServicesOpen(false)
+    if (!document.querySelector('.site-nav__item--menu')?.matches(':hover')) setServicesHeld(false)
   }, [location.pathname, location.hash])
 
   // Escape closes both menus, including a dropdown opened by hover or focus.

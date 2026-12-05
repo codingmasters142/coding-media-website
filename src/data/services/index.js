@@ -38,7 +38,7 @@ const withExtras = (s) => {
 }
 
 // Adds the owner's starting prices and delivery times (pricing.js, 4 Dec 2026):
-// buyer-intent meta tags, a price point in the hero, price and time rows in the
+// buyer-intent meta tags, the delivery time in the hero (no price there), price and time rows in the
 // at-a-glance box, a direct answer at the top of the cost section, and the
 // price and time in the matching FAQ answers (cost question moved first).
 const COST_Q = /^how much/i
@@ -81,12 +81,12 @@ const withPricing = (s) => {
   glance.splice(at < 0 ? glance.length : at, 0,
     { icon: 'CurrencyInr', label: pr.per === 'page' ? 'Price' : 'Starting price', value: pr.from ? price : 'Custom quote on WhatsApp' },
     { icon: 'Clock', label: pr.start ? 'Start time' : 'Delivery time', value: `${pr.start ? 'Within' : 'From'} ${pr.time}` })
-  const timeLower = time.charAt(0).toLowerCase() + time.slice(1)
   return {
     ...s,
     price: { ...pr, label: price, timeLabel: time },
     seo: { ...s.seo, title: pr.title, description: pr.desc },
-    points: [pr.from ? `${price}, ${timeLower}` : time, ...s.points.slice(0, 2)],
+    // No prices in the hero (owner, 5 Dec 2026): delivery time only; prices stay in the cost section.
+    points: [time, ...s.points.filter((p) => p !== time).slice(0, 2)],
     glance,
     cost: { ...s.cost, paras: [answer, ...s.cost.paras] },
     faq: { ...s.faq, items: s.id === 'seo' ? [...costFirst.slice(0, 1), GEO_FAQ, ...costFirst.slice(1)] : costFirst },

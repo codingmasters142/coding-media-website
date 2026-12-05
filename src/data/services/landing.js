@@ -138,7 +138,7 @@ export const LANDING_SERVICES = [
     faqName: 'electrical product catalogue design',
     seo: { title: '', description: '' },
     h1: ['', 'Electrical Product Catalogue', 'Design Services'],
-    intro: 'We design electrical product catalogues that help contractors and dealers choose your product and call you, in print and as a WhatsApp PDF. ₹959 per page.',
+    intro: 'We design electrical product catalogues that help contractors and dealers choose your product and call you, in print and as a WhatsApp PDF.',
     points: ['Delivery from 1 week', 'Print-ready file and WhatsApp PDF'],
     badges: [
       { icon: 'Lightbulb', label: 'Lighting and electricals' },
@@ -221,7 +221,7 @@ export const LANDING_SERVICES = [
     faqName: 'mattress catalogue design',
     seo: { title: '', description: '' },
     h1: ['', 'Mattress Catalogue', 'Design Services'],
-    intro: 'We design mattress catalogues that help dealers and buyers pick the right model and order, in print and as a WhatsApp PDF. ₹959 per page.',
+    intro: 'We design mattress catalogues that help dealers and buyers pick the right model and order, in print and as a WhatsApp PDF.',
     points: ['Delivery from 1 week', 'Print-ready file and WhatsApp PDF'],
     badges: [
       { icon: 'Bed', label: 'Model pages' },

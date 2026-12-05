@@ -58,7 +58,7 @@ export const CATALOG_HERO = {
   // Kept short on purpose (owner, 3 Dec 2026): one short paragraph, three points.
   intro:
     'Coding Media is an online catalog designing service for manufacturers, wholesalers and exporters across India. You get a print-ready catalogue and a PDF to send on WhatsApp.',
-  points: ['₹959 per page, delivery from 1 week', 'Print-ready file and WhatsApp PDF', 'Product pages with codes, sizes and prices'],
+  points: ['Delivery from 1 week', 'Print-ready file and WhatsApp PDF', 'Product pages with codes, sizes and prices'],
   image: {
     // Real client work (owner, 4 Dec 2026: the old magazine mockup was not a catalog).
     src: '/portfolio/mockups/ag-light-catalogue.webp',

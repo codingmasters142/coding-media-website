@@ -6,6 +6,12 @@
 
 
 
+## 5 Dec 2026: no prices in heroes, Services dropdown hover fix
+
+- Hero points on every service page now show the delivery time only (`points` in `src/data/services/index.js`); the catalogue page hero point (`src/data/catalogDesign.js`) and the electrical and mattress hero intros (`src/data/services/landing.js`) no longer say ₹959 per page. Prices stay in the cost sections, FAQs and meta descriptions.
+- Header: clicking About, Blogs or Contact set the Services menu's "held shut" flag, so the dropdown only opened on the second hover. The flag is now set only for clicks inside the dropdown and cleared after navigation when the pointer is not over it (`src/components/layout/Header.jsx`).
+- Tests: eslint clean, build OK; Playwright scan of every sitemap page found no ₹ amount in any service hero; Services opens on the first hover after clicking About, Blogs and Contact, and stays shut right after a dropdown link click.
+
 ## 5 Dec 2026: portfolio page removed, footer Home link removed, blog card images, email enquiry form
 
 - Removed the /portfolio/ page at the owner's request: deleted `src/pages/PortfolioPage.jsx` and `src/styles/portfolio.css`, the route in `src/App.jsx`, `ROUTES.portfolio` and the Portfolio nav link in `src/data/site.js`, the sitemap entry, the llms.txt line (`scripts/prerender-head.mjs`), the homepage "View full portfolio" button (`OurWork.jsx`), the catalog page "View Portfolio" button, the service page note link and the 404 page card. Page-only data removed from `src/data/portfolio.js`. The URL now shows the 404 page. It was a new page (2 Dec 2026), not an indexed live URL. The homepage portfolio section and service page portfolios stay.

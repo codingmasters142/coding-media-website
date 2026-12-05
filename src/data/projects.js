@@ -27,7 +27,7 @@ export const PROJECTS = [
         'Coding Media, a Jaipur design studio, designed an A4 product brochure for Helium Foils that presents 15 pharma, food and FMCG packaging lines with clear spec tables.',
     },
     // Card image for the home slider and the case studies list.
-    cover: { src: '/projects/helium-foils/cover.webp', alt: 'Helium Foils product brochure design: cover page shown between two inside pages', width: 1600, height: 1000 },
+    cover: { src: '/projects/helium-foils/cover.webp', alt: 'Helium Foils product brochure design: printed covers next to the Alu-Alu foil and PVC film pages', width: 1600, height: 1000 },
     // Case study page: one full cover, about 250 words, no gallery.
     page: {
       kind: 'Brochure',
@@ -40,7 +40,7 @@ export const PROJECTS = [
       image: {
         src: '/projects/helium-foils/page-01-cover.webp',
         width: 900,
-        height: 1273,
+        height: 1162,
         alt: 'Helium Foils product brochure cover with aluminium foil rolls, blister packs, tubes and vials above the title Complete Packaging Solutions, Engineered for Excellence',
         caption: 'Cover of the Helium Foils Product Portfolio 2026, designed by Coding Media.',
       },

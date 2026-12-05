@@ -4,6 +4,17 @@
 
 
 
+
+## 5 Dec 2026: Watermark-free pictures, no dummy portfolios
+
+**Task:** owner: remove watermarked pictures across the site and use the right ones; remove the portfolio section from any page that only has dummy work.
+
+**Files changed:** `public/projects/helium-foils/cover.webp` and `page-01-cover.webp` (the only watermarked pictures in use; rebuilt from the owner's clean Helium Foils mockup), `public/brand/og/brochure-design.jpg` (same), `src/data/projects.js` (Helium Foils cover alt and size). `src/pages/ServiceDetailPage.jsx`: drawn sample layouts are never shown; a service page with no real work has no portfolio section and no View Portfolio button (video editing, UI/UX, book cover, SEO, social media, Google Ads, content marketing, the four AI agent pages, website UI, app UI, UX audit, landing page). `src/data/portfolio.js`, `src/pages/PortfolioPage.jsx`: the AI agents block of /portfolio/ (drawn samples) removed, copy updated.
+
+**Checked:** contact sheets of every case study cover, page samples, service hero and share image; only Helium Foils carried the watermark. The other Helium Foils inside pages are still watermarked but no page shows them.
+
+**Tests run:** `npm run build`; Playwright crawl of all sitemap pages: no drawn samples left in any portfolio, no broken images, no overflow, no console errors.
+
 ## 5 Dec 2026: Blog title size, sticky quote form, Explore buttons
 
 **Task:** owner: smaller blog title, sticky quote form on the right, an Explore brochure design button.

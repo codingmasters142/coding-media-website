@@ -80,7 +80,7 @@ export default function PortfolioPage() {
     <div className="cd pf">
       <Seo
         title="Portfolio: Catalogue, Logo, Website and AI Agent Work | Coding Media"
-        description="Catalogues, brochures, packaging, logos, websites and AI agents by Coding Media, a Jaipur design and development studio working with businesses across India."
+        description="Catalogues, brochures, packaging, logos and websites by Coding Media, a design and development studio working with businesses across India."
         path="/portfolio/"
       />
       <Schema />
@@ -100,7 +100,7 @@ export default function PortfolioPage() {
               Our <span className="cd-accent">Portfolio</span>
             </h1>
             <p className="cd-hero__intro">
-              Catalogues, brochures, logos, websites and AI agents we make for businesses in India and abroad. Pick a type of work to jump to it.
+              Catalogues, brochures, logos and websites we make for businesses in India and abroad. Pick a type of work to jump to it.
             </p>
             <ul className="cd-hub__jump">
               {PORTFOLIO_GROUPS.map((g) => (

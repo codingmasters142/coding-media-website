@@ -5,8 +5,8 @@
 // Logo cards show client brands we work with (not claimed as our logo designs).
 // Website cards are screenshots of live client sites (public/projects/websites/,
 // 1366px desktop view, top of the home page) and open the live site in a new tab.
-// AI agent cards are drawn sample layouts (PortfolioMock) until real screenshots
-// are supplied; they open the matching service page.
+// No drawn sample layouts (owner, 5 Dec 2026): the AI agents block returns
+// when real screenshots are supplied.
 import { PROJECTS } from './projects'
 import { CLIENTS } from './clients'
 import { ROUTES } from './site'
@@ -55,14 +55,6 @@ const logoCards = LOGO_PICK.map((name) => CLIENTS.find((c) => c.name === name))
     to: '/graphic-design-service/',
     image: { src: c.logo, alt: `${c.name} logo`, width: c.width, height: c.height },
   }))
-
-const mock = (key, kind, tone, label, name, to) => ({
-  key,
-  name,
-  type: 'Sample layout',
-  to,
-  mock: { kind, tone, label, alt: `${name}: sample layout` },
-})
 
 // Live client websites. Screenshots captured 4 Dec 2026 (Jaipur Plots Dekho and Advance Engineers
 // cropped from the owner's own browser captures the same day); recapture when a site changes.
@@ -115,21 +107,6 @@ export const PORTFOLIO_GROUPS = [
     shape: 'site',
     items: LIVE_SITES,
     more: { to: '/website-development-services/', label: 'Explore website development' },
-  },
-  {
-    id: 'ai-agents',
-    icon: 'Robot',
-    jump: 'AI agents',
-    title: ['AI Agent', 'Development'],
-    sub: 'Chatbots and automations that answer customers and collect leads, shown as sample layouts.',
-    shape: 'screen',
-    items: [
-      mock('chatbot', 'chat', '#0b84c6', 'Website chatbot', 'AI chatbot', '/ai-chatbot-development-service/'),
-      mock('whatsapp', 'chat', '#1f9d6b', 'WhatsApp agent', 'WhatsApp AI agent', '/whatsapp-ai-agent-service/'),
-      mock('leads', 'chat', '#f08a24', 'Lead capture', 'Lead generation agent', '/lead-generation-ai-agent-service/'),
-      mock('automation', 'flow', '#0b84c6', 'Order follow-up', 'Business automation', '/business-automation-service/'),
-    ],
-    more: { to: '/ai-chatbot-development-service/', label: 'Explore AI agents' },
   },
 ]
 

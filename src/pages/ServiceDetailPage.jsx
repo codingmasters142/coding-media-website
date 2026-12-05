@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import Seo from '../components/ui/Seo'
 import Icon from '../components/ui/Icon'
 import Reveal from '../components/ui/Reveal'
-import PortfolioMock from '../components/ui/PortfolioMock'
 import LottieAccent from '../components/ui/LottieAccent'
 import { T, Head, Faq, PriceExample } from '../components/catalog/CdBlocks'
 import { ROUTES, SITE } from '../data/site'
@@ -123,6 +122,9 @@ export default function ServiceDetailPage({ s }) {
   const badgeClass = ['a', 'c', 'b']
   const heroVisual = heroVisualFor(s)
   const ctaImg = ctaImageFor(s.id)
+  // Real work only (owner, 5 Dec 2026): drawn sample layouts (items with no
+  // picture) are dropped, and a page with no real work has no portfolio section.
+  const work = s.portfolio.items.filter((w) => w.src)
 
   return (
     <div className="cd">
@@ -158,9 +160,11 @@ export default function ServiceDetailPage({ s }) {
               </ul>
               <div className="cd-actions">
                 <QuoteBtn href={quote} />
-                <a className="cd-btn cd-btn--ghost" href="#cd-work">
-                  View Portfolio <Line name="ArrowDown" size={18} />
-                </a>
+                {work.length > 0 && (
+                  <a className="cd-btn cd-btn--ghost" href="#cd-work">
+                    View Portfolio <Line name="ArrowDown" size={18} />
+                  </a>
+                )}
               </div>
             </div>
             <div className={`cd-hero__media ${heroVisual ? 'cd-hero__media--photo' : 'cd-hero__media--art'}`}>
@@ -224,11 +228,12 @@ export default function ServiceDetailPage({ s }) {
         </div>
       </section>
 
+      {work.length > 0 && (
       <section className="cd-sec cd-sec--tint" aria-labelledby="cd-work">
         <div className="cd-wrap">
           <Head id="cd-work" t={s.portfolio.t} sub={s.portfolio.sub} />
           <ul className="cd-grid cd-grid--3 cd-work">
-            {s.portfolio.items.map((w) => (
+            {work.map((w) => (
               <li key={w.alt} className="cd-work__item">
                 {w.href ? (
                   // Live client website: screenshot plus name, opens the site in a new tab
@@ -246,11 +251,7 @@ export default function ServiceDetailPage({ s }) {
                   <WorkCard w={w} />
                 ) : (
                   <figure>
-                    {w.src ? (
-                      <img src={w.src} srcSet={w.srcSet} sizes={w.srcSet ? '(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 380px' : undefined} width="640" height="480" loading="lazy" decoding="async" alt={w.alt} />
-                    ) : (
-                      <PortfolioMock kind={w.kind} tone={w.tone} label={w.label} alt={w.alt} />
-                    )}
+                    <img src={w.src} srcSet={w.srcSet} sizes={w.srcSet ? '(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 380px' : undefined} width="640" height="480" loading="lazy" decoding="async" alt={w.alt} />
                   </figure>
                 )}
               </li>
@@ -273,6 +274,7 @@ export default function ServiceDetailPage({ s }) {
           </div>
         </div>
       </section>
+      )}
 
       <section className="cd-sec" aria-labelledby="cd-design">
         <div className="cd-wrap">

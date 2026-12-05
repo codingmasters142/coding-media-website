@@ -20,8 +20,8 @@ const AI = 96000
 export const SERVICE_PRICING = {
   'website-development': {
     from: WEB, time: '1 week',
-    title: 'Website Development Company in Jaipur | From ₹24,000',
-    desc: 'Hire a website development company in Jaipur. Mobile-friendly business websites from ₹24,000, delivered from 1 week. Get a free quote on WhatsApp today.',
+    title: 'Website Development Company in India | From ₹24,000',
+    desc: 'Hire a website development company in India. Mobile-friendly business websites from ₹24,000, delivered from 1 week. Get a free quote on WhatsApp today.',
   },
   'static-website': {
     from: WEB, time: '1 week',
@@ -45,8 +45,8 @@ export const SERVICE_PRICING = {
   },
   'graphic-design': {
     from: null, time: '1 week',
-    title: 'Graphic Design Company in Jaipur | Coding Media',
-    desc: 'Hire a graphic design company in Jaipur for logos, brochures, social posts, labels and ads. Print-ready files from 1 week. Send your brief for a quote.',
+    title: 'Graphic Design Company in India | Coding Media',
+    desc: 'Hire a graphic design company in India for logos, brochures, social posts, labels and ads. Print-ready files from 1 week. Send your brief for a quote.',
   },
   'label-design': {
     from: null, time: '1 week',
@@ -121,17 +121,17 @@ export const SERVICE_PRICING = {
   seo: {
     from: 18000, per: 'month', time: '1 week', start: true,
     costLine: 'SEO and GEO plans start from ₹18,000 a month.',
-    title: 'SEO and GEO Services in Jaipur | From ₹18,000 a Month',
-    desc: 'Hire an SEO company in Jaipur to rank on Google and show up in AI answers. SEO and GEO plans from ₹18,000 a month, work starts within 1 week. Get a free review.',
+    title: 'SEO and GEO Services in India | From ₹18,000 a Month',
+    desc: 'Hire an SEO company in India to rank on Google and show up in AI answers. SEO and GEO plans from ₹18,000 a month, work starts within 1 week. Get a free review.',
   },
   'social-media': {
     from: null, time: '1 week', start: true,
-    title: 'Social Media Marketing Agency in Jaipur | Coding Media',
+    title: 'Social Media Marketing Agency in India | Coding Media',
     desc: 'Social media marketing agency for Instagram, Facebook and LinkedIn: posts, reels and ads that bring enquiries. Work starts within 1 week. Get a monthly quote.',
   },
   'google-ads': {
     from: null, time: '1 week', start: true,
-    title: 'Google Ads Management Agency in Jaipur | Coding Media',
+    title: 'Google Ads Management Agency in India | Coding Media',
     desc: 'Google Ads management for businesses that want calls and enquiries: keywords, ads, tracking and monthly reports. Campaigns start within 1 week. Get a quote.',
   },
   'content-marketing': {

@@ -28,7 +28,7 @@ const r = (icon, label) => ({ icon, label })
 export const SERVICE_EXTRAS = {
   'website-development': {
     ...web(),
-    title: 'Website Development Service in Jaipur, India | Coding Media',
+    title: 'Website Development Service in India | Coding Media',
     intro: 'Coding Media builds business websites that load fast, work well on phones and turn visitors into enquiries, for companies in Jaipur, across India and abroad.',
     problem: P(['Is Your Website', 'Bringing In Enquiries', '?'], 'Many business websites get visits but no calls. Here is why, and what a rebuilt site changes.', [
       'Plenty of business websites look fine but stay quiet. Visitors land, scroll for a few seconds and leave without calling or filling in a form.',
@@ -77,7 +77,7 @@ export const SERVICE_EXTRAS = {
     ], [r('ListChecks', 'Product pages that answer buyer questions'), r('Package', 'Delivery and return details shown early'), r('ShoppingCart', 'A short mobile checkout'), r('Lightning', 'Pages that load quickly')]),
   },
   'graphic-design': {
-    title: 'Graphic Design Service in Jaipur, India | Coding Media',
+    title: 'Graphic Design Service in India | Coding Media',
     portfolio: [M.roadrock, M.nakhtalLiving, M.robotek, M.microtek, M.agLight, M.intellibyte],
     intro: 'Coding Media designs logos, social posts, brochures, banners and print material that keep your brand looking the same everywhere it appears.',
     problem: P(['Does Your Brand Look', 'Different Everywhere', '?'], 'Mixed designs make a business look smaller than it is. Here is how consistent graphic design helps.', [
@@ -240,7 +240,7 @@ export const SERVICE_EXTRAS = {
     ], [r('ArrowsClockwise', 'An always-current product range'), r('MagnifyingGlass', 'Search and filters on any phone'), r('WhatsappLogo', 'An enquiry button on every product'), r('Storefront', 'One place to update products')]),
   },
   seo: {
-    title: 'SEO Services in Jaipur, India | Coding Media',
+    title: 'SEO Services in India | Coding Media',
     intro: 'Coding Media’s SEO service helps your business show up on Google for the searches your buyers make, with technical fixes, useful content and local SEO.',
     problem: P(['Are Buyers Finding', 'Your Competitors Instead', '?'], 'If you are not near the top of Google, most buyers never see you.', [
       'Most people click one of the first few results on Google. If your website sits on page two or three for your main services, those buyers go to a competitor.',

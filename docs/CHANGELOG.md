@@ -6,6 +6,11 @@
 
 
 
+## 5 Dec 2026: sharp logo
+
+- Header and footer logo now come from the owner's 1536x344 logo artwork. `public/brand/coding-media-logo.webp` is that file (lossless, also used by the Organization schema); `coding-media-logo-304.webp` and `-456.webp` are lossless 2x and 3x copies for the 34px tall logo. `src/components/ui/Wordmark.jsx` serves them with srcset.
+- Tests: eslint clean, build OK; Playwright at 1366px DPR 1 and 2 and 390px DPR 3 loads the 2x or 3x file at 152x34; header screenshot is sharp.
+
 ## 5 Dec 2026: no prices in heroes, Services dropdown hover fix
 
 - Hero points on every service page now show the delivery time only (`points` in `src/data/services/index.js`); the catalogue page hero point (`src/data/catalogDesign.js`) and the electrical and mattress hero intros (`src/data/services/landing.js`) no longer say ₹959 per page. Prices stay in the cost sections, FAQs and meta descriptions.

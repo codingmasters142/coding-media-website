@@ -6,10 +6,10 @@
 
 
 
-## 5 Dec 2026: sharp logo
+## 5 Dec 2026: sharp logo with slogan
 
-- Header and footer logo now come from the owner's 1536x344 logo artwork. `public/brand/coding-media-logo.webp` is that file (lossless, also used by the Organization schema); `coding-media-logo-304.webp` and `-456.webp` are lossless 2x and 3x copies for the 34px tall logo. `src/components/ui/Wordmark.jsx` serves them with srcset.
-- Tests: eslint clean, build OK; Playwright at 1366px DPR 1 and 2 and 390px DPR 3 loads the 2x or 3x file at 152x34; header screenshot is sharp.
+- Header and footer logo is one image: the owner's 1536x344 logo artwork with "Build Digital Trust" set under the name in the logo navy (#194075, Plus Jakarta Sans bold, spaced to end under the last "a"). `public/brand/coding-media-logo-tagline.webp` (1536x360, lossless) plus 2x and 3x copies `-380` and `-570`, served by `src/components/ui/Wordmark.jsx` at 190x45 (`.wordmark__logo` height 45px in `src/styles/layout.css`). `public/brand/coding-media-logo.webp` is the owner's plain logo file, used by the Organization schema.
+- Tests: eslint clean, build OK; Playwright at 1366px and 390px (DPR 2) shows a sharp logo, header height unchanged at 72px.
 
 ## 5 Dec 2026: no prices in heroes, Services dropdown hover fix
 

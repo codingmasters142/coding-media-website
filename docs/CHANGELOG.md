@@ -6,10 +6,10 @@
 
 
 
-## 5 Dec 2026: sharp logo with slogan
+## 5 Dec 2026: sharp logo (slogan removed)
 
-- Header and footer logo is one image: the owner's 1536x344 logo artwork with "Build Digital Trust" set under the name in the logo navy (#194075, Plus Jakarta Sans bold, spaced to end under the last "a"). `public/brand/coding-media-logo-tagline.webp` (1536x360, lossless) plus 2x and 3x copies `-380` and `-570`, served by `src/components/ui/Wordmark.jsx` at 190x45 (`.wordmark__logo` height 45px in `src/styles/layout.css`). `public/brand/coding-media-logo.webp` is the owner's plain logo file, used by the Organization schema.
-- Tests: eslint clean, build OK; Playwright at 1366px and 390px (DPR 2) shows a sharp logo, header height unchanged at 72px.
+- Header and footer logo is the owner's 1536x344 logo artwork only, no slogan (the owner tried "Build Digital Trust" under the logo, then asked for the logo alone the same day). `public/brand/coding-media-logo.webp` is that file (lossless, also used by the Organization schema); `coding-media-logo-304.webp` and `-456.webp` are lossless 2x and 3x copies for the 34px tall logo, served by `src/components/ui/Wordmark.jsx` with srcset.
+- Tests: eslint clean, build OK; Playwright at 1366px and 390px loads the sharp file at 152x34.
 
 ## 5 Dec 2026: no prices in heroes, Services dropdown hover fix
 

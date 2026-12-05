@@ -30,9 +30,8 @@
 
 .wordmark__logo {
   width: auto;
-  height: 45px;
+  height: 34px;
 }
-
 
 .wordmark--light .wordmark__logo {
   filter: brightness(0) invert(1);
@@ -626,7 +625,7 @@
 
 .site-footer__logo .wordmark__logo {
   display: block;
-  height: 45px;
+  height: 34px;
   width: auto;
 }
 

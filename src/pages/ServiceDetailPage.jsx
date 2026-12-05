@@ -5,7 +5,7 @@ import Icon from '../components/ui/Icon'
 import Reveal from '../components/ui/Reveal'
 import PortfolioMock from '../components/ui/PortfolioMock'
 import LottieAccent from '../components/ui/LottieAccent'
-import { T, Head, Faq } from '../components/catalog/CdBlocks'
+import { T, Head, Faq, PriceExample } from '../components/catalog/CdBlocks'
 import { ROUTES, SITE } from '../data/site'
 import { serviceById } from '../data/services/index'
 import { serviceSchema } from '../data/services/schema'
@@ -76,6 +76,100 @@ function HeroPhoto({ v }) {
       />
       <LottieAccent name={v.lottie} className="cd-hero__lottie" />
     </figure>
+  )
+}
+
+// Portfolio card for real work: picture, title and one line. Whole catalogue
+// pages (w.page) are shown uncropped. Links to the case study when w.to is set.
+function WorkCard({ w }) {
+  const fig = (
+    <figure>
+      <img
+        className={w.page ? 'cd-work__page' : undefined}
+        src={w.src}
+        width={w.width || 640}
+        height={w.height || 480}
+        loading="lazy"
+        decoding="async"
+        alt={w.alt}
+      />
+      <figcaption>
+        <h3>{w.title}</h3>
+        {w.text && <p>{w.text}</p>}
+      </figcaption>
+    </figure>
+  )
+  return w.to ? (
+    <Link to={w.to} className="cd-work__link">
+      {fig}
+    </Link>
+  ) : (
+    fig
+  )
+}
+
+// Project sample (keyword pages, 4 Dec 2026), shown inside the portfolio
+// section: one real page from a client
+// catalogue next to the table printed on it, retyped as an HTML table so
+// buyers and search engines can read it.
+function Sample({ sample }) {
+  return (
+    <div className="cd-sample-block">
+        <Head id="cd-sample" t={sample.t} sub={sample.sub} />
+        <div className={`cd-sample${sample.wide ? ' cd-sample--wide' : ''}`}>
+          <figure className="cd-sample__fig">
+            <img
+              src={sample.image.src}
+              width={sample.image.width}
+              height={sample.image.height}
+              loading="lazy"
+              decoding="async"
+              alt={sample.image.alt}
+            />
+            <figcaption>{sample.title}</figcaption>
+          </figure>
+          <div className="cd-sample__text">
+            {sample.paras.map((p) => (
+              <p key={p.slice(0, 24)}>{p}</p>
+            ))}
+            <table className="cd-table">
+              <caption>{sample.table.caption}</caption>
+              <thead>
+                <tr>
+                  {sample.table.head.map((h) => (
+                    <th key={h} scope="col">
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {sample.table.rows.map((row) => (
+                  <tr key={row[0]}>
+                    {row.map((c, i) =>
+                      i === 0 ? (
+                        <th key={i} scope="row">
+                          {c}
+                        </th>
+                      ) : (
+                        <td key={i}>{c}</td>
+                      ),
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {sample.note && <p className="cd-note cd-sample__note">{sample.note}</p>}
+            {sample.to && (
+              <div className="cd-actions">
+                <Link to={sample.to} className="cd-btn cd-btn--ghost">
+                  {sample.toLabel} <Line name="ArrowRight" size={18} />
+                </Link>
+              </div>
+            )}
+          </div>
+        </div>
+    </div>
   )
 }
 
@@ -213,6 +307,9 @@ export default function ServiceDetailPage({ s }) {
                       </figcaption>
                     </figure>
                   </a>
+                ) : w.to || w.title ? (
+                  // Real work with a caption; links to its case study when it has one
+                  <WorkCard w={w} />
                 ) : (
                   <figure>
                     {w.src ? (
@@ -232,6 +329,7 @@ export default function ServiceDetailPage({ s }) {
               </Link>
             </div>
           )}
+          {s.sample && <Sample sample={s.sample} />}
         </div>
       </section>
 
@@ -400,6 +498,7 @@ export default function ServiceDetailPage({ s }) {
               </ul>
             </div>
           </div>
+          {s.package && <PriceExample pkg={s.package} />}
         </div>
       </section>
 

@@ -65,6 +65,10 @@ export const SERVICE_CTA_IMAGES = {
   'brochure-design': mockup('helium-foils', 'Helium Foils pharma packaging brochure'),
   'book-cover-design': mockup('nakhtal-living', 'Nakhtal Living catalogue cover'),
   'packaging-design': pack('cleome-skincare-gift-box-packaging', 'Cleome skincare gift box packaging'),
+  'industrial-catalogue-design': mockup('microtek-transformers', 'Microtek Transformers brochure'),
+  'electrical-catalogue-design': mockup('ag-light-catalogue', 'AG Light LED lighting catalogue'),
+  'mattress-catalogue-design': mockup('nakhtal-living', 'Nakhtal Living catalogue'),
+  'company-profile-design': mockup('intellibyte', 'Intellibyte company profile'),
   'label-design': pack('one-mint-mouth-freshener-sachets', 'One Mint mouth freshener sachet labels'),
 }
 

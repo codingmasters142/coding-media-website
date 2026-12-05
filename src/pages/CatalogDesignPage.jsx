@@ -3,10 +3,10 @@ import { Link } from 'react-router-dom'
 import Seo from '../components/ui/Seo'
 import Icon from '../components/ui/Icon'
 import Reveal from '../components/ui/Reveal'
-import { Head, Faq } from '../components/catalog/CdBlocks'
+import { Head, Faq, PriceExample } from '../components/catalog/CdBlocks'
 import { ROUTES, SITE } from '../data/site'
 import {
-  CATALOG_ABOUT, CATALOG_ANSWERS, CATALOG_CASE_STUDIES, CATALOG_COST, CATALOG_PRICE, CATALOG_CTA, CATALOG_DELIVERABLES, CATALOG_FAQS, CATALOG_HERO,
+  CATALOG_ABOUT, CATALOG_ANSWERS, CATALOG_PACKAGE, CATALOG_CASE_STUDIES, CATALOG_COST, CATALOG_PRICE, CATALOG_CTA, CATALOG_DELIVERABLES, CATALOG_FAQS, CATALOG_HERO,
   CATALOG_INDUSTRIES, CATALOG_OFFERS, CATALOG_PROBLEM, CATALOG_QUOTE_HREF, CATALOG_RELATED, CATALOG_SEO, CATALOG_STEPS,
   CATALOG_WHY, catalogSchema,
 } from '../data/catalogDesign'
@@ -139,7 +139,7 @@ export default function CatalogDesignPage() {
           <div className="cd-hero__grid">
             <div className="cd-hero__copy">
               <h1 id="cd-title" className="cd-hero__title">
-                Online <span className="cd-accent">Catalog Designing</span> Service
+                Product <span className="cd-accent">Catalogue Design</span> Services in India
               </h1>
               <p className="cd-hero__intro">{CATALOG_HERO.intro}</p>
               <ul className="cd-checks cd-hero__points">
@@ -387,6 +387,7 @@ export default function CatalogDesignPage() {
             </div>
             <IconList title="The price depends on" items={CATALOG_COST.factors} price={CATALOG_PRICE} />
           </div>
+          <PriceExample pkg={CATALOG_PACKAGE} />
         </div>
       </section>
 

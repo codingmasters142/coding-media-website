@@ -17,24 +17,48 @@ import { PROJECTS } from './projects'
 // and /catalog-website-development-service/ (catalog as a website).
 export const CATALOG_SEO = {
   path: '/online-catalog-designing-service/',
-  title: 'Online Catalog Design Service | From ₹959 | Coding Media',
+  title: 'Product Catalogue Design Services in India | ₹959/Page',
   description:
-    'Hire an online catalog designer for print-ready catalogs and WhatsApp PDFs. Catalog design starts from ₹959, delivered from 1 week. Get a quote on WhatsApp.',
+    'Product catalogue design services for manufacturers and exporters at ₹959 per page. An 8-page catalogue costs ₹7,672 with print file and WhatsApp PDF. Get a quote.',
   // Real catalogue from the AG Light case study, cropped to 1200x630.
   image: '/brand/og/online-catalog-designing-service.jpg',
   imageAlt: 'AG Light LED lighting catalogue designed by Coding Media: cover page between two product table pages',
 }
 
-export const CATALOG_NAME = 'Online Catalog Designing Service'
+// H1 and schema name (owner's keyword plan, 4 Dec 2026). The URL stays the
+// same; "online catalog designing service" is kept in the intro.
+export const CATALOG_NAME = 'Product Catalogue Design Services in India'
 
-// Starting price and delivery time (owner, 4 Dec 2026).
-export const CATALOG_PRICE = { from: 959, label: 'Starts from ₹959', timeLabel: 'Delivery from 1 week' }
+// Price and delivery time (owner, 4 Dec 2026). ₹959 is the rate per page
+// (owner's keyword plan: "catalogue design price per page").
+const PER_PAGE = 959
+const inr = (n) => `₹${n.toLocaleString('en-IN')}`
+export const CATALOG_PRICE = { from: PER_PAGE, per: 'page', label: `${inr(PER_PAGE)} per page`, timeLabel: 'Delivery from 1 week' }
+
+// Worked example for "8 page product catalogue design cost". The total is the
+// page rate times the pages; nothing else is added.
+export const CATALOG_PACKAGE = {
+  title: '8-page product catalogue',
+  pages: 8,
+  rate: PER_PAGE,
+  total: PER_PAGE * 8,
+  rateLabel: inr(PER_PAGE),
+  totalLabel: inr(PER_PAGE * 8),
+  plan: [
+    { pages: 'Page 1', text: 'Front cover with your logo and product photos' },
+    { pages: 'Page 2', text: 'About the company, certifications and product index' },
+    { pages: 'Pages 3 to 7', text: 'Five product pages with photos, codes, sizes and prices' },
+    { pages: 'Page 8', text: 'Back cover with phone, WhatsApp, email and address' },
+  ],
+  includes: ['Print-ready PDF', 'WhatsApp PDF', 'Photo cleanup', 'Editable source files'],
+  sizes: [4, 8, 12, 16, 24].map((n) => ({ pages: n, total: inr(PER_PAGE * n) })),
+}
 
 export const CATALOG_HERO = {
   // Kept short on purpose (owner, 3 Dec 2026): one short paragraph, three points.
   intro:
-    'Coding Media designs product catalogs online, as a print-ready file and a PDF you can send on WhatsApp. For manufacturers, wholesalers and exporters anywhere in India or abroad.',
-  points: ['Starts from ₹959, delivery from 1 week', 'Print-ready file and WhatsApp PDF', 'Product pages with codes, sizes and prices'],
+    'Coding Media is an online catalog designing service for manufacturers, wholesalers and exporters across India. You get a print-ready catalogue and a PDF to send on WhatsApp.',
+  points: ['₹959 per page, delivery from 1 week', 'Print-ready file and WhatsApp PDF', 'Product pages with codes, sizes and prices'],
   image: {
     // Real client work (owner, 4 Dec 2026: the old magazine mockup was not a catalog).
     src: '/portfolio/mockups/ag-light-catalogue.webp',
@@ -181,11 +205,11 @@ export const CATALOG_PROBLEM = {
 }
 
 export const CATALOG_COST = {
-  t: ['How Much Does', 'Catalog Design', 'Cost?'],
-  sub: 'How catalog design is priced, and what changes the cost of your catalog.',
+  t: ['Catalogue Design', 'Price Per Page', 'in India'],
+  sub: 'What one page costs, what an 8-page catalogue costs, and what changes the total.',
   paras: [
-    'Catalog design at Coding Media starts from ₹959, and a short catalog is delivered from 1 week. The final price depends on your catalog: a short price list costs less than a large export catalog with hundreds of products.',
-    'Send us the details on the right and we will give you a clear quote before any work starts, wherever you are.',
+    'Catalogue design at Coding Media costs ₹959 per page, and a short catalogue is delivered from 1 week. The total is the page rate times your number of pages, so an 8-page product catalogue costs ₹7,672.',
+    'Send your product list and the number of pages you have in mind, and you get a fixed quote before any work starts.',
     'When you compare quotes for a catalog design service, check what each one includes. Ours covers the print file, the WhatsApp PDF, the cover and back cover, basic photo cleanup and the editable source files.',
   ],
   factors: [
@@ -206,8 +230,12 @@ export const CATALOG_FAQS = {
       a: "It is catalog design done fully online. You send your product list, photos and logo on WhatsApp or email, review drafts on your phone and get the final print and PDF files by email or a download link. There's no need to visit the Jaipur studio.",
     },
     {
-      q: 'How much does catalog design cost?',
-      a: 'Catalog design starts from ₹959. The final price changes with the number of pages and products, how much photo editing is needed, print or digital, and your deadline. Send your details on WhatsApp and you get a fixed quote before any work starts.',
+      q: 'What is the catalogue design price per page in India?',
+      a: 'Coding Media charges ₹959 per page for catalogue design. The total depends on how many pages your catalogue needs, which depends on the number of products and how much detail each one has. Send your product list on WhatsApp and you get a fixed quote before any work starts.',
+    },
+    {
+      q: 'How much does an 8-page product catalogue design cost?',
+      a: 'An 8-page product catalogue costs ₹7,672 (8 pages at ₹959). A typical plan is a front cover, an about page, five product pages and a back cover with your contact details. You get the print-ready PDF, a WhatsApp PDF, basic photo cleanup and the editable source files.',
     },
     {
       q: 'How long does it take to design a product catalog?',
@@ -363,6 +391,7 @@ export function catalogSchema() {
             priceCurrency: 'INR',
             price: CATALOG_PRICE.from,
             minPrice: CATALOG_PRICE.from,
+            unitText: 'page',
             description: CATALOG_PRICE.label,
           },
         },

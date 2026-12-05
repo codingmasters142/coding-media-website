@@ -45,6 +45,10 @@ export const ROUTES = {
   contact: '/contact-us/',
   blog: '/blog/', // new page, not on the old site
   portfolio: '/portfolio/', // new page, not on the old site
+  faq: '/faq/', // new page (4 Dec 2026)
+  privacy: '/privacy-policy/', // new page (4 Dec 2026)
+  terms: '/terms-and-conditions/', // new page (4 Dec 2026)
+  cookies: '/cookie-policy/', // new page (4 Dec 2026)
   furnitureWebsites: '/furniture-websites-development/',
   hospitalWebsites: '/hospital-website-development-service/',
   wordpressWebsites: '/wordpress-website-development-service/',

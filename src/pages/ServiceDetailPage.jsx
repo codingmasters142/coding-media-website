@@ -79,13 +79,12 @@ function HeroPhoto({ v }) {
   )
 }
 
-// Portfolio card for real work: picture, title and one line. Whole catalogue
-// pages (w.page) are shown uncropped. Links to the case study when w.to is set.
+// Portfolio card for real work: picture, title and one line. Links to the case
+// study when w.to is set.
 function WorkCard({ w }) {
   const fig = (
     <figure>
       <img
-        className={w.page ? 'cd-work__page' : undefined}
         src={w.src}
         width={w.width || 640}
         height={w.height || 480}
@@ -105,71 +104,6 @@ function WorkCard({ w }) {
     </Link>
   ) : (
     fig
-  )
-}
-
-// Project sample (keyword pages, 4 Dec 2026), shown inside the portfolio
-// section: one real page from a client
-// catalogue next to the table printed on it, retyped as an HTML table so
-// buyers and search engines can read it.
-function Sample({ sample }) {
-  return (
-    <div className="cd-sample-block">
-        <Head id="cd-sample" t={sample.t} sub={sample.sub} />
-        <div className={`cd-sample${sample.wide ? ' cd-sample--wide' : ''}`}>
-          <figure className="cd-sample__fig">
-            <img
-              src={sample.image.src}
-              width={sample.image.width}
-              height={sample.image.height}
-              loading="lazy"
-              decoding="async"
-              alt={sample.image.alt}
-            />
-            <figcaption>{sample.title}</figcaption>
-          </figure>
-          <div className="cd-sample__text">
-            {sample.paras.map((p) => (
-              <p key={p.slice(0, 24)}>{p}</p>
-            ))}
-            <table className="cd-table">
-              <caption>{sample.table.caption}</caption>
-              <thead>
-                <tr>
-                  {sample.table.head.map((h) => (
-                    <th key={h} scope="col">
-                      {h}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {sample.table.rows.map((row) => (
-                  <tr key={row[0]}>
-                    {row.map((c, i) =>
-                      i === 0 ? (
-                        <th key={i} scope="row">
-                          {c}
-                        </th>
-                      ) : (
-                        <td key={i}>{c}</td>
-                      ),
-                    )}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            {sample.note && <p className="cd-note cd-sample__note">{sample.note}</p>}
-            {sample.to && (
-              <div className="cd-actions">
-                <Link to={sample.to} className="cd-btn cd-btn--ghost">
-                  {sample.toLabel} <Line name="ArrowRight" size={18} />
-                </Link>
-              </div>
-            )}
-          </div>
-        </div>
-    </div>
   )
 }
 
@@ -322,14 +256,21 @@ export default function ServiceDetailPage({ s }) {
               </li>
             ))}
           </ul>
-          {s.caseStudy && (
-            <div className="cd-work__cta">
-              <Link to={s.caseStudy.to} className="cd-btn cd-btn--ghost">
-                {s.caseStudy.label} <Line name="ArrowRight" size={18} />
-              </Link>
+          {/* Enquiry prompt right after the proof (owner, 5 Dec 2026) */}
+          <div className="cd-work__ask">
+            <p>
+              <strong>Want work like this for your business?</strong>
+              Send your requirement on WhatsApp and get a price and delivery date.
+            </p>
+            <div className="cd-work__ask-btns">
+              <QuoteBtn href={quote} />
+              {s.caseStudy && (
+                <Link to={s.caseStudy.to} className="cd-btn cd-btn--ghost">
+                  {s.caseStudy.label} <Line name="ArrowRight" size={18} />
+                </Link>
+              )}
             </div>
-          )}
-          {s.sample && <Sample sample={s.sample} />}
+          </div>
         </div>
       </section>
 

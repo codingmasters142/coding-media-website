@@ -1,5 +1,14 @@
 # Changelog
 
+
+## 5 Dec 2026: Keyword and service pages focused on enquiries
+
+**Task:** owner (screenshot of the electrical catalogue page): don't show catalogue details; every page should focus on buyer intent and enquiries.
+
+**Files changed:** `src/data/services/landing.js` (Project Sample blocks with spec tables removed from the industrial, electrical, mattress and company profile pages; inside-page portfolio cards replaced with finished mockups: AG Light, TSS Vision, Seizo, Roadrock; hero points now give delivery time; copy and FAQs rewritten around price, time and what to send for a quote; "Jaipur" dropped from the copy), `src/pages/ServiceDetailPage.jsx` (`Sample` removed; every service page gets an enquiry box under the portfolio with Get a Quote and the case study link), `src/data/services/schema.js`, `src/styles/catalog-page.css` (`.cd-sample*` and `.cd-work__page` removed, `.cd-work__ask` added).
+
+**Tests run:** eslint, `npm run build` (42 pages prerendered), Playwright at 1366px and 390px on the four keyword pages, brochure design and catalog design: one H1, no spec tables, no broken images, no overflow, no console errors.
+
 ## 4 Dec 2026: keyword pages for catalogue, brochure and company profile buyers
 
 **Task:** owner's buyer-intent keyword plan (catalogue price per page, 8-page catalogue cost, industrial, electrical and mattress catalogues, brochure company, corporate brochure cost, company profile design). Owner chose India-wide headings, no Jaipur in titles. New pages linked from the footer only.

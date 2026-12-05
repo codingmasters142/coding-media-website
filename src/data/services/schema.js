@@ -82,7 +82,6 @@ export function serviceSchema(s) {
             itemOffered: { '@type': 'Service', name: o.title, description: o.text },
           })),
         },
-        ...(s.sample?.to && { subjectOf: { '@type': 'CreativeWork', name: s.sample.title, url: `${SITE.url}${s.sample.to}` } }),
         ...(s.caseStudy && { subjectOf: { '@type': 'CreativeWork', name: s.caseStudy.label, url: `${SITE.url}${s.caseStudy.to}` } }),
       },
       {

@@ -2,12 +2,12 @@
 // They use the shared service page design (ServiceDetailPage.jsx) but stay
 // out of the header Services menu (menu: false); the footer links to them.
 //
-// Every sample, table and figure comes from real client work already on the
-// site (src/data/projects.js, src/data/mockups.js, public/portfolio/):
-// AS Technology, Aditya Enterprises, Adarsh Udyog, AG Light, Helium Foils,
-// Microtek, Roadrock, Intellibyte, Robotek, Nakhtal, Tri6 and Soft Comfort.
-// The mattress size chart lists the standard Indian sizes, not a client's
-// range. Price per page comes from pricing.js (CAT_PAGE).
+// Written for buyers who are ready to enquire (owner, 5 Dec 2026): what they
+// get, price, time, process and proof. No catalogue spec tables or inside
+// pages; the portfolio shows finished covers and mockups and links to the
+// case studies for detail. Every client named is real work already on the
+// site (src/data/projects.js, src/data/mockups.js, public/portfolio/).
+// Price per page comes from pricing.js (CAT_PAGE).
 import { svc } from './shared'
 import { MOCKUPS as M } from '../mockups'
 import { CATALOG_PACKAGE } from '../catalogDesign'
@@ -15,8 +15,6 @@ import { CATALOG_PACKAGE } from '../catalogDesign'
 const cs = (slug) => `/case-studies/${slug}/`
 // A real case study, shown as a linked card with a caption.
 const study = (slug, src, alt, title, text) => ({ src, alt, width: 1600, height: 1000, to: cs(slug), title, text })
-// A single catalogue page, shown whole (not cropped) in the portfolio grid.
-const page = (src, alt, title, text, to) => ({ src, alt, width: 900, height: 1273, page: true, title, text, ...(to && { to }) })
 const P = (t, sub, paras, results) => ({ t, sub, paras, results })
 const r = (icon, label) => ({ icon, label })
 
@@ -69,7 +67,7 @@ export const LANDING_SERVICES = [
       paras: [
         'Industrial catalogue design is the layout of machines, parts or fabricated products into a printed book or PDF that purchase teams and engineers can use to shortlist a product. Each item gets photos, a short feature list and a table of capacities, power, dimensions and weight.',
         'Manufacturers need one when buyers keep asking for the same data sheets, or when a sales team visits plants with a mix of old leaflets. A planned catalogue puts the whole range in one order, so a buyer can turn to the right machine and check the numbers before calling.',
-        'Coding Media has designed catalogues for a jewellery machinery supplier, a steel fabrication company and a facade panel maker. The work runs online from Jaipur, so a factory in Gujarat, Maharashtra or Madhya Pradesh gets the same process.',
+        'Coding Media has designed catalogues for a jewellery machinery supplier, a steel fabrication company and a facade panel maker. The work runs fully online, so a factory anywhere in India gets the same process.',
       ],
     },
     glanceWhat: 'Design of product catalogues for machinery, fabrication, engineering and building material manufacturers',
@@ -83,28 +81,6 @@ export const LANDING_SERVICES = [
       { ...M.microtek, title: 'Microtek Transformers', text: 'Power transformer brochure' },
       { ...M.roadrock, title: 'Roadrock', text: 'Heavy equipment rental brochure' },
     ],
-    sample: {
-      t: ['Industrial Catalogue', 'Project Sample', ''],
-      sub: 'One page from the AS Technology catalogue, and the spec table on it as you would read it.',
-      title: 'AS Technology jewellery machinery catalogue',
-      image: { src: '/projects/as-technology/page-21-burnout-furnace.webp', width: 900, height: 1273, alt: 'AS Technology catalogue page for the burnout furnace: machine photo, feature list and a specification table comparing models KTE6, KTE12 and KTE16' },
-      paras: [
-        'AS Technology sells more than 40 machines and consumables, and some come in three to five models. Every machine got its own page with a red name tab, photos, a short feature list and one spec table.',
-        'Where a machine comes in more than one size, the models sit side by side in the same table. A workshop owner can see which burnout furnace fits their flask count and power supply without calling sales.',
-      ],
-      table: {
-        caption: 'Burnout furnace specification, as printed in the catalogue',
-        head: ['Specification', 'KTE6', 'KTE12', 'KTE16'],
-        rows: [
-          ['Flask capacity', '6', '12', '18'],
-          ['Power supply', '1Φ, 230V AC, 6 kW', '3Φ, 440V AC, 9 kW', '3Φ, 440V AC, 12 kW'],
-          ['Overall dimension (mm)', '749 x 559 x 1422', '965 x 712 x 1397', '965 x 712 x 1651'],
-          ['Net weight', '180 kg', '325 kg', '300 kg'],
-        ],
-      },
-      to: cs('jewellery-machinery-catalogue-design'),
-      toLabel: 'Read the AS Technology case study',
-    },
     types: {
       t: ['Types of Industrial', 'Catalogues', 'We Design'],
       sub: 'Pick the format your buyers use. Many manufacturers order a full catalogue and short product leaflets together.',
@@ -162,8 +138,8 @@ export const LANDING_SERVICES = [
     faqName: 'electrical product catalogue design',
     seo: { title: '', description: '' },
     h1: ['', 'Electrical Product Catalogue', 'Design Services'],
-    intro: 'We design electrical product catalogues with product tables and specifications that contractors and dealers can check fast, for print and as a WhatsApp PDF.',
-    points: ['Product tables with size, wattage and ratings', 'Print-ready file and WhatsApp PDF'],
+    intro: 'We design electrical product catalogues that help contractors and dealers choose your product and call you, in print and as a WhatsApp PDF. ₹959 per page.',
+    points: ['Delivery from 1 week', 'Print-ready file and WhatsApp PDF'],
     badges: [
       { icon: 'Lightbulb', label: 'Lighting and electricals' },
       { icon: 'ListChecks', label: 'Product tables' },
@@ -176,46 +152,18 @@ export const LANDING_SERVICES = [
       paras: [
         'Electrical product catalogue design lays out lights, cables, switches, panels or transformers with the numbers a buyer checks first: size, wattage, voltage, current rating, colour temperature and finish. The tables matter as much as the photos.',
         'Contractors, electricians and dealers often choose between ten similar models. If every product page uses the same table columns, they can compare a 600 mm light with a 900 mm one in seconds, on paper or on a phone.',
-        'Our electrical work includes the AG Light Customz catalogue, with seven LED light series and their size and wattage tables, and a brochure for Microtek Transformers. Projects run online from Jaipur for makers anywhere in India.',
+        'Our electrical work includes a catalogue for AG Light, an LED lighting maker, a brochure for Microtek Transformers and a CCTV and LED TV catalogue for TSS Vision. Everything runs online, so makers anywhere in India can work with us.',
       ],
     },
     glanceWhat: 'Design of product catalogues for lighting, cable, switchgear, transformer and electrical accessory makers',
     audience: 'Electrical manufacturers, lighting brands, distributors and dealers',
-    portfolioSub: 'Electrical catalogue and brochure work for real clients, including pages from the AG Light LED catalogue.',
+    portfolioSub: 'Electrical and electronics catalogues and brochures we designed for real clients. Open the case study to see the brief and the result.',
     caseStudy: { to: cs('led-lighting-catalogue-design'), label: 'Read the AG Light catalogue case study' },
     portfolio: [
-      study('led-lighting-catalogue-design', '/projects/ag-light/cover.webp', 'AG Light LED lighting catalogue design: cover between two product table pages', 'AG Light', 'LED lighting catalogue, 7 series'),
-      { ...M.agLight, title: 'AG Light Customz catalogue', text: 'Printed catalogue covers' },
+      { ...M.agLight, to: cs('led-lighting-catalogue-design'), title: 'AG Light', text: 'LED lighting catalogue' },
       { ...M.microtek, title: 'Microtek Transformers', text: 'Power transformer brochure' },
-      page('/projects/ag-light/page-08-surface-profile-driver-inside.webp', 'AG Light catalogue page: aluminium surface profile lights with section drawings and a size and wattage table', 'Linear series page', 'Profiles with section drawings'),
-      page('/projects/ag-light/page-11-concealed-profile.webp', 'AG Light catalogue page: concealed profile lights listed by cutout, outer size and height', 'Concealed series page', 'Cutout and size tables'),
-      page('/projects/ag-light/page-14-non-magnetic-combinations.webp', 'AG Light catalogue page: non-magnetic track light combinations with their wattage', 'Non-magnetic series page', 'Ready combinations with wattage'),
+      { ...M.tssVision, title: 'TSS Vision', text: 'CCTV, networking and LED TV catalogue' },
     ],
-    sample: {
-      t: ['Electrical Catalogue', 'Project Sample', ''],
-      sub: 'A product table page from the AG Light LED catalogue, and the first table on it.',
-      title: 'AG Light LED lighting catalogue',
-      image: { src: '/projects/ag-light/page-04-hanging-lights.webp', width: 900, height: 1272, alt: 'AG Light catalogue page: round donut, triangle, square and rectangle linear lights, each with a table of size, diameter and wattage' },
-      paras: [
-        'AG Light makes most fixtures in several sizes, so one light can have seven size and wattage options. Each fixture has a photo beside a table of size, section and wattage, and each series closes with a general specifications block: materials, finish, LED make, CCT, dimming and rated life.',
-        'A lighting contractor can compare a round donut light with a triangle linear light row by row, and custom items are marked so the buyer knows to ask for a quote.',
-      ],
-      table: {
-        caption: 'Round Donut Light, as printed in the AG Light catalogue',
-        head: ['Size (mm)', 'Section', 'Wattage'],
-        rows: [
-          ['300', 'W-50 x H-60', '30 W'],
-          ['450', 'W-50 x H-60', '36 W'],
-          ['600', 'W-50 x H-60', '40 W'],
-          ['750', 'W-50 x H-60', '50 W'],
-          ['900', 'W-50 x H-60', '80 W'],
-          ['1200', 'W-50 x H-60', '120 W'],
-          ['1500', 'W-50 x H-60', '150 W'],
-        ],
-      },
-      to: cs('led-lighting-catalogue-design'),
-      toLabel: 'See the full AG Light catalogue',
-    },
     types: {
       t: ['Types of Electrical', 'Catalogues', 'We Design'],
       sub: 'Catalogues for the way electrical products are sold: through dealers, contractors and project buyers.',
@@ -231,7 +179,7 @@ export const LANDING_SERVICES = [
     industriesSub: 'Electrical products we design catalogues for.',
     industries: {
       items: [
-        { icon: 'Lightbulb', label: 'LED and commercial lighting', text: 'Series, sizes and wattage tables, like the AG Light catalogue.' },
+        { icon: 'Lightbulb', label: 'LED and commercial lighting', text: 'Light series for contractors and architects, like AG Light.' },
         { icon: 'Lightning', label: 'Transformers', text: 'Ratings, cooling and applications, like the Microtek Transformers brochure.' },
         { icon: 'Plug', label: 'Cables and wires', text: 'Sizes, cores and current ratings by cable type.' },
         { icon: 'Power', label: 'Switchgear and MCBs', text: 'Ranges, ratings and codes for dealers.' },
@@ -248,15 +196,15 @@ export const LANDING_SERVICES = [
       'A planned catalogue gives every product the same table, in the same place, with the same units. Contractors find the rating they need and your sales team answers fewer basic questions.',
     ], [r('ListChecks', 'Same table columns on every page'), r('MagnifyingGlass', 'Ratings and sizes easy to find'), r('DeviceMobile', 'A PDF that opens fast on site'), r('ArrowsClockwise', 'Easy to add new models')]),
     costT: ['Electrical Catalogue Design', 'Price', 'Per Page'],
-    costLead: 'The total depends on the number of pages and how large the product tables are. A catalogue with seven light series and full tables has more pages than a short dealer list.',
+    costLead: 'The total depends on the number of pages. A full range catalogue has more pages than a short dealer list, so it costs more.',
     costIncludes: CATALOGUE_INCLUDES,
     factors: CATALOGUE_FACTORS,
     package: CATALOG_PACKAGE,
     faq: [
       { q: 'How much does electrical product catalogue design cost?', a: 'The total depends on how many products and tables you have. An 8-page catalogue (cover, company page, five product pages and a back cover) is a common first size. You get a fixed quote before work starts.' },
-      { q: 'Can you design product tables with wattage, size and ratings?', a: 'Yes. Every product gets the same table, with the columns your buyers check: for lights that is size, section and wattage, as in the AG Light catalogue; for cables it could be core, size and current rating.' },
-      { q: 'Can you add section drawings and technical diagrams?', a: 'Yes, if you send the drawings or a clear sketch. The AG Light catalogue shows section drawings of its aluminium profiles, so contractors can plan the ceiling cutout.' },
-      { q: 'How do you show custom or made-to-order products?', a: 'Standard sizes go in the table, and custom items are marked clearly. In the AG Light catalogue, custom items read Customized or Custom Sizes Available in the size column, so a buyer knows to ask for a quote.' },
+      { q: 'How long does an electrical catalogue take?', a: 'A short catalogue is ready from 1 week. A full range with many products takes longer, and the date depends on how quickly your product list, photos and feedback come in. We agree the date with you before work starts.' },
+      { q: 'What do I need to send to get a quote?', a: 'Your product list or price list (Excel is fine), a rough page count, your logo and any old catalogue. Send them on WhatsApp and you get a quote with the price and delivery date.' },
+      { q: 'Can you add wattage, size and rating tables for each product?', a: 'Yes. Every product gets the same table layout with the ratings your buyers check, so a contractor can compare models quickly on paper or on a phone.' },
     ],
     related: ['catalog-design', 'catalog-website', 'label-design'],
   }),
@@ -273,8 +221,8 @@ export const LANDING_SERVICES = [
     faqName: 'mattress catalogue design',
     seo: { title: '', description: '' },
     h1: ['', 'Mattress Catalogue', 'Design Services'],
-    intro: 'We design mattress catalogues with model comparison pages, size charts and layer details, so dealers and buyers can pick the right mattress from print or a WhatsApp PDF.',
-    points: ['Size charts and model comparison pages', 'Print-ready file and WhatsApp PDF'],
+    intro: 'We design mattress catalogues that help dealers and buyers pick the right model and order, in print and as a WhatsApp PDF. ₹959 per page.',
+    points: ['Delivery from 1 week', 'Print-ready file and WhatsApp PDF'],
     badges: [
       { icon: 'Bed', label: 'Model pages' },
       { icon: 'Ruler', label: 'Size charts' },
@@ -295,34 +243,11 @@ export const LANDING_SERVICES = [
     portfolioSub: 'Mattress, furniture and home textile catalogues we designed. Soft Comfort is a mattress brand we work with; its website is live too.',
     portfolio: [
       { src: '/portfolio/mattress-catalogue.webp', alt: 'Soft Comfort mattress brochure design: three printed covers with a bedroom photo and the title Loving Partner Mattress', title: 'Soft Comfort mattress brochure', text: 'Cover design' },
-      { src: '/portfolio/furniture-catalogue.webp', alt: 'Mattress catalogue spreads: bed and mattress model pages with tables, and a fabric swatch page', title: 'Mattress catalogue spreads', text: 'Model pages and fabric options' },
       { ...M.nakhtalLiving, title: 'Nakhtal Furniture', text: 'The Living Collection catalogue' },
       { ...M.nakhtalHomeOffice, title: 'Nakhtal Furniture', text: 'Home and Office Collection' },
       study('bath-rug-catalogue-design', '/projects/tri6/cover.webp', 'Tri6 bath rug catalogue design: landscape cover between two product pages', 'Tri6', 'Bath rug and home textile catalogue'),
       { src: '/projects/websites/softcomfort.webp', alt: 'Soft Comfort Mattress website designed by Coding Media', width: 800, height: 500, href: 'https://softcomfort.in/', name: 'Soft Comfort Mattress', domain: 'softcomfort.in' },
     ],
-    sample: {
-      t: ['Mattress Catalogue', 'Size Chart and Model Comparison', ''],
-      sub: 'How we lay out the two pages mattress buyers look for first.',
-      title: 'Mattress catalogue model pages',
-      image: { src: '/portfolio/furniture-catalogue.webp', width: 640, height: 480, alt: 'Mattress catalogue spreads with a bed photo, mattress model pages with tables and a fabric swatch page' },
-      wide: true,
-      paras: [
-        'Each model page carries a bedroom photo, a cutaway of the layers, the feel (soft, medium or firm) and a small table of thickness options. A comparison page then lines up the models on thickness, feel, core, cover fabric and warranty, filled in from your own product sheet.',
-        'The size chart lists the sizes you make. Most Indian brands sell the standard lengths and widths below, in inches, plus custom sizes on order.',
-      ],
-      table: {
-        caption: 'Standard mattress sizes in India (inches), laid out as a catalogue size chart',
-        head: ['Size', 'Width', 'Lengths'],
-        rows: [
-          ['Single', '36', '72, 75, 78'],
-          ['Double', '48', '72, 75, 78'],
-          ['Queen', '60', '72, 75, 78'],
-          ['King', '72', '72, 75, 78'],
-        ],
-      },
-      note: 'Model names, thicknesses and warranty terms come from your own range. We do not have a mattress case study page yet.',
-    },
     types: {
       t: ['Types of Mattress', 'Catalogues', 'We Design'],
       sub: 'Formats for dealers, showrooms and online enquiries.',
@@ -367,7 +292,7 @@ export const LANDING_SERVICES = [
       { q: 'How much does mattress catalogue design cost?', a: 'The total depends on how many models and pages you need. An 8-page catalogue covers a cover, a brand page, five model or comparison pages and a back cover. You get a fixed quote before work starts.' },
       { q: 'Have you designed mattress catalogues before?', a: 'Yes. We designed brochure and catalogue pages for Soft Comfort, a mattress brand whose website we also built, shown in the portfolio above. We do not have a mattress case study page yet; furniture and home textile catalogues for Nakhtal and Tri6 are on the site.' },
       { q: 'Can you show the layers inside each mattress?', a: 'Yes. Send a cutaway photo or a list of layers with their thickness, and each model page gets a layer diagram, so buyers can see what is inside the mattress.' },
-      { q: 'Which sizes should a mattress catalogue show?', a: 'The sizes you actually make. Most Indian brands list single, double, queen and king in 72, 75 and 78 inch lengths, plus custom sizes. The size chart follows your own list.' },
+      { q: 'How long does a mattress catalogue take?', a: 'A short catalogue is ready from 1 week. A full range with bedding and furniture takes longer. Send your model list and photos on WhatsApp and you get a quote with the price and delivery date.' },
     ],
     related: ['catalog-design', 'furniture-website', 'packaging-design'],
   }),
@@ -397,42 +322,20 @@ export const LANDING_SERVICES = [
       paras: [
         'A company profile is a short document that introduces your business to buyers, partners and tender committees: your story, what you make or do, your facilities, certifications, clients and contact details. Company profile design turns that content into clear pages for print and PDF.',
         'Businesses usually need one before a trade fair, a tender, a dealer meeting or an export enquiry, when a website link is not enough and the buyer wants a document to share inside their company.',
-        'We plan the pages with you, tidy the text and design the profile in your brand style. The studio is in Jaipur, and clients across India work with us over WhatsApp, email and calls.',
+        'We plan the pages with you, tidy the text and design the profile in your brand style. Clients across India work with us over WhatsApp, email and calls.',
       ],
     },
     glanceWhat: 'Design of company profiles and corporate profiles for print and PDF',
     audience: 'Manufacturers, exporters, service companies, startups and contractors',
-    portfolioSub: 'Company profiles and the company pages of brochures and catalogues we designed.',
+    portfolioSub: 'Company profiles and company brochures we designed for real clients.',
     portfolio: [
       { ...M.intellibyte, title: 'Intellibyte Digital Systems', text: 'Company profile for an AI public safety platform' },
       { ...M.heliumFoils, title: 'Helium Foils', text: 'Brochure with a company profile section' },
       { ...M.robotek, title: 'Robotek Science', text: 'Brochure for STEM and robotics programs' },
       { ...M.microtek, title: 'Microtek Transformers', text: 'Company and product brochure' },
-      page('/projects/aditya-enterprises/page-02-about.webp', 'Aditya Enterprises catalogue about us page: what the company does and the industries it serves', 'Aditya Enterprises', 'About us page', cs('steel-fabrication-catalogue-design')),
-      page('/projects/as-technology/page-03-vision-mission.webp', 'AS Technology catalogue page with the company vision and mission', 'AS Technology', 'Vision and mission page', cs('jewellery-machinery-catalogue-design')),
+      { ...M.seizo, title: 'Seizo Technology Solutions', text: 'Company profile for a precision sheet metal maker' },
+      { ...M.roadrock, title: 'Roadrock', text: 'Company brochure for heavy equipment rental' },
     ],
-    sample: {
-      t: ['Company Profile', 'Project Sample', ''],
-      sub: 'The company profile page from the Helium Foils brochure, and the four figures on it.',
-      title: 'Helium Foils company profile page',
-      image: { src: '/projects/helium-foils/page-02-about.webp', width: 900, height: 1273, alt: 'Helium Foils brochure about us page: company story, certifications statement, four key figures, a product index and certification logos' },
-      paras: [
-        'Helium Foils is the packaging division of Helium Export Private Limited in Jaipur. One page tells a buyer who the company is, which certifications it holds and what it sells, with an index of all 15 product lines and their page numbers.',
-        'Four figures sit in a row so they can be read in seconds, and the certification logos run along the foot of the page.',
-      ],
-      table: {
-        caption: 'Key figures on the Helium Foils profile page',
-        head: ['Figure', 'What it tells the buyer'],
-        rows: [
-          ['5.35 micron', 'Thinnest bare aluminium foil jumbo rolls'],
-          ['9', 'Colours of printing on lidding, blister and strip foils'],
-          ['18+', 'Export markets across six continents'],
-          ['15', 'Packaging product lines in one portfolio'],
-        ],
-      },
-      to: cs('pharma-packaging-brochure-design'),
-      toLabel: 'Read the Helium Foils case study',
-    },
     types: {
       t: ['Types of Company Profiles', 'We Design', ''],
       sub: 'Profiles sized for how you will use them.',

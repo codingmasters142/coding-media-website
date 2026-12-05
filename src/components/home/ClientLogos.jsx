@@ -2,7 +2,7 @@ import Reveal from '../ui/Reveal'
 import GoogleRating from '../ui/GoogleRating'
 import { CLIENTS } from '../../data/clients'
 
-const featuredClients = CLIENTS.slice(0, 23)
+const featuredClients = CLIENTS
 
 // Shared logo grid, also used on the About page so both show the same set.
 export function ClientLogoGrid() {

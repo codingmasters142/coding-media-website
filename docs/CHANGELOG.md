@@ -6,6 +6,11 @@
 
 
 
+## 5 Dec 2026: three client logos removed
+
+- Removed the Era93, Microtek Transformers and Roadrock logos from the homepage client logos (`src/data/clients.js`); `ClientLogos.jsx` now shows the whole list (20 logos). Their brochure mockups in service page portfolios are unchanged.
+- Tests: eslint clean, build OK; homepage renders 20 logos and none of the three.
+
 ## 5 Dec 2026: sharp logo (slogan removed)
 
 - Header and footer logo is the owner's 1536x344 logo artwork only, no slogan (the owner tried "Build Digital Trust" under the logo, then asked for the logo alone the same day). `public/brand/coding-media-logo.webp` is that file (lossless, also used by the Organization schema); `coding-media-logo-304.webp` and `-456.webp` are lossless 2x and 3x copies for the 34px tall logo, served by `src/components/ui/Wordmark.jsx` with srcset.

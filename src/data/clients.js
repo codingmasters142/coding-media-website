@@ -1,5 +1,6 @@
 // Client logos from codingmedia.in and the supplied catalogue portfolio.
 
+// Era93, Microtek Transformers and Roadrock logos removed at the owner's request (5 Dec 2026).
 export const CLIENTS = [
   { name: 'Aditya Enterprises', logo: '/clients/aditya-enterprises-portfolio.webp', width: 320, height: 67 },
   { name: 'AG Light', logo: '/clients/ag-lights-portfolio.webp', width: 320, height: 75 },
@@ -13,15 +14,12 @@ export const CLIENTS = [
   { name: 'Alpha Roofing Industries', logo: '/clients/alpha-roofing.webp', width: 240, height: 88 },
   { name: 'Vizata Group', logo: '/clients/vizata-group.webp', width: 240, height: 90 },
   { name: 'Shambhu Engineering Works', logo: '/clients/shambhu-engineering.webp', width: 200, height: 68 },
-  { name: 'Era93 Steel Equipments', logo: '/clients/era93.webp', width: 152, height: 80 },
   { name: 'Splash', logo: '/clients/splash.webp', width: 200, height: 65 },
   { name: 'N.T. Electricals', logo: '/clients/nt-electricals.webp', width: 158, height: 80 },
   { name: 'Tri 6', logo: '/clients/tri6-portfolio.webp', width: 166, height: 220 },
   { name: 'Blue double-peak logo', logo: '/clients/blue-double-peak.webp', width: 240, height: 144 },
   { name: 'Adarsh Udyog', logo: '/clients/adarsh-udyog-portfolio.webp', width: 320, height: 75 },
-  { name: 'Microtek Transformers', logo: '/clients/microtek-transformers-portfolio.webp', width: 320, height: 40 },
   { name: 'Nakhtal Furniture', logo: '/clients/nakhtal-portfolio.webp', width: 273, height: 220 },
-  { name: 'Roadrock', logo: '/clients/roadrock-portfolio.webp', width: 320, height: 156 },
   { name: 'Robotek Science', logo: '/clients/robotek-science-portfolio.webp', width: 320, height: 121 },
   { name: 'Soft Comfort Mattress', logo: '/clients/soft-comfort-portfolio.webp', width: 320, height: 171 },
 ]

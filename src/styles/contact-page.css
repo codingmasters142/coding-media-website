@@ -22,9 +22,9 @@
 
 .contact--page .section-head__title {
   max-width: 18ch;
-  font-size: clamp(1.9rem, 1.45rem + 1.7vw, 3rem);
-  line-height: 1.12;
-  letter-spacing: -0.035em;
+  font-size: var(--fs-display); /* homepage display size (owner, 5 Dec 2026) */
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
 }
 
 .contact--page .contact__channels {

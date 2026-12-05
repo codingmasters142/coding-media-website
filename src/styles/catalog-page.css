@@ -2127,3 +2127,30 @@
   .cd-pkg { padding: 22px; }
   .cd-pkg__plan li { grid-template-columns: 1fr; gap: 2px; }
 }
+
+/* ---------- Typography matches the homepage (owner, 5 Dec 2026) ----------
+   Page H1 uses the homepage display size (36px, 53px from 900px), section
+   titles the homepage section title size (up to 36px), body text the homepage
+   lead size (17.28px). Values come from tokens.css and base.css. */
+.cd {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+}
+.cd .cd-hero__title,
+.cd .cd-cs__title {
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+}
+.cd .cd-head__title {
+  font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.cd .cd-hero__intro,
+.cd .cd-head__sub {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+}
+.cd .cd-cs__sec p { font-size: var(--fs-lead); line-height: var(--lh-body); }
+.cd .cd-cs__h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); }

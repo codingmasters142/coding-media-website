@@ -1,6 +1,15 @@
 # Changelog
 
 
+
+## 5 Dec 2026: Blog posts and site-wide typography match the homepage
+
+**Task:** owner: blog post typography should match the homepage, add a picture, remove the "Blogs" link above the title; homepage typography on all pages; services cards at the bottom of every blog page.
+
+**Files changed:** `src/pages/BlogPage.jsx` (breadcrumb link removed; featured picture under the H1 from `COVERS` in `src/data/blog.js`, real work matched to each topic; blog index cards use the same pictures; the homepage `Services` section at the bottom of the blog index and every post), `src/data/blog.js` (catalogue cost post reads the owner's rate from `CATALOG_PRICE`, so it shows ₹959 per page instead of the old ₹800), `src/styles/blog.css`, `src/styles/catalog-page.css` (service, portfolio, FAQ, legal and case study pages: page H1 at the homepage display size, section titles and body text at the homepage sizes), `src/styles/contact-page.css` (contact H1 at the display size). Blog files came from the PC copy (built outside this repo) and are now in git.
+
+**Tests run:** eslint, `npm run build`, Playwright at 1366px and 390px: computed H1/H2/H3/body sizes now match the homepage (53px / 36px / 18.4px / 17.28px at 1366px) on 12 pages; blog posts have one H1, no breadcrumb, the featured picture loads, 6 service cards at the bottom, no overflow, no console errors.
+
 ## 5 Dec 2026: Keyword and service pages focused on enquiries
 
 **Task:** owner (screenshot of the electrical catalogue page): don't show catalogue details; every page should focus on buyer intent and enquiries.

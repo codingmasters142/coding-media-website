@@ -13,6 +13,8 @@ import { ALL_SERVICES } from './data/services/index'
 import NotFoundPage from './pages/NotFoundPage'
 import FaqPage from './pages/FaqPage'
 import LegalPage from './pages/LegalPage'
+import { BlogIndex, BuyingGuidePost, CatalogueCostPost } from './pages/BlogPage'
+import { catalogueCost, guidePosts } from './data/blog'
 import { LEGAL_PAGES } from './data/legal'
 import { ROUTES } from './data/site'
 
@@ -20,7 +22,6 @@ import { ROUTES } from './data/site'
 // each one is rebuilt with its own content.
 const PENDING_PAGES = [
   { path: ROUTES.careers, title: 'Careers' },
-  { path: ROUTES.blog, title: 'Blogs' },
 ]
 
 export default function App() {
@@ -32,6 +33,11 @@ export default function App() {
         {/* Old services hub page: removed, sends visitors to the home page services section */}
         <Route path={ROUTES.servicesHub} element={<Navigate to={ROUTES.services} replace />} />
         <Route path={ROUTES.contact} element={<ContactPage />} />
+        <Route path={ROUTES.blog} element={<BlogIndex />} />
+        <Route path={catalogueCost.path} element={<CatalogueCostPost />} />
+        {guidePosts.map((post) => (
+          <Route key={post.path} path={post.path} element={<BuyingGuidePost key={post.path} post={post} />} />
+        ))}
         <Route path="/online-catalog-designing-service/" element={<CatalogDesignPage />} />
         {ALL_SERVICES.map((s) => (
           <Route key={s.path} path={s.path} element={<ServiceDetailPage key={s.id} s={s} />} />

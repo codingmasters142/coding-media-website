@@ -1,0 +1,211 @@
+.blog {
+  padding-block: var(--page-section-padding);
+  font-family: var(--font-sans);
+}
+
+/* Typography matches the homepage (owner, 5 Dec 2026): display-size H1,
+   lead-size body text, H2 and H3 from the base scale. */
+.blog h1.section-head__title {
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+}
+
+.blog__featured {
+  margin: 0 0 32px;
+}
+
+.blog__featured img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-lg);
+  background: #f3f3f3;
+}
+
+.blog__detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+  align-items: start;
+  gap: clamp(24px, 5vw, 64px);
+}
+
+.blog__article .blog__post-heading {
+  margin-inline: 0;
+  text-align: left;
+}
+
+.blog__sidebar {
+  display: grid;
+  gap: 28px;
+}
+
+.blog .blog__contact-form {
+  gap: 14px;
+  padding: clamp(18px, 3vw, 26px);
+  border-radius: 18px;
+  background: var(--c-bg-soft);
+  box-shadow: none;
+}
+
+.blog__contact-form .contact__form-title {
+  line-height: 1.25;
+}
+
+.blog__contact-form .contact__form-note {
+  margin-top: 0;
+}
+
+.blog__contact-form .field :is(input, textarea) {
+  background: var(--c-white);
+}
+
+.blog__contact-form .contact__submit {
+  width: 100%;
+  background: var(--c-whatsapp, #128044);
+  border-color: transparent;
+  color: var(--c-white);
+}
+
+.blog__contact-form .contact__submit:hover {
+  background: #106b3a;
+}
+
+.blog__contact-form .contact__row {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.blog__examples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-block: 24px;
+}
+
+.blog .blog__example {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  border-radius: 16px;
+  text-decoration: none;
+}
+
+.blog__example img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.blog a {
+  color: var(--c-primary-strong);
+  text-decoration: underline;
+}
+
+.blog__body {
+  max-width: 760px;
+}
+
+.blog__body p {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+}
+
+.blog__body h2 {
+  margin-block-end: 12px;
+}
+
+.blog__body section {
+  margin-block-start: 36px;
+}
+
+.blog__body h3 {
+  margin-block: 20px 6px;
+  font-size: 1.15rem; /* homepage card title size */
+  line-height: 1.3;
+}
+
+.blog__body table {
+  width: 100%;
+  margin-block: 16px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.blog__body th,
+.blog__body td {
+  padding: 8px;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.blog__body thead {
+  background: var(--c-bg-soft);
+}
+
+.blog__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.blog__card {
+  border: 1px solid var(--c-line);
+  border-radius: 16px;
+}
+
+.blog__card .blog__card-link {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  color: var(--c-text);
+  text-decoration: none;
+}
+
+.blog__card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  object-fit: cover;
+  border-radius: 15px 15px 0 0;
+}
+
+.blog__card-copy {
+  padding: 20px;
+}
+
+.blog__card h2 {
+  font-size: 1.15rem;
+  font-weight: var(--fw-bold);
+  line-height: 1.3;
+}
+
+.blog__card p {
+  margin-block-start: 1rem;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+
+.blog__card-link:is(:hover, :focus-visible) h2 {
+  color: var(--c-primary-strong);
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .blog__detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .blog__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .blog__grid,
+  .blog__examples {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

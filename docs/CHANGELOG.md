@@ -1,5 +1,11 @@
 # Changelog
 
+## 5 Dec 2026: SEO audit (claude-seo), static HTML for company pages and case studies
+
+- Audit of the production build with the claude-seo plugin: `docs/SEO_AUDIT_2026-12-05.md` (findings, what was fixed, open items).
+- /about-us/, /contact-us/, /careers/, /case-studies/ and the 7 case studies had no static HTML and were served the homepage's title and canonical until JavaScript ran. `scripts/prerender-head.mjs` now writes them (`companyPages`) with their own head, JSON-LD and noscript text. Their titles and descriptions moved to the new `src/data/pageSeo.js` (used by AboutStudioPage.jsx, ContactPage.jsx, CaseStudiesPage.jsx and PendingPage.jsx). `Seo.jsx` removes `#ld-static-page` on load so no page has two copies.
+- Tests: eslint clean on changed files, build OK (60 pages + homepage); crawl of dist: all 61 sitemap URLs built, unique titles and descriptions, self canonicals, one H1 each, JSON-LD parses; browser check of /about-us/, /contact-us/, /careers/ and a case study after load: correct title, canonical and H1, only React's JSON-LD, no console errors.
+
 ## 4 Dec 2026: cleaner website screenshots
 
 **Task:** owner sent browser captures of jaipurplotsdekho.com and advanceengineers.org and asked for website-only images.

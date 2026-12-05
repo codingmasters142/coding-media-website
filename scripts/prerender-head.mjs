@@ -45,6 +45,88 @@ function pageHtml(base, { siteUrl, seo, schema, noscript }) {
   return html
 }
 
+const DEFAULT_OG = { image: '/og-image.png', imageAlt: 'Coding Media: website development, digital marketing and creative design in Jaipur' }
+
+async function companyPages({ SITE, esc, box, contact, qa }) {
+  const seo = await server.ssrLoadModule('/src/data/pageSeo.js')
+  const { ROUTES } = await server.ssrLoadModule('/src/data/site.js')
+  const { PROJECTS } = await server.ssrLoadModule('/src/data/projects.js')
+  const home = `${SITE.url}/`
+  const crumbs = (...items) => ({
+    '@type': 'BreadcrumbList',
+    itemListElement: [['Home', home], ...items].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
+  })
+  const webPage = (type, s, name) => ({
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': type, name, url: `${SITE.url}${s.path}`, description: s.description, about: { '@id': `${SITE.url}/#organization` } },
+      crumbs([name, `${SITE.url}${s.path}`]),
+    ],
+  })
+  const careers = seo.pendingSeo('Careers', ROUTES.careers)
+  const studies = PROJECTS.filter((p) => p.page)
+  return [
+    {
+      siteUrl: SITE.url,
+      seo: { ...DEFAULT_OG, ...seo.ABOUT_SEO },
+      schema: webPage('AboutPage', seo.ABOUT_SEO, 'About Us'),
+      noscript: box(`<h1>About Coding Media</h1><p>${esc(seo.ABOUT_SEO.description)}</p>${contact}`),
+    },
+    {
+      siteUrl: SITE.url,
+      seo: { ...DEFAULT_OG, ...seo.CONTACT_SEO },
+      schema: webPage('ContactPage', seo.CONTACT_SEO, 'Contact Us'),
+      noscript: box(`<h1>Let's Talk About Your Project</h1><p>${esc(seo.CONTACT_SEO.description)}</p>${contact}`),
+    },
+    {
+      siteUrl: SITE.url,
+      seo: { ...DEFAULT_OG, ...careers },
+      schema: webPage('WebPage', careers, 'Careers'),
+      noscript: box(`<h1>Careers</h1>${contact}`),
+    },
+    {
+      siteUrl: SITE.url,
+      seo: { ...DEFAULT_OG, ...seo.CASE_STUDIES_SEO },
+      schema: webPage('CollectionPage', seo.CASE_STUDIES_SEO, 'Case Studies'),
+      noscript: box(
+        [
+          '<h1>Coding Media Case Studies</h1>',
+          `<p>${esc(seo.CASE_STUDIES_SEO.description)}</p>`,
+          ...studies.map((p) => `<h2><a href="${esc(ROUTES.caseStudy(p.slug))}">${esc(p.title)}</a></h2><p>${esc(p.summary)}</p>`),
+        ].join(''),
+      ),
+    },
+    ...studies.map((p) => {
+      const path = ROUTES.caseStudy(p.slug)
+      const url = `${SITE.url}${path}`
+      const faq = p.page.faq || []
+      return {
+        siteUrl: SITE.url,
+        seo: { path, title: p.seo.title, description: p.seo.description, image: p.page.image?.src || p.cover.src, imageAlt: p.cover.alt || p.title },
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            crumbs(['Case Studies', `${SITE.url}/case-studies/`], [p.title, url]),
+            { '@type': 'CreativeWork', name: p.title, url, description: p.seo.description, creator: { '@id': `${SITE.url}/#organization` } },
+            ...(faq.length
+              ? [{ '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]
+              : []),
+          ],
+        },
+        noscript: box(
+          [
+            `<h1>${esc(p.page.h1.filter(Boolean).join(' '))}</h1>`,
+            `<p>${esc(p.summary)}</p>`,
+            ...[].concat(p.page.intro || []).map((t) => `<p>${esc(t)}</p>`),
+            qa(`${p.title}: questions`, faq),
+            contact,
+          ].join(''),
+        ),
+      }
+    }),
+  ]
+}
+
 const server = await createServer({ logLevel: 'error', server: { middlewareMode: true }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } })
 try {
   const { SITE } = await server.ssrLoadModule('/src/data/site.js')
@@ -94,6 +176,10 @@ try {
         ].join(''),
       ),
     })),
+    // About, Contact, Careers and the case studies (5 Dec 2026, SEO audit):
+    // before this they were served the homepage's title and canonical until
+    // JavaScript ran. The page's own fuller JSON-LD replaces this one on load.
+    ...(await companyPages({ SITE, esc, box, contact, qa })),
   ]
 
   for (const page of pages) {

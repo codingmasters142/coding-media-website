@@ -10,9 +10,9 @@ import '../styles/catalog-page.css'
 import '../styles/company-pages.css'
 import '../styles/about-studio.css'
 import { ABOUT_CTA_IMAGE } from '../data/ctaImages'
+import { ABOUT_SEO } from '../data/pageSeo'
 
-const title = 'About Coding Media | Jaipur Digital Agency Since 2017'
-const description = 'Get to know Coding Media, a Jaipur agency for website development, catalog design and digital marketing, serving businesses across India since 2017.'
+const { title, description } = ABOUT_SEO
 const project = PROJECTS[0]
 const projectUrl = ROUTES.caseStudy(project.slug)
 const facts = [

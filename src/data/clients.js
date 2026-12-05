@@ -2,13 +2,13 @@
 
 // Era93, Microtek Transformers and Roadrock logos removed at the owner's request (5 Dec 2026).
 export const CLIENTS = [
-  // TSS Vision and DP World lead, Seizo sits 4th (owner, 5 Dec 2026).
-  { name: 'TSS Vision', logo: '/clients/tss-vision.webp', width: 640, height: 148 },
+  // Order set by the owner, 5 Dec 2026: DP World first, Seizo Technology 4th, TSS Vision 6th.
   { name: 'DP World', logo: '/clients/dp-world.webp', width: 640, height: 396 },
   { name: 'Aditya Enterprises', logo: '/clients/aditya-enterprises-portfolio.webp', width: 320, height: 67 },
-  { name: 'Seizo Technology', logo: '/clients/seizo.webp', width: 405, height: 440 },
   { name: 'AG Light', logo: '/clients/ag-lights-portfolio.webp', width: 320, height: 75 },
+  { name: 'Seizo Technology', logo: '/clients/seizo.webp', width: 405, height: 440 },
   { name: 'AS Technology', logo: '/clients/as-technology-portfolio.webp', width: 320, height: 161 },
+  { name: 'TSS Vision', logo: '/clients/tss-vision.webp', width: 640, height: 148 },
   { name: 'Maral Overseas Limited', logo: '/clients/maral-overseas-portfolio.webp', width: 320, height: 58 },
   { name: 'Helium Foils', logo: '/clients/helium-foils-portfolio.webp', width: 320, height: 80 },
   { name: 'Intellibyte Digital Systems', logo: '/clients/intellibyte-portfolio.webp', width: 320, height: 183 },

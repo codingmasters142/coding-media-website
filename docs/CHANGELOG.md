@@ -8,7 +8,7 @@
 
 ## 5 Dec 2026: TSS Vision, DP World and Seizo logos added
 
-- Owner-supplied logos trimmed of white space and saved as `public/clients/tss-vision.webp`, `dp-world.webp` and `seizo.webp`. In `src/data/clients.js` TSS Vision and DP World come first, Aditya Enterprises third and Seizo Technology fourth; 23 logos in all.
+- Owner-supplied logos trimmed of white space and saved as `public/clients/tss-vision.webp`, `dp-world.webp` and `seizo.webp`. In `src/data/clients.js` DP World is 1st, Seizo Technology 4th and TSS Vision 6th (owner moved TSS Vision from 1st the same day); 23 logos in all.
 - Tests: eslint clean, build OK; homepage screenshot at 1366px shows the new order.
 
 ## 5 Dec 2026: three client logos removed

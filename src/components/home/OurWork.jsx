@@ -7,13 +7,13 @@ import { ROUTES } from '../../data/site'
 
 // Homepage portfolio: real catalogue, brochure, website and packaging work in
 // the card style of the catalog design page's portfolio grid. Filter chips
-// switch between kinds of work; the button opens the full /portfolio/ page.
+// switch between kinds of work.
 function WorkCard({ card }) {
   const { title, line, image, shape, to, href } = card
   const body = (
     <figure className="pf-home__fig">
       <span className={`pf-home__media pf-home__media--${shape}`}>
-        <img src={image.src} width={image.width} height={image.height} alt={image.alt} loading="lazy" decoding="async" />
+        <img src={image.src} srcSet={image.srcSet} sizes={image.srcSet ? '(max-width: 560px) 92vw, (max-width: 900px) 46vw, 384px' : undefined} width={image.width} height={image.height} alt={image.alt} loading="lazy" decoding="async" />
       </span>
       <figcaption className="pf-home__cap">
         <h3>{title}</h3>
@@ -36,18 +36,18 @@ function WorkCard({ card }) {
 }
 
 export default function OurWork() {
-  const [filter, setFilter] = useState('all')
-  const cards = filter === 'all' ? HOME_PORTFOLIO.all : HOME_PORTFOLIO.items.filter((c) => c.type === filter)
+  const [filter, setFilter] = useState(HOME_PORTFOLIO.filters[0].id)
+  const cards = HOME_PORTFOLIO.items.filter((c) => c.type === filter)
 
   return (
     <section className="section our-work" aria-labelledby="work-title">
       <div className="container">
         <Reveal className="section-head">
           <h2 id="work-title" className="section-head__title">
-            Our <span className="text-accent">Portfolio</span>
+            Catalogue, Brochure and Website <span className="text-accent">Portfolio</span>
           </h2>
           <p className="section-head__desc">
-            Catalogues, brochures, websites and packaging we have designed for our clients. Pick a type to see more.
+            Real work for our clients, from product catalogues and company profiles to live websites, packaging and logos. Pick a type to filter.
           </p>
         </Reveal>
 
@@ -71,11 +71,6 @@ export default function OurWork() {
           ))}
         </ul>
 
-        <div className="cs-more">
-          <Link to={ROUTES.portfolio} className="btn btn--secondary btn--md">
-            View full portfolio <Icon name="ArrowRight" size={18} />
-          </Link>
-        </div>
       </div>
     </section>
   )

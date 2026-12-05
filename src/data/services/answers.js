@@ -50,7 +50,7 @@ const priceAnswer = (s, l) => {
   const factors = s.cost.factors.map((f) => low(f.label))
   const p = s.price
   if (p?.from) {
-    return `Prices for ${l} at Coding Media start from ${p.label.replace('Starts from ', '')}. The final price depends on ${list(factors)}. You get a fixed quote on WhatsApp before any work starts, so you know the full cost up front. Send your requirements and the quote follows after a quick review of what you need.`
+    return `${p.per === 'page' ? `${cap(l)} at Coding Media costs ${p.label}` : `Prices for ${l} at Coding Media start from ${p.label.replace('Starts from ', '')}`}. The final price depends on ${list(factors)}. You get a fixed quote on WhatsApp before any work starts, so you know the full cost up front. Send your requirements and the quote follows after a quick review of what you need.`
   }
   return `There is no single price for ${l}, because every job is different. The price depends on ${list(factors)}. Coding Media sends a fixed quote on WhatsApp after reviewing your brief, so you know the full cost before any work starts. Send your requirements, with examples you like if you have them.`
 }

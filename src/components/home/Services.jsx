@@ -9,10 +9,10 @@ export default function Services() {
       <div className="container">
         <Reveal className="section-head">
           <h2 id="services-title" className="section-head__title">
-            Website, Marketing and Design Services in <span className="text-accent">Jaipur</span>
+            Website, Design, SEO and AI Services in <span className="text-accent">India</span>
           </h2>
           <p className="section-head__desc">
-            Websites, SEO and ads, catalog and packaging design, and AI agents for businesses in Jaipur and across India.
+            Choose one service or combine a few. Open any service to see what is included, then ask us for a quote.
           </p>
         </Reveal>
 

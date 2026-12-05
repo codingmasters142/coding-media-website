@@ -42,7 +42,10 @@
   --fs-small: 0.875rem; /* 14px */
   --lh-small: 1.55;
   --fs-caption: 0.75rem; /* 12px */
-  --fs-btn: 0.9375rem; /* 15px */
+  --fs-btn: 1rem; /* 16px, same on every button (owner, 5 Dec 2026) */
+  --btn-h: 50px; /* every button is 50px tall */
+  --c-whatsapp: #15803d; /* one WhatsApp green for every WhatsApp button; white text 5:1 */
+  --c-whatsapp-hover: #116a33;
   --fs-btn-sm: 0.875rem;
   --fs-nav: 0.875rem;
   --ls-ui: 0.01em;

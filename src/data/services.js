@@ -10,7 +10,7 @@ export const SERVICES = [
     icon: 'Robot',
     title: 'AI Agent Development',
     summary:
-      'AI chatbots and agents for your website that answer common customer questions, collect enquiries and take repetitive tasks off your team.',
+      'AI chatbots and WhatsApp agents that answer customer questions, collect enquiries and handle repeated office tasks.',
     more: ROUTES.contact,
     moreLabel: 'Talk to us',
     links: [
@@ -25,8 +25,9 @@ export const SERVICES = [
     icon: 'PaintBrush',
     title: 'Graphic Design',
     summary:
-      'Catalogs, brochures, packaging and book covers, all designed to look like one brand.',
+      'Logos, catalogs, brochures, packaging and book covers in one brand style, as print-ready files and WhatsApp PDFs.',
     links: [
+      { label: 'Logo design', to: servicePath('logo-design') },
       { label: 'Catalog design', to: servicePath('catalog-design') },
       { label: 'Brochure design', to: servicePath('brochure-design') },
       { label: 'Packaging design', to: servicePath('packaging-design') },
@@ -38,7 +39,7 @@ export const SERVICES = [
     icon: 'Code',
     title: 'Website Development',
     summary:
-      'Business websites that load fast, work well on phones and make it easy for visitors to contact you. We build on WordPress or custom code.',
+      'Fast, mobile-friendly business websites on WordPress or custom code, built so visitors call or enquire.',
     links: [
       { label: 'WordPress websites', to: ROUTES.wordpressWebsites },
       { label: 'Hospital websites', to: ROUTES.hospitalWebsites },
@@ -51,7 +52,7 @@ export const SERVICES = [
     icon: 'Megaphone',
     title: 'Digital Marketing and SEO',
     summary:
-      'SEO, social media and paid ads planned around the enquiries and sales you want, with reports you can follow.',
+      'SEO, GEO (showing up in ChatGPT and Google AI answers), social media and Google Ads, with a report every month.',
     links: [
       { label: 'SEO', to: servicePath('seo') },
       { label: 'Social media marketing', to: servicePath('social-media') },
@@ -64,7 +65,7 @@ export const SERVICES = [
     icon: 'ShoppingCart',
     title: 'E-commerce Website Development',
     summary:
-      'Online stores with clear product pages, a simple checkout and an admin panel you can update yourself.',
+      'Shopify, WooCommerce or custom online stores with payments and an admin panel you run yourself.',
     links: [
       { label: 'Shopify', to: servicePath('shopify') },
       { label: 'WooCommerce', to: servicePath('woocommerce') },
@@ -76,7 +77,7 @@ export const SERVICES = [
     id: 'ui-ux',
     icon: 'Layout',
     title: 'UI/UX Design',
-    summary: 'Page layouts, wireframes and screen designs planned before development starts.',
+    summary: 'Wireframes and screen designs for websites and apps, approved by you before any code is written.',
     links: [
       { label: 'Website UI design', to: servicePath('website-ui') },
       { label: 'App UI design', to: servicePath('app-ui') },

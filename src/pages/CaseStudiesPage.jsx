@@ -3,6 +3,7 @@ import Seo from '../components/ui/Seo'
 import Icon from '../components/ui/Icon'
 import { PROJECTS } from '../data/projects'
 import { ROUTES, SITE } from '../data/site'
+import { CASE_STUDIES_SEO } from '../data/pageSeo'
 import '../styles/catalog-page.css'
 
 // /case-studies/ : every real project from src/data/projects.js.
@@ -39,11 +40,7 @@ export default function CaseStudiesPage() {
   const quote = `${SITE.whatsappHref}?text=${encodeURIComponent('Hi Coding Media, I saw your case studies and have a project in mind.')}`
   return (
     <div className="cd cd-cs-list">
-      <Seo
-        title="Design and Website Case Studies | Coding Media"
-        description="Case studies of real brochure, catalog and website projects by Coding Media, with every page of the finished work and what each design had to do."
-        path="/case-studies/"
-      />
+      <Seo {...CASE_STUDIES_SEO} />
       <Schema />
 
       <section className="cd-hero" aria-labelledby="cd-title">
@@ -103,10 +100,10 @@ export default function CaseStudiesPage() {
               <div className="cd-actions">
                 <a className="cd-btn cd-btn--wa" href={quote} target="_blank" rel="noopener noreferrer">
                   <Icon name="WhatsappLogo" size={22} />
-                  Enquiry on WhatsApp
+                  Get a free quote
                 </a>
                 <Link className="cd-btn cd-btn--ghost" to={ROUTES.services}>
-                  View our services
+                  View our services <Line name="ArrowRight" size={18} />
                 </Link>
               </div>
             </div>

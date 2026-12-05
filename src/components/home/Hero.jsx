@@ -3,16 +3,17 @@ import Button from '../ui/Button'
 import Icon from '../ui/Icon'
 import HeroVisual from './HeroVisual'
 import { ROUTES, SITE } from '../../data/site'
-import { HERO_POINTS as POINTS, HERO_WORDS as WORDS } from '../../data/hero'
+import { HERO_LEAD, HERO_POINTS as POINTS, HERO_WORDS as WORDS } from '../../data/hero'
 
 const canAnimate = () =>
   typeof window !== 'undefined' &&
   window.matchMedia('(pointer: fine)').matches &&
   !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export default function Hero() {
+// `visual` swaps the right column: the photo panel (default) or the laptop
+// mockup used by the 'laptop' hero option.
+export default function Hero({ visual = <HeroVisual /> }) {
   const heroRef = useRef(null)
-  const magnetRef = useRef(null)
 
   // Cursor parallax: writes --mx / --my (-1 to 1) on the hero. CSS moves the
   // panel, photo and badges by different amounts. Mouse only, never on touch.
@@ -41,19 +42,6 @@ export default function Hero() {
     }
   }, [])
 
-  // Magnetic main button: it leans a little towards the cursor.
-  const onMagnetMove = (e) => {
-    const el = magnetRef.current
-    if (!el || !canAnimate()) return
-    const r = el.getBoundingClientRect()
-    const x = (e.clientX - r.left - r.width / 2) * 0.25
-    const y = (e.clientY - r.top - r.height / 2) * 0.35
-    el.style.transform = `translate(${x}px, ${y}px)`
-  }
-  const onMagnetLeave = () => {
-    if (magnetRef.current) magnetRef.current.style.transform = ''
-  }
-
   return (
     <section className="hero" ref={heroRef} aria-labelledby="hero-title">
       <div className="hero__light" aria-hidden="true" />
@@ -78,20 +66,16 @@ export default function Hero() {
             ))}
           </h1>
           <p className="hero__lead hero-in" style={{ '--in': 1 }}>
-            Coding Media is a website development, digital marketing and catalog design company in Jaipur,
-            working with businesses across India since 2017. We use AI tools, and our own designers and developers
-            check every piece of work.
+            {HERO_LEAD}
           </p>
           <div className="hero__actions hero-in" style={{ '--in': 2 }}>
-            <span className="hero__magnet" ref={magnetRef} onPointerMove={onMagnetMove} onPointerLeave={onMagnetLeave}>
-              <Button to={ROUTES.contact} size="lg" className="hero__cta">
-                Free Quote
-                <Icon name="ArrowRight" size={18} />
-              </Button>
-            </span>
+            <Button to={ROUTES.contact} size="lg" className="hero__cta">
+              Get a free quote
+              <Icon name="ArrowRight" size={18} />
+            </Button>
             <Button href={SITE.whatsappHref} variant="secondary" size="lg" className="hero__wa" target="_blank" rel="noopener noreferrer">
               <Icon name="WhatsappLogo" size={20} />
-              WhatsApp
+              Chat on WhatsApp
             </Button>
           </div>
           <ul className="hero__points hero-in" style={{ '--in': 3 }}>
@@ -103,7 +87,7 @@ export default function Hero() {
             ))}
           </ul>
         </div>
-        <HeroVisual />
+        {visual}
       </div>
       <a href="#clients-title" className="hero__scroll" aria-label="Scroll to the next section">
         <span className="hero__mouse" aria-hidden="true" />

@@ -3,6 +3,102 @@ import { ROUTES } from '../site'
 
 export const DESIGN_SERVICES = [
   svc('design', {
+    id: 'logo-design',
+    path: '/logo-design-service/',
+    portfolio: [
+      { src: '/portfolio/logos/cut-and-gloww-salon-logo-signage.webp', alt: 'Cut & Gloww salon logo design: barber face and scissors mark on a shop signboard' },
+      { src: '/portfolio/logos/vmt-fashion-house-logo-colour-versions.webp', alt: 'VMT Fashion House logo design in three colour versions: navy on white, white on teal and cream on navy' },
+      { src: '/portfolio/logos/the-wonder-horse-logo-design.webp', alt: 'The Wonder Horse logo design: stacked horse and rider logo with horizontal versions on white and maroon' },
+      { src: '/portfolio/logos/srk-jurispath-llp-law-firm-logo.webp', alt: 'SRK Jurispath LLP law firm logo design with scales of justice, pillar and laurel wreath' },
+      { src: '/portfolio/logos/vmt-monogram-icon-design.webp', alt: 'VMT monogram icon design: suit collar and tie letters with an eagle, flat and embossed app icon versions' },
+      { src: '/portfolio/logos/cut-and-gloww-logo-concepts.webp', alt: 'Cut & Gloww salon logo concepts: three logo options shown on hanging sign, wall sign and shopfront' },
+    ],
+    portfolioSub: 'Real logos we designed for a salon, a fashion house, a law firm and more, shown in the colours and places they are used.',
+    name: 'Logo Design',
+    icon: 'PenNib',
+    short: 'Logos, icons and brand colours for new and growing businesses.',
+    seo: {
+      title: 'Logo Design Service in India | Coding Media',
+      description: 'Custom logo design for businesses across India. Logo concepts, colour versions, icon and all file formats for print and web. Quote on WhatsApp.',
+    },
+    h1: ['', 'Logo Design', 'Service in Jaipur'],
+    intro: 'We design custom logos for shops, startups and companies, with colour versions, an icon and files that work on signboards, packaging, websites and social media.',
+    points: ['Several logo concepts to choose from', 'Colour, black and white versions', 'All file formats, including vector'],
+    badges: [
+      { icon: 'PenNib', label: 'Custom logo' },
+      { icon: 'SquaresFour', label: 'Colour versions' },
+      { icon: 'FolderOpen', label: 'Vector files' },
+    ],
+    about: {
+      t: ['What Is a', 'Logo Design', 'Service?'],
+      paras: [
+        'Logo design is the work of creating the mark and lettering that customers use to recognise your business. A good logo is simple enough to read on a small phone screen and still looks right on a large signboard.',
+        'We start with your business name, your customers and the feel you want. You see a few logo concepts, pick one, and we refine it. Then you get the final logo in colour, black and white versions, an icon on its own and every file format your printer, sign maker and web developer will ask for.',
+      ],
+    },
+    glanceWhat: 'Custom logo, icon and brand colour design for businesses',
+    audience: 'New businesses, shops, salons, startups, firms and brands planning a refresh',
+    types: {
+      t: ['Types of Logos', 'We Design', ''],
+      sub: 'The right style depends on your name, your industry and where the logo will appear.',
+      items: [
+        { icon: 'PenNib', title: 'Wordmark logo', text: 'Your business name set in custom lettering, for names that are short and easy to say.' },
+        { icon: 'Sparkle', title: 'Logo with a symbol', text: 'A mark, such as a horse or a pair of scissors, placed beside or above the name.' },
+        { icon: 'Diamond', title: 'Monogram and icon', text: 'Initials or a simple symbol for app icons, profile pictures and small spaces.' },
+        { icon: 'Tag', title: 'Emblem and badge logo', text: 'A logo inside a shape, such as a circle or shield, for firms, cafés and salons.' },
+        { icon: 'SquaresFour', title: 'Logo with brand colours', text: 'The logo plus a small colour and font guide so every later design matches.' },
+        { icon: 'ArrowsClockwise', title: 'Logo redesign', text: 'A cleaner, modern version of an old logo that customers still recognise.' },
+      ],
+    },
+    industriesSub: 'We design logos for businesses in these industries, in Jaipur, across India and abroad.',
+    industries: {
+      items: [
+        { icon: 'Scissors', label: 'Salon and beauty logos', text: 'Marks that read well on shop boards, price lists and Instagram.' },
+        { icon: 'TShirt', label: 'Fashion and clothing brands', text: 'Logos for labels, tags, carry bags and online stores.' },
+        { icon: 'Scales', label: 'Law firm and CA logos', text: 'Calm, formal logos for legal, tax and consulting firms.' },
+        { icon: 'Storefront', label: 'Retail shops', text: 'Logos that work on signboards, bills and packing material.' },
+        { icon: 'ForkKnife', label: 'Restaurants and cafés', text: 'Logos for menus, boards, delivery apps and packaging.' },
+        { icon: 'Factory', label: 'Manufacturers and exporters', text: 'Professional logos for catalogues, products and trade fairs.' },
+        { icon: 'RocketLaunch', label: 'Startups and tech companies', text: 'Simple marks that work as app icons and on websites.' },
+        { icon: 'Diamond', label: 'Jewellery brands', text: 'Elegant logos for boxes, tags and showroom boards.' },
+        { icon: 'Buildings', label: 'Real estate and builders', text: 'Logos for projects, site boards and brochures.' },
+        { icon: 'GraduationCap', label: 'Schools and coaching', text: 'Logos and badges for uniforms, books and websites.' },
+        { icon: 'FirstAidKit', label: 'Clinics and hospitals', text: 'Clean, trusted logos for boards, files and websites.' },
+        { icon: 'Plant', label: 'Food, organic and FMCG brands', text: 'Logos that sit well on labels, pouches and boxes.' },
+      ],
+    },
+    get: {
+      sub: 'Everything you need to use your logo in print, on signboards and online.',
+      items: [
+        { icon: 'PenNib', title: 'Logo concepts', text: 'A few different logo ideas to choose from, then changes on the one you pick.' },
+        { icon: 'SquaresFour', title: 'Colour and mono versions', text: 'Full colour, black, white and a version for dark backgrounds.' },
+        { icon: 'FolderOpen', title: 'Vector and print files', text: 'AI, EPS, SVG and PDF files that stay sharp at any size.' },
+        { icon: 'Image', title: 'Web and social files', text: 'PNG files with a clear background, a favicon and a profile picture size.' },
+        { icon: 'Diamond', title: 'Icon on its own', text: 'The symbol by itself for app icons, stamps and small spaces.' },
+        { icon: 'PaintBrush', title: 'Colour and font guide', text: 'Your brand colour codes and font names on one page, so other designs match.' },
+      ],
+    },
+    costLead: 'The cost of logo design depends on how much you need. A simple wordmark costs less than a logo with a custom symbol, several concepts and a full brand colour guide.',
+    costIncludes: 'the logo concepts, colour and black and white versions, the icon, vector and web files, and a colour and font guide',
+    factors: [
+      { icon: 'PenNib', label: 'Wordmark or custom symbol' },
+      { icon: 'SquaresFour', label: 'Number of concepts' },
+      { icon: 'PaintBrush', label: 'Brand guide needed' },
+      { icon: 'Package', label: 'Stationery or packaging too' },
+      { icon: 'Clock', label: 'Your deadline' },
+    ],
+    faq: [
+      { q: 'How much does logo design cost?', a: 'Logo design is quoted per project. The price depends on whether you need a wordmark or a custom symbol, how many concepts you want, and whether you also need a colour guide, visiting cards or packaging. Send your business name and a few lines about your business on WhatsApp and you get a quote before work starts.' },
+      { q: 'How many logo options will I get?', a: 'You see a few different logo concepts first. You pick the one you like and we refine it with your feedback until it is right. The number of concepts is written in your quote.' },
+      { q: 'Which file formats will I get?', a: 'You get vector files (AI, EPS, SVG and PDF) for printing and signboards, and PNG files with a clear background for websites, social media and documents. You also get the logo in colour, black and white.' },
+      { q: 'Will I own the logo?', a: 'Yes. At the end of the project you get the final logo and all its files to use anywhere. Each logo is designed from scratch for your business, so it is not a template someone else can buy.' },
+      { q: 'Can you register my logo as a trademark?', a: 'We design the logo and give you the files you need for a trademark application. The registration itself is done by a trademark agent or lawyer. It is a good idea to have them check your name and logo before you print anything.' },
+      { q: 'Can you design visiting cards and letterheads with the logo?', a: 'Yes. Once the logo is final we can design visiting cards, letterheads, social media profile images, signboards and packaging in the same style. Tell us what you need and it is added to the quote.' },
+    ],
+    related: ['graphic-design', 'packaging-design', 'brochure-design'],
+  }),
+
+  svc('design', {
     id: 'brochure-design',
     path: '/brochure-design-service/',
     caseStudy: { to: '/case-studies/pharma-packaging-brochure-design/', label: 'Read the Helium Foils brochure case study' },
@@ -18,7 +114,8 @@ export const DESIGN_SERVICES = [
       title: 'Brochure Design Service for Businesses | Coding Media',
       description: 'Brochure and company profile design for print and PDF. Bi-fold, tri-fold and multi-page brochures for businesses in India and abroad. Quote on WhatsApp.',
     },
-    h1: ['Brochure Design Service for', 'Businesses', ''],
+    // Primary keyword (owner's plan, 4 Dec 2026, India-wide): brochure design company.
+    h1: ['', 'Brochure Design Company', 'in India'],
     intro: 'We design company profiles, product brochures and folded leaflets for print and PDF. Each brochure tells buyers who you are, what you offer and how to reach you, in a few well-organised pages.',
     points: ['Print-ready and WhatsApp PDF files', 'Bi-fold, tri-fold and multi-page layouts', "Revisions until you're happy"],
     badges: [
@@ -30,7 +127,8 @@ export const DESIGN_SERVICES = [
       t: ['What Is a', 'Brochure Design', 'Service?'],
       paras: [
         'Brochure design is the planning and layout of a short printed or PDF document that presents your company, a product line or a service. A good brochure answers the first questions a buyer has, so your sales calls start further along.',
-        'We write the page plan with you, place your photos and text, and design each page so it reads in the right order. You get a print file for your printer and a light PDF to send on WhatsApp and email.',
+        'Coding Media is a brochure design company working with businesses across India from its studio in Jaipur. We write the page plan with you, place your photos and text, and design each page so it reads in the right order.',
+        'You get a print file for your printer and a light PDF to send on WhatsApp and email. Our brochure work includes the Helium Foils product brochure and brochures for Microtek Transformers, Roadrock and Robotek Science.',
       ],
     },
     glanceWhat: 'Design of company profiles, product brochures and folded leaflets',
@@ -75,8 +173,25 @@ export const DESIGN_SERVICES = [
         { icon: 'Image', title: 'Photo editing', text: 'Cropping and colour fixes so your photos look consistent.' },
       ],
     },
-    costLead: 'The cost of brochure design depends on the size of the job. A two-page leaflet costs less than a 24-page company profile with many photos.',
-    costIncludes: 'the print file, the WhatsApp PDF, help with the text, basic photo editing and the editable source files',
+    costT: ['Corporate Brochure Design', 'Cost', 'in India'],
+    costSub: 'How a corporate brochure is quoted, and what moves the price up or down.',
+    costLead: 'A corporate brochure is quoted on its page count and the work behind it. A two-page leaflet costs less than a 16-page corporate brochure with written text and many photos.',
+        costIncludes: 'the print file, the WhatsApp PDF, help with the text, basic photo editing and the editable source files',
+    // Worked example for "corporate brochure design cost". No owner price for
+    // brochures yet, so it shows the page plan and a fixed quote, not a number.
+    package: {
+      heading: 'Example: 8-page A4 corporate brochure',
+      totalLabel: 'Fixed quote before work starts',
+      calc: 'Priced on page count, text help and photo editing',
+      plan: [
+        { pages: 'Page 1', text: 'Cover with your logo, one strong photo and a contact strip' },
+        { pages: 'Page 2', text: 'About the company, key figures and certifications' },
+        { pages: 'Pages 3 to 6', text: 'Products or services, one group per page' },
+        { pages: 'Page 7', text: 'Clients, projects or facilities' },
+        { pages: 'Page 8', text: 'Back cover with phone, WhatsApp, email and address' },
+      ],
+      includes: ['Print-ready PDF', 'WhatsApp PDF', 'Help with the text', 'Editable source files'],
+    },
     factors: [
       { icon: 'FileText', label: 'Number of pages' },
       { icon: 'Books', label: 'Folded or multi-page' },
@@ -85,7 +200,7 @@ export const DESIGN_SERVICES = [
       { icon: 'Clock', label: 'Your deadline' },
     ],
     faq: [
-      { q: 'How much does brochure design cost?', a: 'Brochure design is priced per project. The cost depends on the number of pages, whether it is folded or bound, how much help you need with the text and photos, and your deadline. Send your details on WhatsApp and we will reply with a quote.' },
+      { q: 'How much does corporate brochure design cost?', a: 'Corporate brochure design is priced per project. The cost depends on the number of pages, whether it is folded or bound, how much help you need with the text and photos, and your deadline. Send your details on WhatsApp and we will reply with a quote.' },
       { q: 'What is the difference between a brochure and a company profile?', a: 'A company profile presents your whole business: who you are, what you make or do, your facilities and your clients. A brochure is usually shorter and focuses on one product line, service or offer. Many businesses use both.' },
       { q: 'Can you write the content for my brochure?', a: 'Yes. Send us your notes, old brochure or website and we will shape them into clear, short text for each page. You review and approve the wording before the design is final.' },
       { q: 'Which size is best for a brochure?', a: 'A4 is the most common size for company profiles and product brochures. Tri-fold A4 works well for counters and events. We suggest a size based on how you plan to use it and set up the file for your printer.' },

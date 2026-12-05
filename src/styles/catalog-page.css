@@ -8,7 +8,7 @@
   --bg: #ffffff;
   --tint: #f3f3f3;
   --border: #e3e8ef;
-  --whatsapp: #1a8a3a;
+  --whatsapp: var(--c-whatsapp);
   --cd-y: var(--section-y); /* same as the home page: 80px, 48px on phones */
   color: var(--text);
   font-size: 1.0625rem; /* 17px */
@@ -96,10 +96,11 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 48px;
-  padding: 14px 24px;
+  min-height: var(--btn-h);
+  padding: 0 24px;
+  border: 1.5px solid transparent;
   border-radius: 999px;
-  font-size: 1rem;
+  font-size: var(--fs-btn);
   font-weight: 600;
   line-height: 1.2;
   text-decoration: none;
@@ -125,7 +126,7 @@
 
 .cd-btn--secondary,
 .cd-btn--ghost {
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--border);
   background: #fff;
   color: var(--text);
 }
@@ -1036,11 +1037,11 @@
 .cd-btn--wa {
   background: var(--whatsapp);
   color: #fff;
-  box-shadow: 0 10px 22px -12px rgba(26, 138, 58, 0.7);
+  box-shadow: 0 10px 22px -12px rgba(21, 128, 61, 0.7);
 }
 
 .cd-btn--wa:hover {
-  background: #15703a;
+  background: var(--c-whatsapp-hover);
 }
 
 .cd-actions--stack {
@@ -1316,7 +1317,7 @@
 }
 
 .cd-work__item figure:hover img {
-  transform: scale(1.04);
+  transform: none; /* no zoom: scaling made pictures look soft (owner, 4 Dec 2026) */
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1577,6 +1578,26 @@
 .cd-glance__row { align-content: start; }
 
 .cd-work__cta { margin-top: 32px; text-align: center; }
+/* Enquiry prompt under each service page portfolio (owner, 5 Dec 2026) */
+.cd-work__ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-top: 32px;
+  padding: 24px 28px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fff;
+}
+.cd-work__ask p { margin: 0; max-width: 60ch; color: var(--c-text, #323232); font-size: 1.0625rem; line-height: 1.6; }
+.cd-work__ask p strong { display: block; font-size: 1.1875rem; margin-bottom: 2px; }
+.cd-work__ask-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 640px) {
+  .cd-work__ask { padding: 20px; }
+  .cd-work__ask-btns, .cd-work__ask-btns .cd-btn { width: 100%; justify-content: center; }
+}
 .cd-cs__card { overflow: hidden; }
 
 /* ---------- short client case study (/case-studies/<slug>/) ---------- */
@@ -1819,7 +1840,7 @@
 .cd-cs-list .cd-sec--tint { background: #f6f7f9; }
 .cd-cs .cd-head__bar,
 .cd-cs-list .cd-head__bar { background: #1fa4dd; }
-.cd-cs .cd-cta__media img { filter: none; }
+.cd-cs .cd-cta__media img { filter: none; animation: none; transform: none; border-radius: 16px; }
 
 /* case study: tighter spacing, compact fact cards (owner, 27 Nov 2026) */
 .cd-cs .cd-cs__sec { padding-block: 64px; }
@@ -1887,6 +1908,56 @@
   color: var(--accent);
 }
 
+/* ---------- hero picture (src/data/services/heroVisuals.js) ---------- */
+.cd-hero__media--photo {
+  padding: 26px 0;
+}
+
+.cd-hero__photo {
+  position: relative;
+  margin: 0;
+}
+
+.cd-hero__media .cd-hero__photo img {
+  aspect-ratio: 5 / 4;
+  border-radius: 24px;
+  object-fit: cover;
+  filter: none;
+  box-shadow: 0 30px 50px -28px rgba(18, 48, 74, 0.4);
+}
+
+.cd-hero__lottie {
+  position: absolute;
+  z-index: 2;
+  top: -18px;
+  right: -14px;
+  display: block;
+  width: 84px;
+  height: 84px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 12px 26px -16px rgba(18, 48, 74, 0.45);
+}
+
+.cd-hero__media--photo .cd-badge--a { top: 0; left: -14px; }
+.cd-hero__media--photo .cd-badge--c,
+.cd-hero__media--photo .cd-badge--b { bottom: 0; }
+.cd-hero__media--photo .cd-badge--c { left: -14px; }
+.cd-hero__media--photo .cd-badge--b { right: -14px; }
+
+@media (max-width: 900px) {
+  .cd-hero__media--photo .cd-badge--a,
+  .cd-hero__media--photo .cd-badge--c { left: 8px; }
+  .cd-hero__media--photo .cd-badge--b { right: 8px; }
+  .cd-hero__lottie { right: 8px; }
+}
+
+@media (max-width: 640px) {
+  .cd-hero__lottie { width: 64px; height: 64px; border-radius: 16px; top: -12px; }
+}
+
 /* Quick answers for AI search, under "What is" on service pages (4 Dec 2026) */
 .cd-qa {
   margin-top: 72px;
@@ -1931,3 +2002,162 @@
     padding: 20px;
   }
 }
+
+/* live website screenshots on the website service pages: show the top of the page */
+.cd-work__item img.cd-work__shot {
+  /* a little wider than 16:10 so full-width captures keep their logo and menu */
+  aspect-ratio: 9 / 5;
+  object-position: top;
+}
+
+/* ---------- CTA picture: real work, static (owner, 4 Dec 2026) ---------- */
+.cd-cta__media.cta-work img {
+  max-width: 440px;
+  filter: none;
+  animation: none;
+  transform: none;
+  border-radius: 14px;
+}
+.cta-work--site {
+  max-width: 440px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--border, #e3e8ef);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 24px 40px -28px rgba(18, 48, 74, 0.45);
+}
+.cta-work--site .cta-work__bar {
+  display: flex;
+  gap: 6px;
+  padding: 10px 14px;
+  background: #f3f3f3;
+  border-bottom: 1px solid var(--border, #e3e8ef);
+}
+.cta-work--site .cta-work__bar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #cfd6de;
+}
+.cd-cta__media.cta-work--site img { max-width: none; border-radius: 0; }
+/* every CTA picture stays still */
+.cd-cta__media img { animation: none; }
+
+/* Catalog design page: real catalogue mockups in the hero and CTA (4 Dec 2026) */
+.cd-hero__media img.cd-hero__work {
+  aspect-ratio: 800 / 533;
+  border-radius: 18px;
+  filter: none;
+  box-shadow: 0 26px 40px -24px rgba(18, 48, 74, 0.4);
+}
+.cd-cta__media img.cd-cta__work {
+  max-width: 440px;
+  border-radius: 14px;
+  filter: none;
+}
+
+/* ---------- keyword pages (4 Dec 2026): price example ---------- */
+.cd-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  font-size: 0.9375rem;
+}
+.cd-table caption {
+  caption-side: top;
+  text-align: left;
+  padding: 0 0 10px;
+  font-weight: 700;
+  color: var(--text);
+}
+.cd-table th,
+.cd-table td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.cd-table thead th {
+  background: var(--navy);
+  color: #fff;
+  font-weight: 600;
+}
+.cd-table tbody th { font-weight: 600; }
+.cd-table tbody tr:last-child th,
+.cd-table tbody tr:last-child td { border-bottom: 0; }
+
+.cd-pkg {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  margin-top: 40px;
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: #fff;
+}
+.cd-pkg--single { grid-template-columns: 1fr; }
+.cd-pkg__title { margin: 0 0 12px; font-size: 1.25rem; }
+.cd-pkg__sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 0 0 20px; }
+.cd-pkg__total { color: var(--accent); font-size: 2rem; font-weight: 800; line-height: 1.1; }
+.cd-pkg--single .cd-pkg__total { font-size: 1.375rem; }
+.cd-pkg__calc { color: var(--muted); }
+.cd-pkg__plan { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 8px; }
+.cd-pkg__plan li {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--tint);
+}
+.cd-pkg__inc { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.cd-pkg__inc li { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.cd-pkg__inc svg { color: var(--accent); }
+.cd-pkg__sizes tr.is-current th,
+.cd-pkg__sizes tr.is-current td { background: #e6f4fb; font-weight: 700; }
+
+@media (max-width: 900px) {
+  .cd-pkg { grid-template-columns: 1fr; gap: 28px; }
+  .cd-pkg { padding: 22px; }
+  .cd-pkg__plan li { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* ---------- Typography matches the homepage (owner, 5 Dec 2026) ----------
+   Page H1 uses the homepage display size (36px, 53px from 900px), section
+   titles the homepage section title size (up to 36px), body text the homepage
+   lead size (17.28px). Values come from tokens.css and base.css. */
+.cd {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+}
+.cd .cd-hero__title,
+.cd .cd-cs__title {
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+}
+.cd .cd-head__title {
+  font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.cd .cd-hero__intro,
+.cd .cd-head__sub {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+}
+.cd .cd-cs__sec p { font-size: var(--fs-lead); line-height: var(--lh-body); }
+.cd .cd-cs__h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); }
+
+/* Portfolio pictures at their own 3:2 shape (owner, 5 Dec 2026): the printed
+   mockups are 3:2, so a 4:3 frame cut their sides. No lift on hover. */
+.cd-work__item img { aspect-ratio: 3 / 2; }
+.cd-work__item figure:hover { transform: none; }
+.cd-cs__card:hover { transform: none; }

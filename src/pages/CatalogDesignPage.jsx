@@ -3,10 +3,10 @@ import { Link } from 'react-router-dom'
 import Seo from '../components/ui/Seo'
 import Icon from '../components/ui/Icon'
 import Reveal from '../components/ui/Reveal'
-import { Head, Faq } from '../components/catalog/CdBlocks'
+import { Head, Faq, PriceExample } from '../components/catalog/CdBlocks'
 import { ROUTES, SITE } from '../data/site'
 import {
-  CATALOG_ABOUT, CATALOG_ANSWERS, CATALOG_CASE_STUDIES, CATALOG_COST, CATALOG_PRICE, CATALOG_CTA, CATALOG_DELIVERABLES, CATALOG_FAQS, CATALOG_HERO,
+  CATALOG_ABOUT, CATALOG_ANSWERS, CATALOG_PACKAGE, CATALOG_CASE_STUDIES, CATALOG_COST, CATALOG_PRICE, CATALOG_CTA, CATALOG_DELIVERABLES, CATALOG_FAQS, CATALOG_HERO,
   CATALOG_INDUSTRIES, CATALOG_OFFERS, CATALOG_PROBLEM, CATALOG_QUOTE_HREF, CATALOG_RELATED, CATALOG_SEO, CATALOG_STEPS,
   CATALOG_WHY, catalogSchema,
 } from '../data/catalogDesign'
@@ -72,7 +72,7 @@ function PageAnatomy() {
 }
 
 // Green WhatsApp quote button used for every enquiry action on this page.
-function QuoteBtn({ children = 'Get a Quote' }) {
+function QuoteBtn({ children = 'Get a free quote' }) {
   return (
     <a className="cd-btn cd-btn--wa" href={CATALOG_QUOTE_HREF} target="_blank" rel="noopener noreferrer">
       <Icon name="WhatsappLogo" size={22} />
@@ -139,7 +139,7 @@ export default function CatalogDesignPage() {
           <div className="cd-hero__grid">
             <div className="cd-hero__copy">
               <h1 id="cd-title" className="cd-hero__title">
-                Online <span className="cd-accent">Catalog Designing</span> Service
+                Product <span className="cd-accent">Catalogue Design</span> Services in India
               </h1>
               <p className="cd-hero__intro">{CATALOG_HERO.intro}</p>
               <ul className="cd-checks cd-hero__points">
@@ -153,7 +153,7 @@ export default function CatalogDesignPage() {
               <div className="cd-actions">
                 <QuoteBtn />
                 <a className="cd-btn cd-btn--ghost" href="#cd-work">
-                  View Portfolio <Line name="ArrowDown" size={18} />
+                  See our work <Line name="ArrowDown" size={18} />
                 </a>
               </div>
             </div>
@@ -177,11 +177,10 @@ export default function CatalogDesignPage() {
                 PDF for WhatsApp
               </span>
               <img
+                className="cd-hero__work"
                 src={CATALOG_HERO.image.src}
-                srcSet={`${CATALOG_HERO.image.srcSmall} 600w, ${CATALOG_HERO.image.src} 894w`}
-                sizes="(max-width: 900px) 100vw, 45vw"
-                width="894"
-                height="765"
+                width={CATALOG_HERO.image.width}
+                height={CATALOG_HERO.image.height}
                 alt={CATALOG_HERO.image.alt}
                 loading="eager"
                 fetchPriority="high"
@@ -243,11 +242,6 @@ export default function CatalogDesignPage() {
               </li>
             ))}
           </ul>
-          <div className="cd-work__cta">
-            <Link to={ROUTES.portfolio} className="cd-btn cd-btn--ghost">
-              View Portfolio <Line name="ArrowRight" size={18} />
-            </Link>
-          </div>
         </div>
       </section>
 
@@ -365,7 +359,7 @@ export default function CatalogDesignPage() {
                 <p key={p.slice(0, 24)}>{p}</p>
               ))}
               <div className="cd-actions">
-                <QuoteBtn>Fix My Catalog</QuoteBtn>
+                <QuoteBtn />
               </div>
             </div>
             <IconList title={CATALOG_PROBLEM.resultsTitle} items={CATALOG_PROBLEM.results} />
@@ -388,6 +382,7 @@ export default function CatalogDesignPage() {
             </div>
             <IconList title="The price depends on" items={CATALOG_COST.factors} price={CATALOG_PRICE} />
           </div>
+          <PriceExample pkg={CATALOG_PACKAGE} />
         </div>
       </section>
 
@@ -445,12 +440,12 @@ export default function CatalogDesignPage() {
                 <QuoteBtn />
                 <a className="cd-btn cd-btn--ghost" href={SITE.phoneHref}>
                   <Line name="Phone" size={18} />
-                  Call Us
+                  Call us
                 </a>
               </div>
             </Reveal>
             <Reveal className="cd-cta__media" delay={150} aria-hidden="true">
-              <img src={CATALOG_HERO.image.srcSmall} width="600" height="513" loading="lazy" decoding="async" alt="" />
+              <img className="cd-cta__work" src={CATALOG_HERO.ctaImage.src} width={CATALOG_HERO.ctaImage.width} height={CATALOG_HERO.ctaImage.height} loading="lazy" decoding="async" alt="" />
             </Reveal>
           </div>
         </div>

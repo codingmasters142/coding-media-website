@@ -204,8 +204,8 @@ export const svc = (cat, p) => {
     steps: { t: [`How Our ${p.name}`, 'Process', 'Works'], sub: steps.sub, items: steps.items },
     get: { t: ["What's Included in Our", p.name, ''], ...p.get },
     cost: {
-      t: ['How Much Does', p.name, 'Cost?'],
-      sub: `What changes the price of ${lower}, and how we quote.`,
+      t: p.costT || ['How Much Does', p.name, 'Cost?'],
+      sub: p.costSub || `What changes the price of ${lower}, and how we quote.`,
       paras: [
         p.costLead,
         'Tell us what you need on WhatsApp and we will send a clear quote before any work starts, wherever you are.',

@@ -137,25 +137,15 @@
   animation-delay: calc(0.4s + var(--in, 0) * 120ms);
 }
 
-/* Magnetic main button */
-.hero__magnet {
-  display: inline-flex;
-  transition: transform 0.35s var(--ease);
-}
-
-.hero__cta {
-  position: relative;
-  overflow: hidden;
-}
-
-/* light sweep across the main button every few seconds */
-.hero__cta::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
-  transform: translateX(-120%);
-  animation: hero-sheen 4.5s 2s ease-in-out infinite;
+/* Hero buttons stay still: no sweep, lift or moving arrow (owner, 4 Dec 2026).
+   Hover only changes the colour. */
+.hero__actions .btn,
+.hero__actions .btn:hover,
+.hero-c__actions .btn,
+.hero-c__actions .btn:hover,
+.hero__actions .btn:hover svg,
+.hero-c__actions .btn:hover svg {
+  transform: none;
 }
 
 /* Scroll cue */
@@ -400,11 +390,6 @@
   to { opacity: 1; translate: 0 0; filter: blur(0); }
 }
 
-@keyframes hero-sheen {
-  0%, 60% { transform: translateX(-120%); }
-  100% { transform: translateX(120%); }
-}
-
 @keyframes hero-scroll {
   0% { opacity: 0; transform: translateY(0); }
   30% { opacity: 1; }
@@ -467,7 +452,6 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-in,
   .hero__word,
-  .hero__cta::before,
   .hero__mouse::after,
   .hero__visual *,
   .hero__visual *::before,
@@ -551,7 +535,6 @@
     grid-row: 1;
   }
 
-  .hero__magnet,
   .hero__actions .btn {
     width: 100%;
   }
@@ -674,14 +657,13 @@
   transition: transform 0.4s ease;
 }
 
-.pf-home__link:hover .pf-home__media img {
-  transform: scale(1.04);
-}
+/* no zoom on hover: scaling made the pictures look soft (owner, 4 Dec 2026) */
 
 /* Every picture fills the card edge to edge (owner, 4 Dec 2026).
    Website screenshots show the top of the page. */
 .pf-home__media--site img {
-  object-position: top;
+  /* wider captures lose their right edge, never the logo */
+  object-position: left top;
 }
 
 
@@ -1278,7 +1260,8 @@
 
 .cs-track {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* three case study cards in one row (owner, 4 Dec 2026) */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1rem, 2vw, 1.5rem);
   margin: 0;
   padding: 0;
@@ -1435,13 +1418,13 @@
   transform: translateX(4px);
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 760px) {
   .cs-track {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
   }
 }
 
-/* four narrow cards on desktop: slightly tighter text and padding */
+/* desktop cards: slightly tighter text and padding */
 @media (min-width: 1101px) {
   .cs-card__body {
     padding: 1.25rem;
@@ -1730,17 +1713,17 @@ a.review-card__name:hover {
 
 .contact:not(.contact--page) .contact__icon--whatsapp,
 .contact:not(.contact--page) .contact__submit {
-  background: #087a3e;
+  background: var(--c-whatsapp);
   color: var(--c-white);
 }
 
 .contact:not(.contact--page) .contact__submit {
-  border-color: #087a3e;
+  border-color: var(--c-whatsapp);
 }
 
 .contact:not(.contact--page) .contact__submit:hover {
-  background: #066432;
-  border-color: #066432;
+  background: var(--c-whatsapp-hover);
+  border-color: var(--c-whatsapp-hover);
 }
 
 .contact:not(.contact--page) .contact__submit svg {
@@ -2141,4 +2124,415 @@ a.contact__channel:hover {
   display: flex;
   justify-content: center;
   margin-top: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+/* ========== Hero option 3: laptop showing our services (HeroLaptop.jsx) ========== */
+.hl {
+  transform: none;
+}
+
+.hl__glow {
+  position: absolute;
+  inset: 8% 6% 4%;
+  border-radius: 32px;
+  background: #f3f3f3;
+}
+
+.hl__laptop {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 15%;
+  animation: hl-rise 0.8s var(--ease) both;
+}
+
+.hl__lid {
+  padding: 2.2% 2.2% 2.6%;
+  border-radius: 18px 18px 4px 4px;
+  background: #1d2733;
+  box-shadow: 0 30px 50px -28px rgba(18, 48, 74, 0.55);
+}
+
+.hl__screen {
+  aspect-ratio: 16 / 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 4% 5% 5%;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #fff;
+  font-size: clamp(7px, 0.78vw, 11px);
+  color: var(--c-text);
+}
+
+.hl__base {
+  position: relative;
+  height: 14px;
+  margin: 0 -7%;
+  border-radius: 0 0 16px 16px;
+  background: linear-gradient(#e6e9ee, #c9ced6);
+}
+
+.hl__base::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 16%;
+  height: 5px;
+  border-radius: 0 0 6px 6px;
+  background: #b5bcc6;
+  transform: translateX(-50%);
+}
+
+.hl__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+
+.hl__bar img {
+  width: 1.8em;
+  height: 1.8em;
+}
+
+.hl__bar strong {
+  font-size: 1.2em;
+}
+
+.hl__nav {
+  display: flex;
+  gap: 0.8em;
+  margin-left: auto;
+}
+
+.hl__nav i {
+  width: 3.2em;
+  height: 0.5em;
+  border-radius: 99px;
+  background: #e3e7ec;
+}
+
+.hl__btn {
+  padding: 0.5em 1em;
+  border-radius: 99px;
+  background: var(--c-primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+.hl__title {
+  margin: 0 0 0.6em;
+  font-size: 2.2em;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.hl__line {
+  display: block;
+  width: 70%;
+  height: 0.55em;
+  margin-top: 0.5em;
+  border-radius: 99px;
+  background: #e3e7ec;
+}
+
+.hl__line--short {
+  width: 45%;
+}
+
+.hl__tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hl__tile {
+  padding: 0.9em;
+  border: 1px solid #e3e7ec;
+  border-radius: 0.9em;
+  animation: hl-rise 0.6s var(--ease) both;
+  animation-delay: calc(0.5s + var(--i) * 0.12s);
+}
+
+.hl__tile-icon {
+  display: grid;
+  place-items: center;
+  width: 2.6em;
+  height: 2.6em;
+  margin-bottom: 0.7em;
+  border-radius: 50%;
+  background: var(--c-primary);
+  color: #fff;
+}
+
+.hl__tile-icon svg {
+  width: 1.4em;
+  height: 1.4em;
+}
+
+.hl__tile-name {
+  display: block;
+  min-height: 2.6em;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.hl__tile .hl__line {
+  width: 85%;
+}
+
+.hl__bubble {
+  position: absolute;
+  top: 6%;
+  right: 3%;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: var(--c-primary);
+  color: #fff;
+  box-shadow: 0 14px 28px -14px rgba(31, 164, 221, 0.8);
+  animation: hl-float 5s ease-in-out infinite;
+}
+
+.hl__lottie {
+  position: absolute;
+  bottom: 1%;
+  right: 12%;
+  z-index: 2;
+  display: block;
+  width: 72px;
+  height: 72px;
+  padding: 6px;
+  border: 1px solid #e3e7ec;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 26px -16px rgba(18, 48, 74, 0.45);
+}
+
+.hl__chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hl__chip {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem 0.45rem 0.45rem;
+  border: 1px solid #e3e7ec;
+  border-radius: 99px;
+  background: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 12px 26px -18px rgba(18, 48, 74, 0.5);
+  animation: hl-float 6s ease-in-out infinite;
+}
+
+.hl__chip-icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--c-primary);
+  color: #fff;
+}
+
+.hl__chip--1 { top: 4%; left: 0; }
+.hl__chip--2 { top: 44%; right: -2%; animation-delay: -1.5s; }
+.hl__chip--3 { bottom: 14%; left: -2%; animation-delay: -3s; }
+.hl__chip--4 { bottom: 1%; left: 30%; animation-delay: -4.5s; }
+
+@keyframes hl-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes hl-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 900px) {
+  .hl__screen { font-size: clamp(6px, 1.5vw, 11px); }
+}
+
+@media (max-width: 520px) {
+  .hl__laptop { left: 6%; right: 6%; }
+  .hl__chip { font-size: 0.75rem; padding: 0.35rem 0.7rem 0.35rem 0.35rem; }
+  .hl__chip-icon { width: 22px; height: 22px; }
+  .hl__chip--1 { left: 2%; }
+  .hl__chip--2 { right: 2%; }
+  .hl__chip--3 { left: 2%; }
+  .hl__bubble { width: 48px; height: 48px; border-radius: 14px; }
+  .hl__lottie { width: 56px; height: 56px; border-radius: 14px; right: 6%; bottom: 2%; }
+  .hl__chip--4 { left: auto; right: 24%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hl__laptop,
+  .hl__tile,
+  .hl__bubble,
+  .hl__chip {
+    animation: none;
+  }
+}
+
+/* ========== What you get (Compare.jsx) ========== */
+.strengths {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.strength-card {
+  padding: 1.75rem;
+  border: 1px solid var(--c-line);
+  border-radius: 20px;
+  background: #fff;
+  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.strength-card:hover {
+  border-color: var(--c-primary);
+  box-shadow: 0 24px 40px -30px rgba(18, 48, 74, 0.5);
+  transform: translateY(-3px);
+}
+
+.strength-card__head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 0.9rem;
+}
+
+.strength-card__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--c-primary);
+  color: #fff;
+}
+
+.strength-card__title {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+
+.strength-card__text {
+  margin: 0;
+  line-height: 1.65;
+}
+
+@media (max-width: 960px) {
+  .strengths {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .strengths {
+    grid-template-columns: 1fr;
+  }
+
+  .strength-card {
+    padding: 1.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strength-card,
+  .strength-card:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Sharp card pictures (owner, 5 Dec 2026): the frame follows the picture's
+   own shape (16:10 covers) instead of a fixed 200px strip, and cards with
+   pictures no longer zoom or lift on hover, because the moving layer made the
+   pictures look soft. */
+.cs-card__media { height: auto; max-height: none; aspect-ratio: 16 / 10; }
+.cs-card__img { height: 100%; }
+.cs-card:hover,
+.cs-card:hover .cs-card__img,
+.pf-home__link:hover .pf-home__fig { transform: none; }
+.pf-home__media--photo { aspect-ratio: 3 / 2; }
+
+/* Email enquiry form (ContactForm.jsx, Web3Forms). Brand blue button on
+   every form, overriding the older green WhatsApp styles. */
+.contact__trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact .contact__submit.contact__submit--email,
+.blog__contact-form .contact__submit.contact__submit--email {
+  border-color: var(--c-cta);
+  background: var(--c-cta);
+  color: var(--c-white, #fff);
+}
+
+.contact .contact__submit.contact__submit--email:hover,
+.blog__contact-form .contact__submit.contact__submit--email:hover {
+  border-color: var(--c-cta-hover);
+  background: var(--c-cta-hover);
+}
+
+.contact__submit.contact__submit--email svg {
+  color: currentColor;
+}
+
+.contact__submit[disabled] {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.contact__status {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--c-text);
+}
+
+.contact__status svg {
+  flex: none;
+  margin-top: 3px;
+}
+
+.contact__status--ok svg {
+  color: var(--c-whatsapp);
+}
+
+.contact__status--error {
+  color: #b42318;
+}
+
+.contact__status a {
+  color: var(--c-primary-strong, #248acc);
+  font-weight: var(--fw-bold, 700);
 }

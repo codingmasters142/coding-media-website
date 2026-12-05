@@ -1,5 +1,234 @@
 # Changelog
 
+
+
+
+
+
+
+## 5 Dec 2026: SEO audit (claude-seo), static HTML for company pages and case studies
+
+- Audit of the production build with the claude-seo plugin: `docs/SEO_AUDIT_2026-12-05.md` (findings, what was fixed, open items).
+- /about-us/, /contact-us/, /careers/, /case-studies/ and the 7 case studies had no static HTML and were served the homepage's title and canonical until JavaScript ran. `scripts/prerender-head.mjs` now writes them (`companyPages`) with their own head, JSON-LD and noscript text. Their titles and descriptions moved to the new `src/data/pageSeo.js` (used by AboutStudioPage.jsx, ContactPage.jsx, CaseStudiesPage.jsx and PendingPage.jsx). `Seo.jsx` removes `#ld-static-page` on load so no page has two copies.
+- Tests: eslint clean on changed files, build OK (60 pages + homepage); crawl of dist: all 61 sitemap URLs built, unique titles and descriptions, self canonicals, one H1 each, JSON-LD parses; browser check of /about-us/, /contact-us/, /careers/ and a case study after load: correct title, canonical and H1, only React's JSON-LD, no console errors.
+
+## 5 Dec 2026: consistent buttons
+
+- One button style everywhere: `.btn--md`, `.btn--lg` (`src/styles/base.css`) and `.cd-btn` (`src/styles/catalog-page.css`) are all 50px tall (`--btn-h`), 16px (`--fs-btn`), 24px side padding, 1.5px border. All WhatsApp buttons use one green, `--c-whatsapp` #15803d with hover `--c-whatsapp-hover` (tokens.css), replacing five different greens in home.css, contact-page.css, blog.css, layout.css and catalog-page.css.
+- Labels in sentence case, one wording per action, checked against the humanizer rules (no title case on every item, plain verb first): Get a Quote, Get a Free Quote, Free Quote, Talk to Us, Fix My Catalog, Get a Catalogue/Brochure Quote, Enquiry on WhatsApp and Discuss your project became "Get a free quote"; Ask/Message us on WhatsApp became "Chat on WhatsApp"; Call Us became "Call us"; View Portfolio (jumps to the work section) became "See our work"; See all case studies became "View all case studies"; Explore services became "View our services"; Back to Home and Home became "Back to home"; More About Us became "More about us"; the WhatsApp form button became "Send on WhatsApp". Files: Hero.jsx, HeroCentered.jsx, Compare.jsx, About.jsx, ContactForm.jsx, AboutStudioPage.jsx, AboutPage.jsx, PendingPage.jsx, CaseStudyPage.jsx, CaseStudiesPage.jsx, CatalogDesignPage.jsx, ServicesHubPage.jsx, FaqPage.jsx, NotFoundPage.jsx, ServiceDetailPage.jsx, BlogPage.jsx.
+- Tests: eslint clean, build OK; Playwright inventory of every button on every sitemap page, a case study and the 404 page: all are 50px tall, 16px, 600 weight, with one green and one navy.
+
+## 5 Dec 2026: TSS Vision, DP World and Seizo logos added
+
+- Owner-supplied logos trimmed of white space and saved as `public/clients/tss-vision.webp`, `dp-world.webp` and `seizo.webp`. In `src/data/clients.js` DP World is 1st, Seizo Technology 4th and TSS Vision 6th (owner moved TSS Vision from 1st the same day); 23 logos in all.
+- Tests: eslint clean, build OK; homepage screenshot at 1366px shows the new order.
+
+## 5 Dec 2026: three client logos removed
+
+- Removed the Era93, Microtek Transformers and Roadrock logos from the homepage client logos (`src/data/clients.js`); `ClientLogos.jsx` now shows the whole list (20 logos). Their brochure mockups in service page portfolios are unchanged.
+- Tests: eslint clean, build OK; homepage renders 20 logos and none of the three.
+
+## 5 Dec 2026: sharp logo (slogan removed)
+
+- Header and footer logo is the owner's 1536x344 logo artwork only, no slogan (the owner tried "Build Digital Trust" under the logo, then asked for the logo alone the same day). `public/brand/coding-media-logo.webp` is that file (lossless, also used by the Organization schema); `coding-media-logo-304.webp` and `-456.webp` are lossless 2x and 3x copies for the 34px tall logo, served by `src/components/ui/Wordmark.jsx` with srcset.
+- Tests: eslint clean, build OK; Playwright at 1366px and 390px loads the sharp file at 152x34.
+
+## 5 Dec 2026: no prices in heroes, Services dropdown hover fix
+
+- Hero points on every service page now show the delivery time only (`points` in `src/data/services/index.js`); the catalogue page hero point (`src/data/catalogDesign.js`) and the electrical and mattress hero intros (`src/data/services/landing.js`) no longer say ₹959 per page. Prices stay in the cost sections, FAQs and meta descriptions.
+- Header: clicking About, Blogs or Contact set the Services menu's "held shut" flag, so the dropdown only opened on the second hover. The flag is now set only for clicks inside the dropdown and cleared after navigation when the pointer is not over it (`src/components/layout/Header.jsx`).
+- Tests: eslint clean, build OK; Playwright scan of every sitemap page found no ₹ amount in any service hero; Services opens on the first hover after clicking About, Blogs and Contact, and stays shut right after a dropdown link click.
+
+## 5 Dec 2026: portfolio page removed, footer Home link removed, blog card images, email enquiry form
+
+- Removed the /portfolio/ page at the owner's request: deleted `src/pages/PortfolioPage.jsx` and `src/styles/portfolio.css`, the route in `src/App.jsx`, `ROUTES.portfolio` and the Portfolio nav link in `src/data/site.js`, the sitemap entry, the llms.txt line (`scripts/prerender-head.mjs`), the homepage "View full portfolio" button (`OurWork.jsx`), the catalog page "View Portfolio" button, the service page note link and the 404 page card. Page-only data removed from `src/data/portfolio.js`. The URL now shows the 404 page. It was a new page (2 Dec 2026), not an indexed live URL. The homepage portfolio section and service page portfolios stay.
+- Removed the Home link from the footer Quick links (`Footer.jsx`).
+- Blog list cards: pictures now use their real 3:2 shape with real width and height (`BlogPage.jsx`, `blog.css`), so they are no longer cut into a short 1200x630 strip.
+- Enquiry form (`ContactForm.jsx`): emails enquiries through Web3Forms when `SITE.formKey` is set, WhatsApp fallback otherwise; blue Send button, sent and error states, honeypot (`home.css`).
+- Tests: eslint clean; build wrote 49 pages (the blog pages and their sitemap entries from the PC copy are now in the repo too); Playwright image audit of every sitemap page at 1366px (DPR 1) and 390px (DPR 3) using real file pixel sizes: no stretched images, no low-resolution card images; only the three small client logos (Splash, Shambhu Engineering, HBI) are below 2x on phones, and the About hero photo is cropped on purpose.
+
+## 5 Dec 2026: Sharp card pictures site-wide, favicon
+
+**Task:** owner: card picture ratio was cropping and blurring pictures (homepage case study cards); add a favicon.
+
+**Files changed:** `src/styles/home.css` (case study card picture frame follows the 16:10 cover instead of a fixed 200px strip; homepage portfolio photo cards 3:2 to match the mockups; no zoom or lift on hover), `src/styles/catalog-page.css` (service page portfolio pictures 3:2 instead of 4:3; no lift on portfolio and case study list cards), `src/styles/portfolio.css` (no lift on /portfolio/ cards). Favicon: `public/favicon.svg` redrawn as the Coding Media diamond mark (was a placeholder), `public/favicon.ico` (16, 32, 48), `public/favicon-32x32.png`, `public/apple-touch-icon.png`, links in `index.html` (all 43 prerendered pages carry them).
+
+**Tests run:** `npm run build`; Playwright: case study picture frame 382 x 239 at 1366px (16:10, full cover visible), favicon served (200), no console errors.
+
+## 5 Dec 2026: Watermark-free pictures, no dummy portfolios
+
+**Task:** owner: remove watermarked pictures across the site and use the right ones; remove the portfolio section from any page that only has dummy work.
+
+**Files changed:** `public/projects/helium-foils/cover.webp` and `page-01-cover.webp` (the only watermarked pictures in use; rebuilt from the owner's clean Helium Foils mockup), `public/brand/og/brochure-design.jpg` (same), `src/data/projects.js` (Helium Foils cover alt and size). `src/pages/ServiceDetailPage.jsx`: drawn sample layouts are never shown; a service page with no real work has no portfolio section and no View Portfolio button (video editing, UI/UX, book cover, SEO, social media, Google Ads, content marketing, the four AI agent pages, website UI, app UI, UX audit, landing page). `src/data/portfolio.js`, `src/pages/PortfolioPage.jsx`: the AI agents block of /portfolio/ (drawn samples) removed, copy updated.
+
+**Checked:** contact sheets of every case study cover, page samples, service hero and share image; only Helium Foils carried the watermark. The other Helium Foils inside pages are still watermarked but no page shows them.
+
+**Tests run:** `npm run build`; Playwright crawl of all sitemap pages: no drawn samples left in any portfolio, no broken images, no overflow, no console errors.
+
+## 5 Dec 2026: Blog title size, sticky quote form, Explore buttons
+
+**Task:** owner: smaller blog title, sticky quote form on the right, an Explore brochure design button.
+
+**Files changed:** `src/styles/blog.css` (post and index H1 at the homepage section title size, 36px; quote form sticky below the header from 901px; `.blog__cta`), `src/pages/BlogPage.jsx` (the "Explore ..." link at the end of each post is now a button), `src/pages/PortfolioPage.jsx`, `src/data/portfolio.js`, `src/styles/portfolio.css` (/portfolio/ catalogue block shows Explore catalogue design and Explore brochure design buttons).
+
+**Tests run:** `npm run build`; Playwright 1366px: H1 36px, form stays 96px from the top while scrolling, button white on blue; 390px: no overflow, no console errors.
+
+## 5 Dec 2026: Portfolio cards no longer open case studies
+
+**Task:** owner: don't merge the case studies and the portfolio.
+
+**Files changed:** `src/data/portfolio.js`: homepage portfolio cards (AG Light, Maral Overseas, Tri6, AS Technology, Helium Foils) and the /portfolio/ catalogue cards open the catalogue or brochure design service page instead of a case study; the /portfolio/ catalogue block's button is "Explore catalogue design" instead of "View all case studies". Case studies stay in their own homepage section and at /case-studies/.
+
+**Tests run:** `npm run build`; Playwright: every homepage portfolio tab links to service pages or live sites, /portfolio/ has no case study links, no console errors.
+
+## 5 Dec 2026: Blog posts and site-wide typography match the homepage
+
+**Task:** owner: blog post typography should match the homepage, add a picture, remove the "Blogs" link above the title; homepage typography on all pages; services cards at the bottom of every blog page.
+
+**Files changed:** `src/pages/BlogPage.jsx` (breadcrumb link removed; featured picture under the H1 from `COVERS` in `src/data/blog.js`, real work matched to each topic; blog index cards use the same pictures; the homepage `Services` section at the bottom of the blog index and every post), `src/data/blog.js` (catalogue cost post reads the owner's rate from `CATALOG_PRICE`, so it shows ₹959 per page instead of the old ₹800), `src/styles/blog.css`, `src/styles/catalog-page.css` (service, portfolio, FAQ, legal and case study pages: page H1 at the homepage display size, section titles and body text at the homepage sizes), `src/styles/contact-page.css` (contact H1 at the display size). Blog files came from the PC copy (built outside this repo) and are now in git.
+
+**Tests run:** eslint, `npm run build`, Playwright at 1366px and 390px: computed H1/H2/H3/body sizes now match the homepage (53px / 36px / 18.4px / 17.28px at 1366px) on 12 pages; blog posts have one H1, no breadcrumb, the featured picture loads, 6 service cards at the bottom, no overflow, no console errors.
+
+## 5 Dec 2026: Keyword and service pages focused on enquiries
+
+**Task:** owner (screenshot of the electrical catalogue page): don't show catalogue details; every page should focus on buyer intent and enquiries.
+
+**Files changed:** `src/data/services/landing.js` (Project Sample blocks with spec tables removed from the industrial, electrical, mattress and company profile pages; inside-page portfolio cards replaced with finished mockups: AG Light, TSS Vision, Seizo, Roadrock; hero points now give delivery time; copy and FAQs rewritten around price, time and what to send for a quote; "Jaipur" dropped from the copy), `src/pages/ServiceDetailPage.jsx` (`Sample` removed; every service page gets an enquiry box under the portfolio with Get a Quote and the case study link), `src/data/services/schema.js`, `src/styles/catalog-page.css` (`.cd-sample*` and `.cd-work__page` removed, `.cd-work__ask` added).
+
+**Tests run:** eslint, `npm run build` (42 pages prerendered), Playwright at 1366px and 390px on the four keyword pages, brochure design and catalog design: one H1, no spec tables, no broken images, no overflow, no console errors.
+
+## 4 Dec 2026: keyword pages for catalogue, brochure and company profile buyers
+
+**Task:** owner's buyer-intent keyword plan (catalogue price per page, 8-page catalogue cost, industrial, electrical and mattress catalogues, brochure company, corporate brochure cost, company profile design). Owner chose India-wide headings, no Jaipur in titles. New pages linked from the footer only.
+
+**Files:** `src/data/services/landing.js` (new), `src/data/services/index.js`, `pricing.js`, `shared.js` (`costT`, `costSub`), `schema.js` (unitText page), `answers.js`, `design.js` (brochure H1, about, cost section, example), `extras.js` (brochure intro and title), `heroVisuals.js`, `src/data/catalogDesign.js` (title, H1 name, ₹959 per page, `CATALOG_PACKAGE`, cost section, two price FAQs), `src/data/faqPage.js`, `src/data/ctaImages.js`, `src/pages/CatalogDesignPage.jsx`, `src/pages/ServiceDetailPage.jsx`, `src/components/catalog/CdBlocks.jsx`, `src/components/layout/Footer.jsx`, `src/components/ui/Icon.jsx` (12 icons), `src/styles/catalog-page.css`, `src/styles/layout.css`, `scripts/prerender-head.mjs`, `public/sitemap.xml`, 4 hero and 4 share images.
+
+**Changes:** catalogue page title "Product Catalogue Design Services in India | ₹959/Page" and H1 "Product Catalogue Design Services in India" (URL unchanged, owner's request overrides the keep-the-H1 rule for this page); "Catalogue Design Price Per Page in India" section with the 8-page example. Brochure page H1 "Brochure Design Company in India" and a "Corporate Brochure Design Cost in India" section with an 8-page example and no rupee figure (no owner price yet). Four new pages with real samples: AS Technology burnout furnace spec table, AG Light round donut light table, Helium Foils profile page figures, standard Indian mattress size chart.
+
+**Tests:** `npm run build` (prerender wrote all pages), eslint on the changed folders, Playwright at 1366 and 390 px on the six pages: H1s correct, no horizontal overflow, no console errors.
+
+**To confirm with the owner:** ₹959 is now shown as a per-page rate; brochure and company profile prices; that the Soft Comfort mattress brochure images are our work.
+
+## 4 Dec 2026: Privacy Policy, Terms, Cookie Policy, cookie notice and FAQ page
+
+**Task:** owner asked for privacy policy, terms and conditions, cookie and cache information, and an FAQ page.
+
+**Files changed:** `src/data/legal.js` (new: text of the three legal pages, `legalSchema()`), `src/data/faqPage.js` (new: 18 questions in 5 groups, `faqSchema()`, prices read from `pricing.js` and `CATALOG_PRICE`), `src/pages/LegalPage.jsx`, `src/pages/FaqPage.jsx`, `src/styles/legal.css` (new), `src/components/layout/CookieNotice.jsx` (new), `src/components/layout/Layout.jsx`, `src/components/layout/Footer.jsx` (FAQ in quick links; FAQ and legal links in the bottom bar), `src/components/catalog/CdBlocks.jsx` (`Faq` takes an optional `link` per item and `firstOpen`), `src/styles/layout.css`, `src/data/site.js` (`ROUTES.faq`, `privacy`, `terms`, `cookies`), `src/App.jsx`, `scripts/prerender-head.mjs` (static head, JSON-LD and noscript text for the four pages; llms.txt links), `public/sitemap.xml`.
+
+**URLs added:** `/faq/`, `/privacy-policy/`, `/terms-and-conditions/`, `/cookie-policy/` (new pages, not on the old site).
+
+**Notes:** the legal text describes only what the site does today (no analytics or tracking cookies, WhatsApp form, Google reviews cached in sessionStorage). Retention periods, the 60-day on-hold rule, refund rule, portfolio rule and Jaipur jurisdiction are drafts for the owner to confirm; a lawyer should review before launch. If analytics or ad tags are added, the cookie notice must become a real consent choice and the policies must be updated.
+
+**Tests run:** lint clean; `npm run build` OK (prerender wrote 38 pages); Playwright at 1366px and 390px on all four pages: one H1 each, no horizontal overflow, no console errors; cookie notice hides after OK and stays hidden on reload.
+=======
+## 4 Dec 2026: cleaner website screenshots
+
+**Task:** owner sent browser captures of jaipurplotsdekho.com and advanceengineers.org and asked for website-only images.
+
+**Files changed**
+- `public/projects/websites/jaipurplotsdekho.webp`, `advanceengineers.webp`: cropped to the page itself (no browser bar, tabs or taskbar); the Windows activation watermark removed. Jaipur Plots Dekho shows its current hero; Advance Engineers now shows its hero photo.
+- `src/styles/catalog-page.css`: service page website cards use a 9:5 picture so the wider captures keep their logo and menu. `src/styles/home.css`: homepage website cards crop from the left, never the logo.
+- The other four screenshots were already page-only. They could not be recaptured here because this environment cannot reach the client sites.
+
+**Tests run:** `npm run build`, screenshots of the website service pages and the homepage Website tab at 1366px.
+
+## 4 Dec 2026: Shorter Services dropdown
+
+**Task:** owner asked to remove the dropdown's last strip (the "Not sure which service you need?" line and its WhatsApp button) and to show fewer links with a button.
+
+**Files changed:** `src/components/layout/Header.jsx` (footer strip removed; each group shows its first 4 pages and a View all button that opens the rest in place), `src/styles/layout.css` (`.mega__all`; footer strip styles removed).
+
+**Tests run:** lint clean; build OK; Playwright at 1366px and 390px: 24 links shown, View all on Graphic Design adds the rest.
+
+## 4 Dec 2026: Different picture in the case study CTA box
+
+**Task:** owner asked for another picture in the "Need a Similar ..." box, which repeated the cover collage.
+
+**Files changed:** `src/data/projects.js` (`CTA_IMAGES`: the owner's printed mockup for Helium Foils, AG Light, Adarsh Udyog, Maral Overseas and Tri6; two inside pages side by side for Aditya Enterprises and AS Technology), `public/projects/aditya-enterprises/spread.webp`, `public/projects/as-technology/spread.webp` (new, 1600x1000, from the page renders), `src/pages/CaseStudyPage.jsx`, `src/styles/catalog-page.css` (rounded corners on that picture).
+
+**Tests run:** lint clean; build OK; Playwright: the CTA picture loads on all seven case study pages.
+
+## 4 Dec 2026: 404 page redesigned
+
+**Task:** owner opened /admin/ and asked to design the plain "Page not found" page.
+
+**Files changed**
+- `src/pages/NotFoundPage.jsx`: new layout. H1 "Sorry, we can't find that page", the missing path shown in the intro, Back to Home and Chat on WhatsApp buttons, a browser-window 404 illustration (CSS and the Phosphor MagnifyingGlass icon), and a "Popular Pages on Coding Media" section with six cards (Website Development, Online Catalog Design, SEO Services, AI Agent Development, Portfolio, Contact Us). Meta title "Page Not Found | Coding Media", noindex, follow; canonical now the requested path instead of `/`.
+- `src/styles/not-found.css` (new).
+- `docs/FILE_MAPPING.md`.
+
+**Tests run:** eslint on the page, `vite build` OK; Playwright on /admin/ at 1366, 820 and 390px: one H1, noindex meta set, no horizontal overflow, no console errors. Copy run through the humanizer skill.
+
+## 4 Dec 2026: No "All" tab in the homepage portfolio; still CTA picture on case studies
+
+**Task:** owner asked to remove the first "All" tab from the homepage portfolio, and the motion on the picture in the case study CTA panel.
+
+**Files changed:** `src/data/portfolio.js` (no `all` filter or mixed list), `src/components/home/OurWork.jsx` (opens on the first type, Catalogue); `src/pages/CaseStudyPage.jsx` (CTA picture no longer fades in), `src/styles/catalog-page.css` (no float on `.cd-cs .cd-cta__media img`; service pages keep theirs).
+
+**Tests run:** lint clean; build OK; Playwright: homepage tabs are Catalogue (selected), Brochure & Company Profile, Website, Packaging & Labels; on /case-studies/jewellery-machinery-catalogue-design/ the CTA picture has no animation and does not move.
+
+## 4 Dec 2026: Homepage hero buttons without motion
+
+**Task:** owner asked to remove the button effects in the homepage hero.
+
+**Files changed:** `src/components/home/Hero.jsx` (magnetic button wrapper and its pointer code removed), `src/styles/home.css` (light sweep and `hero-sheen` keyframes removed; hero buttons in all three hero designs no longer lift or move their arrow on hover, only the colour changes).
+
+**Tests run:** lint clean; build OK; Playwright at 1366px: hovering Get a Free Quote moves it 0px.
+
+## 4 Dec 2026: live website portfolio on every website service page
+
+**Task:** owner asked for a website portfolio on every website page.
+
+**Files changed**
+- `src/data/portfolio.js`: the six live client sites are exported as `LIVE_SITES`.
+- `src/data/services/extras.js`: `web()` gives the 13 website and e-commerce service pages all six sites, most relevant first (Soft Comfort first on furniture and e-commerce pages, AS Technology first on catalog websites), and one shared description.
+- `src/data/services/index.js`: an extras `portfolioSub` replaces the portfolio description.
+- `src/pages/ServiceDetailPage.jsx`, `src/styles/catalog-page.css`: website cards show the screenshot (top of the page), the client name and domain, and open the live site in a new tab.
+- Also on 4 Dec: homepage portfolio drops Roadrock and Nakhtal Home & Office; homepage case studies show 3 cards.
+
+**Tests run:** `npm run lint` clean, `npm run build`, screenshots of four website service pages at 1366 and 390px; no horizontal overflow.
+
+## 4 Dec 2026: Homepage laptop hero option and comparison section
+
+**Task:** owner asked for one more homepage hero option like the AI chatbot page hero, with our services on the laptop screen, and a new comparison section.
+
+**Files changed**
+- `src/components/home/HeroLaptop.jsx` (new), `src/components/home/Hero.jsx` (`visual` prop), `src/components/home/HeroSwitch.jsx` (`laptop` variant), `src/data/hero.js` (`HERO_SCREEN`, `HERO_CHIPS`), `src/styles/home.css` (`.hl__*`).
+- `src/components/home/Compare.jsx`, `src/data/compare.js` (new), `src/pages/HomePage.jsx`, `src/styles/home.css` (`.compare__*`). Then, at the owner's request, turned into a Coding Media-only section, "What You Get When You Work With Coding Media": six feature cards (`.strength-card*`), no freelancer or agency comparison. `User` icon added to `Icon.jsx`.
+- `CLAUDE.md`, `docs/FILE_MAPPING.md`.
+
+**Tests run:** lint clean; build OK; Playwright on /?hero=laptop at 1366, 820 and 390px: one H1, no horizontal overflow, no console errors.
+
+## 4 Dec 2026: Homepage content and headings rewritten for buyers and AI search
+
+**Task:** owner asked to change the homepage content and headings. Rewritten in the same way as the service pages: buyer search terms, who/what/where/price up front, question FAQs, no "Worldwide".
+
+**Files changed**
+- `src/data/hero.js`: new H1 "Website Development & Digital Marketing Company in Jaipur" (replaces "AI + Human Intelligence for Smarter Business Growth"), `HERO_LEAD` intro, price points, `HOME_SEO` title and description. Both hero designs read from it.
+- `src/components/home/Hero.jsx`, `HeroCentered.jsx`, `HeroVisual.jsx`: shared intro, "Get a Free Quote" and "Chat on WhatsApp" buttons, "Global Expertise" badge replaced by "Since 2017". Owner later asked for no prices and no delivery times anywhere on the homepage (hero, cards, About, FAQ, meta description, Organization schema). Prices stay on the service pages.
+- `src/data/services.js`: card summaries rewritten (no prices, owner).
+- `Services.jsx`, `ClientLogos.jsx`, `OurWork.jsx`, `About.jsx` (now "Why Businesses Choose Coding Media"), `CaseStudies.jsx`, `GoogleReviews.jsx`, `FAQ.jsx`: new H2s and description lines.
+- `src/data/faqs.js`: five buyer questions (what we do, website cost, time, outside Jaipur, why choose us). FAQPage JSON-LD follows.
+- `src/pages/HomePage.jsx`, `index.html`: new meta title and description; Organization schema gets foundingDate 2017, prices in the description, SEO, GEO and AI agents in knowsAbout.
+- `scripts/prerender-head.mjs`: writes the homepage noscript text (H1, intro, services with prices, FAQs) into `dist/index.html`.
+
+**Tests run:** lint clean; build OK (33 pages, homepage noscript, llms.txt); Playwright at 1366px and 390px: one H1, new H2s, page title correct, no horizontal overflow.
+
+## 4 Dec 2026: Logo Design service page
+
+**Task:** owner asked for a Logo Design page using their own logo work (The Wonder Horse, VMT Fashion House, SRK Jurispath LLP, Cut & Gloww), plus a Logo tab in the homepage portfolio.
+
+**Files changed**
+- `src/data/services/design.js`: new `logo-design` page at `/logo-design-service/` (types, industries, what's included, cost factors, 6 page FAQs). Same section order and shared FAQs, process and CTA as the other design pages.
+- `src/data/services/extras.js` (meta title, short hero intro, customer problem section, share image), `pricing.js` (no owner price, so "Custom quote"; delivery from 1 week like the other design pages; buyer-intent meta description).
+- `public/portfolio/logos/` (6 webp, 1200x800) rendered from the owner's PDFs and PNG: logos on white, brand-colour and dark backgrounds, and the Cut & Gloww signboard mockups from the owner's file. `public/brand/og/logo-design.jpg` share image.
+- `src/data/portfolio.js` and `src/components/home/OurWork.jsx`: Logo chip with the 6 logo cards.
+- `src/data/services.js`: Logo design chip on the homepage Graphic Design card. The Services menu and the sitemap list it through the registry; `public/sitemap.xml` has the new URL.
+- `src/components/ui/Icon.jsx`: added PenNib, Scales and Scissors.
+
+**Not changed:** the /portfolio/ page still shows client brands in its Logo block.
+
+**Tests run:** eslint clean on changed files, `npm run build` (34 pages, static head written for /logo-design-service/), Playwright screenshots of the page, homepage Logo tab, services card and menu at 1366 and 390px; no console errors; JSON-LD graph has WebPage, BreadcrumbList, Service and FAQPage.
 ## 4 Dec 2026: AI search optimisation for all 33 service pages
 
 **Task:** owner's brief to optimise every service page for ChatGPT, Google AI Overviews, Gemini, Perplexity, Claude and Copilot: conversational queries, entity clarity, question headings with short self-contained answers, pricing and timelines, comparisons, schema and AI crawler access. Also removed "Worldwide" from service headings and titles (owner).
@@ -119,3 +348,56 @@
 **Tests run:** `npm run lint` clean. `npm run build` wrote 33 prerendered pages. Titles unique at 40 to 59 characters. Every og:image file exists. No em dashes in the new copy. Sitemap covers every service URL. Playwright check of the packaging, SEO and hospital pages at 1366px and 390px: one H1, 8 to 9 FAQs, static JSON-LD removed on load, no overflow, no console errors.
 
 **Not done:** full-body prerendering. Organization schema still lacks logo, contactPoint and sameAs. Main JS chunk is about 859 kB.
+
+## 4 Dec 2026 — Real work in CTA boxes, About industry cards, menu spacing
+
+- The closing "Tell us about your project" box on the About page and every service page now shows real work instead of the drawn placeholder: live client website screenshots (in a simple browser frame) or printed catalogue/packaging mockups. Mapping in `src/data/ctaImages.js`. All CTA pictures are static (float animation removed, including the catalog design page).
+- About page industry cards: icons now use the logo-blue circle with a white icon, the same as the service cards; "Explore …" links have no underline.
+- Services dropdown: more space under the last row of cards (`.mega__inner` bottom padding 2rem).
+- Files: `src/data/ctaImages.js` (new), `src/pages/AboutStudioPage.jsx`, `src/pages/ServiceDetailPage.jsx`, `src/styles/catalog-page.css`, `src/styles/about-studio.css`, `src/styles/layout.css`.
+- Checks: lint, build, Playwright on About and four service pages (image loads, no animation, no horizontal overflow, no console errors).
+
+## 4 Dec 2026 — Social profile links
+
+- Footer social icons now link to YouTube (@CodingMediain), Instagram (coding_media_) and LinkedIn (coding-media). Facebook removed (owner, 4 Dec 2026).
+- `SITE.socialProfiles` holds the three URLs; the site-wide Organization JSON-LD in `index.html` and the About page Organization now carry them as `sameAs`.
+- Files: `src/data/site.js`, `index.html`, `src/pages/AboutStudioPage.jsx`.
+- Checks: lint, build, Playwright (footer links point to the three URLs; About JSON-LD includes sameAs).
+
+## 4 Dec 2026 — Homepage: India, not Jaipur
+
+- Owner: "dont use jaipur we serve india". Homepage H1 is now "Website Development & Digital Marketing Company in India" (India accented and underlined, all three hero designs).
+- Homepage title, meta and social tags, hero intro, chip ("Serving All of India"), Services H2 ("…Services in India"), About stat ("Pan India") and description, What you get description, FAQs (first answer and "Do you work with businesses across India?"), hero image alt text, Organization schema description and noscript text no longer mention Jaipur.
+- Kept: the Jaipur office address and areaServed in the Organization schema, and the Helium Foils case study line (a client fact).
+- Files: `src/data/hero.js`, `src/data/faqs.js`, `src/components/home/{About,Services,Compare,HeroCentered,HeroVisual}.jsx`, `index.html`, `CLAUDE.md`.
+- Checks: lint, build, Playwright on all three hero variants (one H1, new title, no horizontal overflow) and mobile.
+
+## 4 Dec 2026 — Catalog design page: real catalogue images
+
+- Owner: the hero showed a magazine ("The Business Economist"), not a catalog. The /online-catalog-designing-service/ hero now shows the AG Light LED lighting catalogue (real client work) and the closing CTA shows the Nakhtal Living furniture catalogue. Both static, data in `CATALOG_HERO` (`src/data/catalogDesign.js`).
+- Checked the other 31 service page heroes: each matches its service (design pages show real client work; website, marketing and AI pages show Figma-made device scenes).
+- Files: `src/data/catalogDesign.js`, `src/pages/CatalogDesignPage.jsx`, `src/styles/catalog-page.css`.
+- Checks: lint, build, Playwright desktop and mobile (images load, no overflow, no console errors).
+
+## 4 Dec 2026 — New owner mockups (portfolio, case studies, CTA boxes)
+
+- Owner supplied new cover-and-inside-page mockups. Replaced `public/portfolio/mockups/` ag-light-catalogue, helium-foils, breathable and intellibyte (now 1200x800), and added as-technology, seizo and tss-vision. They show wherever those mockups are used: homepage portfolio, case study CTA boxes, service page portfolios and CTA boxes, and the catalog design page hero.
+- AS Technology now uses its printed mockup on the homepage card and its case study CTA box (was a two-page spread).
+- Homepage Catalogue tab: three more cards (TSS Vision CCTV and LED TV catalogue, Seizo Technology company profile and capability catalogue, Intellibyte company profile), so the grid is full at 9. Roadrock and Nakhtal Home & Office stay off the homepage (owner).
+- Files: `src/data/mockups.js`, `src/data/portfolio.js`, `src/data/projects.js`, 7 images in `public/portfolio/mockups/`.
+- Checks: lint, build, Playwright (9 Catalogue cards, all images load, no overflow, no console errors).
+
+## 4 Dec 2026 — Homepage portfolio: 6 cards, sharper pictures
+
+- Owner removed Adarsh Udyog, Nakhtal Living and TSS Vision from the homepage Catalogue tab. It now shows 6: AG Light, Breathable, Tri6, AS Technology, Seizo and Intellibyte.
+- Blurry pictures: AG Light, Helium Foils, Breathable, AS Technology and Intellibyte mockups re-exported from the owner's 1536px originals at higher quality, with an 800px file for normal screens (`srcSet`/`sizes` on the homepage cards via `hi()` in `src/data/mockups.js`). Seizo re-exported from its original with light sharpening (its source is only 800px). The hover zoom on the card pictures was removed because scaling softened them.
+- Files: `src/data/mockups.js`, `src/data/portfolio.js`, `src/components/home/OurWork.jsx`, `src/styles/home.css`, `public/portfolio/mockups/`.
+- Checks: lint, build, Playwright at 1x and 2x (right file picked, no console errors).
+
+## 4 Dec 2026 — Sharper portfolio pictures site-wide
+
+- Owner: pictures looked blurry on every page. All portfolio mockups (`public/portfolio/mockups/`) and packaging pictures (`public/portfolio/packaging/`) re-exported: from the owner's full-size originals where we have them (AG Light, Helium Foils, Breathable, Intellibyte, AS Technology, TSS Vision; 1536px plus a sharpened 800px file), the rest re-encoded at higher quality with light sharpening. Every page that uses these files gets the sharper versions, including pages built in other threads.
+- Service page portfolios now pass `srcSet`/`sizes` so normal screens get the 800px file and sharp screens the full one.
+- Hover zoom removed from service page and /portfolio/ cards (scaling softened the pictures).
+- Files: `src/pages/ServiceDetailPage.jsx`, `src/styles/catalog-page.css`, `src/styles/portfolio.css`, images above.
+- Checks: lint, build, Playwright (brochure design and /portfolio/ pages: correct files load, no broken images, no console errors).

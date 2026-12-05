@@ -9,9 +9,10 @@ import { ROUTES, SITE } from '../data/site'
 import '../styles/catalog-page.css'
 import '../styles/company-pages.css'
 import '../styles/about-studio.css'
+import { ABOUT_CTA_IMAGE } from '../data/ctaImages'
+import { ABOUT_SEO } from '../data/pageSeo'
 
-const title = 'About Coding Media | Jaipur Digital Agency Since 2017'
-const description = 'Get to know Coding Media, a Jaipur agency for website development, catalog design and digital marketing, serving businesses across India since 2017.'
+const { title, description } = ABOUT_SEO
 const project = PROJECTS[0]
 const projectUrl = ROUTES.caseStudy(project.slug)
 const facts = [
@@ -90,25 +91,12 @@ function StoryGraphic() {
   )
 }
 
-// Decorative stack of three cards (website, catalog, marketing) for the closing CTA.
+// Closing CTA picture: real work from our portfolio (src/data/ctaImages.js).
 function EndGraphic() {
+  const img = ABOUT_CTA_IMAGE
   return (
-    <div className="cd-cta__media end-art" aria-hidden="true">
-      <div className="end-art__card end-art__card--web">
-        <div className="end-art__bar"><i /><i /><i /></div>
-        <div className="end-art__web">
-          <span className="end-art__hero"><Icon name="Browser" size={28} /></span>
-          <span className="end-art__line" /><span className="end-art__line end-art__line--short" />
-        </div>
-      </div>
-      <div className="end-art__card end-art__card--book">
-        <span className="end-art__cover"><Icon name="BookOpen" size={30} /></span>
-        <span className="end-art__line" /><span className="end-art__line end-art__line--short" />
-      </div>
-      <div className="end-art__card end-art__card--chart">
-        <span className="end-art__chip"><Icon name="TrendUp" size={16} /> Growth</span>
-        <div className="end-art__bars"><i /><i /><i /><i /><i /></div>
-      </div>
+    <div className="cd-cta__media cta-work" aria-hidden="true">
+      <img src={img.src} width={img.width} height={img.height} loading="lazy" decoding="async" alt="" />
     </div>
   )
 }
@@ -123,7 +111,7 @@ function AboutSchema() {
     '@graph': [
       {
         '@type': 'Organization', '@id': organization, name: SITE.name, url: home,
-        logo: `${SITE.url}${SITE.logo}`, email: SITE.email, telephone: SITE.phone,
+        logo: `${SITE.url}${SITE.logo}`, email: SITE.email, telephone: SITE.phone, sameAs: SITE.socialProfiles,
         address: { '@type': 'PostalAddress', addressLocality: SITE.locality, addressRegion: SITE.region, addressCountry: SITE.country },
         areaServed: { '@type': 'Country', name: SITE.countryName },
       },
@@ -166,8 +154,8 @@ export default function AboutStudioPage() {
             <h1 id="studio-title" className="section-head__title">About <span className="text-accent">Coding Media</span></h1>
             <p className="section-head__desc">We build websites, design catalogs and run digital marketing for businesses across India. Based in Jaipur, we’ve worked with clients since 2017.</p>
             <div className="studio__actions">
-              <Button to={ROUTES.contact}>Discuss your project <Icon name="ArrowRight" size={18} /></Button>
-              <Button to={ROUTES.services} variant="secondary">Explore services</Button>
+              <Button to={ROUTES.contact}>Get a free quote <Icon name="ArrowRight" size={18} /></Button>
+              <Button to={ROUTES.services} variant="secondary">View our services <Icon name="ArrowRight" size={18} /></Button>
             </div>
           </div>
         </div>
@@ -282,7 +270,7 @@ export default function AboutStudioPage() {
               </ul>
               <div className="cd-actions">
                 <a className="cd-btn cd-btn--wa" href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer">
-                  <Icon name="WhatsappLogo" size={22} /> Message us on WhatsApp
+                  <Icon name="WhatsappLogo" size={22} /> Chat on WhatsApp
                 </a>
                 <a className="cd-btn cd-btn--ghost" href={SITE.phoneHref}>
                   <Icon name="Phone" size={18} weight="regular" /> Call us

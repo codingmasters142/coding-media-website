@@ -17,6 +17,8 @@ export default function Seo({ title, description, path = '/', robots = 'index, f
   useEffect(() => {
     const url = `${SITE.url}${path}`
     const imageUrl = `${SITE.url}${image}`
+    // Static JSON-LD written by scripts/prerender-head.mjs; the page renders its own.
+    document.getElementById('ld-static-page')?.remove()
     document.title = title
     setMeta('meta[name="description"]', 'content', description)
     setMeta('link[rel="canonical"]', 'href', url)

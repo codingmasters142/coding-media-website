@@ -197,7 +197,7 @@ main:focus {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
+  gap: 10px;
   border: 1.5px solid transparent;
   border-radius: 999px;
   font-weight: var(--fw-semibold);
@@ -223,12 +223,14 @@ main:focus {
 }
 
 .btn--md {
-  padding: 0.8rem 1.4rem;
+  min-height: var(--btn-h);
+  padding: 0 24px;
   font-size: var(--fs-btn);
 }
 
 .btn--lg {
-  padding: 1rem 1.7rem;
+  min-height: var(--btn-h);
+  padding: 0 24px;
   font-size: var(--fs-btn);
 }
 

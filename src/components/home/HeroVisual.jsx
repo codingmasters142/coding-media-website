@@ -5,7 +5,7 @@ import useCountUp from '../../lib/useCountUp'
 const BADGES = [
   { icon: 'UsersThree', className: 'hv__badge--a', count: 10, text: (n) => `${n} Years' Experience` },
   { icon: 'Handshake', className: 'hv__badge--b', count: 100, text: (n) => `${n}+ Clients` },
-  { icon: 'Globe', className: 'hv__badge--c', text: () => 'Global Expertise' },
+  { icon: 'CalendarCheck', className: 'hv__badge--c', text: () => 'Since 2017' },
 ]
 
 function Badge({ badge, index }) {
@@ -47,7 +47,7 @@ export default function HeroVisual() {
         <img
           className="hv__person"
           src="/brand/hero-man-laptop.webp"
-          alt="Man working on a laptop, for Coding Media website and design services in Jaipur"
+          alt="Man working on a laptop, for Coding Media website and design services across India"
           width="881"
           height="900"
           fetchPriority="high"

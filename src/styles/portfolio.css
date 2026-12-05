@@ -63,7 +63,7 @@
 }
 
 .pf-card__link:hover .pf-card__frame--cover img {
-  transform: scale(1.03);
+  transform: none; /* no zoom: it softened the pictures (owner, 4 Dec 2026) */
 }
 
 .pf-card__frame--logo {
@@ -127,7 +127,7 @@
 }
 
 .pf-card__link:hover .pf-card__frame--site img {
-  transform: scale(1.03);
+  transform: none;
 }
 
 .pf-card__visit {
@@ -161,6 +161,8 @@
 
 .pf-more {
   display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   justify-content: center;
   margin-top: 32px;
 }
@@ -222,3 +224,6 @@
     transform: none;
   }
 }
+
+/* No lift on hover: the moving layer softened the pictures (owner, 5 Dec 2026). */
+.pf-card__link:hover { transform: none; }

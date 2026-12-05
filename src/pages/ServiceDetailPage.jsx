@@ -3,11 +3,13 @@ import { Link } from 'react-router-dom'
 import Seo from '../components/ui/Seo'
 import Icon from '../components/ui/Icon'
 import Reveal from '../components/ui/Reveal'
-import PortfolioMock from '../components/ui/PortfolioMock'
-import { T, Head, Faq } from '../components/catalog/CdBlocks'
+import LottieAccent from '../components/ui/LottieAccent'
+import { T, Head, Faq, PriceExample } from '../components/catalog/CdBlocks'
 import { ROUTES, SITE } from '../data/site'
 import { serviceById } from '../data/services/index'
 import { serviceSchema } from '../data/services/schema'
+import { heroVisualFor } from '../data/services/heroVisuals'
+import { ctaImageFor } from '../data/ctaImages'
 import '../styles/catalog-page.css'
 
 // Shared service page in the same design as the catalog design page.
@@ -56,7 +58,55 @@ function HeroArt({ s, small = false }) {
   )
 }
 
-function QuoteBtn({ href, children = 'Get a Quote' }) {
+// Hero picture (src/data/services/heroVisuals.js) with a small Lottie
+// animation in its corner. It is the page's largest image, so it loads first.
+function HeroPhoto({ v }) {
+  return (
+    <figure className="cd-hero__photo">
+      <img
+        src={v.src}
+        srcSet={`${v.srcSmall} 640w, ${v.src} ${v.width}w`}
+        sizes="(max-width: 640px) 92vw, 560px"
+        width={v.width}
+        height={v.height}
+        alt={v.alt}
+        fetchPriority="high"
+        decoding="async"
+      />
+      <LottieAccent name={v.lottie} className="cd-hero__lottie" />
+    </figure>
+  )
+}
+
+// Portfolio card for real work: picture, title and one line. Links to the case
+// study when w.to is set.
+function WorkCard({ w }) {
+  const fig = (
+    <figure>
+      <img
+        src={w.src}
+        width={w.width || 640}
+        height={w.height || 480}
+        loading="lazy"
+        decoding="async"
+        alt={w.alt}
+      />
+      <figcaption>
+        <h3>{w.title}</h3>
+        {w.text && <p>{w.text}</p>}
+      </figcaption>
+    </figure>
+  )
+  return w.to ? (
+    <Link to={w.to} className="cd-work__link">
+      {fig}
+    </Link>
+  ) : (
+    fig
+  )
+}
+
+function QuoteBtn({ href, children = 'Get a free quote' }) {
   return (
     <a className="cd-btn cd-btn--wa" href={href} target="_blank" rel="noopener noreferrer">
       <Icon name="WhatsappLogo" size={22} />
@@ -70,6 +120,11 @@ export default function ServiceDetailPage({ s }) {
   const quote = `${SITE.whatsappHref}?text=${encodeURIComponent(`Hi Coding Media, I have an enquiry about ${s.waTopic}.`)}`
   const related = s.related.items.map(serviceById).filter(Boolean)
   const badgeClass = ['a', 'c', 'b']
+  const heroVisual = heroVisualFor(s)
+  const ctaImg = ctaImageFor(s.id)
+  // Real work only (owner, 5 Dec 2026): drawn sample layouts (items with no
+  // picture) are dropped, and a page with no real work has no portfolio section.
+  const work = s.portfolio.items.filter((w) => w.src)
 
   return (
     <div className="cd">
@@ -105,12 +160,14 @@ export default function ServiceDetailPage({ s }) {
               </ul>
               <div className="cd-actions">
                 <QuoteBtn href={quote} />
-                <a className="cd-btn cd-btn--ghost" href="#cd-work">
-                  View Portfolio <Line name="ArrowDown" size={18} />
-                </a>
+                {work.length > 0 && (
+                  <a className="cd-btn cd-btn--ghost" href="#cd-work">
+                    See our work <Line name="ArrowDown" size={18} />
+                  </a>
+                )}
               </div>
             </div>
-            <div className="cd-hero__media cd-hero__media--art">
+            <div className={`cd-hero__media ${heroVisual ? 'cd-hero__media--photo' : 'cd-hero__media--art'}`}>
               {s.badges.map((b, i) => (
                 <span key={b.label} className={`cd-badge cd-badge--${badgeClass[i]}`} aria-hidden="true">
                   <span className={`cd-badge__icon${b.icon === 'WhatsappLogo' ? ' cd-badge__icon--green' : ''}`}>
@@ -119,7 +176,7 @@ export default function ServiceDetailPage({ s }) {
                   {b.label}
                 </span>
               ))}
-              <HeroArt s={s} />
+              {heroVisual ? <HeroPhoto v={heroVisual} /> : <HeroArt s={s} />}
             </div>
           </div>
         </div>
@@ -171,31 +228,53 @@ export default function ServiceDetailPage({ s }) {
         </div>
       </section>
 
+      {work.length > 0 && (
       <section className="cd-sec cd-sec--tint" aria-labelledby="cd-work">
         <div className="cd-wrap">
           <Head id="cd-work" t={s.portfolio.t} sub={s.portfolio.sub} />
           <ul className="cd-grid cd-grid--3 cd-work">
-            {s.portfolio.items.map((w) => (
+            {work.map((w) => (
               <li key={w.alt} className="cd-work__item">
-                <figure>
-                  {w.src ? (
-                    <img src={w.src} width="640" height="480" loading="lazy" decoding="async" alt={w.alt} />
-                  ) : (
-                    <PortfolioMock kind={w.kind} tone={w.tone} label={w.label} alt={w.alt} />
-                  )}
-                </figure>
+                {w.href ? (
+                  // Live client website: screenshot plus name, opens the site in a new tab
+                  <a className="cd-work__link" href={w.href} target="_blank" rel="noopener noreferrer">
+                    <figure>
+                      <img className="cd-work__shot" src={w.src} width="800" height="500" loading="lazy" decoding="async" alt={w.alt} />
+                      <figcaption>
+                        <h3>{w.name}</h3>
+                        <p>{w.domain}<span className="sr-only"> (opens in a new tab)</span></p>
+                      </figcaption>
+                    </figure>
+                  </a>
+                ) : w.to || w.title ? (
+                  // Real work with a caption; links to its case study when it has one
+                  <WorkCard w={w} />
+                ) : (
+                  <figure>
+                    <img src={w.src} srcSet={w.srcSet} sizes={w.srcSet ? '(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 380px' : undefined} width="640" height="480" loading="lazy" decoding="async" alt={w.alt} />
+                  </figure>
+                )}
               </li>
             ))}
           </ul>
-          {s.caseStudy && (
-            <div className="cd-work__cta">
-              <Link to={s.caseStudy.to} className="cd-btn cd-btn--ghost">
-                {s.caseStudy.label} <Line name="ArrowRight" size={18} />
-              </Link>
+          {/* Enquiry prompt right after the proof (owner, 5 Dec 2026) */}
+          <div className="cd-work__ask">
+            <p>
+              <strong>Want work like this for your business?</strong>
+              Send your requirement on WhatsApp and get a price and delivery date.
+            </p>
+            <div className="cd-work__ask-btns">
+              <QuoteBtn href={quote} />
+              {s.caseStudy && (
+                <Link to={s.caseStudy.to} className="cd-btn cd-btn--ghost">
+                  {s.caseStudy.label} <Line name="ArrowRight" size={18} />
+                </Link>
+              )}
             </div>
-          )}
+          </div>
         </div>
       </section>
+      )}
 
       <section className="cd-sec" aria-labelledby="cd-design">
         <div className="cd-wrap">
@@ -306,7 +385,7 @@ export default function ServiceDetailPage({ s }) {
                   <p key={p.slice(0, 24)}>{p}</p>
                 ))}
                 <div className="cd-actions">
-                  <QuoteBtn href={quote}>Talk to Us</QuoteBtn>
+                  <QuoteBtn href={quote} />
                 </div>
               </div>
               <div className="cd-factors">
@@ -362,6 +441,7 @@ export default function ServiceDetailPage({ s }) {
               </ul>
             </div>
           </div>
+          {s.package && <PriceExample pkg={s.package} />}
         </div>
       </section>
 
@@ -392,8 +472,8 @@ export default function ServiceDetailPage({ s }) {
             ))}
           </ul>
           <p className="cd-note">
-            Want to know more first? Read <Link to={ROUTES.about}>about Coding Media</Link>, see the{' '}
-            <Link to={ROUTES.portfolio}>portfolio</Link> or <Link to={ROUTES.contact}>contact the team</Link>.
+            Want to know more first? Read <Link to={ROUTES.about}>about Coding Media</Link> or{' '}
+            <Link to={ROUTES.contact}>contact the team</Link>.
           </p>
         </div>
       </section>
@@ -416,13 +496,14 @@ export default function ServiceDetailPage({ s }) {
                 <QuoteBtn href={quote} />
                 <a className="cd-btn cd-btn--ghost" href={SITE.phoneHref}>
                   <Line name="Phone" size={18} />
-                  Call Us
+                  Call us
                 </a>
               </div>
             </Reveal>
-            <Reveal className="cd-cta__media" delay={150} aria-hidden="true">
-              <HeroArt s={s} small />
-            </Reveal>
+            <div className={`cd-cta__media cta-work cta-work--${ctaImg.kind}`} aria-hidden="true">
+              {ctaImg.kind === 'site' && <span className="cta-work__bar"><i /><i /><i /></span>}
+              <img src={ctaImg.src} width={ctaImg.width} height={ctaImg.height} loading="lazy" decoding="async" alt="" />
+            </div>
           </div>
         </div>
       </section>

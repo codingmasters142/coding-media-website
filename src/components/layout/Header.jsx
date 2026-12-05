@@ -8,10 +8,15 @@ import { SERVICE_GROUPS, SERVICE_PATHS as ALL_SERVICE_PATHS } from '../../data/s
 // Service detail pages keep "Services" highlighted in the menu.
 const SERVICE_PATHS = new Set(ALL_SERVICE_PATHS)
 
+// Each group in the dropdown shows its first few pages; its View all button
+// opens the rest in place (owner, 4 Dec 2026). No footer strip.
+const MENU_LINKS = 4
+
 // "Services" opens a dropdown listing every service page, grouped. On desktop
 // it opens on hover or click; on phones it expands inside the mobile menu.
 function ServicesMenu({ active, open, setOpen, held, setHeld }) {
   const ref = useRef(null)
+  const [expanded, setExpanded] = useState({})
 
   // Close when clicking anywhere outside the dropdown.
   useEffect(() => {
@@ -49,7 +54,7 @@ function ServicesMenu({ active, open, setOpen, held, setHeld }) {
               <div key={g.id} className="mega__group">
                 <p className="mega__title">{g.title}</p>
                 <ul className="mega__list">
-                  {g.items.map((s) => (
+                  {(expanded[g.id] ? g.items : g.items.slice(0, MENU_LINKS)).map((s) => (
                     <li key={s.path}>
                       <Link to={s.path} className="mega__link">
                         {s.name}
@@ -58,18 +63,19 @@ function ServicesMenu({ active, open, setOpen, held, setHeld }) {
                     </li>
                   ))}
                 </ul>
+                {g.items.length > MENU_LINKS && (
+                  <button
+                    type="button"
+                    className="mega__all"
+                    aria-expanded={!!expanded[g.id]}
+                    onClick={() => setExpanded((x) => ({ ...x, [g.id]: !x[g.id] }))}
+                  >
+                    {expanded[g.id] ? 'Show less' : `View all ${g.items.length}`}
+                    <Icon name="CaretDown" size={12} className="mega__all-caret" />
+                  </button>
+                )}
               </div>
             ))}
-          </div>
-          <div className="mega__foot">
-            <p className="mega__foot-text">
-              <strong>Not sure which service you need?</strong> Tell us about your project and we&rsquo;ll suggest one.
-            </p>
-            <div className="mega__foot-actions">
-              <a href={SITE.whatsappHref} className="mega__wa" target="_blank" rel="noopener noreferrer">
-                <Icon name="WhatsappLogo" size={18} /> Chat on WhatsApp
-              </a>
-            </div>
           </div>
         </div>
       </div>
@@ -89,7 +95,10 @@ export default function Header() {
     if (!a) return
     setOpen(false)
     setServicesOpen(false)
-    setServicesHeld(true)
+    // Keep the dropdown shut only when the clicked link is inside it (the
+    // pointer is still over the menu). A click on About, Blogs or Contact must
+    // not block the next hover on Services.
+    setServicesHeld(Boolean(a.closest('.site-nav__item--menu')))
     a.blur()
   }
   const location = useLocation()
@@ -98,6 +107,7 @@ export default function Header() {
   useEffect(() => {
     setOpen(false)
     setServicesOpen(false)
+    if (!document.querySelector('.site-nav__item--menu')?.matches(':hover')) setServicesHeld(false)
   }, [location.pathname, location.hash])
 
   // Escape closes both menus, including a dropdown opened by hover or focus.

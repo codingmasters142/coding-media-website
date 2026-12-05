@@ -164,7 +164,7 @@ and H1: /online-catalog-designing-service/,
 /fashion-website-designing-service/, /label-design-service/,
 /static-website-designing-service/, /website-redesigning-service/. The user
 asked on 27 Nov 2026 that every indexed inner page keep the same URL and the
-same heading. The home page is the exception: it keeps the new hero H1. Full table in `docs/REDIRECT_MAPPING.md`. The live post sitemap is
+same heading. The home page is the exception: its H1 is "Website Development & Digital Marketing Company in India" (owner, 4 Dec 2026: "don't use Jaipur, we serve India"; the homepage title, meta, H2s, FAQs and copy say India, not Jaipur; the office address in the schema stays Jaipur), set in `src/data/hero.js`. Full table in `docs/REDIRECT_MAPPING.md`. The live post sitemap is
 all casino spam (see `docs/HACKED_URLS.md`).
 
 ### Migration rules
@@ -238,6 +238,7 @@ confirmed official colour.
     remove or replace it unless the user asks. The user asked for this on
     22 Nov 2026.
 -   Client logo cards are white on a `#F3F3F3` homepage section background; logos show in grayscale and in their real colours on hover (pressed on touch screens). The user asked for this on 4 Dec 2026.
+-   The closing CTA box on the About page and every service page shows a real piece of our work (live client website screenshot or print mockup, `src/data/ctaImages.js`), never a drawn placeholder, and it does not animate. The user asked for this on 4 Dec 2026.
 -   Light tinted backgrounds use `#F3F3F3` (the `--tint` token in `src/styles/catalog-page.css`), not the old `#eef6fc`. The user asked for this on 4 Dec 2026.
 -   Avoid excessive gradients, clutter, unnecessary animations and
     overcomplicated layouts.
@@ -994,13 +995,13 @@ existing `/humanize` tool only after inspecting its actual instructions.
 The goal is a professional Coding Media website that generates qualified
 enquiries, communicates services clearly, maintains search visibility
 and remains easy to develop and maintain.
--   The homepage has two hero designs. `HERO_VARIANT` in `src/data/hero.js` picks `'classic'` (default) or `'centered'`; `?hero=` in the address previews either. Keep both working and keep the content in `src/data/hero.js` shared. The user asked for this on 25 Nov 2026.
+-   The homepage has three hero designs. `HERO_VARIANT` in `src/data/hero.js` picks `'classic'` (default), `'centered'` or `'laptop'` (added 4 Dec 2026: classic left column with a CSS laptop whose screen lists our services, `HeroLaptop.jsx`); `?hero=` in the address previews any of them. Keep both working and keep the content in `src/data/hero.js` shared. The user asked for this on 25 Nov 2026.
 -   The homepage FAQ shows 5 questions; its FAQPage JSON-LD is built from the same list. The user asked for this on 26 Nov 2026.
 -   Write all site copy for the buyer: the person who searches for and lands on the page. Use the words they search with, answer what they want to know before they enquire (what they get, cost, time, process), and run the copy through the humanizer skill. The user asked for this on 27 Nov 2026.
 -   SEO, AEO and GEO content is the main focus for every page. Use the keywords and questions buyers type into Google and ask AI tools, open each section with a direct answer sentence, write headings as keyword or question phrases, and keep FAQs and their FAQPage schema built from the same list. The user asked for this on 27 Nov 2026.
 
 -   Service page heroes stay short: the H1, one intro of about 20 to 28 words, a few points, and the Get a Quote and View Portfolio buttons. No trust line or note under the buttons. Every service page also has a Customer Problem and Solution section, a page-specific meta title, a social image in `public/brand/og/` and the connected JSON-LD graph (`src/data/services/extras.js`, `schema.js`). The user asked for this on 3 Dec 2026.
--   Starting prices and delivery times live only in `src/data/services/pricing.js` (catalog design in `CATALOG_PRICE` in `src/data/catalogDesign.js`). Owner prices, 4 Dec 2026: catalog design from ₹799, websites from ₹20,000, SEO and GEO from ₹15,000 a month, AI agents from ₹80,000. Services without an owner price say "Custom quote"; never invent one. Meta titles and descriptions target buyers ready to hire (company, agency, hire, price) rather than general traffic.
+-   Starting prices and delivery times live only in `src/data/services/pricing.js` (catalog design in `CATALOG_PRICE` in `src/data/catalogDesign.js`). Owner prices, 4 Dec 2026, raised 20% the same day: catalog design ₹959 per page (8 pages ₹7,672, `CATALOG_PACKAGE`), websites from ₹24,000, SEO and GEO from ₹18,000 a month, AI agents from ₹96,000. No prices on the homepage (owner, 4 Dec 2026). Services without an owner price say "Custom quote"; never invent one. Meta titles and descriptions target buyers ready to hire (company, agency, hire, price) rather than general traffic.
 -   Every service page has a Quick Answers block (question headings, answers of about 40 to 80 words) built by `src/data/services/answers.js`, and the same answers, price and FAQs go into the static HTML through `scripts/prerender-head.mjs` for AI crawlers. Do not write "Worldwide" in service headings or titles; keep the Jaipur and India focus. The user asked for this on 4 Dec 2026.
 
 ## Case study URLs
@@ -1009,3 +1010,8 @@ and remains easy to develop and maintain.
 - Slug pattern: `<industry>-<service>`, short, lowercase, hyphenated, built from the primary keyword. No city in the URL (owner's decision, 27 Nov 2026); Jaipur goes in the page copy instead. Example: `/case-studies/pharma-packaging-brochure-design/` (Helium Foils). Add a number or client word only if two projects would clash.
 - Never change the URL of a page that is already indexed on codingmedia.in.
 - Each case study page uses the service page heading style and carries, in order: hero with one cover, at a glance (includes what was delivered), the brief, inside the brochure (text page guide, no page images), the service-style CTA panel (no product lines section, removed by the owner on 27 Nov 2026), FAQs (with FAQPage schema) and related services. No total page count. Flat colours, no gradients; text #323232 on white or light grey (#f6f7f9); blue only on accent heading words, icons and buttons (owner, 27 Nov 2026). Facts come only from the client's files.
+-   Footer-only keyword pages (owner, 4 Dec 2026): industrial, electrical and mattress catalogue design and company profile design live in `src/data/services/landing.js` with `menu: false`. Link them from the footer only, never the header Services menu. Headings and titles say India, not Jaipur (owner's choice, 4 Dec 2026). The catalogue page H1 changed to "Product Catalogue Design Services in India" and the brochure page H1 to "Brochure Design Company in India" at the owner's request; URLs unchanged.
+-   Portfolios show real client work only (owner, 5 Dec 2026). A page with no real work for its service has no portfolio section; never show drawn sample layouts or placeholders. Never use a watermarked picture anywhere on the site. Portfolio cards do not open case studies; case studies stay a separate section.
+-   There is no /portfolio/ page (removed by the owner, 5 Dec 2026): do not link to it or add it back. Work is shown in the homepage portfolio section and on each service page. The footer has no Home link (the logo goes home).
+-   No prices in any page hero (owner, 5 Dec 2026). The hero points show the delivery time only; prices stay in the cost section, at-a-glance box, FAQs and blog content lower down.
+-   Buttons are consistent site-wide (owner, 5 Dec 2026): every button is a 50px tall pill (`--btn-h`), 16px semibold text (`--fs-btn`), 24px side padding. Green `--c-whatsapp` (#15803d) only for buttons that open WhatsApp; navy `--c-cta` for buttons that go to a page; white with a grey border for second choices. Labels are sentence case, verb first, through the humanizer: "Get a free quote" (main enquiry), "Chat on WhatsApp", "Call us", "See our work", "View all case studies", "Read the case study", "View our services", "Back to home", "Send on WhatsApp" (form). Do not add new wordings for the same action.

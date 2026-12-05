@@ -15,17 +15,24 @@ export const SITE = {
   // Same number as the published phone; the user should confirm it is on WhatsApp.
   whatsapp: '+91 83064 71487',
   whatsappHref: 'https://wa.me/918306471487',
+  // Web3Forms access key (public by design: it only lets forms post to the
+  // owner's inbox). While null, enquiry forms open WhatsApp instead of emailing.
+  formKey: null,
   // Not yet supplied by the business. Do not fill with guesses.
   streetAddress: null,
   logo: '/brand/coding-media-logo.webp',
-  socialProfiles: [],
-  // Footer social icons. href stays null until the business sends the real
-  // profile links; the icon then shows but is not clickable.
+  // Official profiles (owner, 4 Dec 2026). Used for the footer icons and
+  // the Organization schema sameAs.
+  socialProfiles: [
+    'https://www.youtube.com/@CodingMediain',
+    'https://www.instagram.com/coding_media_/',
+    'https://www.linkedin.com/in/coding-media/',
+  ],
+  // Footer social icons. No Facebook (owner, 4 Dec 2026).
   social: [
-    { name: 'Facebook', icon: 'FacebookLogo', href: null },
-    { name: 'Instagram', icon: 'InstagramLogo', href: null },
-    { name: 'LinkedIn', icon: 'LinkedinLogo', href: null },
-    { name: 'YouTube', icon: 'YoutubeLogo', href: null },
+    { name: 'YouTube', icon: 'YoutubeLogo', href: 'https://www.youtube.com/@CodingMediain' },
+    { name: 'Instagram', icon: 'InstagramLogo', href: 'https://www.instagram.com/coding_media_/' },
+    { name: 'LinkedIn', icon: 'LinkedinLogo', href: 'https://www.linkedin.com/in/coding-media/' },
   ],
 }
 
@@ -40,7 +47,10 @@ export const ROUTES = {
   careers: '/careers/',
   contact: '/contact-us/',
   blog: '/blog/', // new page, not on the old site
-  portfolio: '/portfolio/', // new page, not on the old site
+  faq: '/faq/', // new page (4 Dec 2026)
+  privacy: '/privacy-policy/', // new page (4 Dec 2026)
+  terms: '/terms-and-conditions/', // new page (4 Dec 2026)
+  cookies: '/cookie-policy/', // new page (4 Dec 2026)
   furnitureWebsites: '/furniture-websites-development/',
   hospitalWebsites: '/hospital-website-development-service/',
   wordpressWebsites: '/wordpress-website-development-service/',
@@ -50,7 +60,6 @@ export const ROUTES = {
 
 export const NAV_LINKS = [
   { label: 'Services', to: ROUTES.services },
-  { label: 'Portfolio', to: ROUTES.portfolio },
   { label: 'About Us', to: ROUTES.about },
   { label: 'Blogs', to: ROUTES.blog },
   { label: 'Contact Us', to: ROUTES.contact },

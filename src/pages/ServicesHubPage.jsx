@@ -180,11 +180,11 @@ export default function ServicesHubPage() {
               <div className="cd-actions">
                 <a className="cd-btn cd-btn--wa" href={quote} target="_blank" rel="noopener noreferrer">
                   <Icon name="WhatsappLogo" size={22} />
-                  Enquiry on WhatsApp
+                  Get a free quote
                 </a>
                 <a className="cd-btn cd-btn--ghost" href={SITE.phoneHref}>
                   <Line name="Phone" size={18} />
-                  Call Us
+                  Call us
                 </a>
               </div>
             </div>

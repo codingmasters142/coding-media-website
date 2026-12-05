@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import Wordmark from '../ui/Wordmark'
 import Icon from '../ui/Icon'
 import { NAV_LINKS, ROUTES, SITE } from '../../data/site'
-import { servicePath } from '../../data/services/index'
+import { servicePath, FOOTER_ONLY_SERVICES } from '../../data/services/index'
 
 const SERVICE_LINKS = [
   { label: 'Catalog design', to: servicePath('catalog-design') },
@@ -11,6 +11,17 @@ const SERVICE_LINKS = [
   { label: 'WordPress websites', to: ROUTES.wordpressWebsites },
   { label: 'SEO', to: servicePath('seo') },
   { label: 'AI chatbots', to: servicePath('ai-chatbot') },
+]
+
+// Keyword pages that are linked from the footer only, not the header menu
+// (owner, 4 Dec 2026). Pages come from src/data/services/landing.js.
+const DESIGN_LINKS = FOOTER_ONLY_SERVICES.map((s) => ({ label: s.footerLabel || s.name, to: s.path }))
+
+const LEGAL_LINKS = [
+  { label: 'FAQ', to: ROUTES.faq },
+  { label: 'Privacy Policy', to: ROUTES.privacy },
+  { label: 'Terms and Conditions', to: ROUTES.terms },
+  { label: 'Cookie Policy', to: ROUTES.cookies },
 ]
 
 export default function Footer() {
@@ -51,14 +62,14 @@ export default function Footer() {
         <nav className="site-footer__col" aria-label="Footer">
           <h2 className="site-footer__title">Quick links</h2>
           <ul>
-            <li>
-              <Link to={ROUTES.home}>Home</Link>
-            </li>
             {NAV_LINKS.map((l) => (
               <li key={l.to}>
                 <Link to={l.to}>{l.label}</Link>
               </li>
             ))}
+            <li>
+              <Link to={ROUTES.faq}>FAQ</Link>
+            </li>
           </ul>
         </nav>
 
@@ -66,6 +77,17 @@ export default function Footer() {
           <h2 className="site-footer__title">Services</h2>
           <ul>
             {SERVICE_LINKS.map((l) => (
+              <li key={l.to}>
+                <Link to={l.to}>{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="site-footer__col">
+          <h2 className="site-footer__title">Catalogue and profile design</h2>
+          <ul>
+            {DESIGN_LINKS.map((l) => (
               <li key={l.to}>
                 <Link to={l.to}>{l.label}</Link>
               </li>
@@ -101,7 +123,16 @@ export default function Footer() {
       </div>
 
       <div className="container site-footer__bottom">
-        <p>© {year} Coding Media. All rights reserved.</p>
+        <div className="site-footer__bottom-inner">
+          <p>© {year} Coding Media. All rights reserved.</p>
+          <ul className="site-footer__legal" aria-label="Legal">
+            {LEGAL_LINKS.map((l) => (
+              <li key={l.to}>
+                <Link to={l.to}>{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </footer>
   )

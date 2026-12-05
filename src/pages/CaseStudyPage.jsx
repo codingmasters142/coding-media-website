@@ -5,7 +5,7 @@ import Reveal from '../components/ui/Reveal'
 import NotFoundPage from './NotFoundPage'
 import { Head, Faq } from '../components/catalog/CdBlocks'
 import { serviceById } from '../data/services/index'
-import { PROJECTS } from '../data/projects'
+import { CTA_IMAGES, PROJECTS } from '../data/projects'
 import { ROUTES, SITE } from '../data/site'
 import '../styles/catalog-page.css'
 
@@ -63,6 +63,7 @@ export default function CaseStudyPage() {
   const p = PROJECTS.find((x) => x.slug === slug)
   if (!p?.page) return <NotFoundPage />
   const pg = p.page
+  const ctaImg = CTA_IMAGES[p.slug] || p.cover
   const [h1a, h1b, h1c] = pg.h1
   const related = (pg.related || []).map(serviceById).filter(Boolean)
   // 'Brochure' or 'Catalogue': the kind of document the case study is about.
@@ -235,17 +236,18 @@ export default function CaseStudyPage() {
               <div className="cd-actions">
                 <a className="cd-btn cd-btn--wa" href={quote} target="_blank" rel="noopener noreferrer">
                   <Icon name="WhatsappLogo" size={22} />
-                  Get a {kind} Quote
+                  Get a free quote
                 </a>
                 <a className="cd-btn cd-btn--ghost" href={SITE.phoneHref}>
                   <Line name="Phone" size={18} />
-                  Call Us
+                  Call us
                 </a>
               </div>
             </Reveal>
-            <Reveal className="cd-cta__media" delay={150} aria-hidden="true">
-              <img src={p.cover.src} width={p.cover.width} height={p.cover.height} loading="lazy" decoding="async" alt="" />
-            </Reveal>
+            {/* Static picture: no fade-in or float (owner, 4 Dec 2026) */}
+            <div className="cd-cta__media" aria-hidden="true">
+              <img src={ctaImg.src} width={ctaImg.width} height={ctaImg.height} loading="lazy" decoding="async" alt="" />
+            </div>
           </div>
         </div>
       </section>
@@ -281,7 +283,7 @@ export default function CaseStudyPage() {
             </ul>
             <p className="cd-work__cta">
               <Link className="cd-btn cd-btn--ghost" to="/case-studies/">
-                See all case studies
+                View all case studies <Line name="ArrowRight" size={18} />
               </Link>
             </p>
           </div>

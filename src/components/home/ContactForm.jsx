@@ -118,7 +118,7 @@ export default function ContactForm({ standalone = false, service = '', title = 
         disabled={status === 'sending'}
       >
         <Icon name={byEmail ? 'PaperPlaneTilt' : 'WhatsappLogo'} size={20} />
-        {byEmail ? (status === 'sending' ? 'Sending...' : 'Send enquiry') : 'Continue to WhatsApp'}
+        {byEmail ? (status === 'sending' ? 'Sending...' : 'Send enquiry') : 'Send on WhatsApp'}
       </button>
       <div aria-live="polite">
         {status === 'sent' && (

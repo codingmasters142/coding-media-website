@@ -1713,17 +1713,17 @@ a.review-card__name:hover {
 
 .contact:not(.contact--page) .contact__icon--whatsapp,
 .contact:not(.contact--page) .contact__submit {
-  background: #087a3e;
+  background: var(--c-whatsapp);
   color: var(--c-white);
 }
 
 .contact:not(.contact--page) .contact__submit {
-  border-color: #087a3e;
+  border-color: var(--c-whatsapp);
 }
 
 .contact:not(.contact--page) .contact__submit:hover {
-  background: #066432;
-  border-color: #066432;
+  background: var(--c-whatsapp-hover);
+  border-color: var(--c-whatsapp-hover);
 }
 
 .contact:not(.contact--page) .contact__submit svg {
@@ -2525,7 +2525,7 @@ a.contact__channel:hover {
 }
 
 .contact__status--ok svg {
-  color: #087a3e;
+  color: var(--c-whatsapp);
 }
 
 .contact__status--error {

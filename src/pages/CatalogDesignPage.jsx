@@ -72,7 +72,7 @@ function PageAnatomy() {
 }
 
 // Green WhatsApp quote button used for every enquiry action on this page.
-function QuoteBtn({ children = 'Get a Quote' }) {
+function QuoteBtn({ children = 'Get a free quote' }) {
   return (
     <a className="cd-btn cd-btn--wa" href={CATALOG_QUOTE_HREF} target="_blank" rel="noopener noreferrer">
       <Icon name="WhatsappLogo" size={22} />
@@ -153,7 +153,7 @@ export default function CatalogDesignPage() {
               <div className="cd-actions">
                 <QuoteBtn />
                 <a className="cd-btn cd-btn--ghost" href="#cd-work">
-                  View Portfolio <Line name="ArrowDown" size={18} />
+                  See our work <Line name="ArrowDown" size={18} />
                 </a>
               </div>
             </div>
@@ -359,7 +359,7 @@ export default function CatalogDesignPage() {
                 <p key={p.slice(0, 24)}>{p}</p>
               ))}
               <div className="cd-actions">
-                <QuoteBtn>Fix My Catalog</QuoteBtn>
+                <QuoteBtn />
               </div>
             </div>
             <IconList title={CATALOG_PROBLEM.resultsTitle} items={CATALOG_PROBLEM.results} />
@@ -440,7 +440,7 @@ export default function CatalogDesignPage() {
                 <QuoteBtn />
                 <a className="cd-btn cd-btn--ghost" href={SITE.phoneHref}>
                   <Line name="Phone" size={18} />
-                  Call Us
+                  Call us
                 </a>
               </div>
             </Reveal>

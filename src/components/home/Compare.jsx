@@ -36,7 +36,7 @@ export default function Compare() {
 
         <div className="cs-more">
           <Button to={ROUTES.contact} size="md">
-            Get a Free Quote
+            Get a free quote
             <Icon name="ArrowRight" size={18} />
           </Button>
         </div>

@@ -8,7 +8,7 @@
   --bg: #ffffff;
   --tint: #f3f3f3;
   --border: #e3e8ef;
-  --whatsapp: #1a8a3a;
+  --whatsapp: var(--c-whatsapp);
   --cd-y: var(--section-y); /* same as the home page: 80px, 48px on phones */
   color: var(--text);
   font-size: 1.0625rem; /* 17px */
@@ -96,10 +96,11 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 48px;
-  padding: 14px 24px;
+  min-height: var(--btn-h);
+  padding: 0 24px;
+  border: 1.5px solid transparent;
   border-radius: 999px;
-  font-size: 1rem;
+  font-size: var(--fs-btn);
   font-weight: 600;
   line-height: 1.2;
   text-decoration: none;
@@ -125,7 +126,7 @@
 
 .cd-btn--secondary,
 .cd-btn--ghost {
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--border);
   background: #fff;
   color: var(--text);
 }
@@ -1036,11 +1037,11 @@
 .cd-btn--wa {
   background: var(--whatsapp);
   color: #fff;
-  box-shadow: 0 10px 22px -12px rgba(26, 138, 58, 0.7);
+  box-shadow: 0 10px 22px -12px rgba(21, 128, 61, 0.7);
 }
 
 .cd-btn--wa:hover {
-  background: #15703a;
+  background: var(--c-whatsapp-hover);
 }
 
 .cd-actions--stack {

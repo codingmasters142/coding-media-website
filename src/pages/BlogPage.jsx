@@ -106,7 +106,7 @@ export function CatalogueCostPost() {
           </div>
         </article>
         <aside className="blog__sidebar" aria-label="Catalogue quote">
-          <ContactForm service="catalogue design" title="Get a Catalogue Quote" titleId="blog-quote" className="blog__contact-form" />
+          <ContactForm service="catalogue design" title="Get a free catalogue quote" titleId="blog-quote" className="blog__contact-form" />
         </aside>
       </div>
     </div>

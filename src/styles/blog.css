@@ -79,13 +79,13 @@
 
 .blog__contact-form .contact__submit {
   width: 100%;
-  background: var(--c-whatsapp, #128044);
+  background: var(--c-whatsapp);
   border-color: transparent;
   color: var(--c-white);
 }
 
 .blog__contact-form .contact__submit:hover {
-  background: #106b3a;
+  background: var(--c-whatsapp-hover);
 }
 
 .blog__contact-form .contact__row {

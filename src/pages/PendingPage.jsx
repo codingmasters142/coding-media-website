@@ -13,11 +13,11 @@ export default function PendingPage({ title, path }) {
         <p>This page is being rebuilt as part of the new Coding Media website.</p>
         <div className="pending__actions">
           <Button to="/contact-us/">
-            Free Quote
+            Get a free quote
             <Icon name="ArrowRight" size={18} />
           </Button>
           <Button to="/" variant="secondary">
-            Home
+            Back to home
           </Button>
         </div>
       </div>

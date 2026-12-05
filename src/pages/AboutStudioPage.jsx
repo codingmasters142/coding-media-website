@@ -154,8 +154,8 @@ export default function AboutStudioPage() {
             <h1 id="studio-title" className="section-head__title">About <span className="text-accent">Coding Media</span></h1>
             <p className="section-head__desc">We build websites, design catalogs and run digital marketing for businesses across India. Based in Jaipur, we’ve worked with clients since 2017.</p>
             <div className="studio__actions">
-              <Button to={ROUTES.contact}>Discuss your project <Icon name="ArrowRight" size={18} /></Button>
-              <Button to={ROUTES.services} variant="secondary">Explore services</Button>
+              <Button to={ROUTES.contact}>Get a free quote <Icon name="ArrowRight" size={18} /></Button>
+              <Button to={ROUTES.services} variant="secondary">View our services <Icon name="ArrowRight" size={18} /></Button>
             </div>
           </div>
         </div>
@@ -270,7 +270,7 @@ export default function AboutStudioPage() {
               </ul>
               <div className="cd-actions">
                 <a className="cd-btn cd-btn--wa" href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer">
-                  <Icon name="WhatsappLogo" size={22} /> Message us on WhatsApp
+                  <Icon name="WhatsappLogo" size={22} /> Chat on WhatsApp
                 </a>
                 <a className="cd-btn cd-btn--ghost" href={SITE.phoneHref}>
                   <Icon name="Phone" size={18} weight="regular" /> Call us

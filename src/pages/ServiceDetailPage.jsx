@@ -106,7 +106,7 @@ function WorkCard({ w }) {
   )
 }
 
-function QuoteBtn({ href, children = 'Get a Quote' }) {
+function QuoteBtn({ href, children = 'Get a free quote' }) {
   return (
     <a className="cd-btn cd-btn--wa" href={href} target="_blank" rel="noopener noreferrer">
       <Icon name="WhatsappLogo" size={22} />
@@ -162,7 +162,7 @@ export default function ServiceDetailPage({ s }) {
                 <QuoteBtn href={quote} />
                 {work.length > 0 && (
                   <a className="cd-btn cd-btn--ghost" href="#cd-work">
-                    View Portfolio <Line name="ArrowDown" size={18} />
+                    See our work <Line name="ArrowDown" size={18} />
                   </a>
                 )}
               </div>
@@ -385,7 +385,7 @@ export default function ServiceDetailPage({ s }) {
                   <p key={p.slice(0, 24)}>{p}</p>
                 ))}
                 <div className="cd-actions">
-                  <QuoteBtn href={quote}>Talk to Us</QuoteBtn>
+                  <QuoteBtn href={quote} />
                 </div>
               </div>
               <div className="cd-factors">
@@ -496,7 +496,7 @@ export default function ServiceDetailPage({ s }) {
                 <QuoteBtn href={quote} />
                 <a className="cd-btn cd-btn--ghost" href={SITE.phoneHref}>
                   <Line name="Phone" size={18} />
-                  Call Us
+                  Call us
                 </a>
               </div>
             </Reveal>

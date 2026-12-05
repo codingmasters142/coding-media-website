@@ -236,11 +236,11 @@ export default function CaseStudyPage() {
               <div className="cd-actions">
                 <a className="cd-btn cd-btn--wa" href={quote} target="_blank" rel="noopener noreferrer">
                   <Icon name="WhatsappLogo" size={22} />
-                  Get a {kind} Quote
+                  Get a free quote
                 </a>
                 <a className="cd-btn cd-btn--ghost" href={SITE.phoneHref}>
                   <Line name="Phone" size={18} />
-                  Call Us
+                  Call us
                 </a>
               </div>
             </Reveal>
@@ -283,7 +283,7 @@ export default function CaseStudyPage() {
             </ul>
             <p className="cd-work__cta">
               <Link className="cd-btn cd-btn--ghost" to="/case-studies/">
-                See all case studies
+                View all case studies <Line name="ArrowRight" size={18} />
               </Link>
             </p>
           </div>

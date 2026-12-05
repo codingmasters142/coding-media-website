@@ -54,18 +54,18 @@
 
 .contact--page .contact__icon--whatsapp {
   background: #dcfce7;
-  color: #087a3e;
+  color: var(--c-whatsapp);
 }
 
 .contact--page .contact__submit {
-  border-color: #087a3e;
-  background: #087a3e;
+  border-color: var(--c-whatsapp);
+  background: var(--c-whatsapp);
   color: #fff;
 }
 
 .contact--page .contact__submit:hover {
-  border-color: #066432;
-  background: #066432;
+  border-color: var(--c-whatsapp-hover);
+  background: var(--c-whatsapp-hover);
 }
 
 .contact--page .contact__submit svg {

@@ -103,10 +103,10 @@ export default function CaseStudiesPage() {
               <div className="cd-actions">
                 <a className="cd-btn cd-btn--wa" href={quote} target="_blank" rel="noopener noreferrer">
                   <Icon name="WhatsappLogo" size={22} />
-                  Enquiry on WhatsApp
+                  Get a free quote
                 </a>
                 <Link className="cd-btn cd-btn--ghost" to={ROUTES.services}>
-                  View our services
+                  View our services <Line name="ArrowRight" size={18} />
                 </Link>
               </div>
             </div>

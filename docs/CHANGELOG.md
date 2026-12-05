@@ -6,6 +6,12 @@
 
 
 
+## 5 Dec 2026: consistent buttons
+
+- One button style everywhere: `.btn--md`, `.btn--lg` (`src/styles/base.css`) and `.cd-btn` (`src/styles/catalog-page.css`) are all 50px tall (`--btn-h`), 16px (`--fs-btn`), 24px side padding, 1.5px border. All WhatsApp buttons use one green, `--c-whatsapp` #15803d with hover `--c-whatsapp-hover` (tokens.css), replacing five different greens in home.css, contact-page.css, blog.css, layout.css and catalog-page.css.
+- Labels in sentence case, one wording per action, checked against the humanizer rules (no title case on every item, plain verb first): Get a Quote, Get a Free Quote, Free Quote, Talk to Us, Fix My Catalog, Get a Catalogue/Brochure Quote, Enquiry on WhatsApp and Discuss your project became "Get a free quote"; Ask/Message us on WhatsApp became "Chat on WhatsApp"; Call Us became "Call us"; View Portfolio (jumps to the work section) became "See our work"; See all case studies became "View all case studies"; Explore services became "View our services"; Back to Home and Home became "Back to home"; More About Us became "More about us"; the WhatsApp form button became "Send on WhatsApp". Files: Hero.jsx, HeroCentered.jsx, Compare.jsx, About.jsx, ContactForm.jsx, AboutStudioPage.jsx, AboutPage.jsx, PendingPage.jsx, CaseStudyPage.jsx, CaseStudiesPage.jsx, CatalogDesignPage.jsx, ServicesHubPage.jsx, FaqPage.jsx, NotFoundPage.jsx, ServiceDetailPage.jsx, BlogPage.jsx.
+- Tests: eslint clean, build OK; Playwright inventory of every button on every sitemap page, a case study and the 404 page: all are 50px tall, 16px, 600 weight, with one green and one navy.
+
 ## 5 Dec 2026: TSS Vision, DP World and Seizo logos added
 
 - Owner-supplied logos trimmed of white space and saved as `public/clients/tss-vision.webp`, `dp-world.webp` and `seizo.webp`. In `src/data/clients.js` DP World is 1st, Seizo Technology 4th and TSS Vision 6th (owner moved TSS Vision from 1st the same day); 23 logos in all.

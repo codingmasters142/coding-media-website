@@ -20,7 +20,7 @@ export default function AboutPage() {
             We build websites, design catalogs and brand materials, and run digital marketing campaigns.
           </p>
           <div className="about-page__actions">
-            <Button to={ROUTES.services}>Explore services <Icon name="ArrowRight" size={18} /></Button>
+            <Button to={ROUTES.services}>View our services <Icon name="ArrowRight" size={18} /></Button>
             <Button to={ROUTES.contact} variant="secondary">Contact us</Button>
           </div>
         </div>

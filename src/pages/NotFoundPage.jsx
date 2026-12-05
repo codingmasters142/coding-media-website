@@ -38,7 +38,7 @@ export default function NotFoundPage() {
             </p>
             <div className="nf-hero__actions">
               <Button to={ROUTES.home} size="lg">
-                Back to Home
+                Back to home
                 <Icon name="ArrowRight" size={18} />
               </Button>
               <Button href={SITE.whatsappHref} variant="secondary" size="lg" target="_blank" rel="noopener noreferrer">

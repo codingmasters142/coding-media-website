@@ -92,7 +92,7 @@ export default function About() {
             you. Briefs, feedback and approvals all happen on WhatsApp.
           </p>
           <Button to={ROUTES.about} className="about__btn">
-            More About Us
+            More about us
             <Icon name="ArrowRight" size={18} />
           </Button>
         </Reveal>

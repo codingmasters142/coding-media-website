@@ -48,7 +48,7 @@ export default function HeroCentered() {
         </p>
         <div className="hero-c__actions hero-in" style={{ '--in': 2 }}>
           <Button to={ROUTES.contact} size="lg">
-            Get a Free Quote
+            Get a free quote
             <Icon name="ArrowRight" size={18} />
           </Button>
           <Button href={SITE.whatsappHref} variant="secondary" size="lg" className="hero__wa" target="_blank" rel="noopener noreferrer">

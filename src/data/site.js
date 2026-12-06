@@ -25,7 +25,7 @@ export const SITE = {
   // footer on every page. Visible text only: no AggregateRating schema, as
   // Google ignores self-published ratings for a business's own site.
   trust: [
-    { stars: 5, value: '5.0', label: 'Rating on Google' },
+    { stars: 4.9, value: '4.9', label: 'Rating on Google' },
     { stars: 4.7, value: '4.7', label: 'Rating on IndiaMART' },
     { icon: 'SealCheck', value: '100%', label: 'Projects delivered' },
     { icon: 'Handshake', value: 'Our goal', label: 'Client satisfaction' },

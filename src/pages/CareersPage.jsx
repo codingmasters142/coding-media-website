@@ -8,19 +8,10 @@ import '../styles/home.css'
 import '../styles/careers.css'
 
 // /careers/ (live URL, kept). Built with the homepage's section heads, cards and
-// FAQ accordion. Lists the kinds of work we hire for, not open positions: there
-// is no confirmed list of vacancies, so the page asks people to send their work.
+// FAQ accordion. No list of roles or open positions (owner removed it, 6 Dec
+// 2026): the page asks people to send their work.
 const applyText = encodeURIComponent('Hi Coding Media, I would like to apply for a job. Here is my CV and portfolio.')
 const WHATSAPP_APPLY = `${SITE.whatsappHref}?text=${applyText}`
-
-const ROLES = [
-  ['Code', 'Website developers', 'Build business websites and online stores in WordPress, Shopify and React, and keep them fast on phones.'],
-  ['PaintBrush', 'Graphic and catalog designers', 'Design product catalogs, brochures, book covers, labels and social media creatives for print and screen.'],
-  ['Layout', 'UI/UX designers', 'Plan page layouts and user flows so visitors find what they need and send an enquiry.'],
-  ['MagnifyingGlass', 'SEO and digital marketing', 'Help client websites show up on Google and in AI answers, and run social media campaigns.'],
-  ['FilmSlate', 'Video editors', 'Edit product videos, reels and ads for brands that sell online and on social media.'],
-  ['ChatCircleDots', 'Client support', 'Talk with clients, collect content and keep projects moving from brief to delivery.'],
-]
 
 const VALUES = [
   ['Handshake', 'Integrity', 'We tell clients what a job includes, what it costs and when it will be ready, and we keep to it.'],
@@ -101,20 +92,6 @@ export default function CareersPage() {
               Email your CV
             </Button>
           </div>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="roles-title">
-        <div className="container">
-          <Reveal className="section-head">
-            <h2 id="roles-title" className="section-head__title">
-              Jobs in Web Development, Design and <span className="text-accent">Marketing</span>
-            </h2>
-            <p className="section-head__desc">
-              These are the kinds of work our team does every day. If your skills match one of them, send us your work.
-            </p>
-          </Reveal>
-          <Cards items={ROLES} />
         </div>
       </section>
 

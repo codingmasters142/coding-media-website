@@ -25,10 +25,17 @@ def path(cps, font, name):
     asc = font['hhea'].ascent
     desc = font['hhea'].descent
     h = asc - desc
+    # Centre the drawn shape in a square box: some glyphs sit off-centre in
+    # their font cell, which showed as icons out of line inside the circles.
+    bp = BoundsPen(gs)
+    gs[gname].draw(bp)
+    x0, y0, x1, y1 = bp.bounds
+    size = max(upm, x1 - x0, y1 - y0)
+    dx = size / 2 - (x0 + x1) / 2
+    dy = size / 2 + (y0 + y1) / 2
     pen = SVGPathPen(gs, ntos=lambda v: str(round(v)))
-    gs[gname].draw(TransformPen(pen, (1, 0, 0, -1, 0, asc)))
-    w = gs[gname].width
-    return [round(w), round(h), pen.getCommands()]
+    gs[gname].draw(TransformPen(pen, (1, 0, 0, -1, dx, dy)))
+    return [round(size), round(size), pen.getCommands()]
 
 styles = {
   'fill': load('solid/rounded.css', 'fi-sr-', 'uicons-solid-rounded-*.woff2'),

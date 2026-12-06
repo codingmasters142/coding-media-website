@@ -1,5 +1,12 @@
 # Changelog
 
+## 6 Dec 2026: centred icons, Careers roles removed, footer WhatsApp button
+
+- Icons: each UIcons glyph is now centred in a square box when converted (`scripts/uicons/gen.py`), so icons sit in the middle of their blue circles. `icons/fill.js` and `icons/line.js` regenerated.
+- Careers: removed the "Jobs in Web Development, Design and Marketing" roles section at the owner's request (`CareersPage.jsx`).
+- Footer WhatsApp button now matches the site CTA: "Chat on WhatsApp", 50px pill, 16px text (`Footer.jsx`, `.site-footer__wa` in `layout.css`).
+- Tests: eslint clean, build, careers page, footer and homepage service icons checked in the browser (all icon centres offset 0).
+
 ## 6 Dec 2026: still hero, scroll mouse, shorter One Partner intro, no hover underline
 
 - Homepage hero picture no longer tilts or shifts with the cursor (cursor parallax removed from `Hero.jsx` and `home.css`). Only the small badges still float.

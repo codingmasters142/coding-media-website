@@ -3,7 +3,7 @@
 **Project name:** CodingMediaWebsite\
 **Website:** https://codingmedia.in/\
 **Primary location:** Jaipur, Rajasthan, India\
-**Target markets:** Jaipur, Delhi, Mumbai and Pan India
+**Target markets:** Mumbai, Delhi, Pune, all of Rajasthan (Jaipur first) and Pan India
 
 This file is the project-level context for Claude Code. Read it before
 making project changes. Keep it updated when the actual architecture or
@@ -32,12 +32,12 @@ maintain, SEO-friendly and GEO (Generative Engine Optimization)-aware.
 -   Website: https://codingmedia.in/
 -   Industry: Website development, digital marketing and creative design
 -   Primary location: Jaipur, Rajasthan, India
--   Target service markets: Jaipur, Delhi, Mumbai and Pan India
+-   Target service markets: Mumbai, Delhi, Pune, all of Rajasthan (Jaipur first) and Pan India
 
 Do not invent business facts, office addresses, client names,
 testimonials, awards, certifications, statistics or service
 capabilities. Verify claims against supplied project content or
-confirmed business information. Do not claim a physical office in Delhi
+confirmed business information. Do not claim a physical office in Delhi, Pune
 or Mumbai unless verified.
 
 ------------------------------------------------------------------------
@@ -425,7 +425,7 @@ Use consistent, verified information:
 -   Website: `https://codingmedia.in/`
 -   Industry: Website development, digital marketing and creative design
 -   Primary location: Jaipur, Rajasthan, India
--   Target markets: Jaipur, Delhi, Mumbai and Pan India
+-   Target markets: Mumbai, Delhi, Pune, all of Rajasthan (Jaipur first) and Pan India
 
 Mention location and brand details naturally where relevant. Do not
 force the company name or location into every paragraph.
@@ -514,7 +514,7 @@ is useful, original and natural writing.
 ## 11. Local SEO and location-based content
 
 Primary location: Jaipur, Rajasthan, India. Target markets: Jaipur,
-Delhi, Mumbai and Pan India.
+Delhi, Mumbai, Pune, all of Rajasthan and Pan India.
 
 For location pages:
 
@@ -1028,3 +1028,4 @@ and remains easy to develop and maintain.
 -   Industry pages (owner's 60-topic brief, 6 Dec 2026): dedicated pages live in `src/data/services/industries-*.js` (footer-only, `menu: false`, grouped by `footerGroup`; the footer band shows only on service pages, with just the links of that page's own main category, via `footerGroupFor()` in `nav.js`, owner 6 Dec 2026; never on the homepage or other pages). Topics answered on an existing page live in `industry-topics.js`. Before adding an industry page, check both files for an existing page with the same buyer intent. Industry pages use a short enquiry label ("Website enquiry", "Catalog enquiry", "Discuss your project"), show only real client work with honest captions, and AI pages show a labelled example workflow instead of a portfolio.
 -   Business software pages (owner, 6 Dec 2026): ERP, CRM, hospital, restaurant POS, hotel, HRMS, real estate CRM, event, manufacturing and school software live in `src/data/services/software.js` (header group "Business Software and CRM"). They show no portfolio until real software work exists, and their hero pictures are labelled samples. The footer ratings strip (`SITE.trust`: Google 4.9, IndiaMART 4.7, 100% projects delivered) uses the owner's figures; never add AggregateRating schema for them.
 -   Mobile (owner, 6 Dec 2026): three-line (hamburger) menu icon on the left of the logo, header WhatsApp button shows the word "WhatsApp" on phones, type 20% smaller on phones (root 80% in `tokens.css`, body 14px), 10 client logos on phones. The ratings strip is a grey `#F3F3F3` band above the footer. The homepage hero photo does not animate.
+-   Target markets (owner, 6 Dec 2026): "we serve all India but we target Mumbai, Delhi, Pune, all Rajasthan and all India". `SITE.serviceAreas` and `SITE.areaServed` in `src/data/site.js` feed the Service and catalog schema; the Organization schema in `index.html` lists the same places. The only office is in Sanganer, Jaipur: never claim an office, team or local address in Mumbai, Delhi or Pune, and do not create city pages that only swap the city name.

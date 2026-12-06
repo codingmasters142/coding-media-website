@@ -1,5 +1,12 @@
 # Changelog
 
+## 6 Dec 2026: target markets, .gitignore, deployment guide
+
+- Target markets from the owner: Mumbai, Delhi, Pune, all of Rajasthan and all of India. `SITE.serviceAreas` and `SITE.areaServed` (`site.js`) feed the Service and catalog schema; Organization `areaServed` in `index.html`; city mentions in `answers.js`, `faqPage.js`, `faqs.js` and `catalogDesign.js`; CLAUDE.md updated. No new offices or city pages.
+- `.gitignore` covers secrets (`.env.*` except `.env.example`), build output, caches, logs, Python, editor and OS files. New `docs/DEPLOYMENT.md` lists what goes to GitHub and what goes to hosting.
+- Live check: codingmedia.in serves the repository source instead of `dist/` (blank home page, 404 on inner pages, CLAUDE.md public). Steps to fix are in `docs/DEPLOYMENT.md`.
+- Tests: eslint clean, `npm run build`, JSON-LD parses on the homepage and a service page.
+
 ## 6 Dec 2026: own copy for each website page, business address
 
 - Website and online store pages (13 pages built with `svc('web')`) now have their own process steps, "how to choose" answer, comparison question, "what do I need to send" and "can I update it" answers and why-us card, from the new `src/data/services/webCopy.js`. `svc()` in `shared.js` and `quickAnswers()` in `answers.js` use them and fall back to the shared category copy for other pages. A page that asks "Can I update ..." in its own FAQ no longer gets the shared question too (static website page, which also fixes a wrong "yes, you can edit it" answer there).

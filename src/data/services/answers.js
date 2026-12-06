@@ -85,7 +85,7 @@ export function quickAnswers(s, cat) {
   return [
     {
       q: `Who provides ${l} in Jaipur?`,
-      a: `Coding Media is a design, website development and digital marketing company based in Jaipur, Rajasthan, India. It provides ${l} for ${low(s.audience)}. Work includes ${list(types)}. Projects run fully online over WhatsApp, email and calls, so businesses in Delhi, Mumbai and across India work with the same team without visiting the studio.`,
+      a: `Coding Media is a design, website development and digital marketing company based in Jaipur, Rajasthan, India. It provides ${l} for ${low(s.audience)}. Work includes ${list(types)}. Projects run fully online over WhatsApp, email and calls, so businesses in Mumbai, Delhi, Pune, all over Rajasthan and the rest of India work with the same team without visiting the studio.`,
     },
     {
       q: `What is included in ${l} at Coding Media?`,

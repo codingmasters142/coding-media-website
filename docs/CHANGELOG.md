@@ -1,5 +1,14 @@
 # Changelog
 
+## 6 Dec 2026: ratings band, "One Partner" section, mobile header and type
+
+- Ratings strip moved out of the navy footer into its own grey `#F3F3F3` band above it, with 26px stars and 28px icons in blue circles (`Footer.jsx`, `.trust-band` in `layout.css`).
+- Homepage "Why Businesses Hire Us" section replaced with the owner's "One Partner for Design, Digital Marketing and Web Development" copy, run through the humanizer (`src/data/compare.js`). The humanizer pattern scan of the software page copy found no tells.
+- Homepage hero photo no longer moves (removed the rise and "breathe" animation that made it look like it was hanging, `home.css`).
+- Phones and tablets: the menu button is a three-dot icon on the left of the logo; on phones the WhatsApp button says "WhatsApp" instead of the number (`Header.jsx`, `layout.css`, `DotsThreeVertical` in `Icon.jsx`).
+- Phones (640px and below): root font size 80%, so headings, buttons and rem spacing are 20% smaller; body copy stays at 14px, small text at least 12px, form fields 16px; section space 40px (`tokens.css`, `base.css`). Client logos show 10 on phones, with the 100+ card across the row (`home.css`).
+- Tests: eslint clean, `npm run build`, homepage at 375px (no overflow, 10 logos, header layout, band) and desktop checked in the browser, no console errors.
+
 ## 6 Dec 2026: business software pages, merged homepage card, ratings strip
 
 - 10 new service pages in a new `software` category (`src/data/services/software.js`): hospital management software and clinic CRM, restaurant POS, hotel management (PMS), HRMS and payroll, real estate CRM, custom ERP, custom CRM, event management, manufacturing management and school management software. Category defaults (steps, why us, CTA, related, FAQs) in `shared.js`; quick answers (how to choose, ready-made vs custom, timeline) in `answers.js`; titles and descriptions in `pricing.js` (no price, "Custom quote", work starts within 1 week); sample hero pictures in `heroVisuals.js`; share images in `public/brand/og/`; sitemap updated (91 URLs). No portfolio section until real software work exists. WhatsApp automation links to the existing WhatsApp AI agent page.

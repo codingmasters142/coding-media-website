@@ -130,6 +130,17 @@ export default function Header() {
   return (
     <header className={`site-header ${open ? 'is-open' : ''}`.trim()}>
       <div className="container site-header__inner">
+        {/* Phones and tablets: three-dot menu on the left of the logo (owner, 6 Dec 2026) */}
+        <button
+          type="button"
+          className="menu-toggle"
+          aria-expanded={open}
+          aria-controls="site-nav-list"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          onClick={() => setOpen((v) => !v)}
+        >
+          <Icon name={open ? 'X' : 'DotsThreeVertical'} size={28} />
+        </button>
         <Wordmark />
         <nav className="site-nav" aria-label="Main" onClick={onNavClick}>
           <ul id="site-nav-list" className="site-nav__list">
@@ -162,17 +173,8 @@ export default function Header() {
           >
             <Icon name="WhatsappLogo" size={22} />
             <span className="site-header__whatsapp-num">{SITE.whatsapp}</span>
+            <span className="site-header__whatsapp-label">WhatsApp</span>
           </a>
-          <button
-            type="button"
-            className="menu-toggle"
-            aria-expanded={open}
-            aria-controls="site-nav-list"
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            onClick={() => setOpen((v) => !v)}
-          >
-            <Icon name={open ? 'X' : 'List'} size={24} />
-          </button>
         </div>
       </div>
     </header>

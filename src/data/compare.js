@@ -5,7 +5,7 @@
 // No prices, delivery times or statistics.
 export const STRENGTHS_HEAD = {
   title: ['One Partner for Design, Digital Marketing and', 'Web Development'],
-  desc: 'Coding Media designs your brand materials, builds your website and writes content around the questions your customers ask. Buyers see the same product photos, names and details on your catalog, website and social posts, so they recognise your business when they enquire.',
+  desc: 'One team designs your catalog, builds your website and writes content around what buyers ask, so your business looks the same everywhere.',
 }
 
 export const STRENGTHS = [

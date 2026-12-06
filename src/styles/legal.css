@@ -46,7 +46,6 @@
 
 .legal__toc a:hover {
   color: var(--accent);
-  text-decoration: underline;
 }
 
 .legal__content {
@@ -237,7 +236,7 @@
 }
 
 .cd-faq__link:hover {
-  text-decoration: underline;
+  color: var(--accent);
 }
 
 .faq-page__cta {

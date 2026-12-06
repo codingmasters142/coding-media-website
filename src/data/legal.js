@@ -262,6 +262,13 @@ export const TERMS = {
       ],
     },
     {
+      id: 'credits',
+      h: 'Icon credits',
+      body: [
+        'The icons on this website are Uicons by Flaticon (www.flaticon.com/uicons), used under the free Flaticon licence.',
+      ],
+    },
+    {
       id: 'contact',
       h: 'Contact',
       body: [`Questions about these terms? ${contactLine}`],

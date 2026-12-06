@@ -165,9 +165,6 @@ export default function Footer() {
         <div className="container site-footer__bottom">
           <div className="site-footer__bottom-inner">
             <p>© {year} Coding Media. All rights reserved.</p>
-            <p className="site-footer__credit">
-              Uicons by <a href="https://www.flaticon.com/uicons" target="_blank" rel="noopener">Flaticon</a>
-            </p>
             <ul className="site-footer__legal" aria-label="Legal">
               {LEGAL_LINKS.map((l) => (
                 <li key={l.to}>

@@ -10,7 +10,7 @@
 #os-services { scroll-margin-top: 90px; }
 .os-links { list-style: none; margin: auto 0 0; padding: 12px 0 0; display: grid; gap: 8px; }
 .os-links a { display: inline-flex; align-items: center; gap: 6px; color: var(--c-link, #248ACC); font-weight: 600; font-size: 0.95rem; }
-.os-links a:hover { text-decoration: underline; }
+.os-links a:hover { color: var(--c-primary-strong); }
 .os-tint { background: #F3F3F3; }
 .os-why { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
 .os-cta { margin-top: 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 24px; text-align: center; }

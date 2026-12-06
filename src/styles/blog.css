@@ -249,7 +249,6 @@
 
 .blog__card-link:is(:hover, :focus-visible) h2 {
   color: var(--c-primary-strong);
-  text-decoration: underline;
 }
 
 @media (max-width: 900px) {

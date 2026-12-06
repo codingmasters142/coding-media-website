@@ -222,7 +222,7 @@ confirmed official colour.
 -   Icons must be flat SVG icons, always through `src/components/ui/Icon.jsx`
     (Flaticon UIcons, free licence, solid rounded; line pages use
     `LineIcon.jsx`, regular rounded). Arrows too. Only free icons, no paid
-    Flaticon Premium; keep the "Uicons by Flaticon" credit in the footer.
+    Flaticon Premium; keep the "Uicons by Flaticon" credit in the Icon credits section of the Terms page (not the footer, owner 6 Dec 2026). Links change colour on hover, never underline. The hero picture never tilts with the cursor.
     New icons go in `scripts/uicons/map.py`, then regenerate
     `src/components/ui/icons/`. Never use text, emoji, letters, arrow
     characters or icon fonts as icons. The user asked for this on

@@ -151,10 +151,10 @@
 /* Scroll cue */
 .hero__scroll {
   position: absolute;
-  bottom: 14px;
+  bottom: 24px;
   left: 50%;
   display: none;
-  padding: 6px;
+  padding: 4px;
   translate: -50% 0;
   opacity: 0.7;
 }
@@ -166,8 +166,9 @@
 .hero__mouse {
   position: relative;
   display: block;
-  width: 22px;
-  height: 34px;
+  box-sizing: border-box;
+  width: 24px;
+  height: 38px;
   border: 2px solid var(--c-cta);
   border-radius: 12px;
 }
@@ -175,25 +176,22 @@
 .hero__mouse::after {
   content: '';
   position: absolute;
-  top: 6px;
-  left: 50%;
+  top: 7px;
+  left: calc(50% - 2px);
   width: 4px;
-  height: 7px;
-  margin-left: -2px;
+  height: 8px;
   border-radius: 2px;
   background: var(--c-primary);
   animation: hero-scroll 1.8s ease-in-out infinite;
 }
 
-/* Right column scene. --mx/--my (-1..1) come from the cursor (Hero.jsx). */
+/* Right column scene. Still: no cursor tilt or parallax (owner, 6 Dec 2026). */
 .hero__visual {
   position: relative;
   width: 100%;
   max-width: 600px;
   aspect-ratio: 600 / 510;
   margin-left: auto;
-  transform: perspective(1400px) rotateY(calc(var(--mx, 0) * 4deg)) rotateX(calc(var(--my, 0) * -3deg));
-  transition: transform 0.6s var(--ease);
 }
 
 .hv__layer {
@@ -203,17 +201,14 @@
 }
 
 .hv__layer--back {
-  transform: translate(calc(var(--mx, 0) * -8px), calc(var(--my, 0) * -6px));
 }
 
 .hv__layer--mid {
   z-index: 1;
-  transform: translate(calc(var(--mx, 0) * 10px), calc(var(--my, 0) * 8px));
 }
 
 .hv__layer--front {
   z-index: 2;
-  transform: translate(calc(var(--mx, 0) * 20px), calc(var(--my, 0) * 14px));
 }
 
 .hv__panel {
@@ -393,7 +388,7 @@
 @keyframes hero-scroll {
   0% { opacity: 0; transform: translateY(0); }
   30% { opacity: 1; }
-  100% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 0; transform: translateY(9px); }
 }
 
 @keyframes hero-rise {

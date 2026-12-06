@@ -4,6 +4,7 @@
 
 - About page "Websites and Catalogs That Help Customers Choose You": the drawn product-page mock-up (grey boxes, lines and badges) is replaced by our real Helium Foils brochure and Aditya Enterprises website picture (`StoryGraphic` in `src/pages/AboutStudioPage.jsx`, `.story-photo` in `src/styles/about-studio.css`; old `.story-art` styles removed).
 - Logo Design and Mobile App UI Design were the last service pages on the drawn hero card. They now use real work: the Cleome packaging photo and our four live client websites (`src/data/services/heroVisuals.js`, `public/brand/service-heroes/logo-design*.webp`, `app-ui*.webp`). No built page uses the drawn card now.
+- Catalog design page, "What is online catalog design": the drawn page diagram (grey circle, placeholder lines, label pills) is replaced by the real AS Technology catalog picture with a caption (`PageAnatomy` in `src/pages/CatalogDesignPage.jsx`, `.cd-anatomy` in `src/styles/catalog-page.css`).
 - Tests: eslint clean, `npm run build`, no `cd-art` markup in any built page, About, Logo Design and App UI pages checked in the browser with no console errors.
 
 ## 6 Dec 2026: critical CSS and page speed

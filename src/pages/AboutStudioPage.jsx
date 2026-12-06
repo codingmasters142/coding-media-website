@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import Button from '../components/ui/Button'
 import Icon from '../components/ui/Icon'
+import LineIcon from '../components/ui/LineIcon.jsx'
 import Seo from '../components/ui/Seo'
 import GoogleReviews from '../components/home/GoogleReviews'
 import { ClientLogoGrid } from '../components/home/ClientLogos'
@@ -247,16 +248,16 @@ export default function AboutStudioPage() {
                 Send us a WhatsApp message about the website, catalog or campaign you have in mind, and when you need it. We’ll look it over and reply with a quote.
               </p>
               <ul className="cd-cta__points">
-                <li><Icon name="Clock" size={18} weight="regular" />We usually reply within a few hours</li>
-                <li><Icon name="SquaresFour" size={18} weight="regular" />Websites, design and marketing</li>
-                <li><Icon name="MapPin" size={18} weight="regular" />Clients across India and abroad</li>
+                <li><LineIcon name="Clock" size={18} />We usually reply within a few hours</li>
+                <li><LineIcon name="SquaresFour" size={18} />Websites, design and marketing</li>
+                <li><LineIcon name="MapPin" size={18} />Clients across India and abroad</li>
               </ul>
               <div className="cd-actions">
                 <a className="cd-btn cd-btn--wa" href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer">
                   <Icon name="WhatsappLogo" size={22} /> Chat on WhatsApp
                 </a>
                 <a className="cd-btn cd-btn--ghost" href={SITE.phoneHref}>
-                  <Icon name="Phone" size={18} weight="regular" /> Call us
+                  <LineIcon name="Phone" size={18} /> Call us
                 </a>
               </div>
             </div>

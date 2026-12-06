@@ -72,7 +72,7 @@ Rules:
 | Need | Use |
 |---|---|
 | Button | `src/components/ui/Button.jsx` (`btn btn--primary/--secondary/--light/--link`, sizes) |
-| Icon | `src/components/ui/Icon.jsx` only. Phosphor, filled. Add new icons to its import and `ICONS` map |
+| Icon | `src/components/ui/Icon.jsx` (filled) or `LineIcon.jsx` (line). Free Flaticon UIcons only, kept as SVG paths; add new ones to `scripts/uicons/map.py` and regenerate. Keep the footer credit |
 | Scroll-in fade | `src/components/ui/Reveal.jsx` (+ `stagger` class on lists) |
 | Page meta | `src/components/ui/Seo.jsx` |
 | Service-style section heads, FAQ, price example | `src/components/catalog/CdBlocks.jsx` (`Head`, `Faq`, `PriceExample`) |

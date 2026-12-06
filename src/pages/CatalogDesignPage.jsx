@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Seo from '../components/ui/Seo'
 import Icon from '../components/ui/Icon'
+import LineIcon from '../components/ui/LineIcon.jsx'
 import Reveal from '../components/ui/Reveal'
 import { Head, Faq, PriceExample } from '../components/catalog/CdBlocks'
 import { ROUTES, SITE } from '../data/site'
@@ -15,7 +16,7 @@ import '../styles/catalog-page.css'
 // Landing page for /online-catalog-designing-service/ (live indexed URL; H1 kept
 // as on the live site). Content, SEO and JSON-LD live in src/data/catalogDesign.js.
 // Line icons (Phosphor regular) and its own colour tokens, scoped to .cd.
-const Line = (props) => <Icon weight="regular" {...props} />
+const Line = LineIcon
 
 // The built HTML for this URL carries the same JSON-LD in <head> for crawlers
 // that do not run JavaScript (scripts/prerender-head.mjs). Once React renders

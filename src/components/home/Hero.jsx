@@ -89,7 +89,7 @@ export default function Hero({ visual = <HeroVisual /> }) {
         </div>
         {visual}
       </div>
-      <a href="#clients-title" className="hero__scroll" aria-label="Scroll to the next section">
+      <a href="#services" className="hero__scroll" aria-label="Scroll to the next section">
         <span className="hero__mouse" aria-hidden="true" />
       </a>
     </section>

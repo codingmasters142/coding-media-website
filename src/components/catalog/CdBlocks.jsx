@@ -1,10 +1,11 @@
 import { useId, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '../ui/Icon'
+import LineIcon from '../ui/LineIcon.jsx'
 
 // Shared pieces of the catalog page design (.cd), used by the service pages
 // and the case study pages.
-const Line = (props) => <Icon weight="regular" {...props} />
+const Line = LineIcon
 
 // Heading text as [before, accent, after]; the middle part is shown in blue.
 export function T({ t }) {

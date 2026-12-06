@@ -1,13 +1,14 @@
 import { Link } from 'react-router-dom'
 import Seo from '../components/ui/Seo'
 import Icon from '../components/ui/Icon'
+import LineIcon from '../components/ui/LineIcon.jsx'
 import { PROJECTS } from '../data/projects'
 import { ROUTES, SITE } from '../data/site'
 import { CASE_STUDIES_SEO } from '../data/pageSeo'
 import '../styles/catalog-page.css'
 
 // /case-studies/ : every real project from src/data/projects.js.
-const Line = (props) => <Icon weight="regular" {...props} />
+const Line = LineIcon
 
 function Schema() {
   const url = `${SITE.url}/case-studies/`

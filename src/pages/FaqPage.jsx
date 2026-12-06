@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import Seo from '../components/ui/Seo'
 import Icon from '../components/ui/Icon'
+import LineIcon from '../components/ui/LineIcon.jsx'
 import { Head, Faq } from '../components/catalog/CdBlocks'
 import { ROUTES, SITE } from '../data/site'
 import { FAQ_GROUPS, FAQ_INTRO, FAQ_SEO, faqSchema } from '../data/faqPage'
@@ -10,7 +11,7 @@ import '../styles/legal.css'
 
 // /faq/ : every common buyer question, grouped by topic, with FAQPage JSON-LD
 // built from the same list (src/data/faqPage.js).
-const Line = (props) => <Icon weight="regular" {...props} />
+const Line = LineIcon
 
 function Schema() {
   useEffect(() => {

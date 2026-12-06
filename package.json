@@ -8,7 +8,8 @@
     "dev": "vite",
     "build": "node scripts/gen-service-nav.mjs && vite build && node scripts/prerender-head.mjs",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy": "npm run build && node scripts/push-deploy.mjs"
   },
   "dependencies": {
     "react": "^19.2.0",

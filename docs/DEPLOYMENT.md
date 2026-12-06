@@ -29,7 +29,22 @@ uploading the GitHub repository as it is gives a blank page.
 
 `.gitignore` holds the full list of files that never go to GitHub.
 
-## How to deploy
+## How to deploy (Git, the normal way)
+
+Hostinger pulls the `deploy` branch, which holds only the built site.
+
+1. Commit the change on `main` and push it.
+2. Run `npm run deploy`. It builds the site and replaces the `deploy` branch
+   with the contents of `dist/` (one commit, `scripts/push-deploy.mjs`).
+3. Hostinger publishes it (automatically if auto-deploy is on, or click
+   Deploy in hPanel → Websites → codingmedia.in → Advanced → Git).
+
+One-time setup in hPanel → Advanced → Git: repository
+`codingmasters142/coding-media-website`, branch **`deploy`** (not `main`),
+install path empty (`public_html`). Never point Hostinger at `main`: it would
+publish the source code and the site goes blank.
+
+## How to deploy by hand (if Git deployment is off)
 
 1. `npm install` (first time only), then `npm run build`.
 2. In hPanel, open File Manager for `public_html`.
@@ -42,13 +57,13 @@ uploading the GitHub repository as it is gives a blank page.
    404 status).
 
 Hostinger's Git deployment copies the repository as it is and does not run
-`npm run build`, so it cannot deploy this project from `main` directly. If you
-want Git deployment, the built files need their own branch (for example
-`deploy`) that holds only the contents of `dist/`.
+`npm run build`. That is why it must use the `deploy` branch, never `main`.
 
 ## Live check, 6 Dec 2026
 
 codingmedia.in served the repository source, not the build: the home page
 loads `/src/main.jsx` (blank page), every inner page returns 404, and
 `/CLAUDE.md` and `/package.json` are public. Fix: replace `public_html` with
-the contents of `dist/` as above.
+the contents of `dist/` as above. Set up 6 Dec 2026: the `deploy` branch and
+`npm run deploy`; Hostinger's Git branch must be switched from `main` to
+`deploy`.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 6 Dec 2026: deploy branch
+
+- `npm run deploy` builds the site and force-pushes only the contents of `dist/` to the `deploy` branch (`scripts/push-deploy.mjs`), for Hostinger's Git deployment. `docs/DEPLOYMENT.md` updated with the one-time hPanel setting (branch `deploy`).
+- Tests: eslint clean, `npm run deploy` run, `deploy` branch checked on GitHub.
+
 ## 6 Dec 2026: target markets, .gitignore, deployment guide
 
 - Target markets from the owner: Mumbai, Delhi, Pune, all of Rajasthan and all of India. `SITE.serviceAreas` and `SITE.areaServed` (`site.js`) feed the Service and catalog schema; Organization `areaServed` in `index.html`; city mentions in `answers.js`, `faqPage.js`, `faqs.js` and `catalogDesign.js`; CLAUDE.md updated. No new offices or city pages.

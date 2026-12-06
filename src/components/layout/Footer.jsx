@@ -80,7 +80,7 @@ export default function Footer() {
             </p>
             <a className="site-footer__wa" href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer">
               <Icon name="WhatsappLogo" size={20} />
-              WhatsApp
+              Chat on WhatsApp
             </a>
             <ul className="site-footer__social" aria-label="Social media">
               {SITE.social.map((s) => (

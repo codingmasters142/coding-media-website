@@ -97,8 +97,8 @@ export function quickAnswers(s, cat) {
       q: `Which businesses need ${l}?`,
       a: `It suits ${low(s.audience)}. Common projects include ${list(inds)}. If your business is not on that list, the same approach still applies: find out what your customers need to see before they buy, then build the work around that. Coding Media serves clients in Jaipur and across India.`,
     },
-    { q: `How do I choose a company for ${l}?`, a: CHOOSE[cat] },
-    COMPARE[cat],
+    { q: `How do I choose a company for ${l}?`, a: s.choose || CHOOSE[cat] },
+    s.compare || COMPARE[cat],
     {
       q: `Why choose Coding Media for ${l}?`,
       a: `Coding Media has worked with businesses in Jaipur and across India since 2017. ${s.price?.from ? `Prices are published up front, starting from ${s.price.label.replace('Starts from ', '')}, ` : 'Every job gets a fixed quote before work starts, '}and updates run on WhatsApp, so you always know where your project stands. You can see real work on the portfolio and case study pages before you get in touch.`,

@@ -142,7 +142,7 @@ export default function Footer() {
                   <Icon name="MapPin" size={16} />
                 </span>
                 <span>
-                  {SITE.locality}, {SITE.region}, {SITE.countryName}
+                  {SITE.streetAddress}, {SITE.locality}, {SITE.region} {SITE.postalCode}
                 </span>
               </li>
             </ul>

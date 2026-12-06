@@ -85,3 +85,7 @@ Sample illustrations until real project screens exist; alt text says "Sample". R
 | `hrms-payroll-software`, `real-estate-crm`, `custom-crm-development` (`.webp`, `-640`) | Copies of `lead-generation-agent.webp` |
 | `event-management-software` (`.webp`, `-640`) | Copy of `business-automation.webp` |
 | `public/brand/og/<id>.jpg` for the 10 pages | Text share cards made with the same PIL script, logo and Segoe UI |
+
+## Icons (6 Dec 2026)
+
+All site icons are [Flaticon UIcons](https://www.flaticon.com/uicons) 3.3.1, from the npm package `@flaticon/flaticon-uicons` (free Flaticon licence, which requires crediting Flaticon: "Uicons by Flaticon" in the footer). Only the glyphs listed in `scripts/uicons/map.py` are converted from the package's font files into SVG paths (`src/components/ui/icons/fill.js`, `line.js`) with `scripts/uicons/gen.py`; the package itself is not installed or shipped. Free icons only, no Flaticon Premium (owner, 6 Dec 2026).

@@ -1,5 +1,14 @@
 # Changelog
 
+## 6 Dec 2026: Flaticon icons, hamburger menu, Google 4.9, scroll cue
+
+- Every icon on the site, arrows included, is now a free Flaticon UIcons icon (solid rounded; regular rounded on line-icon pages; brand logos from UIcons brands). The font glyphs are turned into SVG paths by `scripts/uicons/gen.py` from `scripts/uicons/map.py` into `src/components/ui/icons/fill.js` and `line.js`; no icon font is loaded. `Icon.jsx` rewritten, new `LineIcon.jsx`, `@phosphor-icons/react` removed. Main script went from 865 KB to 452 KB.
+- Footer bottom bar: "Uicons by Flaticon" credit, required by the free licence (`Footer.jsx`).
+- Phone menu button: plain three-line (hamburger) icon, no circle or fill, narrower, tight focus ring for keyboard only (`Header.jsx`, `layout.css`).
+- Ratings strip: Google rating 4.9 (`SITE.trust`).
+- Homepage hero scroll mouse now goes to the services section instead of the client logos (`Hero.jsx`).
+- Tests: eslint clean, `npm run build` (90 pages prerendered), homepage, furniture and catalog pages checked at desktop and 375px, no empty icons, no overflow.
+
 ## 6 Dec 2026: ratings band, "One Partner" section, mobile header and type
 
 - Ratings strip moved out of the navy footer into its own grey `#F3F3F3` band above it, with 26px stars and 28px icons in blue circles (`Footer.jsx`, `.trust-band` in `layout.css`).

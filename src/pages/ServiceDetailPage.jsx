@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Seo from '../components/ui/Seo'
 import Icon from '../components/ui/Icon'
+import LineIcon from '../components/ui/LineIcon.jsx'
 import Reveal from '../components/ui/Reveal'
 import LottieAccent from '../components/ui/LottieAccent'
 import { T, Head, Faq, PriceExample } from '../components/catalog/CdBlocks'
@@ -14,7 +15,7 @@ import '../styles/catalog-page.css'
 
 // Shared service page in the same design as the catalog design page.
 // Content for each service lives in src/data/services/*.js.
-const Line = (props) => <Icon weight="regular" {...props} />
+const Line = LineIcon
 
 // The built HTML for each service URL carries the same JSON-LD in <head> for
 // crawlers that do not run JavaScript (scripts/prerender-head.mjs). Once React

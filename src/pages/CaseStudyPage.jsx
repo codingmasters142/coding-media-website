@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import Seo from '../components/ui/Seo'
 import Icon from '../components/ui/Icon'
+import LineIcon from '../components/ui/LineIcon.jsx'
 import Reveal from '../components/ui/Reveal'
 import NotFoundPage from './NotFoundPage'
 import { Head, Faq } from '../components/catalog/CdBlocks'
@@ -14,7 +15,7 @@ import '../styles/catalog-page.css'
 // intro with one full cover, the brief and design decisions, what was delivered,
 // then optional SEO sections (at a glance, page guide, product lines, FAQ, related
 // services) and one WhatsApp quote button. Optional parts render only when supplied.
-const Line = (props) => <Icon weight="regular" {...props} />
+const Line = LineIcon
 
 function Schema({ p }) {
   const url = `${SITE.url}${ROUTES.caseStudy(p.slug)}`

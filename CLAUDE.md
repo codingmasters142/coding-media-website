@@ -220,9 +220,13 @@ confirmed official colour.
 -   No eyebrow labels (small uppercase text above a heading) in any
     section. The user asked for this on 21 Nov 2026.
 -   Icons must be flat SVG icons, always through `src/components/ui/Icon.jsx`
-    (Phosphor, filled weight). Never use text, emoji, letters, arrow
+    (Flaticon UIcons, free licence, solid rounded; line pages use
+    `LineIcon.jsx`, regular rounded). Arrows too. Only free icons, no paid
+    Flaticon Premium; keep the "Uicons by Flaticon" credit in the footer.
+    New icons go in `scripts/uicons/map.py`, then regenerate
+    `src/components/ui/icons/`. Never use text, emoji, letters, arrow
     characters or icon fonts as icons. The user asked for this on
-    21 Nov 2026.
+    21 Nov 2026; Flaticon from 6 Dec 2026.
 -   All text uses `#323232` by default through the `--c-text` token in
     `src/styles/tokens.css`. Keep white text only on dark or blue
     backgrounds (buttons, dark panels). The user asked for this on

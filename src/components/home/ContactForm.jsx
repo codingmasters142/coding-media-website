@@ -100,8 +100,14 @@ export default function ContactForm({ standalone = false, service = '', title = 
           <select name="service" value={form.service} onChange={update}>
             <option value="">Choose a service</option>
             <option value="website development">Website development</option>
-            <option value="digital marketing">Digital marketing</option>
+            <option value="an online store">Online store (e-commerce)</option>
+            <option value="business software or a CRM">Business software or CRM</option>
+            <option value="an AI agent or chatbot">AI agent or chatbot</option>
+            <option value="SEO and digital marketing">SEO and digital marketing</option>
             <option value="catalog design">Catalog design</option>
+            <option value="graphic, logo or packaging design">Graphic, logo or packaging design</option>
+            <option value="UI/UX design">UI/UX design</option>
+            <option value="video editing">Video editing</option>
             <option value="another project">Something else</option>
           </select>
         </label>

@@ -429,8 +429,8 @@ export default function CatalogDesignPage() {
                 </a>
               </div>
             </Reveal>
-            <Reveal className="cd-cta__media" delay={150} aria-hidden="true">
-              <img className="cd-cta__work" src={CATALOG_HERO.ctaImage.src} width={CATALOG_HERO.ctaImage.width} height={CATALOG_HERO.ctaImage.height} loading="lazy" decoding="async" alt="" />
+            <Reveal className="cd-cta__media" delay={150}>
+              <img className="cd-cta__work" src={CATALOG_HERO.ctaImage.src} width={CATALOG_HERO.ctaImage.width} height={CATALOG_HERO.ctaImage.height} loading="lazy" decoding="async" alt={CATALOG_HERO.ctaImage.alt} />
             </Reveal>
           </div>
         </div>

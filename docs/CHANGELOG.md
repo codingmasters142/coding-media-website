@@ -1,5 +1,14 @@
 # Changelog
 
+## 6 Dec 2026: SEO and GEO audit fixes (`docs/SEO_AUDIT_2026-12-06.md`)
+
+- Alt text on the real-work pictures in every closing CTA box (service pages, About, case studies, catalog page).
+- Case studies link to their own industry service page first (`projects.js`).
+- `llms.txt` lists case studies, buying guides and Careers (`scripts/prerender-head.mjs`).
+- Contact form service list covers every service group (`ContactForm.jsx`).
+- Colour contrast fixes from Lighthouse (`catalog-page.css`, `layout.css`, `home.css`).
+- Tests: eslint clean, `npm run build`, static crawl of 91 pages (no broken links, unique titles, one H1, valid JSON-LD), Lighthouse mobile: service page 100/100/100/100, homepage 96/100/100/100 (brand blue H1 words left for the owner).
+
 ## 6 Dec 2026: centred icons, Careers roles removed, footer WhatsApp button
 
 - Icons: each UIcons glyph is now centred in a square box when converted (`scripts/uicons/gen.py`), so icons sit in the middle of their blue circles. `icons/fill.js` and `icons/line.js` regenerated.

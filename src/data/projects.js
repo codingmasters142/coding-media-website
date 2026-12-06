@@ -108,7 +108,7 @@ export const PROJECTS = [
           a: 'Yes. We work fully online with businesses in India and abroad. You share your product details on WhatsApp or email, review the drafts online and receive the final files the same way.',
         },
       ],
-      related: ['brochure-design', 'catalog-design', 'packaging-design'],
+      related: ['pharma-brochure-design', 'brochure-design', 'catalog-design'],
     },
   },
   {
@@ -203,7 +203,7 @@ export const PROJECTS = [
           a: 'Yes. AEM is in Madhya Pradesh. We work online with businesses across India and abroad: you send product photos and names on WhatsApp or email, review drafts online and receive the final PDF the same way.',
         },
       ],
-      related: ['catalog-design', 'brochure-design', 'graphic-design'],
+      related: ['industrial-catalogue-design', 'catalog-design', 'brochure-design'],
     },
   },
   {
@@ -371,7 +371,7 @@ export const PROJECTS = [
           a: 'Yes. AG Light is in Vasai, near Mumbai. We work online: you share product photos and spec sheets on WhatsApp or email, review drafts online and receive the final files the same way.',
         },
       ],
-      related: ['catalog-design', 'brochure-design', 'graphic-design'],
+      related: ['lighting-catalog-design', 'electrical-catalogue-design', 'catalog-design'],
     },
   },
   {
@@ -465,7 +465,7 @@ export const PROJECTS = [
           a: 'Yes, when each product sits on its own page. A sales team can export that page as an image or PDF and send only the machine the buyer asked about.',
         },
       ],
-      related: ['catalog-design', 'brochure-design', 'graphic-design'],
+      related: ['industrial-catalogue-design', 'catalog-design', 'brochure-design'],
     },
   },
   {
@@ -558,7 +558,7 @@ export const PROJECTS = [
           a: 'Yes. Adarsh Udyog has its office in New Delhi. We work online, so you can share photos and product details on WhatsApp or email and review drafts without a meeting.',
         },
       ],
-      related: ['catalog-design', 'brochure-design', 'graphic-design'],
+      related: ['industrial-catalogue-design', 'catalog-design', 'brochure-design'],
     },
   },
   {
@@ -648,7 +648,7 @@ export const PROJECTS = [
           a: 'Yes. We design fabric and product catalogs as print files and PDFs that sales teams can email or send on WhatsApp. Share your fabric list and photos and we will reply with a page plan and a quote.',
         },
       ],
-      related: ['catalog-design', 'brochure-design', 'graphic-design'],
+      related: ['textile-catalog-design', 'catalog-design', 'brochure-design'],
     },
   },
   {
@@ -736,7 +736,7 @@ export const PROJECTS = [
           a: 'Yes. We design product catalogs as PDFs that suppliers send to sellers by email or WhatsApp. Send us your product list and photos and we will reply with a page plan and a quote.',
         },
       ],
-      related: ['catalog-design', 'graphic-design', 'brochure-design'],
+      related: ['handicraft-export-catalog-design', 'catalog-design', 'graphic-design'],
     },
   },
 ]
@@ -748,14 +748,14 @@ export const PROJECT_PLACEHOLDER_LAYOUT = ['wide', 'tall', 'standard', 'standard
 // cover collage again (owner, 4 Dec 2026): the owner's printed mockup where
 // there is one (src/data/mockups.js), otherwise two inside pages side by side
 // (public/projects/<client>/spread.webp, made from the page renders).
-const spreadImg = (folder) => ({ src: `/projects/${folder}/spread.webp`, width: 1600, height: 1000 })
-const mockupImg = (file) => ({ src: `/portfolio/mockups/${file}.webp`, width: 800, height: 533 })
+const spreadImg = (folder, alt) => ({ src: `/projects/${folder}/spread.webp`, alt, width: 1600, height: 1000 })
+const mockupImg = (file, alt) => ({ src: `/portfolio/mockups/${file}.webp`, alt, width: 800, height: 533 })
 export const CTA_IMAGES = {
-  'pharma-packaging-brochure-design': mockupImg('helium-foils'),
-  'steel-fabrication-catalogue-design': spreadImg('aditya-enterprises'),
-  'led-lighting-catalogue-design': mockupImg('ag-light-catalogue'),
-  'jewellery-machinery-catalogue-design': mockupImg('as-technology'),
-  'facade-panel-catalogue-design': mockupImg('adarsh-udyog'),
-  'textile-fabric-catalogue-design': mockupImg('breathable'),
-  'bath-rug-catalogue-design': mockupImg('tri6'),
+  'pharma-packaging-brochure-design': mockupImg('helium-foils', 'Helium Foils pharma packaging brochure designed by Coding Media'),
+  'steel-fabrication-catalogue-design': spreadImg('aditya-enterprises', 'Aditya Enterprises steel fabrication catalog spread designed by Coding Media'),
+  'led-lighting-catalogue-design': mockupImg('ag-light-catalogue', 'AG Light LED lighting catalog designed by Coding Media'),
+  'jewellery-machinery-catalogue-design': mockupImg('as-technology', 'AS Technology jewellery machinery catalog designed by Coding Media'),
+  'facade-panel-catalogue-design': mockupImg('adarsh-udyog', 'Adarsh Udyog facade panel catalog designed by Coding Media'),
+  'textile-fabric-catalogue-design': mockupImg('breathable', 'Maral Overseas Breathable fabric catalog designed by Coding Media'),
+  'bath-rug-catalogue-design': mockupImg('tri6', 'Tri6 bath rug catalog designed by Coding Media'),
 }

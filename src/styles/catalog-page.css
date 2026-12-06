@@ -345,7 +345,7 @@
   align-items: center;
   gap: 6px;
   margin-top: 14px;
-  color: var(--accent);
+  color: var(--c-primary-strong); /* 4.8:1 on white (Lighthouse contrast) */
   font-weight: 600;
   font-size: 0.9375rem;
 }
@@ -963,6 +963,10 @@
 
 .cd-note--top {
   margin: -16px auto 32px;
+}
+
+.cd-note a {
+  color: var(--c-primary-strong);
 }
 
 /* ---------- hero graphics ---------- */

@@ -585,8 +585,8 @@
 }
 
 .pf-home__chip[aria-pressed='true'] {
-  border-color: var(--c-primary);
-  background: var(--c-primary);
+  border-color: var(--c-primary-strong);
+  background: var(--c-primary-strong); /* 4.8:1 with white text */
   color: var(--c-white);
 }
 

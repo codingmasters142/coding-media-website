@@ -27,47 +27,23 @@ function Schema() {
   return <script type="application/ld+json">{JSON.stringify(catalogSchema())}</script>
 }
 
-// Drawn catalog page with labels pointing at each part a buyer looks for.
+// Real catalog pages we designed (owner, 6 Dec 2026: no drawn mock-ups):
+// AS Technology, with a product photo and spec table on each page.
 function PageAnatomy() {
-  const tags = [
-    { y: 58, text: 'Product photo' },
-    { y: 150, text: 'Product code' },
-    { y: 186, text: 'Size and finish' },
-    { y: 222, text: 'Price or MOQ' },
-    { y: 300, text: 'Tap to WhatsApp' },
-  ]
   return (
-    <svg className="cd-anatomy" viewBox="0 0 460 360" role="img" aria-label="Parts of a catalog product page: photo, code, size, price and a WhatsApp link">
-      <defs>
-        <linearGradient id="cdA" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#1fa4dd" />
-          <stop offset="1" stopColor="#194075" />
-        </linearGradient>
-      </defs>
-      <circle cx="120" cy="190" r="150" fill="#f3f3f3" />
-      <rect x="30" y="20" width="200" height="320" rx="14" fill="#fff" stroke="#e3e8ef" />
-      <rect x="48" y="38" width="164" height="110" rx="10" fill="url(#cdA)" />
-      <path d="M110 70 h40 l-8 30 h-24z M128 100 h4 v28 h-4z M116 128 h28 v5 h-28z" fill="#fff" />
-      <rect x="48" y="160" width="70" height="9" rx="4" fill="#194075" />
-      <rect x="48" y="180" width="140" height="7" rx="3.5" fill="#e3e8ef" />
-      <rect x="48" y="196" width="110" height="7" rx="3.5" fill="#e3e8ef" />
-      <rect x="48" y="216" width="60" height="12" rx="6" fill="#f3f3f3" />
-      <rect x="48" y="244" width="164" height="1" fill="#e3e8ef" />
-      <rect x="48" y="258" width="150" height="7" rx="3.5" fill="#e3e8ef" />
-      <rect x="48" y="274" width="120" height="7" rx="3.5" fill="#e3e8ef" />
-      <rect x="48" y="292" width="164" height="30" rx="15" fill="#1a8a3a" />
-      <text x="130" y="312" textAnchor="middle" fill="#fff" fontSize="12" fontWeight="700">Chat on WhatsApp</text>
-      {tags.map((t, i) => (
-        <g key={t.text} className="cd-anatomy__tag" style={{ '--i': i }}>
-          <line x1="214" y1={t.y + (i === 0 ? 30 : 0)} x2="268" y2={t.y} stroke="#0b84c6" strokeDasharray="3 4" />
-          <circle cx="214" cy={t.y + (i === 0 ? 30 : 0)} r="4" fill="#0b84c6" />
-          <rect x="268" y={t.y - 15} width="168" height="30" rx="15" fill="#fff" stroke="#cfe3f3" />
-          <text x="352" y={t.y + 4} textAnchor="middle" fill="#323232" fontSize="13" fontWeight="600">
-            {t.text}
-          </text>
-        </g>
-      ))}
-    </svg>
+    <figure className="cd-anatomy">
+      <img
+        src="/portfolio/mockups/as-technology-800.webp"
+        srcSet="/portfolio/mockups/as-technology-800.webp 800w, /portfolio/mockups/as-technology.webp 1536w"
+        sizes="(max-width: 900px) 92vw, 560px"
+        width="800"
+        height="533"
+        loading="lazy"
+        decoding="async"
+        alt="AS Technology product catalog designed by Coding Media: cover and a product page with photo and specification table"
+      />
+      <figcaption>AS Technology catalog: one machine per page, with its photo and spec table.</figcaption>
+    </figure>
   )
 }
 

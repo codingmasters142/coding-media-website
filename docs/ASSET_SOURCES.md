@@ -65,3 +65,10 @@ Made with a PIL script from files already in the project. Each hero is `public/b
 | pharma-brochure-design | Helium Foils owner mockup |
 
 Text-card share images (web, social media and AI pages) use the Coding Media logo and Segoe UI.
+
+## Logo Design and App UI heroes (6 Dec 2026)
+
+| File | Source |
+|---|---|
+| `public/brand/service-heroes/logo-design.webp`, `-640` | Resized from `public/portfolio/packaging/cleome-skincare-gift-box-packaging.webp` (our client work) |
+| `public/brand/service-heroes/app-ui.webp`, `-640` | Copy of `restaurant-website.webp`: four live client websites we built |

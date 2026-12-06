@@ -60,6 +60,9 @@ HERO_VISUALS['company-profile-design'] = h('company-profile-design', 'Intellibyt
 // Industry pages (6 Dec 2026): pictures made from our own client work, or the
 // parent service's sample picture where no client work fits (see docs/ASSET_SOURCES.md).
 Object.assign(HERO_VISUALS, {
+  // Real work instead of the drawn card (owner, 6 Dec 2026: no skeleton pictures).
+  'app-ui': h('app-ui', 'Four live client websites built by Coding Media, shown in browser frames'),
+  'logo-design': h('logo-design', 'Cleome skincare packaging designed by Coding Media: green gift box with matching bottle, tube and jar', { width: 1120, height: 747 }),
   'real-estate-website': h('real-estate-website', 'Jaipur Plots Dekho plot listing website built by Coding Media, with search by village, road or area'),
   'restaurant-website': h('restaurant-website', 'Four live client websites built by Coding Media, shown in browser frames'),
   'school-website': h('school-website', 'Four live client websites built by Coding Media, shown in browser frames'),

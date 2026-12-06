@@ -38,6 +38,15 @@ const STEPS = {
       { title: 'Launch and improve', text: 'We put it live and keep refining it from real conversations.' },
     ],
   },
+  software: {
+    sub: 'Four steps from your current process to software your team uses every day.',
+    items: [
+      { title: 'Map your process', text: 'We sit with your team, list how work moves today and agree the modules, users and reports you need.' },
+      { title: 'Screens first', text: 'You see and approve the main screens before development starts, so there are no surprises later.' },
+      { title: 'Build and test', text: 'We build in stages, load your real data and test each module with the people who will use it.' },
+      { title: 'Go live and support', text: 'We train your staff, move you onto the new system and stay on WhatsApp for fixes and changes.' },
+    ],
+  },
   uiux: {
     sub: 'Four steps from your brief to design files your developers can build from.',
     items: [
@@ -60,6 +69,7 @@ const WHY_EXTRA = {
   web: { icon: 'DeviceMobile', title: 'Built for phones first', text: 'Most visitors arrive on a phone, so every page is designed and tested on mobile before desktop.' },
   marketing: { icon: 'TrendUp', title: 'Reports you can follow', text: 'Plain reports that show what was done, what changed and what we will do next.' },
   ai: { icon: 'Robot', title: 'Trained on your business', text: 'The agent answers from your own products, prices and policies, and hands over to your team when it should.' },
+  software: { icon: 'Database', title: 'Your software, your data', text: 'The software is built around how your business works, and your records stay yours, on a server you can control.' },
   uiux: { icon: 'Layout', title: 'Design before code', text: 'You see and approve every screen before development starts, which saves rework later.' },
 }
 
@@ -68,6 +78,7 @@ const CTA = {
   web: { text: 'Tell us about your business and the website you need on WhatsApp. We will reply with a plan and a quote.', extra: { icon: 'DeviceMobile', label: 'Mobile-first websites' } },
   marketing: { text: 'Share your website and goals on WhatsApp. We will review them and reply with a plan and a quote.', extra: { icon: 'TrendUp', label: 'Monthly reports' } },
   ai: { text: 'Tell us which questions or tasks you want to hand over. We will reply with what an agent can do and a quote.', extra: { icon: 'Robot', label: 'Trained on your business' } },
+  software: { text: 'Tell us how your team works today and what slows it down. We will reply with the modules we suggest and a quote.', extra: { icon: 'Database', label: 'Built around your process' } },
   uiux: { text: 'Share your website, app or idea on WhatsApp. We will reply with how we would approach it and a quote.', extra: { icon: 'Layout', label: 'Developer-ready files' } },
 }
 
@@ -76,6 +87,7 @@ const RELATED_SUB = {
   web: 'Other services that work well with a new website.',
   marketing: 'Other services that help bring in more enquiries.',
   ai: 'Other services that work well with an AI agent.',
+  software: 'Other software and services businesses often add.',
   uiux: 'Other services that work well with UI/UX design.',
 }
 
@@ -104,6 +116,11 @@ const CAT_FAQ = {
     { q: 'How long does it take to build and launch?', a: 'It depends on how many tasks the agent handles and which tools it connects to. An agent that answers common questions is quicker than one linked to your CRM or order system. The timeline is agreed after the first call, before any work starts.' },
     { q: 'What do I need to share to get started?', a: 'Your common customer questions, product or service details, prices and policies you are happy for the agent to share, and access to the tools it should connect to. Your team reviews the answers before anything goes live.' },
     { q: 'Will the AI give customers wrong answers?', a: 'It answers only from the information you approve, and it is tested with real questions before launch. When it is unsure, it passes the chat to your team instead of guessing. Answers keep improving from real conversations after launch.' },
+  ],
+  software: (l) => [
+    { q: `How long does ${an(l)} ${l} project take?`, a: 'It depends on the number of modules, users and reports, and on how quickly your team can review screens. A system with a few core modules goes live sooner than a full suite. You get a stage-by-stage timeline with the quote.' },
+    { q: 'Who owns the software and our data?', a: 'Your records are yours. The system can run on a cloud server in your name, and you can export your data at any time. Ownership of the code and the hosting setup are written into the quote before work starts.' },
+    { q: 'Can you move our data from Excel or old software?', a: 'Yes. Send a sample of your sheets or an export from your current software. We check what can be imported, clean it with your team and load it before go-live, so you do not start from zero.' },
   ],
   uiux: (l) => [
     { q: `How long does ${an(l)} ${l} project take?`, a: 'It depends on the number of screens and how quickly feedback comes in. A single landing page is quicker than a full website or app. The timeline is agreed with you before work starts, and you review the screens as they are designed.' },

@@ -72,3 +72,16 @@ Text-card share images (web, social media and AI pages) use the Coding Media log
 |---|---|
 | `public/brand/service-heroes/logo-design.webp`, `-640` | Resized from `public/portfolio/packaging/cleome-skincare-gift-box-packaging.webp` (our client work) |
 | `public/brand/service-heroes/app-ui.webp`, `-640` | Copy of `restaurant-website.webp`: four live client websites we built |
+
+## Business software pages (6 Dec 2026)
+
+Sample illustrations until real project screens exist; alt text says "Sample". Replace them with real screenshots when a software project is delivered.
+
+| File | Source |
+|---|---|
+| `public/brand/service-heroes/hospital-management-software.webp`, `-640` | Copy of `hospital-website.webp` |
+| `restaurant-pos-software`, `erp-software-development`, `manufacturing-management-software` (`.webp`, `-640`) | Copies of `custom-ecommerce.webp` |
+| `hotel-management-software`, `school-management-software` (`.webp`, `-640`) | Copies of `custom-website.webp` |
+| `hrms-payroll-software`, `real-estate-crm`, `custom-crm-development` (`.webp`, `-640`) | Copies of `lead-generation-agent.webp` |
+| `event-management-software` (`.webp`, `-640`) | Copy of `business-automation.webp` |
+| `public/brand/og/<id>.jpg` for the 10 pages | Text share cards made with the same PIL script, logo and Segoe UI |

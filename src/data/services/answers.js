@@ -19,6 +19,7 @@ const CHOOSE = {
   web: 'Look at live websites the company has built and open them on your phone. Ask who owns the domain, hosting and code, what support costs after launch, and whether basic SEO, speed setup and enquiry forms are included. A clear page list, a written quote and a design you approve before coding are good signs.',
   marketing: 'Ask what work is done each month and how it is reported. Avoid anyone who guarantees rankings or sales. Check that your website, Google Business Profile and ad accounts stay in your name, and that the plan is based on keywords your buyers use. Monthly plans you can stop without a long contract are a good sign.',
   ai: 'Ask for a demo built on your own questions before you pay for the full build. Check where the answers come from, how the agent hands a chat to your team, what the monthly running costs are and who owns the data. A provider who tests with real customer questions before launch will save you trouble later.',
+  software: 'Ask for a demo of similar software the company has built and a written list of modules before you pay. Check that the source code and data stay yours, where the software will be hosted, what support costs after launch and how your old records will be moved. A first version with only the core modules, then additions, keeps the cost and risk low.',
   uiux: 'Ask to see screens the designer has made and how they explain their choices. Check that you get wireframes, final designs and a clickable prototype, and that files are handed over in a format your developers can use. A short discovery step before design starts is a good sign that the work is based on your users.',
 }
 
@@ -40,6 +41,10 @@ const COMPARE = {
     q: 'Is an AI agent better than a simple rule-based chatbot?',
     a: 'A rule-based chatbot follows fixed buttons and breaks when a customer types something unexpected. An AI agent understands free text, answers from your own product and policy information and passes the chat to your team when it is unsure. Rule-based bots are cheaper for very simple menus; AI agents suit businesses that get many varied questions.',
   },
+  software: {
+    q: 'Should I buy ready-made software or get custom software built?',
+    a: 'Ready-made software is quicker to start and suits standard work, but you pay a fee per user every month and change the way you work to fit it. Custom software is built around your own process, has no per-user fee, and code ownership is agreed in your quote. Many businesses start with a small custom build covering the steps ready-made tools handle badly.',
+  },
   uiux: {
     q: 'Do I need UI/UX design before development?',
     a: 'Designing screens before code lets you test the layout and fix problems while changes are cheap. Skipping design usually means rework after launch, which costs more developer time. For a small site, a short design step is enough; for an app or store, full UI/UX design with a prototype saves the most money and time.',
@@ -55,9 +60,12 @@ const priceAnswer = (s, l) => {
   return `There is no single price for ${l}, because every job is different. The price depends on ${list(factors)}. Coding Media sends a fixed quote on WhatsApp after reviewing your brief, so you know the full cost before any work starts. Send your requirements, with examples you like if you have them.`
 }
 
-const timeAnswer = (s, l) => {
+const timeAnswer = (s, l, cat) => {
   const p = s.price
   const steps = s.steps.items.map((x) => low(x.title))
+  if (cat === 'software') {
+    return `Work on ${l} starts within ${p?.time || '1 week'} of saying yes. How long the build takes depends on how many modules, users and reports you need, and a system with a few core modules goes live sooner than a full suite. The work follows ${steps.length} steps: ${list(steps)}. The timeline is confirmed with your quote.`
+  }
   const first = p
     ? p.start
       ? `Work on ${l} starts within ${p.time} of saying yes, and it then runs as a monthly plan.`
@@ -84,7 +92,7 @@ export function quickAnswers(s, cat) {
       a: `${cap(an(l))} ${l} project with Coding Media includes ${list(gets)}. ${s.get.items.slice(0, 2).map((g) => `${g.title}: ${g.text.charAt(0).toLowerCase()}${g.text.slice(1)}`).join(' ')} Everything included is listed in your quote before work starts, so there are no hidden extras later.`,
     },
     { q: `What is the price of ${l} in India?`, a: priceAnswer(s, l) },
-    { q: s.price?.start ? `How quickly can ${l} start?` : `How long does ${an(l)} ${l} project take?`, a: timeAnswer(s, l) },
+    { q: s.price?.start && cat !== 'software' ? `How quickly can ${l} start?` : `How long does ${an(l)} ${l} project take?`, a: timeAnswer(s, l, cat) },
     {
       q: `Which businesses need ${l}?`,
       a: `It suits ${low(s.audience)}. Common projects include ${list(inds)}. If your business is not on that list, the same approach still applies: find out what your customers need to see before they buy, then build the work around that. Coding Media serves clients in Jaipur and across India.`,

@@ -21,6 +21,15 @@ export const SITE = {
   // Not yet supplied by the business. Do not fill with guesses.
   streetAddress: null,
   logo: '/brand/coding-media-logo.webp',
+  // Ratings and delivery record given by the owner (6 Dec 2026), shown in the
+  // footer on every page. Visible text only: no AggregateRating schema, as
+  // Google ignores self-published ratings for a business's own site.
+  trust: [
+    { stars: 5, value: '5.0', label: 'Rating on Google' },
+    { stars: 4.7, value: '4.7', label: 'Rating on IndiaMART' },
+    { icon: 'SealCheck', value: '100%', label: 'Projects delivered' },
+    { icon: 'Handshake', value: 'Our goal', label: 'Client satisfaction' },
+  ],
   // Official profiles (owner, 4 Dec 2026). Used for the footer icons and
   // the Organization schema sameAs.
   socialProfiles: [

@@ -353,6 +353,56 @@
       "footerLabel": "AI quotes for chemical distributors",
       "menu": false,
       "footerGroup": "ai"
+    },
+    {
+      "id": "hospital-management-software",
+      "path": "/hospital-management-software/",
+      "name": "Hospital Management Software"
+    },
+    {
+      "id": "restaurant-pos-software",
+      "path": "/restaurant-pos-software/",
+      "name": "Restaurant POS and Management Software"
+    },
+    {
+      "id": "hotel-management-software",
+      "path": "/hotel-management-software/",
+      "name": "Hotel Management Software"
+    },
+    {
+      "id": "hrms-payroll-software",
+      "path": "/hrms-payroll-software/",
+      "name": "HRMS and Payroll Software"
+    },
+    {
+      "id": "real-estate-crm",
+      "path": "/real-estate-crm-software/",
+      "name": "Real Estate CRM Software"
+    },
+    {
+      "id": "erp-software-development",
+      "path": "/erp-software-development/",
+      "name": "ERP Software Development"
+    },
+    {
+      "id": "custom-crm-development",
+      "path": "/custom-crm-development/",
+      "name": "Custom CRM and Company Management Software"
+    },
+    {
+      "id": "event-management-software",
+      "path": "/event-management-software/",
+      "name": "Event Management Software"
+    },
+    {
+      "id": "manufacturing-management-software",
+      "path": "/manufacturing-management-software/",
+      "name": "Manufacturing Management Software"
+    },
+    {
+      "id": "school-management-software",
+      "path": "/school-management-software/",
+      "name": "School Management Software"
     }
   ],
   "groups": [
@@ -383,7 +433,7 @@
     },
     {
       "id": "web",
-      "title": "Website Development",
+      "title": "Website and E-commerce",
       "icon": "Code",
       "items": [
         "website-development",
@@ -392,7 +442,30 @@
         "custom-website",
         "wordpress-website",
         "hospital-website",
-        "furniture-website"
+        "furniture-website",
+        "fashion-website",
+        "e-commerce-website-design",
+        "shopify",
+        "woocommerce",
+        "custom-ecommerce",
+        "catalog-website"
+      ]
+    },
+    {
+      "id": "software",
+      "title": "Business Software and CRM",
+      "icon": "Database",
+      "items": [
+        "hospital-management-software",
+        "restaurant-pos-software",
+        "hotel-management-software",
+        "hrms-payroll-software",
+        "real-estate-crm",
+        "erp-software-development",
+        "custom-crm-development",
+        "event-management-software",
+        "manufacturing-management-software",
+        "school-management-software"
       ]
     },
     {
@@ -405,19 +478,6 @@
         "social-media",
         "google-ads",
         "content-marketing"
-      ]
-    },
-    {
-      "id": "ecommerce",
-      "title": "E-commerce Websites",
-      "icon": "ShoppingCart",
-      "items": [
-        "fashion-website",
-        "e-commerce-website-design",
-        "shopify",
-        "woocommerce",
-        "custom-ecommerce",
-        "catalog-website"
       ]
     },
     {

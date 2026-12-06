@@ -37,14 +37,27 @@ export const SERVICES = [
   {
     id: 'website-development',
     icon: 'Code',
-    title: 'Website Development',
+    title: 'Website and E-commerce Development',
     summary:
-      'Fast, mobile-friendly business websites on WordPress or custom code, built so visitors call or enquire.',
+      'Business websites and online stores on WordPress, Shopify or custom code, built so visitors enquire or buy.',
     links: [
       { label: 'WordPress websites', to: ROUTES.wordpressWebsites },
-      { label: 'Hospital websites', to: ROUTES.hospitalWebsites },
-      { label: 'Furniture websites', to: ROUTES.furnitureWebsites },
       { label: 'Custom websites', to: servicePath('custom-website') },
+      { label: 'Shopify', to: servicePath('shopify') },
+      { label: 'WooCommerce', to: servicePath('woocommerce') },
+    ],
+  },
+  {
+    id: 'business-software',
+    icon: 'Database',
+    title: 'Business Software and CRM',
+    summary:
+      'Custom ERP, CRM and management systems for hospitals, restaurants, hotels, factories and schools, built around how you work.',
+    links: [
+      { label: 'Hospital management', to: servicePath('hospital-management-software') },
+      { label: 'Restaurant POS', to: servicePath('restaurant-pos-software') },
+      { label: 'ERP software', to: servicePath('erp-software-development') },
+      { label: 'Custom CRM', to: servicePath('custom-crm-development') },
     ],
   },
   {
@@ -58,19 +71,6 @@ export const SERVICES = [
       { label: 'Social media marketing', to: servicePath('social-media') },
       { label: 'Google Ads', to: servicePath('google-ads') },
       { label: 'Content marketing', to: servicePath('content-marketing') },
-    ],
-  },
-  {
-    id: 'ecommerce',
-    icon: 'ShoppingCart',
-    title: 'E-commerce Website Development',
-    summary:
-      'Shopify, WooCommerce or custom online stores with payments and an admin panel you run yourself.',
-    links: [
-      { label: 'Shopify', to: servicePath('shopify') },
-      { label: 'WooCommerce', to: servicePath('woocommerce') },
-      { label: 'Custom store', to: servicePath('custom-ecommerce') },
-      { label: 'Catalog website', to: servicePath('catalog-website') },
     ],
   },
   {

@@ -12,6 +12,7 @@ import { INDUSTRY_WEB } from './industries-web'
 import { INDUSTRY_MARKETING } from './industries-marketing'
 import { INDUSTRY_DESIGN } from './industries-design'
 import { INDUSTRY_AI } from './industries-ai'
+import { SOFTWARE_SERVICES } from './software'
 import { SERVICE_EXTRAS } from './extras'
 import { SERVICE_PRICING, inr, priceLabel, timeLabel } from './pricing'
 import { quickAnswers, brandFaq } from './answers'
@@ -122,7 +123,7 @@ const withIndustryTopics = (s) => {
   return { ...s, industries: { ...s.industries, items }, faq: { ...s.faq, items: faq }, related: { ...s.related, items: related } }
 }
 
-export const ALL_SERVICES = [...LIVE_SERVICES, ...DESIGN_SERVICES, ...LANDING_SERVICES, ...WEB_SERVICES, ...MARKETING_SERVICES, ...AI_SERVICES, ...UIUX_SERVICES, ...INDUSTRY_WEB, ...INDUSTRY_MARKETING, ...INDUSTRY_DESIGN, ...INDUSTRY_AI]
+export const ALL_SERVICES = [...LIVE_SERVICES, ...DESIGN_SERVICES, ...LANDING_SERVICES, ...WEB_SERVICES, ...MARKETING_SERVICES, ...AI_SERVICES, ...UIUX_SERVICES, ...INDUSTRY_WEB, ...INDUSTRY_MARKETING, ...INDUSTRY_DESIGN, ...INDUSTRY_AI, ...SOFTWARE_SERVICES]
   .map(withExtras)
   .map(withPricing)
   .map(withAnswers)
@@ -148,8 +149,9 @@ export const SERVICE_PATHS = [CATALOG, ...ALL_SERVICES].map((s) => s.path)
 export const SERVICE_GROUPS = [
   { id: 'ai', title: 'AI Agent Development', icon: 'Robot', items: inGroup('ai') },
   { id: 'design', title: 'Graphic Design', icon: 'PaintBrush', items: [CATALOG, ...inGroup('design')] },
-  { id: 'web', title: 'Website Development', icon: 'Code', items: inGroup('web') },
+  // Website and e-commerce share one group (owner, 6 Dec 2026), which makes room for business software.
+  { id: 'web', title: 'Website and E-commerce', icon: 'Code', items: [...inGroup('web'), ...inGroup('ecommerce')] },
+  { id: 'software', title: 'Business Software and CRM', icon: 'Database', items: inGroup('software') },
   { id: 'marketing', title: 'Digital Marketing and SEO', icon: 'Megaphone', items: inGroup('marketing') },
-  { id: 'ecommerce', title: 'E-commerce Websites', icon: 'ShoppingCart', items: inGroup('ecommerce') },
   { id: 'uiux', title: 'UI/UX Design', icon: 'Layout', items: inGroup('uiux') },
 ]

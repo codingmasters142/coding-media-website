@@ -53,3 +53,20 @@ New URLs, never live on the WordPress site, so they need no redirects. Footer-on
 | /whatsapp-ai-booking-agent-for-car-service-centres/ | WhatsApp AI booking agent for car service |
 | /ai-candidate-screening-agent-for-recruitment-agencies/ | AI candidate screening agent |
 | /ai-quotation-assistant-for-chemical-distributors/ | AI quotation assistant for chemical distributors |
+
+## Business software pages (6 Dec 2026)
+
+New URLs, never live on the WordPress site, so they need no redirects. In the header Services menu (group "Business Software and CRM") and the sitemap.
+
+| New URL | Page |
+|---|---|
+| /hospital-management-software/ | Hospital management software and clinic CRM |
+| /restaurant-pos-software/ | Restaurant POS and management software |
+| /hotel-management-software/ | Hotel management software (PMS) |
+| /hrms-payroll-software/ | HRMS and payroll software |
+| /real-estate-crm-software/ | Real estate CRM |
+| /erp-software-development/ | Custom ERP software development |
+| /custom-crm-development/ | Custom CRM development |
+| /event-management-software/ | Event management software |
+| /manufacturing-management-software/ | Manufacturing management software |
+| /school-management-software/ | School management software |

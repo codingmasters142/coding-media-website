@@ -504,193 +504,18 @@
   font-size: var(--fs-small);
 }
 
-.story-art {
-  position: relative;
-  padding: clamp(1.5rem, 4vw, 2.75rem);
-  border-radius: var(--radius-lg);
-  background:
-    radial-gradient(circle at 85% 15%, rgba(31, 164, 221, 0.22), transparent 45%),
-    radial-gradient(circle at 10% 90%, rgba(25, 64, 117, 0.16), transparent 50%),
-    var(--c-bg-soft);
-}
-
-.story-art__window {
+.story-photo {
+  margin: 0;
   overflow: hidden;
-  border: 1px solid var(--c-line);
-  border-radius: 14px;
-  background: var(--c-white);
-  box-shadow: 0 30px 60px -30px rgba(18, 48, 74, 0.45);
+  border-radius: var(--radius-lg);
+  background: #f3f3f3;
+  box-shadow: 0 18px 40px rgba(18, 48, 74, 0.12);
 }
 
-.story-art__bar {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.6rem 0.8rem;
-  border-bottom: 1px solid var(--c-line);
-  background: #f8fafc;
-}
-
-.story-art__bar i {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #d5dde5;
-}
-
-.story-art__bar span {
-  flex: 1;
-  height: 14px;
-  margin-left: 0.6rem;
-  border-radius: 999px;
-  background: var(--c-line);
-}
-
-.story-art__body {
-  display: grid;
-  gap: 0.9rem;
-  padding: clamp(0.9rem, 2vw, 1.25rem);
-}
-
-.story-art__tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  font-size: 0.72rem;
-  font-weight: var(--fw-semibold);
-}
-
-.story-art__tabs b,
-.story-art__tabs span {
-  padding: 0.25rem 0.65rem;
-  border-radius: 999px;
-  background: var(--c-primary-tint);
-  color: var(--c-cta);
-}
-
-.story-art__tabs b {
-  background: var(--c-cta);
-  color: var(--c-white);
-}
-
-.story-art__grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.6rem;
-}
-
-.story-art__tile {
-  display: grid;
-  gap: 0.35rem;
-  padding: 0.5rem;
-  border: 1px solid var(--c-line);
-  border-radius: 10px;
-}
-
-.story-art__thumb {
-  display: grid;
-  aspect-ratio: 4 / 3;
-  place-items: center;
-  margin-bottom: 0.15rem;
-  border-radius: 7px;
-  background: linear-gradient(135deg, var(--c-primary-tint), #cfeaf8);
-  color: var(--c-secondary);
-}
-
-.story-art__line {
-  height: 7px;
-  border-radius: 999px;
-  background: var(--c-line);
-}
-
-.story-art__line--short {
-  width: 60%;
-  background: #cfe6f3;
-}
-
-.story-art__table {
-  display: grid;
-  border: 1px solid var(--c-line);
-  border-radius: 10px;
-}
-
-.story-art__row {
-  display: grid;
-  grid-template-columns: 1fr 1.4fr auto;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.5rem 0.75rem;
-}
-
-.story-art__row + .story-art__row {
-  border-top: 1px solid var(--c-line);
-}
-
-.story-art__row span {
-  height: 7px;
-  border-radius: 999px;
-  background: var(--c-line);
-}
-
-.story-art__row span:first-child {
-  background: #c9d6e2;
-}
-
-.story-art__row svg {
-  color: #12a150;
-}
-
-.story-art__cta {
-  display: inline-flex;
-  align-items: center;
-  justify-self: start;
-  gap: 0.4rem;
-  padding: 0.45rem 0.9rem;
-  border-radius: 999px;
-  background: var(--c-cta);
-  color: var(--c-white);
-  font-size: 0.75rem;
-  font-weight: var(--fw-semibold);
-}
-
-.story-art__badge {
-  position: absolute;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0.85rem 0.5rem 0.5rem;
-  border: 1px solid var(--c-line);
-  border-radius: 999px;
-  background: var(--c-white);
-  box-shadow: 0 16px 30px -18px rgba(18, 48, 74, 0.5);
-  color: var(--c-text);
-  font-size: 0.8rem;
-  font-weight: var(--fw-semibold);
-  white-space: nowrap;
-}
-
-.story-art__badge span {
-  display: grid;
-  width: 30px;
-  height: 30px;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--c-primary);
-  color: var(--c-white);
-}
-
-.story-art__badge--top {
-  top: 0.75rem;
-  right: 0.75rem;
-}
-
-.story-art__badge--bottom {
-  bottom: 0.75rem;
-  left: -0.5rem;
-}
-
-.story-art__badge--bottom span {
-  background: #12a150;
+.story-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* Closing CTA: reuses the service-page card (.cd-cta) with a real portfolio image */
@@ -716,14 +541,6 @@
     transform: translateX(-50%);
   }
 
-  .story-art__badge--top {
-    right: 0.5rem;
-  }
-
-  .story-art__badge--bottom {
-    right: 0.5rem;
-    left: auto;
-  }
 
   .studio__hero-image {
     height: clamp(7rem, 28vw, 14rem);

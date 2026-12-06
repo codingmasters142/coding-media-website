@@ -55,39 +55,22 @@ const faq = [
   ['How do I start a project?', 'Send an enquiry with what you need, who it’s for and any timing requirements. The team can then discuss scope and pricing.'],
 ]
 
-// Decorative illustration built from HTML, CSS and site icons: a product page
-// that is organised for buyers. Hidden from screen readers.
+// Real work instead of a drawn mock-up (owner, 6 Dec 2026): the Helium Foils
+// brochure and the Aditya Enterprises website we built.
 function StoryGraphic() {
   return (
-    <div className="story-art" aria-hidden="true">
-      <div className="story-art__window">
-        <div className="story-art__bar"><i /><i /><i /><span /></div>
-        <div className="story-art__body">
-          <div className="story-art__tabs"><b>All products</b><span>Packaging</span><span>Pharma</span></div>
-          <div className="story-art__grid">
-            {['Package', 'Pill', 'Lamp'].map((icon) => (
-              <div key={icon} className="story-art__tile">
-                <span className="story-art__thumb"><Icon name={icon} size={26} /></span>
-                <span className="story-art__line" />
-                <span className="story-art__line story-art__line--short" />
-              </div>
-            ))}
-          </div>
-          <div className="story-art__table">
-            {[0, 1, 2].map((row) => (
-              <div key={row} className="story-art__row"><span /><span /><Icon name="Check" size={14} /></div>
-            ))}
-          </div>
-          <div className="story-art__cta"><Icon name="PaperPlaneTilt" size={14} /> Send enquiry</div>
-        </div>
-      </div>
-      <div className="story-art__badge story-art__badge--top">
-        <span><Icon name="ListChecks" size={18} /></span> Easy to compare
-      </div>
-      <div className="story-art__badge story-art__badge--bottom">
-        <span><Icon name="Envelope" size={18} /></span> New enquiry
-      </div>
-    </div>
+    <figure className="story-photo">
+      <img
+        src="/brand/our-services-hero.webp"
+        srcSet="/brand/our-services-hero-700.webp 700w, /brand/our-services-hero.webp 1400w"
+        sizes="(max-width: 900px) 92vw, 560px"
+        width="1400"
+        height="1000"
+        loading="lazy"
+        decoding="async"
+        alt="Helium Foils product brochure and the Aditya Enterprises website on a laptop, both designed by Coding Media"
+      />
+    </figure>
   )
 }
 

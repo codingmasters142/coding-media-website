@@ -31,6 +31,8 @@ const email = git(['config', 'user.email'], root)
 const work = mkdtempSync(join(tmpdir(), 'cm-deploy-'))
 try {
   cpSync(dist, work, { recursive: true })
+  // Build-time file only (read by prerender-head.mjs); not needed on hosting.
+  rmSync(join(work, '.vite'), { recursive: true, force: true })
   git(['init', '-q', '-b', branch], work)
   git(['add', '-A'], work)
   git(['-c', `user.name=${name}`, '-c', `user.email=${email}`, 'commit', '-q', '-m', `Built site from main ${source}`], work)

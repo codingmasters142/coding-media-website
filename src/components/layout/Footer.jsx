@@ -45,132 +45,136 @@ export default function Footer() {
   const groupId = footerGroupFor(useLocation().pathname)
   const industries = INDUSTRY_GROUPS.find((g) => g.id === groupId)
   return (
-    <footer className="site-footer">
-      <ul className="container site-footer__trust" aria-label="Ratings and track record">
-        {SITE.trust.map((t) => (
-          <li key={t.label} className="site-footer__trust-item">
-            {t.stars ? (
-              <span className="site-footer__stars" role="img" aria-label={`${t.value} out of 5 stars`}>
-                {[1, 2, 3, 4, 5].map((n) => (
-                  <Icon key={n} name={t.stars >= n ? 'Star' : t.stars > n - 1 ? 'StarHalf' : 'Star'} size={18} className={t.stars > n - 1 ? '' : 'is-empty'} />
-                ))}
-              </span>
-            ) : (
-              <span className="site-footer__trust-icon" aria-hidden="true">
-                <Icon name={t.icon} size={20} />
-              </span>
-            )}
-            <span className="site-footer__trust-text">
-              <strong>{t.value}</strong> {t.label}
-            </span>
-          </li>
-        ))}
-      </ul>
-      <div className="container site-footer__grid">
-        <div className="site-footer__brand">
-          <div className="site-footer__logo">
-            <Wordmark />
-          </div>
-          <p>
-            A Jaipur agency for website development, digital marketing and creative design, working with businesses
-            since 2017.
-          </p>
-          <a className="site-footer__wa" href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer">
-            <Icon name="WhatsappLogo" size={20} />
-            WhatsApp
-          </a>
-          <ul className="site-footer__social" aria-label="Social media">
-            {SITE.social.map((s) => (
-              <li key={s.name}>
-                {s.href ? (
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`Coding Media on ${s.name}`}>
-                    <Icon name={s.icon} size={18} />
-                  </a>
+    <>
+      <div className="trust-band">
+          <ul className="container trust-band__list" aria-label="Ratings and track record">
+            {SITE.trust.map((t) => (
+              <li key={t.label} className="trust-band__item">
+                {t.stars ? (
+                  <span className="trust-band__stars" role="img" aria-label={`${t.value} out of 5 stars`}>
+                    {[1, 2, 3, 4, 5].map((n) => (
+                      <Icon key={n} name={t.stars >= n ? 'Star' : t.stars > n - 1 ? 'StarHalf' : 'Star'} size={26} className={t.stars > n - 1 ? '' : 'is-empty'} />
+                    ))}
+                  </span>
                 ) : (
-                  <span title={`${s.name} link coming soon`}>
-                    <Icon name={s.icon} size={18} />
-                    <span className="sr-only">{s.name}</span>
+                  <span className="trust-band__icon" aria-hidden="true">
+                    <Icon name={t.icon} size={28} />
                   </span>
                 )}
+                <span className="trust-band__text">
+                  <strong>{t.value}</strong> {t.label}
+                </span>
               </li>
             ))}
           </ul>
-        </div>
-
-        <nav className="site-footer__col" aria-label="Footer">
-          <h2 className="site-footer__title">Quick links</h2>
-          <ul>
-            {FOOTER_LINKS.map((l) => (
-              <li key={l.to}>
-                <Link to={l.to}>{l.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div className="site-footer__col">
-          <h2 className="site-footer__title">Services</h2>
-          <ul>
-            {SERVICE_LINKS.map((l) => (
-              <li key={l.to}>
-                <Link to={l.to}>{l.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="site-footer__col">
-          <h2 className="site-footer__title">Contact</h2>
-          <ul className="site-footer__contact">
-            <li>
-              <span className="site-footer__ci">
-                <Icon name="Phone" size={16} />
-              </span>
-              <a href={SITE.phoneHref}>{SITE.phone}</a>
-            </li>
-            <li>
-              <span className="site-footer__ci">
-                <Icon name="Envelope" size={16} />
-              </span>
-              <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-            </li>
-            <li>
-              <span className="site-footer__ci">
-                <Icon name="MapPin" size={16} />
-              </span>
-              <span>
-                {SITE.locality}, {SITE.region}, {SITE.countryName}
-              </span>
-            </li>
-          </ul>
-        </div>
       </div>
+      <footer className="site-footer">
+        <div className="container site-footer__grid">
+          <div className="site-footer__brand">
+            <div className="site-footer__logo">
+              <Wordmark />
+            </div>
+            <p>
+              A Jaipur agency for website development, digital marketing and creative design, working with businesses
+              since 2017.
+            </p>
+            <a className="site-footer__wa" href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer">
+              <Icon name="WhatsappLogo" size={20} />
+              WhatsApp
+            </a>
+            <ul className="site-footer__social" aria-label="Social media">
+              {SITE.social.map((s) => (
+                <li key={s.name}>
+                  {s.href ? (
+                    <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`Coding Media on ${s.name}`}>
+                      <Icon name={s.icon} size={18} />
+                    </a>
+                  ) : (
+                    <span title={`${s.name} link coming soon`}>
+                      <Icon name={s.icon} size={18} />
+                      <span className="sr-only">{s.name}</span>
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
 
-      {industries && (
-        <nav className="container site-footer__industries" aria-label={`${industries.title} by industry`}>
-          <h2 className="site-footer__title site-footer__industries-title">{industries.title} by industry</h2>
-          <ul className="site-footer__industries-list">
-            {industries.links.map((l) => (
-              <li key={l.to}>
-                <Link to={l.to}>{l.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
+          <nav className="site-footer__col" aria-label="Footer">
+            <h2 className="site-footer__title">Quick links</h2>
+            <ul>
+              {FOOTER_LINKS.map((l) => (
+                <li key={l.to}>
+                  <Link to={l.to}>{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-      <div className="container site-footer__bottom">
-        <div className="site-footer__bottom-inner">
-          <p>© {year} Coding Media. All rights reserved.</p>
-          <ul className="site-footer__legal" aria-label="Legal">
-            {LEGAL_LINKS.map((l) => (
-              <li key={l.to}>
-                <Link to={l.to}>{l.label}</Link>
+          <div className="site-footer__col">
+            <h2 className="site-footer__title">Services</h2>
+            <ul>
+              {SERVICE_LINKS.map((l) => (
+                <li key={l.to}>
+                  <Link to={l.to}>{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="site-footer__col">
+            <h2 className="site-footer__title">Contact</h2>
+            <ul className="site-footer__contact">
+              <li>
+                <span className="site-footer__ci">
+                  <Icon name="Phone" size={16} />
+                </span>
+                <a href={SITE.phoneHref}>{SITE.phone}</a>
               </li>
-            ))}
-          </ul>
+              <li>
+                <span className="site-footer__ci">
+                  <Icon name="Envelope" size={16} />
+                </span>
+                <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+              </li>
+              <li>
+                <span className="site-footer__ci">
+                  <Icon name="MapPin" size={16} />
+                </span>
+                <span>
+                  {SITE.locality}, {SITE.region}, {SITE.countryName}
+                </span>
+              </li>
+            </ul>
+          </div>
         </div>
-      </div>
-    </footer>
+
+        {industries && (
+          <nav className="container site-footer__industries" aria-label={`${industries.title} by industry`}>
+            <h2 className="site-footer__title site-footer__industries-title">{industries.title} by industry</h2>
+            <ul className="site-footer__industries-list">
+              {industries.links.map((l) => (
+                <li key={l.to}>
+                  <Link to={l.to}>{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+
+        <div className="container site-footer__bottom">
+          <div className="site-footer__bottom-inner">
+            <p>© {year} Coding Media. All rights reserved.</p>
+            <ul className="site-footer__legal" aria-label="Legal">
+              {LEGAL_LINKS.map((l) => (
+                <li key={l.to}>
+                  <Link to={l.to}>{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </footer>
+    </>
   )
 }

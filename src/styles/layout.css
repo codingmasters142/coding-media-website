@@ -129,9 +129,10 @@
   justify-content: center;
   width: 44px;
   height: 44px;
-  border: 1px solid var(--c-line);
+  margin-left: -10px;
+  border: 0;
   border-radius: 50%;
-  background: var(--c-white);
+  background: transparent;
   color: var(--c-text);
   cursor: pointer;
 }
@@ -139,6 +140,14 @@
 @media (max-width: 900px) {
   .menu-toggle {
     display: inline-flex;
+  }
+
+  .site-header__inner {
+    gap: 0.25rem;
+  }
+
+  .site-header__inner > .wordmark {
+    margin-right: auto;
   }
 
 
@@ -497,13 +506,18 @@
   color: var(--c-white);
 }
 
+.site-header__whatsapp-label {
+  display: none;
+}
+
+/* Phones: the button says "WhatsApp" instead of the number */
 @media (max-width: 480px) {
   .site-header__whatsapp-num {
     display: none;
   }
 
-  .site-header__whatsapp {
-    padding: 0.5rem;
+  .site-header__whatsapp-label {
+    display: inline;
   }
 }
 
@@ -903,54 +917,61 @@
 }
 
 /* Ratings and track record strip at the top of the footer (owner, 6 Dec 2026) */
-.site-footer__trust {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
-  margin-bottom: 2.5rem;
-  padding-bottom: 2rem;
-  list-style: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+/* Ratings strip above the footer (owner, 6 Dec 2026): grey band, large icons */
+.trust-band {
+  background: #f3f3f3;
+  padding-block: 2.5rem;
 }
 
-.site-footer__trust-item {
+.trust-band__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.trust-band__item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.75rem;
   text-align: center;
 }
 
-.site-footer__stars {
+.trust-band__stars {
   display: inline-flex;
+  align-items: center;
+  height: 52px;
   gap: 2px;
   color: #f5b301;
 }
 
-.site-footer__stars .is-empty {
-  color: rgba(255, 255, 255, 0.3);
+.trust-band__stars .is-empty {
+  color: #c9ced6;
 }
 
-.site-footer__trust-icon {
+.trust-band__icon {
   display: inline-grid;
   place-items: center;
-  color: var(--c-primary);
-}
-
-.site-footer__trust-text {
-  font-size: var(--fs-small);
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.site-footer__trust-text strong {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--c-primary);
   color: #fff;
-  font-weight: var(--fw-semibold);
+}
+
+.trust-band__text {
+  font-size: 1.0625rem;
+  color: var(--c-text);
+}
+
+.trust-band__text strong {
+  font-weight: var(--fw-bold, 700);
 }
 
 @media (max-width: 760px) {
-  .site-footer__trust {
+  .trust-band__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 1.5rem;
+    row-gap: 2rem;
   }
 }

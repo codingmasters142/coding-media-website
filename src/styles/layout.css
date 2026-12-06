@@ -901,3 +901,56 @@
 .page-loading {
   min-height: 100vh;
 }
+
+/* Ratings and track record strip at the top of the footer (owner, 6 Dec 2026) */
+.site-footer__trust {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  padding-bottom: 2rem;
+  list-style: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.site-footer__trust-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.site-footer__stars {
+  display: inline-flex;
+  gap: 2px;
+  color: #f5b301;
+}
+
+.site-footer__stars .is-empty {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.site-footer__trust-icon {
+  display: inline-grid;
+  place-items: center;
+  color: var(--c-primary);
+}
+
+.site-footer__trust-text {
+  font-size: var(--fs-small);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.site-footer__trust-text strong {
+  color: #fff;
+  font-weight: var(--fw-semibold);
+}
+
+@media (max-width: 760px) {
+  .site-footer__trust {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 1.5rem;
+  }
+}

@@ -7,6 +7,7 @@ import {
   Buildings, HardHat, GraduationCap, CookingPot, Gift, Airplane, Couch, Eye, Syringe, Cylinder, Tag, PenNib, Scales, Scissors, User,
   Truck, Plug, Power, Fan, SolarPanel, BatteryFull, Ruler, Table, Stack, SealCheck, ClipboardText, Cpu, House, FilmSlate,
   Tooth, Barbell, PawPrint, Flask, ShieldCheck, Briefcase, GameController, Bathtub, Wine, Key, Certificate, ChartBar, Student, Toolbox, Bank, Coffee, Translate, Scan,
+  Database, QrCode, Motorcycle, DeviceTablet, Broom, Confetti, Tree, Money, UserPlus, Fingerprint, Calculator, Kanban, Headset, Ticket, Heart, Presentation, TreeStructure, Baby, CreditCard, IdentificationCard, Star, StarHalf,
 } from '@phosphor-icons/react'
 
 // Every icon on the site is a flat SVG from one family (Phosphor). Filled weight by
@@ -19,6 +20,7 @@ const ICONS = {
   Buildings, HardHat, GraduationCap, CookingPot, Gift, Airplane, Couch, Eye, Syringe, Cylinder, Tag, PenNib, Scales, Scissors, User,
   Truck, Plug, Power, Fan, SolarPanel, BatteryFull, Ruler, Table, Stack, SealCheck, ClipboardText, Cpu, House, FilmSlate,
   Tooth, Barbell, PawPrint, Flask, ShieldCheck, Briefcase, GameController, Bathtub, Wine, Key, Certificate, ChartBar, Student, Toolbox, Bank, Coffee, Translate, Scan,
+  Database, QrCode, Motorcycle, DeviceTablet, Broom, Confetti, Tree, Money, UserPlus, Fingerprint, Calculator, Kanban, Headset, Ticket, Heart, Presentation, TreeStructure, Baby, CreditCard, IdentificationCard, Star, StarHalf,
 }
 
 export default function Icon({ name, size = 24, className = '', ...rest }) {

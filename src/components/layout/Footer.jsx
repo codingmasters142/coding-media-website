@@ -11,6 +11,7 @@ const SERVICE_LINKS = [
   { label: 'WordPress websites', to: ROUTES.wordpressWebsites },
   { label: 'SEO', to: servicePath('seo') },
   { label: 'AI chatbots', to: servicePath('ai-chatbot') },
+  { label: 'ERP and CRM software', to: servicePath('erp-software-development') },
 ]
 
 // Keyword and industry pages that are linked from the footer only, not the
@@ -45,6 +46,26 @@ export default function Footer() {
   const industries = INDUSTRY_GROUPS.find((g) => g.id === groupId)
   return (
     <footer className="site-footer">
+      <ul className="container site-footer__trust" aria-label="Ratings and track record">
+        {SITE.trust.map((t) => (
+          <li key={t.label} className="site-footer__trust-item">
+            {t.stars ? (
+              <span className="site-footer__stars" role="img" aria-label={`${t.value} out of 5 stars`}>
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <Icon key={n} name={t.stars >= n ? 'Star' : t.stars > n - 1 ? 'StarHalf' : 'Star'} size={18} className={t.stars > n - 1 ? '' : 'is-empty'} />
+                ))}
+              </span>
+            ) : (
+              <span className="site-footer__trust-icon" aria-hidden="true">
+                <Icon name={t.icon} size={20} />
+              </span>
+            )}
+            <span className="site-footer__trust-text">
+              <strong>{t.value}</strong> {t.label}
+            </span>
+          </li>
+        ))}
+      </ul>
       <div className="container site-footer__grid">
         <div className="site-footer__brand">
           <div className="site-footer__logo">

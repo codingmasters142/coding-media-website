@@ -1,5 +1,14 @@
 # Changelog
 
+## 6 Dec 2026: business software pages, merged homepage card, ratings strip
+
+- 10 new service pages in a new `software` category (`src/data/services/software.js`): hospital management software and clinic CRM, restaurant POS, hotel management (PMS), HRMS and payroll, real estate CRM, custom ERP, custom CRM, event management, manufacturing management and school management software. Category defaults (steps, why us, CTA, related, FAQs) in `shared.js`; quick answers (how to choose, ready-made vs custom, timeline) in `answers.js`; titles and descriptions in `pricing.js` (no price, "Custom quote", work starts within 1 week); sample hero pictures in `heroVisuals.js`; share images in `public/brand/og/`; sitemap updated (91 URLs). No portfolio section until real software work exists. WhatsApp automation links to the existing WhatsApp AI agent page.
+- Header Services menu: "Website and E-commerce" is now one group, plus a new "Business Software and CRM" group (`SERVICE_GROUPS` in `src/data/services/index.js`, `nav.json` regenerated).
+- Homepage services: the Website and E-commerce cards are merged into "Website and E-commerce Development" (WordPress, custom websites, Shopify, WooCommerce) and a new "Business Software and CRM" card links Hospital management, Restaurant POS, ERP and Custom CRM (`src/data/services.js`).
+- Footer ratings strip on every page, as stated by the owner: 5.0 rating on Google, 4.7 on IndiaMART, 100% projects delivered, client satisfaction as our goal (`SITE.trust` in `src/data/site.js`, `Footer.jsx`, `.site-footer__trust` in `layout.css`). No AggregateRating schema, since these are our own figures.
+- New Phosphor icons in `Icon.jsx` for the software pages and stars.
+- Tests: eslint clean, `npm run build` (90 pages + 404 + homepage), each software page has one H1, its own title and FAQPage schema, ratings strip in every page, homepage cards and a software page checked in the browser at desktop and 375px (no horizontal overflow).
+
 ## 6 Dec 2026: real pictures instead of drawn skeleton mock-ups
 
 - About page "Websites and Catalogs That Help Customers Choose You": the drawn product-page mock-up (grey boxes, lines and badges) is replaced by our real Helium Foils brochure and Aditya Enterprises website picture (`StoryGraphic` in `src/pages/AboutStudioPage.jsx`, `.story-photo` in `src/styles/about-studio.css`; old `.story-art` styles removed).

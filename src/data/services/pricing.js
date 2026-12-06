@@ -21,6 +21,57 @@ const AI = 96000
 const CAT_PAGE = 959
 
 export const SERVICE_PRICING = {
+  // Business software (owner, 6 Dec 2026): quoted per project, no owner price yet.
+  'hospital-management-software': {
+    from: null, time: '1 week', start: true,
+    title: 'Hospital Management Software & Clinic CRM | Coding Media',
+    desc: 'Hospital and clinic management software: appointments, OPD, IPD, patient records, billing, pharmacy, lab and WhatsApp reminders. Get a module-wise quote.',
+  },
+  'restaurant-pos-software': {
+    from: null, time: '1 week', start: true,
+    title: 'Restaurant POS & Management Software | Coding Media',
+    desc: 'Restaurant POS software with billing, QR table ordering, kitchen display, recipe-based stock and loyalty for cafés, QSRs and chains. Get a quote.',
+  },
+  'hotel-management-software': {
+    from: null, time: '1 week', start: true,
+    title: 'Hotel Management Software & PMS | Coding Media',
+    desc: 'Hotel PMS software with a reservation chart, front desk, housekeeping, guest billing, banquets and OTA bookings via your channel manager. Get a quote.',
+  },
+  'hrms-payroll-software': {
+    from: null, time: '1 week', start: true,
+    title: 'HRMS & Payroll Software Development | Coding Media',
+    desc: 'HRMS and payroll software with mobile attendance, leave approvals, payroll, payslips, appraisals and a hiring tracker for growing teams. Get a quote.',
+  },
+  'real-estate-crm': {
+    from: null, time: '1 week', start: true,
+    title: 'Real Estate CRM Software for Builders | Coding Media',
+    desc: 'Real estate CRM for builders and brokers: portal and ad leads, site visits, follow-ups, unit inventory, bookings and payment reminders. Get a quote.',
+  },
+  'erp-software-development': {
+    from: null, time: '1 week', start: true,
+    title: 'Custom ERP Software Development Company | Coding Media',
+    desc: 'Custom ERP software for manufacturers, traders and distributors: sales, purchase, inventory, production, Tally export and reports. Get a quote.',
+  },
+  'custom-crm-development': {
+    from: null, time: '1 week', start: true,
+    title: 'Custom CRM Development Company | Coding Media',
+    desc: 'Custom CRM and company management software: leads, deal pipeline, quotations, tasks, service requests and WhatsApp reminders. Get a quote.',
+  },
+  'event-management-software': {
+    from: null, time: '1 week', start: true,
+    title: 'Event Management Software Development | Coding Media',
+    desc: 'Event management software for planners and venues: bookings, guest lists, RSVP, QR tickets and check-in, vendor tasks and payments. Get a quote.',
+  },
+  'manufacturing-management-software': {
+    from: null, time: '1 week', start: true,
+    title: 'Manufacturing Management Software | Coding Media',
+    desc: 'Manufacturing software for factories: work orders, BOM, raw material stock, production stages, quality checks and dispatch. Get a quote.',
+  },
+  'school-management-software': {
+    from: null, time: '1 week', start: true,
+    title: 'School Management Software & ERP | Coding Media',
+    desc: 'School management software for admissions, fees, attendance, timetables, exams, report cards and WhatsApp updates to parents. Get a quote.',
+  },
   // Industry pages (owner's 60-topic brief, 6 Dec 2026). Same owner prices as
   // the parent service: websites from ₹24,000, catalog design ₹959 per page,
   // AI agents from ₹96,000; social media, packaging and brochure design are quoted.

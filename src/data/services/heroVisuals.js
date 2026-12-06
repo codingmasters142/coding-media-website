@@ -60,6 +60,17 @@ HERO_VISUALS['company-profile-design'] = h('company-profile-design', 'Intellibyt
 // Industry pages (6 Dec 2026): pictures made from our own client work, or the
 // parent service's sample picture where no client work fits (see docs/ASSET_SOURCES.md).
 Object.assign(HERO_VISUALS, {
+  // Business software (6 Dec 2026): sample illustrations until real project screens exist.
+  'hospital-management-software': h('hospital-management-software', 'Sample hospital patient portal with departments and an appointment calendar, shown on a laptop and phone', { lottie: 'web' }),
+  'restaurant-pos-software': h('restaurant-pos-software', 'Sample business dashboard with orders, stock and payments, shown on a laptop', { lottie: 'web' }),
+  'hotel-management-software': h('hotel-management-software', 'Sample web application on a laptop, with layout blocks, a speed gauge and a security lock', { lottie: 'web' }),
+  'hrms-payroll-software': h('hrms-payroll-software', 'Sample people list and summary dashboard on a tablet', { lottie: 'web' }),
+  'real-estate-crm': h('real-estate-crm', 'Sample lead list and sales funnel dashboard on a tablet', { lottie: 'web' }),
+  'erp-software-development': h('erp-software-development', 'Sample business dashboard with orders, stock, warehouse and payments, shown on a laptop', { lottie: 'web' }),
+  'custom-crm-development': h('custom-crm-development', 'Sample lead list and sales funnel dashboard on a tablet', { lottie: 'web' }),
+  'event-management-software': h('event-management-software', 'Sample automated workflow: new enquiry, processing, spreadsheet update, invoice and message', { lottie: 'web' }),
+  'manufacturing-management-software': h('manufacturing-management-software', 'Sample business dashboard with orders, stock, warehouse and payments, shown on a laptop', { lottie: 'web' }),
+  'school-management-software': h('school-management-software', 'Sample web application on a laptop, with layout blocks, a speed gauge and a security lock', { lottie: 'web' }),
   // Real work instead of the drawn card (owner, 6 Dec 2026: no skeleton pictures).
   'app-ui': h('app-ui', 'Four live client websites built by Coding Media, shown in browser frames'),
   'logo-design': h('logo-design', 'Cleome skincare packaging designed by Coding Media: green gift box with matching bottle, tube and jar', { width: 1120, height: 747 }),

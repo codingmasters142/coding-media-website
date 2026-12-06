@@ -182,7 +182,6 @@
 
 .cd-crumbs a:hover {
   color: var(--accent);
-  text-decoration: underline;
 }
 
 .cd-crumbs [aria-current='page'] {

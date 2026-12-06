@@ -1,5 +1,13 @@
 # Changelog
 
+## 6 Dec 2026: still hero, scroll mouse, shorter One Partner intro, no hover underline
+
+- Homepage hero picture no longer tilts or shifts with the cursor (cursor parallax removed from `Hero.jsx` and `home.css`). Only the small badges still float.
+- Hero scroll mouse: 24 by 38px, 24px from the bottom so it is never cut off, dot centred inside it.
+- "One Partner" section intro cut to one sentence (`src/data/compare.js`).
+- Flaticon credit moved out of the footer (owner did not want it there) into an "Icon credits" section of the Terms and Conditions page (`src/data/legal.js`), which keeps the free licence's credit on the site.
+- Links no longer underline on hover: blog cards, breadcrumbs, footer legal links, legal contents list, FAQ links, Our Services links. They change colour instead.
+
 ## 6 Dec 2026: Flaticon icons, hamburger menu, Google 4.9, scroll cue
 
 - Every icon on the site, arrows included, is now a free Flaticon UIcons icon (solid rounded; regular rounded on line-icon pages; brand logos from UIcons brands). The font glyphs are turned into SVG paths by `scripts/uicons/gen.py` from `scripts/uicons/map.py` into `src/components/ui/icons/fill.js` and `line.js`; no icon font is loaded. `Icon.jsx` rewritten, new `LineIcon.jsx`, `@phosphor-icons/react` removed. Main script went from 865 KB to 452 KB.

@@ -23,9 +23,9 @@ function Badge({ badge, index }) {
 
 // Right column of the hero: logo-blue gradient panel with two thin rings,
 // photo of a man holding a laptop (supplied by the client, background
-// removed), glass fact badges and small shapes. Layers move at different
-// depths with the cursor (--mx/--my set in Hero.jsx). Motion is CSS only and
-// stops under prefers-reduced-motion.
+// removed), glass fact badges and small shapes. The panel and photo stay
+// still (no cursor tilt, owner 6 Dec 2026); the small badges float, in CSS,
+// and stop under prefers-reduced-motion.
 export default function HeroVisual() {
   return (
     <div className="hero__visual">

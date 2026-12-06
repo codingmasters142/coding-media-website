@@ -1,49 +1,15 @@
-import { useEffect, useRef } from 'react'
 import Button from '../ui/Button'
 import Icon from '../ui/Icon'
 import HeroVisual from './HeroVisual'
 import { ROUTES, SITE } from '../../data/site'
 import { HERO_LEAD, HERO_POINTS as POINTS, HERO_WORDS as WORDS } from '../../data/hero'
 
-const canAnimate = () =>
-  typeof window !== 'undefined' &&
-  window.matchMedia('(pointer: fine)').matches &&
-  !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
 // `visual` swaps the right column: the photo panel (default) or the laptop
 // mockup used by the 'laptop' hero option.
 export default function Hero({ visual = <HeroVisual /> }) {
-  const heroRef = useRef(null)
-
-  // Cursor parallax: writes --mx / --my (-1 to 1) on the hero. CSS moves the
-  // panel, photo and badges by different amounts. Mouse only, never on touch.
-  useEffect(() => {
-    const hero = heroRef.current
-    if (!hero || !canAnimate()) return undefined
-    let frame = 0
-    const onMove = (e) => {
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(() => {
-        const r = hero.getBoundingClientRect()
-        hero.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3))
-        hero.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3))
-      })
-    }
-    const onLeave = () => {
-      hero.style.setProperty('--mx', 0)
-      hero.style.setProperty('--my', 0)
-    }
-    hero.addEventListener('pointermove', onMove)
-    hero.addEventListener('pointerleave', onLeave)
-    return () => {
-      cancelAnimationFrame(frame)
-      hero.removeEventListener('pointermove', onMove)
-      hero.removeEventListener('pointerleave', onLeave)
-    }
-  }, [])
 
   return (
-    <section className="hero" ref={heroRef} aria-labelledby="hero-title">
+    <section className="hero" aria-labelledby="hero-title">
       <div className="hero__light" aria-hidden="true" />
       <div className="container hero__inner">
         <div className="hero__copy">

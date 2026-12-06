@@ -772,7 +772,6 @@
 
 .site-footer__legal a:hover {
   color: #fff;
-  text-decoration: underline;
 }
 
 /* Cookie notice (src/components/layout/CookieNotice.jsx). Bottom left, clear

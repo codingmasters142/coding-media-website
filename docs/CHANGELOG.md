@@ -5,6 +5,7 @@
 - Website and online store pages (13 pages built with `svc('web')`) now have their own process steps, "how to choose" answer, comparison question, "what do I need to send" and "can I update it" answers and why-us card, from the new `src/data/services/webCopy.js`. `svc()` in `shared.js` and `quickAnswers()` in `answers.js` use them and fall back to the shared category copy for other pages. A page that asks "Can I update ..." in its own FAQ no longer gets the shared question too (static website page, which also fixes a wrong "yes, you can edit it" answer there).
 - Shared sentences across the 8 core website pages: 974 words before, 772 after (what is left is section subtitles, client site names and the closing lines). Highest 5-word-shingle similarity between core website pages: 0.45 before, 0.32 after.
 - Business address from the owner: Near Nagar Nigam Office, Sanganer, Jaipur, Rajasthan 302029. Added to `SITE` (`streetAddress`, `postalCode`), the footer, the contact section and the PostalAddress schema in `index.html`, `AboutStudioPage.jsx` and `CaseStudyPage.jsx`.
+- Google Business Profile from the owner (Place ID confirmed to match `googlePlace.js`): `SITE.mapsUrl`, `hasMap` in the Organization schema, and the footer and contact addresses open it on Google Maps.
 - Tests: eslint clean, `npm run build`, static page FAQ and address checked in `dist/`, contact page checked at 375px (no horizontal overflow).
 
 ## 6 Dec 2026: SEO and GEO audit fixes (`docs/SEO_AUDIT_2026-12-06.md`)

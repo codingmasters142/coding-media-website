@@ -141,9 +141,9 @@ export default function Footer() {
                 <span className="site-footer__ci">
                   <Icon name="MapPin" size={16} />
                 </span>
-                <span>
+                <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer">
                   {SITE.streetAddress}, {SITE.locality}, {SITE.region} {SITE.postalCode}
-                </span>
+                </a>
               </li>
             </ul>
           </div>

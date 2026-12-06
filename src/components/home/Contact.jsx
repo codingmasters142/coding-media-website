@@ -7,7 +7,7 @@ const CHANNELS = [
   { icon: 'WhatsappLogo', label: 'WhatsApp', value: SITE.whatsapp, href: SITE.whatsappHref, external: true },
   { icon: 'Phone', label: 'Call us', value: SITE.phone, href: SITE.phoneHref },
   { icon: 'Envelope', label: 'Email', value: SITE.email, href: `mailto:${SITE.email}` },
-  { icon: 'MapPin', label: 'Location', value: `${SITE.streetAddress}, ${SITE.locality}, ${SITE.region} ${SITE.postalCode}` },
+  { icon: 'MapPin', label: 'Location', value: `${SITE.streetAddress}, ${SITE.locality}, ${SITE.region} ${SITE.postalCode}`, href: SITE.mapsUrl, external: true },
 ]
 
 export default function Contact({ standalone = false }) {

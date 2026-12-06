@@ -22,6 +22,9 @@ export const SITE = {
   // section and used in the PostalAddress schema; keep them identical.
   streetAddress: 'Near Nagar Nigam Office, Sanganer',
   postalCode: '302029',
+  // Google Business Profile (link from the owner, 6 Dec 2026; same listing as
+  // the Place ID in src/lib/googlePlace.js). Used for the address link and hasMap.
+  mapsUrl: 'https://www.google.com/maps?cid=9576048912535870108',
   logo: '/brand/coding-media-logo.webp',
   // Ratings and delivery record given by the owner (6 Dec 2026), shown in the
   // footer on every page. Visible text only: no AggregateRating schema, as

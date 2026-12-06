@@ -139,7 +139,7 @@ export default function Header() {
           aria-label={open ? 'Close menu' : 'Open menu'}
           onClick={() => setOpen((v) => !v)}
         >
-          <Icon name={open ? 'X' : 'DotsThreeVertical'} size={28} />
+          <Icon name={open ? 'X' : 'List'} size={28} weight="bold" />
         </button>
         <Wordmark />
         <nav className="site-nav" aria-label="Main" onClick={onNavClick}>

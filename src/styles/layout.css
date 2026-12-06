@@ -127,14 +127,23 @@
   display: none;
   align-items: center;
   justify-content: center;
-  width: 44px;
+  width: 36px;
   height: 44px;
-  margin-left: -10px;
+  margin-left: -6px;
+  padding: 0;
   border: 0;
-  border-radius: 50%;
+  border-radius: 6px;
   background: transparent;
   color: var(--c-text);
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Plain three-line icon: no circle or fill. Keyboard users still get a tight focus ring. */
+.menu-toggle:focus-visible {
+  outline-width: 2px;
+  outline-offset: 0;
+  border-radius: 6px;
 }
 
 @media (max-width: 900px) {

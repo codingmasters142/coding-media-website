@@ -1,5 +1,11 @@
 # Changelog
 
+## 6 Dec 2026: mobile hero photo on top, facts side by side
+
+- Homepage hero on phones: the photo card is back on top (max 360px), heading and buttons below, soft tint kept (`home.css`).
+- "Why Businesses Choose" facts on phones: one per row, number on the left and label beside it (`home.css`).
+- Tests: `npm run build`, homepage checked at 375px, no horizontal overflow.
+
 ## 6 Dec 2026: mobile menu sidebar, mobile layout fixes, share banner
 
 - Header: menu icon 10% smaller (25px); on phones the menu is a left sidebar with the logo and close button at the top, "Build digital trust", Chat on WhatsApp and Call us at the bottom, a dimmed backdrop, no page scroll behind it (`Header.jsx`, `layout.css`).

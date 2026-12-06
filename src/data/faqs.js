@@ -19,7 +19,7 @@ export const FAQS = [
   },
   {
     q: 'Do you work with businesses across India?',
-    a: 'Yes. We take projects from Delhi, Mumbai and every other part of India. Briefs, feedback and approvals happen over WhatsApp, email and video calls, so you never need to visit us.',
+    a: 'Yes. We take projects from Mumbai, Delhi, Pune, every part of Rajasthan and the rest of India. Briefs, feedback and approvals happen over WhatsApp, email and video calls, so you never need to visit us.',
   },
   {
     q: 'Why choose Coding Media?',

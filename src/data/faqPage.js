@@ -41,7 +41,7 @@ export const FAQ_GROUPS = [
       },
       {
         q: 'Do you work with clients outside Jaipur?',
-        a: 'Yes. Our team is in Jaipur, Rajasthan, and we take projects from Delhi, Mumbai and the rest of India. Briefs, reviews and approvals happen on WhatsApp, email and video calls, so you never need to visit us.',
+        a: 'Yes. Our team is in Jaipur, Rajasthan, and we take projects from Mumbai, Delhi, Pune, all over Rajasthan and the rest of India. Briefs, reviews and approvals happen on WhatsApp, email and video calls, so you never need to visit us.',
       },
       {
         q: 'How does a project start?',

@@ -7,7 +7,17 @@ export const SITE = {
   region: 'Rajasthan',
   country: 'IN',
   countryName: 'India',
-  serviceAreas: ['Jaipur', 'Delhi', 'Mumbai', 'Pan India'],
+  // Target markets (owner, 6 Dec 2026): all of India, with Mumbai, Delhi, Pune
+  // and all of Rajasthan as the main targets. No office outside Jaipur.
+  serviceAreas: ['Mumbai', 'Delhi', 'Pune', 'Jaipur', 'Rajasthan', 'Pan India'],
+  areaServed: [
+    { '@type': 'City', name: 'Mumbai' },
+    { '@type': 'City', name: 'Delhi' },
+    { '@type': 'City', name: 'Pune' },
+    { '@type': 'City', name: 'Jaipur' },
+    { '@type': 'State', name: 'Rajasthan' },
+    { '@type': 'Country', name: 'India' },
+  ],
   // Contact details as published on codingmedia.in.
   email: 'codingmediain@gmail.com',
   phone: '+91 83064 71487',

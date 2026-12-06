@@ -1,5 +1,52 @@
-node_modules
-dist
-.DS_Store
+# Files that never go to GitHub. See docs/DEPLOYMENT.md for what goes to hosting.
+
+# Dependencies (rebuilt with npm install)
+node_modules/
+
+# Build output (rebuilt with npm run build; this folder is what goes to hosting)
+dist/
+dist-ssr/
+*.local
+
+# Secrets and local settings. .env.example has no secrets and stays in Git.
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Vite and tool caches
+.vite/
+.cache/
+.eslintcache
+.temp/
+.tmp/
+coverage/
+
+# Logs
 *.log
-.env*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Python (scripts/uicons)
+__pycache__/
+*.pyc
+.venv/
+
+# Editors and operating systems
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.suo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archives and backups made by hand
+*.zip
+*.rar
+*.7z
+*.bak
+*.tmp

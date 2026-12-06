@@ -43,11 +43,7 @@ export function serviceSchema(s) {
         description: s.intro,
         provider: { '@id': `${SITE.url}/#organization` },
         ...(image && { image: { '@id': `${url}#primaryimage` } }),
-        areaServed: [
-          { '@type': 'City', name: 'Jaipur' },
-          { '@type': 'Country', name: 'India' },
-          { '@type': 'Place', name: 'Worldwide' },
-        ],
+        areaServed: [...SITE.areaServed, { '@type': 'Place', name: 'Worldwide' }],
         ...(s.audience && { audience: { '@type': 'BusinessAudience', audienceType: s.audience } }),
         availableChannel: {
           '@type': 'ServiceChannel',

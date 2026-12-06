@@ -13,3 +13,7 @@ npm run lint
 ```
 
 Requires Node.js 18 or newer.
+
+## Deploy
+
+Only the contents of `dist/` go to hosting. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for what goes to GitHub and what goes to hosting.

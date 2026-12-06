@@ -81,7 +81,7 @@ export const CATALOG_ABOUT = {
   paras: [
     'Online catalog design is the layout of your products, photos, codes, sizes and prices into a printed book or PDF, done by a design studio over the internet. Buyers browse it, compare products and order from it. A good catalog answers most of their questions before they pick up the phone.',
     'Manufacturers, wholesalers, exporters and distributors usually need one when the range grows past what a few WhatsApp photos or a price sheet can show. Sales teams take it to meetings, dealers keep it at the counter and overseas buyers read it before a trade fair.',
-    'Most of the work is order and repetition. Each product sits in the same grid, with its photo, code, size and price in the same spot, so buyers learn the layout once. Coding Media works from Jaipur and runs the whole job online, so a business in Delhi, Mumbai or outside India gets the same process.',
+    'Most of the work is order and repetition. Each product sits in the same grid, with its photo, code, size and price in the same spot, so buyers learn the layout once. Coding Media works from Jaipur and runs the whole job online, so a business in Mumbai, Delhi, Pune, anywhere in Rajasthan or outside India gets the same process.',
     'You get the finished design twice: a print-ready file for your printer and a light PDF for WhatsApp, email and your website.',
   ],
 }
@@ -369,11 +369,7 @@ export function catalogSchema() {
         description: CATALOG_HERO.intro,
         provider: { '@id': `${SITE.url}/#organization` },
         image: { '@id': `${url}#primaryimage` },
-        areaServed: [
-          { '@type': 'City', name: 'Jaipur' },
-          { '@type': 'Country', name: 'India' },
-          { '@type': 'Place', name: 'Worldwide' },
-        ],
+        areaServed: [...SITE.areaServed, { '@type': 'Place', name: 'Worldwide' }],
         audience: { '@type': 'BusinessAudience', audienceType: 'Manufacturers, wholesalers, distributors and exporters' },
         availableChannel: {
           '@type': 'ServiceChannel',

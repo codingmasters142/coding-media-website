@@ -139,7 +139,7 @@ export default function CatalogDesignPage() {
           <div className="cd-hero__grid">
             <div className="cd-hero__copy">
               <h1 id="cd-title" className="cd-hero__title">
-                Product <span className="cd-accent">Catalogue Design</span> Services in India
+                Product <span className="cd-accent">Catalog Design</span> Services in India
               </h1>
               <p className="cd-hero__intro">{CATALOG_HERO.intro}</p>
               <ul className="cd-checks cd-hero__points">
@@ -223,25 +223,33 @@ export default function CatalogDesignPage() {
         </div>
       </section>
 
-      {/* 3. Portfolio: real catalogue case studies */}
+      {/* 3. Portfolio: real catalog case studies */}
       <section className="cd-sec cd-sec--tint" aria-labelledby="cd-work">
         <div className="cd-wrap">
           <Head id="cd-work" t={CATALOG_CASE_STUDIES.t} sub={CATALOG_CASE_STUDIES.sub} />
           <ul className="cd-grid cd-grid--3 cd-work">
             {CATALOG_CASE_STUDIES.items.map((w) => (
               <li key={w.slug} className="cd-work__item">
-                <Link to={w.to} className="cd-work__link">
-                  <figure>
-                    <img src={w.cover.src} width={w.cover.width} height={w.cover.height} loading="lazy" decoding="async" alt={w.cover.alt} />
-                    <figcaption>
-                      <h3>{w.title}</h3>
-                      <p>{w.industry}</p>
-                    </figcaption>
-                  </figure>
-                </Link>
+                <figure>
+                  <img src={w.cover.src} width={w.cover.width} height={w.cover.height} loading="lazy" decoding="async" alt={w.cover.alt} />
+                  <figcaption>
+                    <h3>{w.title}</h3>
+                    <p>{w.industry}</p>
+                  </figcaption>
+                </figure>
               </li>
             ))}
           </ul>
+          {/* Enquiry right after the proof, same as the service pages */}
+          <div className="cd-work__ask">
+            <p>
+              <strong>Want a catalog like this for your business?</strong>
+              Send your requirement on WhatsApp and get a price and delivery date.
+            </p>
+            <div className="cd-work__ask-btns">
+              <QuoteBtn />
+            </div>
+          </div>
         </div>
       </section>
 

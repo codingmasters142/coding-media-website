@@ -1,8 +1,9 @@
-import { useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import Header from './Header'
 import Footer from './Footer'
 import CookieNotice from './CookieNotice'
+import MobileBar from './MobileBar'
 
 // Keeps the live site's trailing-slash URLs, handles scroll on navigation and
 // renders the shared header/footer.
@@ -20,11 +21,13 @@ function useRouteHousekeeping() {
     if (hash) {
       const target = document.getElementById(decodeURIComponent(hash.slice(1)))
       if (target) {
-        target.scrollIntoView()
+        target.scrollIntoView({ behavior: 'instant' })
         return
       }
     }
-    window.scrollTo(0, 0)
+    // Jump straight to the top on a page change. The page-wide smooth scroll
+    // in base.css is for in-page links only (owner, 6 Dec 2026).
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }, [pathname, hash])
 }
 
@@ -37,9 +40,13 @@ export default function Layout() {
       </a>
       <Header />
       <main id="main" tabIndex={-1}>
-        <Outlet />
+        {/* Pages other than the homepage are lazy chunks (App.jsx). */}
+        <Suspense fallback={<div className="page-loading" />}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
+      <MobileBar />
       <CookieNotice />
     </>
   )

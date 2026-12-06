@@ -167,8 +167,8 @@ export default function AboutStudioPage() {
         <section className="studio__section studio__story" aria-labelledby="studio-story">
           <div className="studio__story-copy">
             <div className="section-head studio__section-head">
-              <h2 id="studio-story" className="section-head__title">Good design makes it <span className="text-accent">easier to buy</span></h2>
-              <p className="section-head__desc">Coding Media helps businesses organise product details and service information so customers can compare options, find answers and get in touch.</p>
+              <h2 id="studio-story" className="section-head__title">Websites and Catalogs That Help Customers <span className="text-accent">Choose You</span></h2>
+              <p className="section-head__desc">We design websites, product catalogs and marketing that put your products, details and contact options where buyers look, so it is easy for them to compare and send an enquiry.</p>
             </div>
             <ul className="studio__story-points">
               {storyPoints.map(([icon, heading, copy]) => (

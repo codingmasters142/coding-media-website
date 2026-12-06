@@ -1,18 +1,75 @@
 // Runs after `vite build`. Writes a static copy of dist/index.html for each
 // listed page, with that page's title, description, canonical, Open Graph,
-// Twitter and JSON-LD already in <head>, so crawlers and link previews that
-// do not run JavaScript still see the right metadata. React takes over as
-// usual once the page loads (the page removes #ld-static-page and renders its
-// own JSON-LD).
+// Twitter and JSON-LD already in <head>, and (6 Dec 2026) the whole page body
+// rendered into #root by src/entry-server.jsx. Crawlers and AI tools that do
+// not run JavaScript read the real page; in the browser React hydrates it
+// (src/main.jsx). When the body carries the page's own JSON-LD, the head copy
+// is left out so there is only one. Also writes dist/404.html (noindex).
 //
 // Pages: /online-catalog-designing-service/ and every service page in
 // src/data/services (3 Dec 2026), plus /faq/ and the three legal pages
 // (4 Dec 2026). Add a page by giving it the same fields
 // (seo + schema + noscript text).
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
+import Beasties from 'beasties'
 
 const DIST = new URL('../dist/', import.meta.url)
+
+// Speed (6 Dec 2026): each page links the CSS of its own lazy page chunk
+// (from Vite's manifest), so it is styled before JavaScript runs. Beasties
+// then inlines the rules the page's HTML uses into <head> (critical CSS) and
+// loads the full stylesheets without blocking the first paint.
+const manifest = JSON.parse(await readFile(new URL('.vite/manifest.json', DIST), 'utf8'))
+const cssOf = (key, seen = new Set()) => {
+  if (!key || key === 'index.html' || seen.has(key) || !manifest[key]) return []
+  seen.add(key)
+  const e = manifest[key]
+  return [...(e.css || []), ...(e.imports || []).flatMap((k) => cssOf(k, seen))]
+}
+const PAGE_MODULE = {
+  '/about-us/': 'AboutStudioPage',
+  '/careers/': 'CareersPage',
+  '/our-services/': 'OurServicesPage',
+  '/contact-us/': 'ContactPage',
+  '/faq/': 'FaqPage',
+  '/case-studies/': 'CaseStudiesPage',
+  '/online-catalog-designing-service/': 'CatalogDesignPage',
+  '/404/': 'NotFoundPage',
+}
+let legalPaths = new Set()
+const pageModule = (path) => {
+  if (path === '/') return null
+  const name =
+    PAGE_MODULE[path] ||
+    (path.startsWith('/blog/') && 'BlogPage') ||
+    (path.startsWith('/case-studies/') && 'CaseStudyPage') ||
+    (legalPaths.has(path) && 'LegalPage') ||
+    'ServiceDetailPage'
+  return `src/pages/${name}.jsx`
+}
+const beasties = new Beasties({
+  path: fileURLToPath(DIST),
+  publicPath: '/',
+  preload: 'media',
+  pruneSource: false,
+  reduceInlineStyles: false,
+  inlineFonts: false,
+  preloadFonts: false,
+  logLevel: 'warn',
+})
+async function optimise(html, path) {
+  const files = [...new Set(cssOf(pageModule(path)))]
+  if (files.length) {
+    const links = files.map((f) => `<link rel="stylesheet" crossorigin href="/${f}">`).join('')
+    const main = /<link rel="stylesheet"[^>]*\/assets\/index-[^>]*>/
+    const tag = html.match(main)?.[0]
+    if (!tag) throw new Error('prerender-head: main stylesheet not found in dist/index.html')
+    html = html.replace(main, () => tag + links)
+  }
+  return beasties.process(html)
+}
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
@@ -21,7 +78,14 @@ function setTag(html, pattern, replacement, label) {
   return html.replace(pattern, () => replacement)
 }
 
-function pageHtml(base, { siteUrl, seo, schema, noscript }) {
+// Puts the rendered page into #root. The noscript text is dropped because
+// the body now carries the same facts.
+function withBody(html, body) {
+  html = setTag(html, /<div id="root"><\/div>/, `<div id="root">${body}</div>`, '#root')
+  return html.replace(/\s*<noscript>[\s\S]*?<\/noscript>/, '')
+}
+
+function pageHtml(base, { siteUrl, seo, schema, noscript, body }) {
   const url = `${siteUrl}${seo.path}`
   const image = `${siteUrl}${seo.image}`
   let html = base
@@ -40,10 +104,12 @@ function pageHtml(base, { siteUrl, seo, schema, noscript }) {
     [/<meta name="twitter:image:alt" content="[^"]*" \/>/, `<meta name="twitter:image:alt" content="${esc(seo.imageAlt)}" />`, 'twitter:image:alt'],
   ]
   for (const [re, tag, label] of metas) html = setTag(html, re, tag, label)
-  const ld = JSON.stringify(schema).replace(/</g, '\\u003c')
-  html = setTag(html, /<\/head>/, `  <script type="application/ld+json" id="ld-static-page">${ld}</script>\n  </head>`, '</head>')
+  if (!body?.includes('application/ld+json')) {
+    const ld = JSON.stringify(schema).replace(/</g, '\\u003c')
+    html = setTag(html, /<\/head>/, `  <script type="application/ld+json" id="ld-static-page">${ld}</script>\n  </head>`, '</head>')
+  }
   html = setTag(html, /<noscript>[\s\S]*?<\/noscript>/, `<noscript>${noscript}</noscript>`, 'noscript')
-  return html
+  return body ? withBody(html, body) : html
 }
 
 const DEFAULT_OG = { image: '/og-image.png', imageAlt: 'Coding Media: website development, digital marketing and creative design in Jaipur' }
@@ -64,7 +130,8 @@ async function companyPages({ SITE, esc, box, contact, qa }) {
       crumbs([name, `${SITE.url}${s.path}`]),
     ],
   })
-  const careers = seo.pendingSeo('Careers', ROUTES.careers)
+  const careers = seo.CAREERS_SEO
+  const hub = seo.OUR_SERVICES_SEO
   const studies = PROJECTS.filter((p) => p.page)
   return [
     {
@@ -81,9 +148,15 @@ async function companyPages({ SITE, esc, box, contact, qa }) {
     },
     {
       siteUrl: SITE.url,
+      seo: { ...DEFAULT_OG, ...hub },
+      schema: webPage('CollectionPage', hub, 'Our Services'),
+      noscript: box(`<h1>Design, Development and Marketing Services</h1><p>${esc(hub.description)}</p>${contact}`),
+    },
+    {
+      siteUrl: SITE.url,
       seo: { ...DEFAULT_OG, ...careers },
       schema: webPage('WebPage', careers, 'Careers'),
-      noscript: box(`<h1>Careers</h1>${contact}`),
+      noscript: box(`<h1>Be Part of Our Growing Tech Team</h1><p>${esc(careers.description)}</p>${contact}`),
     },
     {
       siteUrl: SITE.url,
@@ -128,7 +201,15 @@ async function companyPages({ SITE, esc, box, contact, qa }) {
   ]
 }
 
-const server = await createServer({ logLevel: 'error', server: { middlewareMode: true }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } })
+const server = await createServer({
+  logLevel: 'error',
+  server: { middlewareMode: true },
+  appType: 'custom',
+  optimizeDeps: { noDiscovery: true, include: [] },
+  // react-router-dom's Node entry is CommonJS; module-sync picks its ES build,
+  // which entry-server.jsx needs for named imports such as StaticRouter.
+  ssr: { resolve: { externalConditions: ['module-sync'], conditions: ['module-sync'] } },
+})
 try {
   const { SITE } = await server.ssrLoadModule('/src/data/site.js')
   const cat = await server.ssrLoadModule('/src/data/catalogDesign.js')
@@ -145,13 +226,22 @@ try {
   const base = await readFile(new URL('index.html', DIST), 'utf8')
   const faqMod = await server.ssrLoadModule('/src/data/faqPage.js')
   const legal = await server.ssrLoadModule('/src/data/legal.js')
-  const { blogCards, blogSeo, catalogueCost, guidePosts, articleSchema } = await server.ssrLoadModule('/src/data/blog.js')
+  const { blogCards, blogSeo, catalogueCost, guidePosts, articleSchema, plain } = await server.ssrLoadModule('/src/data/blog.js')
 
   const pages = [
     {
       siteUrl: SITE.url,
       seo: blogSeo,
-      schema: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Coding Media Blog', url: `${SITE.url}${blogSeo.path}` },
+      schema: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          { '@type': 'CollectionPage', name: 'Coding Media Blog', url: `${SITE.url}${blogSeo.path}`, description: blogSeo.description },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [['Home', `${SITE.url}/`], ['Blogs', `${SITE.url}${blogSeo.path}`]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
+          },
+        ],
+      },
       noscript: box([
         '<h1>Coding Media Blog</h1>',
         ...blogCards.map((card) => `<h2><a href="${esc(card.path)}">${esc(card.label)}</a></h2><p>${esc(card.description)}</p>`),
@@ -172,8 +262,10 @@ try {
       seo: post,
       schema: articleSchema(post),
       noscript: box([
-        `<h1>${esc(post.headline)}</h1><p>${esc(post.intro)}</p>`,
+        `<h1>${esc(post.headline)}</h1>`,
+        ...[].concat(post.intro).map((p) => `<p>${esc(p)}</p>`),
         ...post.sections.map(([title, copy]) => `<h2>${esc(title)}</h2><p>${esc(copy)}</p>`),
+        ...(post.article || []).map((s) => `<h2>${esc(s.h2)}</h2>` + (s.paras || []).map((p) => `<p>${esc(plain(p))}</p>`).join('')),
         `<a href="${esc(post.servicePath)}">${esc(post.serviceName)}</a>`,
       ].join('')),
     })),
@@ -243,12 +335,25 @@ try {
     ...(await companyPages({ SITE, esc, box, contact, qa })),
   ]
 
+  const { render } = await server.ssrLoadModule('/src/entry-server.jsx')
+  legalPaths = new Set(legal.LEGAL_PAGES.map((d) => d.path))
   for (const page of pages) {
     const dir = new URL(`.${page.seo.path}`, DIST)
     await mkdir(dir, { recursive: true })
-    await writeFile(new URL('index.html', dir), pageHtml(base, page))
+    const html = pageHtml(base, { ...page, body: await render(page.seo.path) })
+    await writeFile(new URL('index.html', dir), await optimise(html, page.seo.path))
   }
-  console.log(`prerender-head: wrote ${pages.length} pages`)
+  console.log(`prerender-head: wrote ${pages.length} pages with full HTML`)
+
+  // 404.html: the not-found page, noindex, no canonical. The host must serve
+  // it with a 404 status for unknown paths (public/.htaccess does this on
+  // Apache; Netlify, Vercel and Cloudflare Pages use 404.html by themselves).
+  let notFound = setTag(base, /<title>[\s\S]*?<\/title>/, '<title>Page Not Found | Coding Media</title>', 'title')
+  notFound = setTag(notFound, /<meta name="robots" content="[^"]*" \/>/, '<meta name="robots" content="noindex, follow" />', 'robots')
+  notFound = setTag(notFound, /\s*<link rel="canonical" href="[^"]*" \/>/, '', 'canonical')
+  await writeFile(new URL('404.html', DIST), await optimise(withBody(notFound, await render('/404/')), '/404/'))
+  console.log('prerender-head: wrote 404.html')
+
 
   // llms.txt (optional, experimental): a plain list of the service pages with
   // starting prices, built from the same data so it never goes stale.
@@ -263,7 +368,7 @@ try {
     '',
     '## Services',
     '',
-    llmLine(cat.CATALOG_NAME, cat.CATALOG_SEO.path, 'Product catalogues for print and WhatsApp PDF.', cat.CATALOG_PRICE),
+    llmLine(cat.CATALOG_NAME, cat.CATALOG_SEO.path, 'Product catalogs for print and WhatsApp PDF.', cat.CATALOG_PRICE),
     ...ALL_SERVICES.map((s) => llmLine(s.name, s.path, s.short || s.seo.description, s.price?.from ? s.price : null)),
     '',
     '## Company',
@@ -291,9 +396,14 @@ try {
       contact,
     ].join(''),
   )
-  const homeHtml = setTag(base, /<noscript>[\s\S]*?<\/noscript>/, `<noscript>${homeNoscript}</noscript>`, 'noscript')
-  await writeFile(new URL('index.html', DIST), homeHtml)
-  console.log('prerender-head: wrote homepage noscript')
+  // The homepage body is rendered in full now; the noscript text stays only
+  // if rendering produced nothing.
+  const homeBody = await render('/')
+  const homeHtml = homeBody
+    ? withBody(base, homeBody)
+    : setTag(base, /<noscript>[\s\S]*?<\/noscript>/, `<noscript>${homeNoscript}</noscript>`, 'noscript')
+  await writeFile(new URL('index.html', DIST), await optimise(homeHtml, '/'))
+  console.log('prerender-head: wrote homepage with full HTML')
 
   await writeFile(new URL('llms.txt', DIST), llms)
   console.log('prerender-head: wrote llms.txt')

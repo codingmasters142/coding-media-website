@@ -3,9 +3,8 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: saturate(180%) blur(12px);
-  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  /* Solid white: nothing scrolling underneath shows through (owner, 6 Dec 2026). */
+  background: var(--c-white);
   border-bottom: 1px solid var(--c-line);
   box-shadow: 0 3px 10px -4px rgba(18, 48, 74, 0.09);
 }
@@ -533,7 +532,7 @@
 .site-footer__grid {
   position: relative;
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1.1fr 1.3fr;
+  grid-template-columns: 1.6fr 1fr 1fr 1.3fr;
   gap: 2.5rem;
 }
 
@@ -663,11 +662,11 @@
   border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-/* Five columns from 4 Dec 2026 (catalogue and profile design links): the
+/* Five columns from 4 Dec 2026 (catalog and profile design links): the
    brand block takes its own row on laptops. */
 @media (max-width: 1200px) {
   .site-footer__grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .site-footer__brand {
@@ -685,6 +684,36 @@
   .site-footer__grid {
     grid-template-columns: 1fr;
     gap: 2rem;
+  }
+}
+
+/* Industry and keyword pages, grouped by service (owner, 6 Dec 2026) */
+.site-footer__industries {
+  position: relative;
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.site-footer__industries-title {
+  margin-bottom: 1.25rem;
+}
+
+.site-footer__industries-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem 1.5rem;
+  list-style: none;
+  font-size: var(--fs-small);
+}
+
+.site-footer__industries-list a:hover {
+  color: var(--c-primary);
+}
+
+@media (max-width: 900px) {
+  .site-footer__industries-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -769,4 +798,106 @@
     gap: 0.6rem;
     max-width: none;
   }
+}
+
+/* Mobile app bar (MobileBar.jsx): fixed to the bottom at 900px and below.
+   Body gets bottom padding so the footer is never hidden under it; the
+   cookie notice and the floating WhatsApp button move out of its way. */
+.mbar {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --mbar-h: 64px;
+  }
+
+  body {
+    padding-bottom: calc(var(--mbar-h) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .mbar {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 70;
+    background: var(--c-white);
+    border-top: 1px solid var(--c-line);
+    box-shadow: 0 -6px 20px rgba(18, 48, 74, 0.08);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .mbar__list {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    height: var(--mbar-h);
+    margin: 0 auto;
+    padding: 0;
+    max-width: 560px;
+    list-style: none;
+  }
+
+  .mbar__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    height: 100%;
+    color: var(--c-muted);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.1;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mbar__item:hover,
+  .mbar__item[aria-current='page'] {
+    color: var(--c-primary-strong);
+  }
+
+  .mbar__item:focus-visible {
+    outline: 2px solid var(--c-primary);
+    outline-offset: -4px;
+    border-radius: var(--radius-sm);
+  }
+
+  .mbar__item--wa {
+    color: var(--c-whatsapp);
+  }
+
+  .mbar__wa-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-top: -26px;
+    border-radius: 50%;
+    background: var(--c-whatsapp);
+    color: var(--c-white);
+    border: 4px solid var(--c-white);
+    box-shadow: 0 4px 12px rgba(21, 128, 61, 0.35);
+  }
+
+  .mbar__item--wa:hover .mbar__wa-icon {
+    background: var(--c-whatsapp-hover);
+  }
+
+  body .cd-float-wa {
+    display: none;
+  }
+
+  body .cookie-notice {
+    right: 12px;
+    bottom: calc(var(--mbar-h) + 12px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Placeholder while a lazy page chunk loads (Layout.jsx), so the footer
+   does not jump up for a moment. */
+.page-loading {
+  min-height: 100vh;
 }

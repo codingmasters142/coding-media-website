@@ -15,8 +15,7 @@ function StageBadge({ icon, count, text, className, index }) {
       <span className="hc-badge__icon">
         <Icon name={icon} size={18} />
       </span>
-      <span className="sr-only">{text(count)}</span>
-      <span aria-hidden="true">{text(n)}</span>
+      <span>{text(n)}</span>
     </li>
   )
 }

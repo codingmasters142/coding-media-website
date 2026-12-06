@@ -1,15 +1,13 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
 import Reveal from '../ui/Reveal'
 import Icon from '../ui/Icon'
 import { HOME_PORTFOLIO } from '../../data/portfolio'
-import { ROUTES } from '../../data/site'
 
-// Homepage portfolio: real catalogue, brochure, website and packaging work in
+// Homepage portfolio: real catalog, brochure, website and packaging work in
 // the card style of the catalog design page's portfolio grid. Filter chips
 // switch between kinds of work.
 function WorkCard({ card }) {
-  const { title, line, image, shape, to, href } = card
+  const { title, line, image, shape, href } = card
   const body = (
     <figure className="pf-home__fig">
       <span className={`pf-home__media pf-home__media--${shape}`}>
@@ -29,7 +27,7 @@ function WorkCard({ card }) {
           <span className="sr-only"> (opens the live website in a new tab)</span>
         </a>
       ) : (
-        <Link className="pf-home__link" to={to}>{body}</Link>
+        body
       )}
     </li>
   )
@@ -40,14 +38,14 @@ export default function OurWork() {
   const cards = HOME_PORTFOLIO.items.filter((c) => c.type === filter)
 
   return (
-    <section className="section our-work" aria-labelledby="work-title">
+    <section className="section our-work" id="work" aria-labelledby="work-title">
       <div className="container">
         <Reveal className="section-head">
           <h2 id="work-title" className="section-head__title">
-            Catalogue, Brochure and Website <span className="text-accent">Portfolio</span>
+            Catalog, Brochure and Website <span className="text-accent">Portfolio</span>
           </h2>
           <p className="section-head__desc">
-            Real work for our clients, from product catalogues and company profiles to live websites, packaging and logos. Pick a type to filter.
+            Real work for our clients, from product catalogs and company profiles to live websites, packaging and logos. Pick a type to filter.
           </p>
         </Reveal>
 

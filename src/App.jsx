@@ -1,27 +1,37 @@
-import { Routes, Route, Navigate } from 'react-router-dom'
+import { lazy } from 'react'
+import { Routes, Route } from 'react-router-dom'
 import Layout from './components/layout/Layout'
 import HomePage from './pages/HomePage'
-import CaseStudyPage from './pages/CaseStudyPage'
-import CaseStudiesPage from './pages/CaseStudiesPage'
-import PendingPage from './pages/PendingPage'
-import ServiceDetailPage from './pages/ServiceDetailPage'
-import CatalogDesignPage from './pages/CatalogDesignPage'
-import ContactPage from './pages/ContactPage'
-import AboutStudioPage from './pages/AboutStudioPage'
-import { ALL_SERVICES } from './data/services/index'
-import NotFoundPage from './pages/NotFoundPage'
-import FaqPage from './pages/FaqPage'
-import LegalPage from './pages/LegalPage'
-import { BlogIndex, BuyingGuidePost, CatalogueCostPost } from './pages/BlogPage'
-import { catalogueCost, guidePosts } from './data/blog'
+import { SERVICE_ROUTES, BLOG_ROUTES } from './data/services/nav'
 import { LEGAL_PAGES } from './data/legal'
 import { ROUTES } from './data/site'
 
+// The homepage loads with the main bundle. Every other page is its own chunk,
+// downloaded only when that page is opened (Layout wraps them in Suspense).
+// Route lists come from the light nav.json, so the full service and blog
+// content stays inside those chunks.
+const named = (load, name) => lazy(() => load().then((m) => ({ default: m[name] })))
+const loadBlog = () => import('./pages/BlogPage')
+const loadService = () => import('./pages/ServiceDetailPage')
+const CaseStudyPage = lazy(() => import('./pages/CaseStudyPage'))
+const CaseStudiesPage = lazy(() => import('./pages/CaseStudiesPage'))
+const PendingPage = lazy(() => import('./pages/PendingPage'))
+const CareersPage = lazy(() => import('./pages/CareersPage'))
+const OurServicesPage = lazy(() => import('./pages/OurServicesPage'))
+const ServiceRoute = named(loadService, 'ServiceRoute')
+const CatalogDesignPage = lazy(() => import('./pages/CatalogDesignPage'))
+const ContactPage = lazy(() => import('./pages/ContactPage'))
+const AboutStudioPage = lazy(() => import('./pages/AboutStudioPage'))
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
+const FaqPage = lazy(() => import('./pages/FaqPage'))
+const LegalPage = lazy(() => import('./pages/LegalPage'))
+const BlogIndex = named(loadBlog, 'BlogIndex')
+const CatalogueCostPost = named(loadBlog, 'CatalogueCostPost')
+const GuidePostRoute = named(loadBlog, 'GuidePostRoute')
+
 // Live URLs that must keep their exact paths. They render a temporary page until
 // each one is rebuilt with its own content.
-const PENDING_PAGES = [
-  { path: ROUTES.careers, title: 'Careers' },
-]
+const PENDING_PAGES = []
 
 export default function App() {
   return (
@@ -29,17 +39,18 @@ export default function App() {
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
         <Route path={ROUTES.about} element={<AboutStudioPage />} />
+        <Route path={ROUTES.careers} element={<CareersPage />} />
         {/* Old services hub page: removed, sends visitors to the home page services section */}
-        <Route path={ROUTES.servicesHub} element={<Navigate to={ROUTES.services} replace />} />
+        <Route path={ROUTES.servicesHub} element={<OurServicesPage />} />
         <Route path={ROUTES.contact} element={<ContactPage />} />
         <Route path={ROUTES.blog} element={<BlogIndex />} />
-        <Route path={catalogueCost.path} element={<CatalogueCostPost />} />
-        {guidePosts.map((post) => (
-          <Route key={post.path} path={post.path} element={<BuyingGuidePost key={post.path} post={post} />} />
+        <Route path={BLOG_ROUTES.catalogueCost} element={<CatalogueCostPost />} />
+        {BLOG_ROUTES.guides.map((path) => (
+          <Route key={path} path={path} element={<GuidePostRoute path={path} />} />
         ))}
         <Route path="/online-catalog-designing-service/" element={<CatalogDesignPage />} />
-        {ALL_SERVICES.map((s) => (
-          <Route key={s.path} path={s.path} element={<ServiceDetailPage key={s.id} s={s} />} />
+        {SERVICE_ROUTES.map((s) => (
+          <Route key={s.path} path={s.path} element={<ServiceRoute id={s.id} />} />
         ))}
         {PENDING_PAGES.map((page) => (
           <Route

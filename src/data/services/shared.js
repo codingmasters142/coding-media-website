@@ -129,9 +129,8 @@ const abroadFaq = (name) => ({
 const KEEP = new Set(['Shopify', 'Google', 'Ads', 'WordPress', 'WooCommerce', 'WhatsApp'])
 const lowerName = (n) => n.split(' ').map((w) => (KEEP.has(w) || /[A-Z]/.test(w.slice(1)) ? w : w.toLowerCase())).join(' ')
 
-// Drawn example layouts per service until real screenshots are supplied
-// (see src/components/ui/PortfolioMock.jsx). A page can pass its own
-// portfolio images instead: portfolio: [{ src, alt }].
+// Placeholder portfolio entries (no src) for services without real work.
+// A page passes its own real images instead: portfolio: [{ src, alt }].
 const MOCK_KIND = {
   'packaging-design': 'box',
   'book-cover-design': 'book',

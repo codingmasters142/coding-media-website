@@ -7,6 +7,7 @@ import { Head, Faq } from '../components/catalog/CdBlocks'
 import { serviceById } from '../data/services/index'
 import { CTA_IMAGES, PROJECTS } from '../data/projects'
 import { ROUTES, SITE } from '../data/site'
+import { CASE_STUDY_BRANDS } from '../data/caseStudyBrands'
 import '../styles/catalog-page.css'
 
 // Short client case study at /case-studies/<slug>/, in the catalog page design:
@@ -58,15 +59,143 @@ function Schema({ p }) {
   return <script type="application/ld+json">{JSON.stringify(data)}</script>
 }
 
+// Case study story layout (page.story, AG Light first; owner, 6 Dec 2026):
+// Background, Problem, Solution and Results, each with a heading and a short
+// description line. The Snapshot sits in the hero.
+function StorySections({ story }) {
+  const { background, problem, solution, results } = story
+  return (
+    <>
+      <section className="cd-sec cd-sec--tint cd-cs__sec" aria-labelledby="cs-background">
+        <div className="cd-wrap cd-cs__narrow">
+          <Head id="cs-background" t={background.title} sub={background.sub} />
+          {background.paras.map((t) => (
+            <p key={t.slice(0, 24)} className="cd-cs__para">
+              {t}
+            </p>
+          ))}
+        </div>
+      </section>
+
+      <section className="cd-sec cd-cs__sec" aria-labelledby="cs-problem">
+        <div className="cd-wrap">
+          <Head id="cs-problem" t={problem.title} sub={problem.sub} />
+          {problem.paras.map((t) => (
+            <p key={t.slice(0, 24)} className="cd-cs__para cd-cs__narrow">
+              {t}
+            </p>
+          ))}
+          <ul className="cd-grid cd-grid--3 cd-cs__why">
+            {problem.why.map((w) => (
+              <li key={w.text} className="cd-card">
+                <span className="cd-card__icon" aria-hidden="true">
+                  <Icon name={w.icon} size={24} />
+                </span>
+                <p>{w.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="cd-sec cd-sec--tint cd-cs__sec" aria-labelledby="cs-solution">
+        <div className="cd-wrap">
+          <Head id="cs-solution" t={solution.title} sub={solution.sub} />
+          <ol className="cd-cs__steps">
+            {solution.steps.map((s, i) => (
+              <li key={s.title} className="cd-card">
+                <span className="cd-cs__stepno" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <div>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="cd-sec cd-cs__sec" aria-labelledby="cs-results">
+        <div className="cd-wrap">
+          <Head id="cs-results" t={results.title} sub={results.sub} />
+          <ul className="cd-cs__stats">
+            {results.stats.map((s) => (
+              <li key={s.label}>
+                <strong>{s.value}</strong>
+                <span>{s.label}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="cd-cs__note">{results.note}</p>
+        </div>
+      </section>
+    </>
+  )
+}
+
+// Brand colours and typefaces read from the client's print file
+// (src/data/caseStudyBrands.js). Fonts are named, not loaded, to keep the page light.
+function BrandSection({ client, brand }) {
+  if (!brand) return null
+  const { colors, fonts } = brand
+  return (
+    <section className="cd-sec cd-cs__sec" aria-labelledby="cs-brand">
+      <div className="cd-wrap">
+        <Head
+          id="cs-brand"
+          t={['', `${client} Brand`, fonts.length ? 'Colours and Typography' : 'Colour Palette']}
+          sub={fonts.length
+            ? `The colour palette and typefaces used in the ${client} design, matched to their logo.`
+            : `The colour palette used in the ${client} design, matched to their logo.`}
+        />
+        <div className={fonts.length ? 'cd-cs__brand' : 'cd-cs__brand cd-cs__brand--solo'}>
+          <div>
+            <h3 className="cd-cs__brandh">Colour palette</h3>
+            <ul className="cd-cs__swatches">
+              {colors.map(([hex, name]) => (
+                <li key={hex}>
+                  <span className="cd-cs__chip" style={{ background: hex }} aria-hidden="true" />
+                  <strong>{name}</strong>
+                  <span>{hex}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          {fonts.length > 0 && (
+            <div>
+              <h3 className="cd-cs__brandh">Typography</h3>
+              <ul className="cd-cs__fonts">
+                {fonts.map(([name, use, weights]) => (
+                  <li key={name}>
+                    <span className="cd-cs__aa" aria-hidden="true">Aa</span>
+                    <div>
+                      <strong>{name}</strong>
+                      <span>{use}</span>
+                      <span className="cd-cs__weights">{weights}</span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export default function CaseStudyPage() {
   const { slug } = useParams()
   const p = PROJECTS.find((x) => x.slug === slug)
   if (!p?.page) return <NotFoundPage />
   const pg = p.page
+  const story = pg.story
   const ctaImg = CTA_IMAGES[p.slug] || p.cover
   const [h1a, h1b, h1c] = pg.h1
   const related = (pg.related || []).map(serviceById).filter(Boolean)
-  // 'Brochure' or 'Catalogue': the kind of document the case study is about.
+  // 'Brochure' or 'Catalog': the kind of document the case study is about.
   const kind = pg.kind || 'Brochure'
   const kindLc = kind.toLowerCase()
   const quote = `${SITE.whatsappHref}?text=${encodeURIComponent(
@@ -97,12 +226,26 @@ export default function CaseStudyPage() {
               <h1 id="cd-title" className="cd-hero__title cd-cs__title">
                 {h1a} {h1b && <span className="cd-accent">{h1b}</span>} {h1c}
               </h1>
-              {pg.intro.map((t) => (
-                <p key={t.slice(0, 24)} className="cd-hero__intro">
-                  {t}
-                </p>
-              ))}
-              {pg.facts?.length > 0 && (
+              {story ? (
+                <>
+                  <p className="cd-hero__intro">{story.snapshot}</p>
+                  <dl className="cd-cs__snapshot" aria-label="Snapshot">
+                    {story.snapshotFacts.map((f) => (
+                      <div key={f.label}>
+                        <dt>{f.label}</dt>
+                        <dd>{f.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </>
+              ) : (
+                pg.intro.map((t) => (
+                  <p key={t.slice(0, 24)} className="cd-hero__intro">
+                    {t}
+                  </p>
+                ))
+              )}
+              {!story && pg.facts?.length > 0 && (
                 <ul className="cd-cs__facts" aria-label="Project facts">
                   {pg.facts.map((f) => (
                     <li key={f}>{f}</li>
@@ -120,7 +263,9 @@ export default function CaseStudyPage() {
         </div>
       </section>
 
-      {pg.glance?.length > 0 && (
+      {story && <StorySections story={story} />}
+
+      {!story && pg.glance?.length > 0 && (
         <section className="cd-sec cd-sec--tint cd-cs__sec" aria-labelledby="cs-glance">
           <div className="cd-wrap">
             <Head id="cs-glance" t={['', `${p.client} ${kind}`, 'at a Glance']} sub={`The key facts of this ${kindLc} project in one place.`} />
@@ -139,22 +284,24 @@ export default function CaseStudyPage() {
         </section>
       )}
 
-      <section className="cd-sec cd-cs__sec" aria-labelledby="cs-brief">
-        <div className="cd-wrap">
-          <Head id="cs-brief" t={pg.brief.title} sub={pg.brief.challenge} />
-          <ul className="cd-grid cd-grid--2 cd-cs__decisions">
-            {pg.brief.decisions.map((d) => (
-              <li key={d.title} className="cd-card">
-                <span className="cd-card__icon" aria-hidden="true">
-                  <Icon name={d.icon} size={24} />
-                </span>
-                <h3>{d.title}</h3>
-                <p>{d.text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {!story && (
+        <section className="cd-sec cd-cs__sec" aria-labelledby="cs-brief">
+          <div className="cd-wrap">
+            <Head id="cs-brief" t={pg.brief.title} sub={pg.brief.challenge} />
+            <ul className="cd-grid cd-grid--2 cd-cs__decisions">
+              {pg.brief.decisions.map((d) => (
+                <li key={d.title} className="cd-card">
+                  <span className="cd-card__icon" aria-hidden="true">
+                    <Icon name={d.icon} size={24} />
+                  </span>
+                  <h3>{d.title}</h3>
+                  <p>{d.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {pg.pages?.length > 0 && (
         <section className="cd-sec cd-sec--tint cd-cs__sec" aria-labelledby="cs-pages">
@@ -210,6 +357,8 @@ export default function CaseStudyPage() {
           </div>
         </section>
       )}
+
+      <BrandSection client={p.client} brand={CASE_STUDY_BRANDS[p.slug]} />
 
       <section className="cd-sec cd-sec--cta" aria-labelledby="cs-cta">
         <div className="cd-wrap">

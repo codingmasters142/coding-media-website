@@ -29,7 +29,7 @@ export const HERO_VISUALS = {
   shopify: h('shopify', 'Sample skincare online store on a laptop and phone, with rupee prices, add to cart buttons and an order placed card'),
   woocommerce: h('woocommerce', 'Sample online store for Jaipur blue pottery on a laptop, with a phone checkout showing UPI and card payment'),
   'custom-ecommerce': h('custom-ecommerce', 'Online store admin dashboard with sales in rupees, orders, stock and a bulk pricing rule'),
-  'catalog-website': h('catalog-website', 'Sample product catalogue website for brass fittings with filters, model numbers and a download PDF catalogue button'),
+  'catalog-website': h('catalog-website', 'Sample product catalog website for brass fittings with filters, model numbers and a download PDF catalog button'),
   seo: h('seo', 'Laptop showing a top search result next to an organic traffic graph and a map listing card'),
   'social-media': h('social-media', "Phone showing a bakery's social media feed with likes, comments, a content plan and an engagement graph"),
   'google-ads': h('google-ads', 'Paid search campaign dashboard with clicks, cost per lead in rupees and conversions, next to a target and a new lead call'),
@@ -43,7 +43,7 @@ export const HERO_VISUALS = {
   'ux-audit': h('ux-audit', 'Laptop showing a website with a heatmap and numbered issues, next to a UX audit report checklist'),
   'landing-page': h('landing-page', 'Landing page design with a headline, enquiry form and call to action, shown on a large card and a phone'),
   'book-cover-design': h('book-cover-design', "Sample book covers: a thriller, a self-help title and a children's picture book in print, with an e-book version on a tablet"),
-  'graphic-design': h('graphic-design', 'AG Light LED lighting catalogue designed by Coding Media: printed covers', { lottie: 'design', width: 656, height: 524 }),
+  'graphic-design': h('graphic-design', 'AG Light LED lighting catalog designed by Coding Media: printed covers', { lottie: 'design', width: 656, height: 524 }),
   'brochure-design': h('brochure-design', 'Helium Foils pharma packaging brochure designed by Coding Media: printed brochure covers', { width: 656, height: 524 }),
   'packaging-design': h('packaging-design', 'Cleome skincare packaging designed by Coding Media: green gift box with matching bottle, tube and jar', { width: 992, height: 793 }),
   'label-design': h('label-design', 'One Mint mouth freshener sachets with label design by Coding Media', { lottie: 'design' }),
@@ -52,10 +52,34 @@ export const HERO_VISUALS = {
 
 // Footer-only keyword pages (4 Dec 2026): real client work, cropped to 5:4
 // from the case study covers and the owner's mockups (see docs/ASSET_SOURCES.md).
-HERO_VISUALS['industrial-catalogue-design'] = h('industrial-catalogue-design', 'AS Technology jewellery machinery catalogue designed by Coding Media: cover between two machine pages')
-HERO_VISUALS['electrical-catalogue-design'] = h('electrical-catalogue-design', 'AG Light LED lighting catalogue designed by Coding Media: printed catalogue covers', { width: 666, height: 533 })
+HERO_VISUALS['industrial-catalogue-design'] = h('industrial-catalogue-design', 'AS Technology jewellery machinery catalog designed by Coding Media: cover between two machine pages')
+HERO_VISUALS['electrical-catalogue-design'] = h('electrical-catalogue-design', 'AG Light LED lighting catalog designed by Coding Media: printed catalog covers', { width: 666, height: 533 })
 HERO_VISUALS['mattress-catalogue-design'] = h('mattress-catalogue-design', 'Soft Comfort mattress brochure covers designed by Coding Media', { width: 600, height: 480 })
 HERO_VISUALS['company-profile-design'] = h('company-profile-design', 'Intellibyte Digital Systems company profile designed by Coding Media: printed covers', { width: 666, height: 533 })
+
+// Industry pages (6 Dec 2026): pictures made from our own client work, or the
+// parent service's sample picture where no client work fits (see docs/ASSET_SOURCES.md).
+Object.assign(HERO_VISUALS, {
+  'real-estate-website': h('real-estate-website', 'Jaipur Plots Dekho plot listing website built by Coding Media, with search by village, road or area'),
+  'restaurant-website': h('restaurant-website', 'Four live client websites built by Coding Media, shown in browser frames'),
+  'school-website': h('school-website', 'Four live client websites built by Coding Media, shown in browser frames'),
+  'hotel-website': h('hotel-website', 'Four live client websites built by Coding Media, shown in browser frames'),
+  'diagnostic-lab-website': h('diagnostic-lab-website', 'Sample healthcare website on a laptop and phone, with department cards and an appointment booking calendar'),
+  'jewellery-ecommerce-website': h('jewellery-ecommerce-website', 'Sample online store home page on a laptop, with a cart, payment card and delivery icons'),
+  'dental-social-media': h('dental-social-media', 'Sample social media feed on a phone with likes, comments, a content plan and an engagement graph'),
+  'coaching-social-media': h('coaching-social-media', 'Sample social media feed on a phone with likes, comments, a content plan and an engagement graph'),
+  'car-dealer-facebook-ads': h('car-dealer-facebook-ads', 'Sample ad campaign dashboard with clicks, cost per lead in rupees and new lead alerts'),
+  'furniture-catalog-design': h('furniture-catalog-design', 'Nakhtal Furniture The Living Collection catalog designed by Coding Media: printed covers with a sofa set', { width: 666, height: 533 }),
+  'lighting-catalog-design': h('lighting-catalog-design', 'AG Light LED lighting catalog designed by Coding Media: printed cover next to the Hanging Light Series spread'),
+  'textile-catalog-design': h('textile-catalog-design', 'Maral Overseas Breathable fabric catalog designed by Coding Media: printed cover next to a fabric page'),
+  'tile-sanitaryware-catalog-design': h('tile-sanitaryware-catalog-design', 'Adarsh Udyog facade panel catalog designed by Coding Media: printed covers', { width: 666, height: 533 }),
+  'handicraft-export-catalog-design': h('handicraft-export-catalog-design', 'Tri6 bath rug catalog designed by Coding Media: printed landscape covers', { width: 666, height: 533 }),
+  'cosmetics-packaging-design': h('cosmetics-packaging-design', 'Cleome skincare packaging designed by Coding Media: green gift box with matching bottle, tube and jar', { width: 1000, height: 800 }),
+  'pharma-brochure-design': h('pharma-brochure-design', 'Helium Foils pharma packaging brochure designed by Coding Media: printed cover next to product pages'),
+  'car-service-whatsapp-agent': h('car-service-whatsapp-agent', 'Sample WhatsApp chat on a phone where an AI agent answers a customer and confirms a booking'),
+  'recruitment-screening-agent': h('recruitment-screening-agent', 'Sample workflow diagram: a new message goes through an AI step to a spreadsheet and a reply'),
+  'chemical-quotation-agent': h('chemical-quotation-agent', 'Sample workflow diagram: a new enquiry goes through an AI step to a spreadsheet, a quote and a message'),
+})
 
 export const LOTTIE_FOR_GROUP = {
   design: 'design',

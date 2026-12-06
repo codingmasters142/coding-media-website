@@ -12,33 +12,33 @@ import { PROJECTS } from './projects'
 // a studio to design a product catalog for print and WhatsApp PDF, working
 // online. Primary keyword: online catalog designing service. Secondary:
 // catalog design service, product catalog design, PDF catalog design, digital
-// catalog for WhatsApp, catalogue design company, catalog redesign.
+// catalog for WhatsApp, catalog design company, catalog redesign.
 // Kept apart from /brochure-design-service/ (company profiles and brochures)
 // and /catalog-website-development-service/ (catalog as a website).
 export const CATALOG_SEO = {
   path: '/online-catalog-designing-service/',
-  title: 'Product Catalogue Design Services in India | ₹959/Page',
+  title: 'Product Catalog Design Services in India | ₹959/Page',
   description:
-    'Product catalogue design services for manufacturers and exporters at ₹959 per page. An 8-page catalogue costs ₹7,672 with print file and WhatsApp PDF. Get a quote.',
-  // Real catalogue from the AG Light case study, cropped to 1200x630.
+    'Product catalog design services for manufacturers and exporters at ₹959 per page. An 8-page catalog costs ₹7,672 with print file and WhatsApp PDF. Get a quote.',
+  // Real catalog from the AG Light case study, cropped to 1200x630.
   image: '/brand/og/online-catalog-designing-service.jpg',
-  imageAlt: 'AG Light LED lighting catalogue designed by Coding Media: cover page between two product table pages',
+  imageAlt: 'AG Light LED lighting catalog designed by Coding Media: cover page between two product table pages',
 }
 
 // H1 and schema name (owner's keyword plan, 4 Dec 2026). The URL stays the
 // same; "online catalog designing service" is kept in the intro.
-export const CATALOG_NAME = 'Product Catalogue Design Services in India'
+export const CATALOG_NAME = 'Product Catalog Design Services in India'
 
 // Price and delivery time (owner, 4 Dec 2026). ₹959 is the rate per page
-// (owner's keyword plan: "catalogue design price per page").
+// (owner's keyword plan: "catalog design price per page").
 const PER_PAGE = 959
 const inr = (n) => `₹${n.toLocaleString('en-IN')}`
 export const CATALOG_PRICE = { from: PER_PAGE, per: 'page', label: `${inr(PER_PAGE)} per page`, timeLabel: 'Delivery from 1 week' }
 
-// Worked example for "8 page product catalogue design cost". The total is the
+// Worked example for "8 page product catalog design cost". The total is the
 // page rate times the pages; nothing else is added.
 export const CATALOG_PACKAGE = {
-  title: '8-page product catalogue',
+  title: '8-page product catalog',
   pages: 8,
   rate: PER_PAGE,
   total: PER_PAGE * 8,
@@ -57,16 +57,16 @@ export const CATALOG_PACKAGE = {
 export const CATALOG_HERO = {
   // Kept short on purpose (owner, 3 Dec 2026): one short paragraph, three points.
   intro:
-    'Coding Media is an online catalog designing service for manufacturers, wholesalers and exporters across India. You get a print-ready catalogue and a PDF to send on WhatsApp.',
+    'Coding Media is an online catalog designing service for manufacturers, wholesalers and exporters across India. You get a print-ready catalog and a PDF to send on WhatsApp.',
   points: ['Delivery from 1 week', 'Print-ready file and WhatsApp PDF', 'Product pages with codes, sizes and prices'],
   image: {
     // Real client work (owner, 4 Dec 2026: the old magazine mockup was not a catalog).
     src: '/portfolio/mockups/ag-light-catalogue.webp',
     width: 800,
     height: 533,
-    alt: 'AG Light LED lighting product catalogue designed by Coding Media: printed catalogue covers',
+    alt: 'AG Light LED lighting product catalog designed by Coding Media: printed catalog covers',
   },
-  // Closing CTA picture: another real catalogue from our portfolio.
+  // Closing CTA picture: another real catalog from our portfolio.
   ctaImage: {
     src: '/portfolio/mockups/nakhtal-living.webp',
     width: 800,
@@ -85,16 +85,16 @@ export const CATALOG_ABOUT = {
   ],
 }
 
-// Real catalogue case studies from projects.js, shown in the page's portfolio.
+// Real catalog work from projects.js, shown in the page's portfolio. Plain
+// cards with no link: visitors enquire on WhatsApp instead (owner, 6 Dec 2026).
 export const CATALOG_CASE_STUDIES = {
   t: ['Catalog Design', 'Portfolio', ''],
-  sub: 'Real catalogues Coding Media designed for manufacturers and suppliers. Open any project to see the brief, the page plan and the finished pages.',
-  items: PROJECTS.filter((p) => p.page?.kind === 'Catalogue').map((p) => ({
+  sub: 'Real catalogs Coding Media designed for manufacturers and suppliers. Like what you see? Send your requirement on WhatsApp for a price.',
+  items: PROJECTS.filter((p) => p.page?.kind === 'Catalog').map((p) => ({
     slug: p.slug,
     title: p.title,
     industry: p.industry,
     cover: p.cover,
-    to: ROUTES.caseStudy(p.slug),
   })),
 }
 
@@ -102,12 +102,12 @@ export const CATALOG_CASE_STUDIES = {
 // sections (src/components/home/). The service page itself now shows the real
 // case studies above.
 export const CATALOG_PORTFOLIO = [
-  { slug: 'lighting-catalogue', title: 'Lighting catalogue', text: 'Dark product pages with light shapes, codes and sizes.', alt: 'Lighting catalogue design: open dark spread with ceiling light models and size tables, held in hand' },
-  { slug: 'furniture-catalogue', title: 'Home and mattress catalogue', text: 'Product spreads for beds, mattresses and home furniture.', alt: 'Home and mattress catalogue design: three open spreads with bed and mattress product pages' },
+  { slug: 'lighting-catalogue', title: 'Lighting catalog', text: 'Dark product pages with light shapes, codes and sizes.', alt: 'Lighting catalog design: open dark spread with ceiling light models and size tables, held in hand' },
+  { slug: 'furniture-catalogue', title: 'Home and mattress catalog', text: 'Product spreads for beds, mattresses and home furniture.', alt: 'Home and mattress catalog design: three open spreads with bed and mattress product pages' },
   { slug: 'mattress-catalogue', title: 'Mattress brochure', text: 'Brochure covers with a warm bedroom photo and bold title.', alt: 'Mattress brochure design: three printed brochure covers with a bedroom photo' },
-  { slug: 'industrial-catalogue', title: 'Industrial solutions catalogue', text: 'Navy covers with project photos for an industrial company.', alt: 'Industrial solutions catalogue design: three navy covers with steel structure photos' },
-  { slug: 'packaging-catalogue', title: 'Packaging catalogue', text: 'Product grids for non-woven, paper and PLA bags.', alt: 'Packaging catalogue design: open spread showing non-woven and paper bag products, held in hand' },
-  { slug: 'cctv-catalogue', title: 'CCTV and LED TV catalogue', text: 'Product pages for LED TVs, CCTV and networking items.', alt: 'CCTV and LED TV catalogue design: open spread with LED TV models, held in hand' },
+  { slug: 'industrial-catalogue', title: 'Industrial solutions catalog', text: 'Navy covers with project photos for an industrial company.', alt: 'Industrial solutions catalog design: three navy covers with steel structure photos' },
+  { slug: 'packaging-catalogue', title: 'Packaging catalog', text: 'Product grids for non-woven, paper and PLA bags.', alt: 'Packaging catalog design: open spread showing non-woven and paper bag products, held in hand' },
+  { slug: 'cctv-catalogue', title: 'CCTV and LED TV catalog', text: 'Product pages for LED TVs, CCTV and networking items.', alt: 'CCTV and LED TV catalog design: open spread with LED TV models, held in hand' },
 ]
 
 export const CATALOG_OFFERS = {
@@ -128,12 +128,12 @@ export const CATALOG_INDUSTRIES = {
   sub: 'Industries where a clear product catalog does most of the selling, including the ones in our case studies.',
   note: 'Not on the list? Send your product list anyway. Every range gets the same approach: clear photos, the right product details and an easy way to order.',
   items: [
-    { icon: 'Gear', label: 'Industrial machinery', text: 'Machines and components with technical tables, models and capacities, like the AS Technology jewellery machinery catalogue.' },
-    { icon: 'Factory', label: 'Steel fabrication and material handling', text: 'Storage, racks, trolleys and pallets shown as labelled photo grids, like the Aditya Enterprises catalogue.' },
-    { icon: 'Lightbulb', label: 'Lighting', text: 'Light series with size, wattage and fitting tables, like the AG Light LED lighting catalogue.' },
-    { icon: 'Buildings', label: 'Architecture and building materials', text: 'Facade panels, tiles and finishes by style and material, like the Adarsh Udyog facade catalogue.' },
-    { icon: 'TShirt', label: 'Textiles and fabrics', text: 'Fabric ranges by structure, weight and composition, like the Maral Overseas knitted fabric catalogue.' },
-    { icon: 'Bed', label: 'Home textiles and furnishing', text: 'Rugs, bedding and furnishings with sizes, colours and materials, like the Tri6 bath rug catalogue.' },
+    { icon: 'Gear', label: 'Industrial machinery', text: 'Machines and components with technical tables, models and capacities, like the AS Technology jewellery machinery catalog.' },
+    { icon: 'Factory', label: 'Steel fabrication and material handling', text: 'Storage, racks, trolleys and pallets shown as labelled photo grids, like the Aditya Enterprises catalog.' },
+    { icon: 'Lightbulb', label: 'Lighting', text: 'Light series with size, wattage and fitting tables, like the AG Light LED lighting catalog.' },
+    { icon: 'Buildings', label: 'Architecture and building materials', text: 'Facade panels, tiles and finishes by style and material, like the Adarsh Udyog facade catalog.' },
+    { icon: 'TShirt', label: 'Textiles and fabrics', text: 'Fabric ranges by structure, weight and composition, like the Maral Overseas knitted fabric catalog.' },
+    { icon: 'Bed', label: 'Home textiles and furnishing', text: 'Rugs, bedding and furnishings with sizes, colours and materials, like the Tri6 bath rug catalog.' },
     { icon: 'Pill', label: 'Pharma and packaging', text: 'Packaging materials and product lists with specification tables for pharma buyers and distributors.' },
     { icon: 'Armchair', label: 'Furniture', text: 'Sofas, beds, tables and office furniture with finishes, dimensions and model codes.' },
     { icon: 'Diamond', label: 'Jewellery', text: 'Gold, silver and diamond designs with design codes, weight and purity for retailers.' },
@@ -151,7 +151,7 @@ export const CATALOG_WHY = {
   t: ['Why Choose', 'Coding Media', 'for Catalog Design?'],
   sub: 'What you can expect when Coding Media designs your catalog.',
   items: [
-    { icon: 'BookOpen', title: 'Real catalogs you can check', text: 'Six catalogue case studies on this site show the actual pages, from LED lighting to steel fabrication, so you can judge the work before you call.' },
+    { icon: 'BookOpen', title: 'Real catalogs you can check', text: 'Six catalog case studies on this site show the actual pages, from LED lighting to steel fabrication, so you can judge the work before you call.' },
     { icon: 'SquaresFour', title: 'Layouts built for buyers', text: 'Product grids, codes and prices sit in the same place on every page, so buyers can scan them quickly, even on a small phone.' },
     { icon: 'CalendarCheck', title: 'Designing since 2017', text: 'Coding Media has designed for businesses in Jaipur and across India since 2017, from one-page price lists to full product catalogs.' },
     { icon: 'Printer', title: 'Print and digital together', text: 'One design is delivered as a print file for your press and a light PDF for WhatsApp, so both versions always match.' },
@@ -205,10 +205,10 @@ export const CATALOG_PROBLEM = {
 }
 
 export const CATALOG_COST = {
-  t: ['Catalogue Design', 'Price Per Page', 'in India'],
-  sub: 'What one page costs, what an 8-page catalogue costs, and what changes the total.',
+  t: ['Catalog Design', 'Price Per Page', 'in India'],
+  sub: 'What one page costs, what an 8-page catalog costs, and what changes the total.',
   paras: [
-    'Catalogue design at Coding Media costs ₹959 per page, and a short catalogue is delivered from 1 week. The total is the page rate times your number of pages, so an 8-page product catalogue costs ₹7,672.',
+    'Catalog design at Coding Media costs ₹959 per page, and a short catalog is delivered from 1 week. The total is the page rate times your number of pages, so an 8-page product catalog costs ₹7,672.',
     'Send your product list and the number of pages you have in mind, and you get a fixed quote before any work starts.',
     'When you compare quotes for a catalog design service, check what each one includes. Ours covers the print file, the WhatsApp PDF, the cover and back cover, basic photo cleanup and the editable source files.',
   ],
@@ -230,12 +230,12 @@ export const CATALOG_FAQS = {
       a: "It is catalog design done fully online. You send your product list, photos and logo on WhatsApp or email, review drafts on your phone and get the final print and PDF files by email or a download link. There's no need to visit the Jaipur studio.",
     },
     {
-      q: 'What is the catalogue design price per page in India?',
-      a: 'Coding Media charges ₹959 per page for catalogue design. The total depends on how many pages your catalogue needs, which depends on the number of products and how much detail each one has. Send your product list on WhatsApp and you get a fixed quote before any work starts.',
+      q: 'What is the catalog design price per page in India?',
+      a: 'Coding Media charges ₹959 per page for catalog design. The total depends on how many pages your catalog needs, which depends on the number of products and how much detail each one has. Send your product list on WhatsApp and you get a fixed quote before any work starts.',
     },
     {
-      q: 'How much does an 8-page product catalogue design cost?',
-      a: 'An 8-page product catalogue costs ₹7,672 (8 pages at ₹959). A typical plan is a front cover, an about page, five product pages and a back cover with your contact details. You get the print-ready PDF, a WhatsApp PDF, basic photo cleanup and the editable source files.',
+      q: 'How much does an 8-page product catalog design cost?',
+      a: 'An 8-page product catalog costs ₹7,672 (8 pages at ₹959). A typical plan is a front cover, an about page, five product pages and a back cover with your contact details. You get the print-ready PDF, a WhatsApp PDF, basic photo cleanup and the editable source files.',
     },
     {
       q: 'How long does it take to design a product catalog?',

@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import Wordmark from '../ui/Wordmark'
 import Icon from '../ui/Icon'
 import { NAV_LINKS, ROUTES, SITE } from '../../data/site'
-import { SERVICE_GROUPS, SERVICE_PATHS as ALL_SERVICE_PATHS } from '../../data/services/index'
+import { SERVICE_GROUPS, SERVICE_PATHS as ALL_SERVICE_PATHS } from '../../data/services/nav'
 
 // Service detail pages keep "Services" highlighted in the menu.
 const SERVICE_PATHS = new Set(ALL_SERVICE_PATHS)

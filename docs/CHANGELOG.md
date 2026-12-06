@@ -1,10 +1,152 @@
 # Changelog
 
+## 6 Dec 2026: critical CSS and page speed
+
+- Every prerendered page now links the CSS of its own page chunk (Vite manifest, `build.manifest` in `vite.config.js`). Before, service, blog, about and other inner pages got their main stylesheet only after JavaScript loaded, so the static HTML painted unstyled first.
+- `scripts/prerender-head.mjs` runs `beasties` (new devDependency) on every page: the CSS rules the page uses are inlined in `<head>` and the full stylesheets load without blocking the first paint (media swap, with a noscript fallback).
+- Images below the first screen were already `loading="lazy"`; the logo and hero image stay eager and preloaded.
+- Tests: `npx eslint .` clean, `npm run build` (80 pages + 404 + homepage), all 205 referenced assets exist, page checked with only its inlined critical CSS (styled correctly), client-side navigation loads page CSS with no console errors, homepage at 375px has no overflow.
+
+## 6 Dec 2026: footer industry links only on service pages
+
+- The footer industry band no longer shows on the homepage or other pages. On a service page it shows only the industry links of that page's own main category ("Catalog design by industry" and so on). `footerGroupFor()` in `src/data/services/nav.js`; `src/components/layout/Footer.jsx`; `src/styles/layout.css`.
+- Removed the duplicate Earth Shine card from the Cosmetics Packaging Design portfolio (`industries-design.js`).
+- Tests: eslint clean, `npm run build` (80 pages), homepage and About page have no band, catalog, hospital and AI pages show their own group.
+- Page changes now jump straight to the top (`behavior: 'instant'` in `src/components/layout/Layout.jsx`); the smooth scroll in base.css is left for in-page links only.
+- SEO audit of all 81 built pages (ecc:seo checklist: titles, descriptions, H1, canonicals, robots, sitemap, JSON-LD, alt text, image sizes, internal links, orphans). No high or medium issues. Fixed: BreadcrumbList added to blog posts, the blog index, Careers and Our Services; industry pages' breadcrumb schema now includes the parent service like the visible trail; blog posts get a publisher; five case study titles, four guide titles, the blog index title and description, seven case study descriptions and the company profile description trimmed to 60 / 160 characters. Homepage title shortened to "Web Development & Digital Marketing in India | Coding Media" (59 characters) with the owner's OK (`src/data/hero.js`, `index.html`); the H1 is unchanged.
+
+## 6 Dec 2026: industry service pages (owner's 60-topic brief) and footer links
+
+- 19 new industry pages, built on the shared service page design and linked from the footer only (`menu: false`). Website design: real estate, restaurant, school, hotel, diagnostic lab, jewellery e-commerce. Social media: dentists, coaching institutes, Facebook ads for car dealers. Catalog design: furniture, lighting, textile and fabric, tile and sanitaryware, handicraft export. Graphic design: cosmetics packaging. Brochure design: pharmaceutical brochures. AI agents: WhatsApp booking for car service, candidate screening for recruiters, quotation assistant for chemical distributors.
+- The other 38 topics are merged into 16 existing pages (`src/data/services/industry-topics.js`). Each one gets an industry card listed first, one buyer FAQ (in the FAQPage schema too) and Related links to the new pages.
+- Page template (`ServiceDetailPage.jsx`):
+  - Optional `ctaLabel` ("Website enquiry", "Catalog enquiry", "Discuss your project").
+  - Parent service in the breadcrumb.
+  - "What to send us for a quote" list (`inputs`).
+  - Labelled example workflow for AI pages (`workflow`).
+  - Industry pages drop the shared "Why choose" block.
+- Footer: a new "Industries we serve" band groups every footer-only page by service (`footerGroup`, written to `nav.json` by `gen-service-nav.mjs`). The old "Catalog and profile design" column moved into it.
+- Images: hero (`public/brand/service-heroes/`) and share images (`public/brand/og/`) for the new pages, made from our own client work or the parent page's sample picture. Sources are in `docs/ASSET_SOURCES.md`.
+- Prices come from `pricing.js` only: websites from ₹24,000, catalogs ₹959 per page, AI agents from ₹96,000. Social media, packaging and brochure pages are quoted.
+- Sitemap: 19 URLs added.
+- Files:
+  - New: `src/data/services/industries-shared.js`, `industries-web.js`, `industries-marketing.js`, `industries-design.js`, `industries-ai.js`, `industry-topics.js`.
+  - Changed: `src/data/services/index.js`, `pricing.js`, `heroVisuals.js`, `landing.js`, `src/data/ctaImages.js`, `src/pages/ServiceDetailPage.jsx`, `src/components/layout/Footer.jsx`, `src/components/ui/Icon.jsx`, `src/styles/catalog-page.css`, `src/styles/layout.css`, `scripts/gen-service-nav.mjs`, `public/sitemap.xml`.
+- Tests:
+  - eslint is clean.
+  - `npm run build` passed (80 pages prerendered).
+  - No duplicate titles, H1s or paths.
+  - Titles are 60 characters or fewer and descriptions 160 or fewer on the new pages.
+  - The built HTML has one H1, a canonical tag, FAQPage schema and its own share image on each page checked.
+  - Checked in the browser at desktop width and 375px: real estate, car service agent, furniture catalog, dentists, and social media with its merged topics.
 
 
 
 
 
+
+
+## 6 Dec 2026: WhatsApp quote card on blog posts
+
+- The blog sidebar form (name, mobile, message) is replaced by `WhatsAppQuote`: the buyer taps what they need and whether their content is ready, then sends a prefilled WhatsApp message. WhatsApp already gives us their name and number. The card also has a "Call us" link and the 2017 / 100+ clients trust line from About. Options per post: `QUOTE` in `src/data/blog.js`.
+- The mid-article work gallery now ends with "Chat on WhatsApp" (message names the article) and "Call us: +91 83064 71487" in place of "Get a free quote", because on phones the sidebar card sat below the whole article.
+- On desktop the card stays in view while scrolling (sticky). On phones it stays below the article (owner asked to keep it there); the gallery buttons cover mid-article enquiries.
+- Files: `src/pages/BlogPage.jsx`, `src/data/blog.js`, `src/styles/blog.css`.
+- Tests: eslint clean; `npm run build` passed (61 pages prerendered). Checked in the browser at 1024px and 375px: chips toggle, the WhatsApp link carries the chosen answers, no horizontal overflow.
+
+## 6 Dec 2026: blog post layout for buyers
+
+- Every blog post (catalog cost post and all buying guides) now opens with a tinted (#F3F3F3) title band (`PostHero`) holding the H1 and a description line (`lede`, no prices), then the article and sidebar.
+- FAQs use the site accordion (`FaqAccordion`, the homepage `.faq-item` design). The catalog cost post's FAQ now also outputs FAQPage JSON-LD.
+- Sidebar quote form: same width, about 20% shorter (565px to 450px measured at 1366px) with smaller text, padding and a shorter message box.
+- New "work" gallery (`WorkGallery`, `WORK` in src/data/blog.js) inside each post after the first section: four real client pictures per topic (brochures, catalogs, company profiles, packaging, labels, websites), plain pictures with no link, then Get a free quote. The catalog post's two linked case study images were replaced by this gallery (case studies stay on the homepage and /case-studies/ only).
+- Tests: eslint clean; `npm run build` OK; dev server: brochure, catalog and website posts show the band, gallery mid-article (4 images loaded), accordion FAQ, one H1; 375px no horizontal overflow; brochure article body still 6,209 characters.
+
+## 6 Dec 2026: brochure design cost article (blog series, post 1)
+
+- /blog/brochure-design-quotation-india/ (URL kept) rewritten in place as "How Much Does Professional Brochure Design Cost in India?" for decision-makers (owners, marketing heads, purchase managers). SEO title "Brochure Design Cost in India: What Drives the Quote | Coding Media", new meta description. Sections: cost drivers, finished content versus agency-built content (comparison table and two worked examples, no prices), print file versus WhatsApp PDF, approval checklist, how to get a quote with an inline link to /brochure-design-service/, three FAQs with FAQPage JSON-LD. No brochure rate is confirmed (`from: null` in pricing.js), so the article gives none. Promises match legal.js and the brochure service data. Body text 6,209 characters (p, li and table cells, headings and CTA excluded), counted in the browser and in dist.
+- Template: `BuyingGuidePost` renders guides with an `article` field as long-form posts (`ArticleBody` in BlogPage.jsx), `faqSchema` and `plain` in blog.js, `seoTitle` override, prerender noscript reads the new fields, new `.blog__table-wrap` and `.blog__checklist` styles. Other guides unchanged.
+- Series plan (owner, 6 Dec 2026): two buyer-intent articles each for brochure, company profile, PowerPoint and pitch deck, website development, social media marketing, AI agent development and packaging design; review the catalog articles before adding new ones. Remaining: everything after this first brochure article.
+- Tests: eslint clean; `npm run build` OK; dist: title, canonical, one H1, FAQPage, service link; dev server desktop and 375px (table scrolls inside its box, no page overflow), listing card shows the new title, no console errors.
+
+## 6 Dec 2026: project design skill
+
+- New project skill `.claude/skills/coding-media-design/SKILL.md`: the design system as it exists in the code (colour tokens and where each is used, Plus Jakarta Sans type scale, 80/48px section spacing, section heads, radius, reusable components, button colours and approved labels, icons, real-work image rules, breakpoints, motion, accessibility) and a finish checklist. The SEO skill and CLAUDE.md point to it.
+
+## 6 Dec 2026: project SEO skill
+
+- New project skill `.claude/skills/coding-media-seo/SKILL.md` (owner's request): the order to work in for any page copy, meta, FAQ, new route or SEO audit. It points to the CLAUDE.md rules, the humanizer skill, the data files that hold prices and promises, the prerender and sitemap steps, the build checks, and which claude-seo plugin skill to use for each kind of audit.
+
+## 6 Dec 2026: header and footer menus
+
+- Header menu (`NAV_LINKS` in src/data/site.js): Case Studies removed (owner). Now Services, About Us, Blogs, Contact Us.
+- Footer Quick links use the new `FOOTER_LINKS`: Services (opens /our-services/), Case Studies, About Us, Careers, Blogs, Contact Us. The separate "Our Services" and FAQ items are gone; FAQ stays in the footer bottom row.
+- Tests: eslint clean; dev server: header and footer links as listed, no console errors.
+
+## 6 Dec 2026: Our Services page at /our-services/
+
+- New `src/pages/OurServicesPage.jsx` + `src/styles/our-services.css` from the owner's brief, replacing the browser redirect to /#services. H1 "Design, Development and Marketing Services"; hero with Send enquiry (WhatsApp, green) and Explore services (scrolls to the grid); hero picture `public/brand/our-services-hero.webp` composed from real work (Helium Foils catalog mockup, Aditya Enterprises website screenshot), no text overlay, shown after the copy on phones. Six service cards (3/2/1 columns) with 16 links to existing service pages; four "Why Businesses Choose Coding Media" cards with AEM and AG Light examples; six FAQs with FAQPage JSON-LD (prices from pricing.js and catalogDesign.js); closing enquiry line.
+- SEO: `OUR_SERVICES_SEO` (title and meta from the brief); prerender writes full HTML with CollectionPage and breadcrumb JSON-LD; added to public/sitemap.xml.
+- Linked from the footer Quick links only: the footer "Services" link now opens /our-services/ (owner). Header unchanged.
+- Tests: eslint clean; `npm run build` OK (61 pages; title, canonical, H1 and FAQPage in dist/our-services/index.html); dev server desktop and 375px (no horizontal overflow, image after copy on mobile), Explore services scroll works, footer link present, no console errors.
+
+## 6 Dec 2026: buyer-focused copy for About story and homepage "why hire us"
+
+- About page story section (`AboutStudioPage.jsx`): heading "Good design makes it easier to buy" replaced by "Websites and Catalogs That Help Customers Choose You", with a new description line.
+- Homepage section (`Compare.jsx`, `src/data/compare.js`): heading now "Why Businesses Hire Us for Websites and Design" (`STRENGTHS_HEAD`). Six cards rewritten around what new buyers ask before hiring: cost known upfront, easy enquiries on phones, built to be found on Google, ownership of the finished work, one team, help after launch. Each promise matches the Terms and FAQ pages. No prices or delivery times (homepage rule).
+- Pending: new image for the About story section (owner to supply from Figma).
+- Tests: eslint clean; dev server, both sections render, no console errors.
+
+## 6 Dec 2026: Careers page, brand colours and typography on every case study
+
+- /careers/ (live URL, kept) is now a full page, `src/pages/CareersPage.jsx` + `src/styles/careers.css`, built with the homepage's section heads, service cards and FAQ accordion (owner's request). H1 kept from the live page: "Be Part of Our Growing Tech Team". Sections: hero with Chat on WhatsApp (prefilled apply message) and Email your CV, the kinds of work we hire for, Core Values (Integrity, Excellence, Innovation, from the live page), How to Apply in three steps, four FAQs with FAQPage JSON-LD. No vacancies are listed because none are confirmed. New `CAREERS_SEO` in `src/data/pageSeo.js`, used by the page and `scripts/prerender-head.mjs`. `PENDING_PAGES` in App.jsx is now empty. `FilmSlate` added to Icon.jsx.
+- Every case study gets a "<Client> Brand Colours and Typography" section before the CTA (`BrandSection` in `CaseStudyPage.jsx`, data in new `src/data/caseStudyBrands.js`, styles `.cd-cs__brand*` in catalog-page.css). Colours and font names were read from each client's final print PDF (main fills and text colours by area, embedded font names). AG Light's PDF has unnamed fonts (Figma export), so it shows the colour palette only. Fonts are named, not loaded.
+- Tests: eslint clean; `npm run build` OK (dist/careers has the new H1, title and FAQPage; all case studies have the brand section); dev server at desktop and 375px, no horizontal overflow, no console errors.
+
+## 6 Dec 2026: AG Light case study in snapshot, background, problem, solution, results order
+
+- Owner's request, AG Light only (/case-studies/led-lighting-catalogue-design/, URL unchanged). New optional `page.story` field in `src/data/projects.js` (snapshot, snapshotFacts, background, problem, solution, results). When a project has it, `CaseStudyPage.jsx` shows the outcome headline and a Client/Service/Result snapshot in the hero, then Background, Problem (with three "why" cards), Solution (five numbered steps) and Results (four counts) in place of the at-a-glance and brief sections. Other case studies are unchanged.
+- H1 now "LED Lighting Catalog Design for AG Light: 7 Series, Every Size in One Catalog". Results are counts from the finished catalog only; no sales figures were invented (a note says client numbers are shared only with approval). Copy run through the humanizer skill.
+- Styles: `.cd-cs__snapshot`, `__why`, `__steps`, `__stepno`, `__stats`, `__note` in `src/styles/catalog-page.css`.
+- Tests: eslint clean; `npm run build` OK, prerendered HTML has all four sections; dev server at 1366px and 375px (no horizontal overflow, no console errors).
+
+## 6 Dec 2026: Case Studies in the menu
+
+- `NAV_LINKS` in `src/data/site.js` gets "Case Studies" (/case-studies/, new `ROUTES.caseStudies`) after Services, at the owner's request. It shows in the desktop header, the mobile menu and the footer Quick links, and is highlighted on /case-studies/ and every case study page.
+- Tests: eslint clean; dev server at 1024px and 1366px (fits on one line, no overflow, active on a case study page) and 375px (mobile menu).
+
+## 6 Dec 2026: portfolio cards no longer link, enquiry instead
+
+- Owner's request: case studies appear only in the homepage case study section (first three) and on /case-studies/ (all). Portfolio cards are plain pictures with no link, so visitors enquire from the page.
+- Catalog page (`CatalogDesignPage.jsx`, `CATALOG_CASE_STUDIES` in catalogDesign.js): cards no longer open case studies; new "Want a catalog like this for your business?" box with the Get a free quote button under the grid; section line rewritten to point to WhatsApp.
+- Service pages (`ServiceDetailPage.jsx`): `WorkCard` no longer links, and the "Read the ... case study" button beside the quote button is gone (the case study still appears in the Service JSON-LD `subjectOf`).
+- Homepage portfolio (`OurWork.jsx`): print and packaging cards no longer link to service pages. Live client website cards still open the client's site in a new tab.
+- Homepage case studies (`CaseStudies.jsx`): removed the unused "design sample" filler cards; it shows the first three case studies and the View all case studies button.
+- Tests: eslint clean; `npm run build` OK; dev server: catalog page 6 cards with 0 links and the quote box, brochure page 6 cards with 0 links and only Get a free quote, homepage portfolio 6 cards with 0 links, homepage case studies 3 cards plus View all; no console errors.
+
+## 6 Dec 2026: "catalog" spelling site-wide, solid header
+
+- Visible text now says "catalog" / "catalogs" instead of "catalogue" / "catalogues" everywhere (394 changes in src/data, pages, components and prerender-head.mjs), at the owner's request. The catalog page H1 and title are now "Product Catalog Design Services in India". Unchanged: every URL and slug (case studies, blog post, industrial/electrical/mattress landing pages), image file names, code identifiers, and the client's printed title "AG's Customz Catalogue". The `kind` value 'Catalogue' and the blog `COVERS.catalogue` key were renamed together with their readers.
+- Header is solid white with no blur, so content scrolling under it no longer shows through (layout.css).
+- Tests: eslint clean; `npm run build` OK; built HTML has no visible "catalogue" left except the client title; catalog page in dev: H1 and title correct, no console errors.
+
+## 6 Dec 2026: mobile bottom bar, full static HTML, lazy pages, real 404
+
+- Mobile bottom bar (`MobileBar.jsx`, `.mbar` in layout.css) at 900px and below: Home, Services, WhatsApp, Our work, Call us. Replaces the floating WhatsApp button at those widths; the cookie notice moves above it. The homepage portfolio section got `id="work"`.
+- Full prerender: `src/entry-server.jsx` renders each page with React at build time and `prerender-head.mjs` writes it into `#root`, so crawlers and AI tools that do not run JavaScript read the whole page (H1, copy, FAQs, prices). The noscript copies are gone; the browser hydrates the HTML (`main.jsx` uses `hydrateRoot` when `#root` has content).
+- Real 404: `dist/404.html` (noindex, no canonical). `public/.htaccess` serves it with a 404 status on Apache and sets nosniff, Referrer-Policy, Permissions-Policy and X-Frame-Options headers. Other hosts need their own setting (see remaining items).
+- Lazy pages: every page except the homepage is its own chunk. Header, footer, router and homepage now use `src/data/services/nav.js` (from the generated `nav.json`, written by `scripts/gen-service-nav.mjs` in `predev` and `build`). Main JavaScript bundle 1.09 MB to 732 KB (gzip 297 KB to 204 KB).
+- Counters show the real numbers (10 Yrs, 100+) in the HTML and animate from 0 only when the animation starts (About.jsx, useCountUp). The hero badges no longer repeat their text in a screen reader copy.
+- Tests: eslint clean; `npm run build` OK; all 61 sitemap URLs in dist have one H1, over 200 words of body text, a self canonical and no noscript block; 404.html is noindex with no canonical. Browser (vite preview, 375px and 1024px): no console or hydration errors on the homepage, a service page and About; bar shows on mobile and is hidden on desktop; Services, Our work and Home scroll to the right place and mark the active tab; no horizontal overflow; no link or button without an accessible name.
+
+## 5 Dec 2026: removed unused files and an extra package
+
+- Deleted source files nothing imported: `src/pages/AboutPage.jsx`, `PortfolioPage.jsx`, `ServicePage.jsx`, `ServicesHubPage.jsx`, `src/components/home/StudioShowcase.jsx`, `src/components/ui/PortfolioMock.jsx`, `src/data/servicePages.js`, `src/styles/case-study.css`, `portfolio.css`, `service-page.css`, and a duplicate font (`src/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2`; the copy in `public/fonts/` is the one in use).
+- Deleted 173 public images (about 16 MB) that no code, data file, sitemap or index.html uses: the case study page scans in `public/projects/*/page-02...` onwards (the case studies show a text page guide, not page images; covers and `page-01-cover` stay), client logos no longer in `clients.js`, old brand images (`about-*`, `catalog-*hero*`, `coding-media-logo-tagline*`) and old drawn samples in `public/portfolio/`.
+- Deleted working leftovers: `_claude_src.tar`, `site.tar`, two AG Light PNGs in the project root and `docs/_tmp_claude/`.
+- `npm prune` removed `@fontsource-variable/manrope`, which was installed but not in package.json. All seven packages in package.json are used, so it is unchanged.
+- How unused files were found: an import graph from `src/main.jsx` (including `import.meta.glob` and CSS `url()`), and every data module loaded through Vite so paths built from template strings were resolved.
+- Tests: eslint clean, build OK (60 pages + homepage), no file in `dist/` references any deleted path.
 
 ## 5 Dec 2026: SEO audit (claude-seo), static HTML for company pages and case studies
 

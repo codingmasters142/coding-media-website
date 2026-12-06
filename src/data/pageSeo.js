@@ -25,6 +25,20 @@ export const CASE_STUDIES_SEO = {
 }
 
 // Temporary pages (PendingPage) build their text from the page title.
+export const OUR_SERVICES_SEO = {
+  path: ROUTES.servicesHub,
+  title: 'Design & Development Services in Jaipur | Coding Media',
+  description:
+    'Explore catalog design, branding, website development, SEO and AI automation services from Coding Media in Jaipur. Request a quote for your project.',
+}
+
+export const CAREERS_SEO = {
+  path: ROUTES.careers,
+  title: 'Careers at Coding Media | Developer and Designer Jobs in Jaipur',
+  description:
+    'Apply for web developer, designer, SEO and video editor jobs at Coding Media, Jaipur. Send your CV and portfolio on WhatsApp or by email.',
+}
+
 export const pendingSeo = (title, path) => ({
   path,
   title: `${title} | Coding Media`,

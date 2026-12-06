@@ -1,7 +1,7 @@
 // Real work shown in the closing "Tell us about your project" box on the
 // About page and every service page (owner, 4 Dec 2026: no drawn
 // placeholder art there). Website shots are live client sites
-// (public/projects/websites/); the rest are printed catalogues and
+// (public/projects/websites/); the rest are printed catalogs and
 // packaging from our portfolio. Static images, no animation.
 
 const site = (key, name) => ({
@@ -61,17 +61,37 @@ export const SERVICE_CTA_IMAGES = {
   'app-ui': TASK,
   'ux-audit': ADITYA,
   'landing-page': ADVANCE,
-  'graphic-design': mockup('ag-light-catalogue', 'AG Light LED lighting catalogue'),
+  'graphic-design': mockup('ag-light-catalogue', 'AG Light LED lighting catalog'),
   'brochure-design': mockup('helium-foils', 'Helium Foils pharma packaging brochure'),
-  'book-cover-design': mockup('nakhtal-living', 'Nakhtal Living catalogue cover'),
+  'book-cover-design': mockup('nakhtal-living', 'Nakhtal Living catalog cover'),
   'packaging-design': pack('cleome-skincare-gift-box-packaging', 'Cleome skincare gift box packaging'),
   'industrial-catalogue-design': mockup('microtek-transformers', 'Microtek Transformers brochure'),
-  'electrical-catalogue-design': mockup('ag-light-catalogue', 'AG Light LED lighting catalogue'),
-  'mattress-catalogue-design': mockup('nakhtal-living', 'Nakhtal Living catalogue'),
+  'electrical-catalogue-design': mockup('ag-light-catalogue', 'AG Light LED lighting catalog'),
+  'mattress-catalogue-design': mockup('nakhtal-living', 'Nakhtal Living catalog'),
   'company-profile-design': mockup('intellibyte', 'Intellibyte company profile'),
   'label-design': pack('one-mint-mouth-freshener-sachets', 'One Mint mouth freshener sachet labels'),
+  // Industry pages (6 Dec 2026)
+  'real-estate-website': PLOTS,
+  'restaurant-website': SOFT,
+  'school-website': ADVANCE,
+  'hotel-website': TASK,
+  'diagnostic-lab-website': ADVANCE,
+  'jewellery-ecommerce-website': AST,
+  'dental-social-media': TASK,
+  'coaching-social-media': ADVANCE,
+  'car-dealer-facebook-ads': TASK,
+  'furniture-catalog-design': mockup('nakhtal-home-office', 'Nakhtal Furniture Home and Office catalog'),
+  'lighting-catalog-design': mockup('ag-light-catalogue', 'AG Light LED lighting catalog'),
+  'textile-catalog-design': mockup('breathable', 'Maral Overseas Breathable fabric catalog'),
+  'tile-sanitaryware-catalog-design': mockup('adarsh-udyog', 'Adarsh Udyog facade panel catalog'),
+  'handicraft-export-catalog-design': mockup('tri6', 'Tri6 bath rug catalog'),
+  'cosmetics-packaging-design': pack('earth-shine-nano-plastia-bottles-on-podium', 'Earth Shine hair treatment bottles'),
+  'pharma-brochure-design': mockup('helium-foils', 'Helium Foils pharma packaging brochure'),
+  'car-service-whatsapp-agent': SOFT,
+  'recruitment-screening-agent': PLOTS,
+  'chemical-quotation-agent': ADITYA,
 }
 
-export const ABOUT_CTA_IMAGE = mockup('ag-light-catalogue', 'AG Light LED lighting catalogue')
+export const ABOUT_CTA_IMAGE = mockup('ag-light-catalogue', 'AG Light LED lighting catalog')
 
 export const ctaImageFor = (id) => SERVICE_CTA_IMAGES[id] || SOFT

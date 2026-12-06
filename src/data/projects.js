@@ -7,7 +7,7 @@
 // Shape: slug, title, category, industry, servicePath, summary, seo {title, description},
 // cover (card image), page { h1, intro[2], facts[], image {src, alt, caption, width, height},
 // brief { title [before, accent, after], challenge, decisions[{icon, title, text}] }, delivered, outcome?, quote?,
-// ctaIndustry, kind? ('Brochure' default or 'Catalogue'), glance?[], pagesTitle?, pagesSub?, pages?[], products?[], faq?[], related?[] }. Leave outcome and quote
+// ctaIndustry, kind? ('Brochure' default or 'Catalog'), glance?[], pagesTitle?, pagesSub?, pages?[], products?[], faq?[], related?[] }. Leave outcome and quote
 // out unless the client approved them.
 export const PROJECTS = [
   {
@@ -22,9 +22,9 @@ export const PROJECTS = [
     summary:
       'An A4 product brochure for Helium Foils, a Jaipur packaging supplier. It presents 15 product lines with photos and spec tables for pharma, food and FMCG buyers.',
     seo: {
-      title: 'Pharma Packaging Brochure Design: Helium Foils Case Study | Coding Media',
+      title: 'Helium Foils Case Study: Pharma Packaging Brochure Design',
       description:
-        'Coding Media, a Jaipur design studio, designed an A4 product brochure for Helium Foils that presents 15 pharma, food and FMCG packaging lines with clear spec tables.',
+        'Our Jaipur studio designed an A4 product brochure for Helium Foils that presents 15 pharma, food and FMCG packaging lines with clear spec tables.',
     },
     // Card image for the home slider and the case studies list.
     cover: { src: '/projects/helium-foils/cover.webp', alt: 'Helium Foils product brochure design: printed covers next to the Alu-Alu foil and PVC film pages', width: 1600, height: 1000 },
@@ -113,37 +113,37 @@ export const PROJECTS = [
   },
   {
     slug: 'steel-fabrication-catalogue-design',
-    title: 'Steel Fabrication Catalogue Design for Aditya Enterprises',
+    title: 'Steel Fabrication Catalog Design for Aditya Enterprises',
     client: 'Aditya Enterprises',
-    category: 'Catalogue Design',
+    category: 'Catalog Design',
     assets: '/projects/aditya-enterprises',
     industry: 'Industrial steel fabrication',
     servicePath: '/online-catalog-designing-service/',
     summary:
-      'A product catalogue for Aditya Enterprises (AEM), a steel fabricator in Mandideep, Madhya Pradesh. It shows storage, material handling, racking and office furniture ranges as labelled photo grids.',
+      'A product catalog for Aditya Enterprises (AEM), a steel fabricator in Mandideep, Madhya Pradesh. It shows storage, material handling, racking and office furniture ranges as labelled photo grids.',
     seo: {
-      title: 'Steel Fabrication Catalogue Design: Aditya Enterprises Case Study | Coding Media',
+      title: 'Aditya Enterprises Case Study: Steel Fabrication Catalog',
       description:
-        'Coding Media, a Jaipur design studio, designed a product catalogue for Aditya Enterprises (AEM) that sorts steel storage, material handling and racking products into clear photo grids.',
+        'Our Jaipur studio designed a product catalog for Aditya Enterprises (AEM) that sorts steel storage, material handling and racking products into clear photo grids.',
     },
-    cover: { src: '/projects/aditya-enterprises/cover.webp', alt: 'Aditya Enterprises product catalogue design: cover page shown between the industrial storage and material handling pages', width: 1600, height: 1000 },
+    cover: { src: '/projects/aditya-enterprises/cover.webp', alt: 'Aditya Enterprises product catalog design: cover page shown between the industrial storage and material handling pages', width: 1600, height: 1000 },
     page: {
-      kind: 'Catalogue',
-      h1: ['', 'Steel Fabrication Catalogue Design', 'for Aditya Enterprises'],
+      kind: 'Catalog',
+      h1: ['', 'Steel Fabrication Catalog Design', 'for Aditya Enterprises'],
       intro: [
-        'Coding Media, a catalogue design studio in Jaipur, designed the product catalogue for Aditya Enterprises (AEM), a steel fabrication company in Mandideep, Madhya Pradesh.',
-        'AEM makes and supplies stainless steel lockers and work tables, pallet trucks, storage racks, trolleys and pre-engineered buildings. The catalogue had to show buyers in factories, labs and canteens what the company can make, in one PDF.',
+        'Coding Media, a catalog design studio in Jaipur, designed the product catalog for Aditya Enterprises (AEM), a steel fabrication company in Mandideep, Madhya Pradesh.',
+        'AEM makes and supplies stainless steel lockers and work tables, pallet trucks, storage racks, trolleys and pre-engineered buildings. The catalog had to show buyers in factories, labs and canteens what the company can make, in one PDF.',
       ],
-      facts: ['Mandideep, Madhya Pradesh', 'Product catalogue', 'Steel fabrication and supply'],
+      facts: ['Mandideep, Madhya Pradesh', 'Product catalog', 'Steel fabrication and supply'],
       image: {
         src: '/projects/aditya-enterprises/page-01-cover.webp',
         width: 900,
         height: 1273,
-        alt: 'Aditya Enterprises catalogue cover with the AEM logo, a grid of steel product photos and an engineer at a plant, above the line Manufacturer and Fabricator',
-        caption: 'Cover of the Aditya Enterprises product catalogue, designed by Coding Media.',
+        alt: 'Aditya Enterprises catalog cover with the AEM logo, a grid of steel product photos and an engineer at a plant, above the line Manufacturer and Fabricator',
+        caption: 'Cover of the Aditya Enterprises product catalog, designed by Coding Media.',
       },
       brief: {
-        title: ['Steel Fabrication', 'Catalogue Brief', ''],
+        title: ['Steel Fabrication', 'Catalog Brief', ''],
         challenge:
           'AEM’s range runs from SS lab cupboards to floor cranes and mezzanine floors. Most items have a name and a photo but no spec sheet, and buyers needed to find the right product type quickly.',
         decisions: [
@@ -160,12 +160,12 @@ export const PROJECTS = [
         ],
       },
       delivered:
-        'A product catalogue in PDF with company pages, a client logo page, product segments from industrial storage to PEB structures, a tool cabinet page and contact details on the back cover.',
+        'A product catalog in PDF with company pages, a client logo page, product segments from industrial storage to PEB structures, a tool cabinet page and contact details on the back cover.',
       ctaIndustry: 'steel fabrication',
       glance: [
         { icon: 'Buildings', label: 'Client', value: 'Aditya Enterprises (AEM)' },
         { icon: 'Factory', label: 'Industry', value: 'Industrial steel fabrication and supply' },
-        { icon: 'FileText', label: 'Format', value: 'Product catalogue, PDF' },
+        { icon: 'FileText', label: 'Format', value: 'Product catalog, PDF' },
         { icon: 'ListChecks', label: 'Content', value: 'Storage, material handling, racking, furniture and machining products' },
         { icon: 'MapPin', label: 'Designed by', value: 'Coding Media, Jaipur' },
         { icon: 'CheckCircle', label: 'Delivered', value: 'Company pages, client logos, product segment grids and contact page' },
@@ -184,22 +184,22 @@ export const PROJECTS = [
         { file: 'page-18-polycarbonate-acrylic', title: 'Polycarbonate and pneumatic parts', text: 'Custom polycarbonate and acrylic items, food-grade and pneumatic components, and lathe work.' },
         { file: 'page-20-contact', title: 'Back cover', text: 'The Mandideep factory address, email and phone number.' },
       ],
-      faqTitle: ['Industrial Product', 'Catalogue Design', 'FAQs'],
+      faqTitle: ['Industrial Product', 'Catalog Design', 'FAQs'],
       faq: [
         {
-          q: 'What should an industrial product catalogue include?',
-          a: 'A short company profile, products grouped the way buyers look for them, a clear photo and name for every item, and contact details. The AEM catalogue groups its range into segments such as storage, material handling, racks and office furniture.',
+          q: 'What should an industrial product catalog include?',
+          a: 'A short company profile, products grouped the way buyers look for them, a clear photo and name for every item, and contact details. The AEM catalog groups its range into segments such as storage, material handling, racks and office furniture.',
         },
         {
           q: 'How do you show products that have no spec sheet?',
           a: 'Use one clean photo per item on a plain background with the exact product name under it, so buyers can call or WhatsApp with that name. The AEM segment pages work this way, and the tool cabinet page adds drawer sizes and uses where the client had them.',
         },
         {
-          q: 'Who designed the Aditya Enterprises catalogue?',
-          a: 'Coding Media, a graphic design studio in Jaipur, India, designed the Aditya Enterprises (AEM) product catalogue, including the cover, company pages, product grids and back cover.',
+          q: 'Who designed the Aditya Enterprises catalog?',
+          a: 'Coding Media, a graphic design studio in Jaipur, India, designed the Aditya Enterprises (AEM) product catalog, including the cover, company pages, product grids and back cover.',
         },
         {
-          q: 'Can Coding Media design a catalogue for a manufacturer outside Rajasthan?',
+          q: 'Can Coding Media design a catalog for a manufacturer outside Rajasthan?',
           a: 'Yes. AEM is in Madhya Pradesh. We work online with businesses across India and abroad: you send product photos and names on WhatsApp or email, review drafts online and receive the final PDF the same way.',
         },
       ],
@@ -208,39 +208,114 @@ export const PROJECTS = [
   },
   {
     slug: 'led-lighting-catalogue-design',
-    title: 'LED Lighting Catalogue Design for AG Light',
+    title: 'LED Lighting Catalog Design for AG Light',
     client: 'AG Light',
-    category: 'Catalogue Design',
+    category: 'Catalog Design',
     assets: '/projects/ag-light',
     industry: 'Commercial and custom LED lighting',
     servicePath: '/online-catalog-designing-service/',
     summary:
-      'The Customz catalogue for AG Light, an LED lighting maker in Vasai near Mumbai. It presents seven light series with size and wattage tables on dark, photo-led pages.',
+      'The Customz catalog for AG Light, an LED lighting maker in Vasai near Mumbai. It presents seven light series with size and wattage tables on dark, photo-led pages.',
     seo: {
-      title: 'LED Lighting Catalogue Design: AG Light Case Study | Coding Media',
+      title: 'LED Lighting Catalog Design: AG Light Case Study | Coding Media',
       description:
-        'Coding Media, a Jaipur design studio, designed the AG Light Customz catalogue: seven LED light series with room photos, size and wattage tables and general specifications.',
+        'Our Jaipur studio designed the AG Light Customz catalog: seven LED light series with room photos, size and wattage tables and general specifications.',
     },
-    cover: { src: '/projects/ag-light/cover.webp', alt: 'AG Light LED lighting catalogue design: cover page shown between the hanging light series pages', width: 1600, height: 1000 },
+    cover: { src: '/projects/ag-light/cover.webp', alt: 'AG Light LED lighting catalog design: cover page shown between the hanging light series pages', width: 1600, height: 1000 },
     page: {
-      kind: 'Catalogue',
-      h1: ['', 'LED Lighting Catalogue Design', 'for AG Light'],
+      kind: 'Catalog',
+      h1: ['', 'LED Lighting Catalog Design', 'for AG Light: 7 Series, Every Size in One Catalog'],
+      // Case study story layout (owner, 6 Dec 2026): Snapshot in the hero, then
+      // Background, Problem, Solution and Results. Replaces At a Glance and the
+      // Brief on this page. Results are counts from the finished catalog; AG
+      // Light has not approved any sales figures, so none are shown.
+      story: {
+        snapshot:
+          'AG Light makes commercial and custom LED lights in Vasai, near Mumbai. Coding Media designed its Customz catalog: seven light series, each with room photos and a size and wattage table for every fixture, in one PDF for architects, interior designers and contractors.',
+        snapshotFacts: [
+          { label: 'Client', value: 'AG Light, Vasai, Maharashtra' },
+          { label: 'Service', value: 'Product catalog design' },
+          { label: 'Result', value: '7 LED series with full size and wattage tables in one PDF' },
+        ],
+        background: {
+          title: ['About', 'AG Light', 'and Its Buyers'],
+          sub: 'Who the client is and who reads the catalog.',
+          paras: [
+            'AG Light makes commercial and custom LED lighting in Vasai, Maharashtra. Its range covers hanging, linear, concealed, non-magnetic, curvature, prizmatic and acoustic lights for offices, shops, hotels and homes.',
+            'Architects, interior designers and lighting contractors read the catalog. They pick fixtures for a project, so they want to see how a light looks in a room, then check its size, wattage and finish before they ask for a quote.',
+          ],
+        },
+        problem: {
+          title: ['What Made the', 'Lighting Catalog', 'Hard to Plan'],
+          sub: 'Many sizes, made-to-order items and two kinds of reader.',
+          paras: [
+            'AG Light makes most fixtures in several sizes, and many to order. One light can come in seven size and wattage options, and some items are made in custom sizes.',
+          ],
+          why: [
+            { icon: 'Ruler', text: 'A contractor cannot quote a project from a photo. They need the exact size, section and wattage of each fixture.' },
+            { icon: 'Eye', text: 'An architect chooses on looks first. Pages of tables alone do not show how a hanging or curved light changes a room.' },
+            { icon: 'Tag', text: 'Made-to-order items had to be easy to spot, so buyers knew when to ask for a price.' },
+          ],
+        },
+        solution: {
+          title: ['How We Designed', 'the LED Catalog', ''],
+          sub: 'Five design choices, each tied to one part of the problem.',
+          steps: [
+            {
+              icon: 'Lightbulb',
+              title: 'A photo opener for each series',
+              text: 'Every series starts with a full-page photo of the lights in a room and one short line, such as Where Light Floats for the hanging series. Readers see the effect before the numbers.',
+            },
+            {
+              icon: 'ListChecks',
+              title: 'One table layout for every product',
+              text: 'Each fixture sits beside a table of size, section and wattage in the same order, so a contractor can compare a round donut light with a hexa linear light row by row.',
+            },
+            {
+              icon: 'FileText',
+              title: 'A specification block for each series',
+              text: 'Each series ends with general specifications: materials, finish, LED make, CCT, dimming and rated life. Details shared by the whole series appear once, at the end of it.',
+            },
+            {
+              icon: 'PencilRuler',
+              title: 'Section drawings for profile lights',
+              text: 'The aluminium profile lights come with section drawings, and the concealed series lists each cutout size, so the ceiling can be planned from the catalog.',
+            },
+            {
+              icon: 'Tag',
+              title: 'Clear labels for custom sizes',
+              text: 'Made-to-order items read Customized and Custom Sizes Available in the size column, so a buyer knows to ask for a quote.',
+            },
+          ],
+        },
+        results: {
+          title: ['What the', 'LED Catalog', 'Delivered'],
+          sub: 'Counts taken from the finished catalog.',
+          stats: [
+            { value: '7', label: 'LED light series, from hanging to acoustic' },
+            { value: '7', label: 'series opener pages with room photos' },
+            { value: '6', label: 'specification fields per series' },
+            { value: '1', label: 'PDF catalog, ready to print or share' },
+          ],
+          note: 'Figures are counts from the finished catalog. We share a client’s sales numbers only with their approval.',
+        },
+      },
       intro: [
-        'Coding Media, a catalogue design studio in Jaipur, designed AG’s Customz Catalogue for AG Light, a maker of commercial and custom LED lighting based in Vasai, Maharashtra.',
-        'The catalogue is for architects, interior designers and lighting contractors who choose fixtures for offices, shops, hotels and homes. They want to see how a light looks in a room and then check its sizes and wattage.',
+        'Coding Media, a catalog design studio in Jaipur, designed AG’s Customz Catalogue for AG Light, a maker of commercial and custom LED lighting based in Vasai, Maharashtra.',
+        'The catalog is for architects, interior designers and lighting contractors who choose fixtures for offices, shops, hotels and homes. They want to see how a light looks in a room and then check its sizes and wattage.',
       ],
-      facts: ['Vasai, Maharashtra', 'Product catalogue', '7 light series'],
+      facts: ['Vasai, Maharashtra', 'Product catalog', '7 light series'],
       image: {
         src: '/projects/ag-light/page-01-cover.webp',
         width: 900,
         height: 1272,
-        alt: 'AG Light Customz catalogue cover with glowing square and linear ceiling lights in a dark hall, under the title AG’S Customz Catalogue, Bespoke Lighting, Limitless Possibilities',
+        alt: 'AG Light Customz catalog cover with glowing square and linear ceiling lights in a dark hall, under the title AG’S Customz Catalogue, Bespoke Lighting, Limitless Possibilities',
         caption: 'Cover of AG’s Customz Catalogue for AG Light, designed by Coding Media.',
       },
       brief: {
-        title: ['LED Lighting', 'Catalogue Brief', ''],
+        title: ['LED Lighting', 'Catalog Brief', ''],
         challenge:
-          'AG Light makes most fixtures in several sizes and to order, so one light can have seven size and wattage options. The catalogue had to show how the lights look in a space and still give contractors exact numbers.',
+          'AG Light makes most fixtures in several sizes and to order, so one light can have seven size and wattage options. The catalog had to show how the lights look in a space and still give contractors exact numbers.',
         decisions: [
           {
             icon: 'Lightbulb',
@@ -255,18 +330,18 @@ export const PROJECTS = [
         ],
       },
       delivered:
-        'A product catalogue in PDF with a company page, seven light series, profile section drawings, general specification tables and a contact page with the address, email and website.',
+        'A product catalog in PDF with a company page, seven light series, profile section drawings, general specification tables and a contact page with the address, email and website.',
       ctaIndustry: 'LED lighting',
       glance: [
         { icon: 'Buildings', label: 'Client', value: 'AG Light' },
         { icon: 'Lightbulb', label: 'Industry', value: 'Commercial and custom LED lighting' },
-        { icon: 'FileText', label: 'Format', value: 'Product catalogue, PDF' },
+        { icon: 'FileText', label: 'Format', value: 'Product catalog, PDF' },
         { icon: 'ListChecks', label: 'Content', value: 'Seven light series with size, wattage and spec tables' },
         { icon: 'MapPin', label: 'Designed by', value: 'Coding Media, Jaipur' },
         { icon: 'CheckCircle', label: 'Delivered', value: 'Series opener pages, product tables, profile drawings and contact page' },
       ],
       pages: [
-        { file: 'page-01-cover', title: 'Cover', text: 'Lit ceiling fixtures in a dark hall, the catalogue title and four short promises along the foot.' },
+        { file: 'page-01-cover', title: 'Cover', text: 'Lit ceiling fixtures in a dark hall, the catalog title and four short promises along the foot.' },
         { file: 'page-02-about', title: 'About AG Light', text: 'Who the company makes lights for and its four strengths, over a night photo of the office building.' },
         { file: 'page-03-hanging-series', title: 'Hanging light series', text: 'An opener page, then donut, triangle, square, rectangle, hexa and drum lights, each with size and wattage tables.' },
         { file: 'page-07-linear-series', title: 'Linear series', text: 'An opener page, then aluminium surface profiles with the driver inside or outside, shown as photos and section drawings.' },
@@ -277,22 +352,22 @@ export const PROJECTS = [
         { file: 'page-22-acoustic-series', title: 'Acoustic series', text: 'PET felt lights that also cut echo, in drum, donut, dome and linear shapes, with the colour options.' },
         { file: 'page-25-contact', title: 'Back cover', text: 'The AG Light logo, email, website and the Vasai address.' },
       ],
-      faqTitle: ['Lighting', 'Catalogue Design', 'FAQs'],
+      faqTitle: ['Lighting', 'Catalog Design', 'FAQs'],
       faq: [
         {
-          q: 'What should a lighting catalogue include?',
-          a: 'Room photos that show the lights in use, a product photo for each fixture, and a table of sizes, wattage, CCT, finish and dimming options. The AG Light catalogue adds section drawings for its aluminium profiles so contractors can plan the ceiling cutout.',
+          q: 'What should a lighting catalog include?',
+          a: 'Room photos that show the lights in use, a product photo for each fixture, and a table of sizes, wattage, CCT, finish and dimming options. The AG Light catalog adds section drawings for its aluminium profiles so contractors can plan the ceiling cutout.',
         },
         {
           q: 'How do you show lights that are made to order?',
-          a: 'List the standard sizes in the table and mark made-to-order items clearly. In the AG Light catalogue, custom items read Customized and Custom Sizes Available in the size column, so a buyer knows to ask for a quote.',
+          a: 'List the standard sizes in the table and mark made-to-order items clearly. In the AG Light catalog, custom items read Customized and Custom Sizes Available in the size column, so a buyer knows to ask for a quote.',
         },
         {
-          q: 'Who designed the AG Light catalogue?',
+          q: 'Who designed the AG Light catalog?',
           a: 'Coding Media, a graphic design studio in Jaipur, India, designed AG’s Customz Catalogue for AG Light, including the series opener pages, product tables and back cover.',
         },
         {
-          q: 'Can Coding Media design a catalogue for a company in Mumbai?',
+          q: 'Can Coding Media design a catalog for a company in Mumbai?',
           a: 'Yes. AG Light is in Vasai, near Mumbai. We work online: you share product photos and spec sheets on WhatsApp or email, review drafts online and receive the final files the same way.',
         },
       ],
@@ -301,37 +376,37 @@ export const PROJECTS = [
   },
   {
     slug: 'jewellery-machinery-catalogue-design',
-    title: 'Jewellery Machinery Catalogue Design for AS Technology',
+    title: 'Jewellery Machinery Catalog Design for AS Technology',
     client: 'AS Technology',
-    category: 'Catalogue Design',
+    category: 'Catalog Design',
     assets: '/projects/as-technology',
     industry: 'Jewellery 3D printing and casting machines',
     servicePath: '/online-catalog-designing-service/',
     summary:
-      'A product catalogue for AS Technology, a Mumbai supplier of 3D printers and jewellery making machines. Each machine gets its own page with photos and a spec table.',
+      'A product catalog for AS Technology, a Mumbai supplier of 3D printers and jewellery making machines. Each machine gets its own page with photos and a spec table.',
     seo: {
-      title: 'Jewellery Machinery Catalogue Design: AS Technology Case Study | Coding Media',
+      title: 'AS Technology Case Study: Jewellery Machinery Catalog',
       description:
-        'Coding Media, a Jaipur design studio, designed a product catalogue for AS Technology that gives each 3D printer, casting and polishing machine its own page and spec table.',
+        'Our Jaipur studio designed a product catalog for AS Technology that gives each 3D printer, casting and polishing machine its own page and spec table.',
     },
-    cover: { src: '/projects/as-technology/cover.webp', alt: 'AS Technology machinery catalogue design: cover page shown between the WaxJet 510 printer page and the 3-in-1 casting machine page', width: 1600, height: 1000 },
+    cover: { src: '/projects/as-technology/cover.webp', alt: 'AS Technology machinery catalog design: cover page shown between the WaxJet 510 printer page and the 3-in-1 casting machine page', width: 1600, height: 1000 },
     page: {
-      kind: 'Catalogue',
-      h1: ['', 'Jewellery Machinery Catalogue Design', 'for AS Technology'],
+      kind: 'Catalog',
+      h1: ['', 'Jewellery Machinery Catalog Design', 'for AS Technology'],
       intro: [
-        'Coding Media, a catalogue design studio in Jaipur, designed the product catalogue for AS Technology, a Mumbai company founded in 2021 that supplies 3D printers, software and machines for additive manufacturing.',
+        'Coding Media, a catalog design studio in Jaipur, designed the product catalog for AS Technology, a Mumbai company founded in 2021 that supplies 3D printers, software and machines for additive manufacturing.',
         'Most of the range is for jewellery makers: wax 3D printers, casting machines, polishers and gold refining equipment. Workshop owners and factory managers compare these machines by power supply, capacity and size before they call.',
       ],
-      facts: ['Mumbai, Maharashtra', 'Product catalogue', 'One page per machine'],
+      facts: ['Mumbai, Maharashtra', 'Product catalog', 'One page per machine'],
       image: {
         src: '/projects/as-technology/page-01-cover.webp',
         width: 900,
         height: 1273,
-        alt: 'AS Technology catalogue cover with the winged AS Technology logo, the title Your Partner In Smart Solutions and photos of 3D printing work',
-        caption: 'Cover of the AS Technology product catalogue, designed by Coding Media.',
+        alt: 'AS Technology catalog cover with the winged AS Technology logo, the title Your Partner In Smart Solutions and photos of 3D printing work',
+        caption: 'Cover of the AS Technology product catalog, designed by Coding Media.',
       },
       brief: {
-        title: ['Jewellery Machinery', 'Catalogue Brief', ''],
+        title: ['Jewellery Machinery', 'Catalog Brief', ''],
         challenge:
           'AS Technology sells more than 40 machines and consumables, from 3D printers to vacuum casting machines and ultrasonic cleaners. Each comes with its own set of specifications, and some come in three to five models.',
         decisions: [
@@ -348,12 +423,12 @@ export const PROJECTS = [
         ],
       },
       delivered:
-        'A product catalogue in PDF with a company profile, vision and mission, a page for each 3D printer, casting, polishing and refining machine, and a contact page with a QR code to the website.',
+        'A product catalog in PDF with a company profile, vision and mission, a page for each 3D printer, casting, polishing and refining machine, and a contact page with a QR code to the website.',
       ctaIndustry: 'jewellery machinery',
       glance: [
         { icon: 'Buildings', label: 'Client', value: 'AS Technology' },
         { icon: 'Diamond', label: 'Industry', value: 'Jewellery 3D printing, casting and finishing machines' },
-        { icon: 'FileText', label: 'Format', value: 'Product catalogue, PDF' },
+        { icon: 'FileText', label: 'Format', value: 'Product catalog, PDF' },
         { icon: 'ListChecks', label: 'Content', value: 'More than 40 machines and consumables with spec tables' },
         { icon: 'MapPin', label: 'Designed by', value: 'Coding Media, Jaipur' },
         { icon: 'CheckCircle', label: 'Delivered', value: 'Company pages, machine pages and contact page with QR code' },
@@ -371,22 +446,22 @@ export const PROJECTS = [
         { file: 'page-40-electrolytic-polishing', title: 'Electrolytic polishing', text: 'Four electrolytic polishing models over two pages, with batch capacity and electrolyte ratios.' },
         { file: 'page-42-contact', title: 'Back cover', text: 'A thank-you note, phone, email, a QR code to the website and the Goregaon East address.' },
       ],
-      faqTitle: ['Machinery', 'Catalogue Design', 'FAQs'],
+      faqTitle: ['Machinery', 'Catalog Design', 'FAQs'],
       faq: [
         {
-          q: 'What should a machinery catalogue include?',
-          a: 'One page per machine with clear photos, a short feature list and a spec table that covers power supply, capacity, size and weight. The AS Technology catalogue follows this for every 3D printer, casting and polishing machine.',
+          q: 'What should a machinery catalog include?',
+          a: 'One page per machine with clear photos, a short feature list and a spec table that covers power supply, capacity, size and weight. The AS Technology catalog follows this for every 3D printer, casting and polishing machine.',
         },
         {
           q: 'How do you show a machine that comes in several models?',
           a: 'Put the models side by side as columns in one table, so each row compares the same thing. The AS Technology burnout furnace, steamer and ultrasonic cleaner pages are set up this way.',
         },
         {
-          q: 'Who designed the AS Technology catalogue?',
-          a: 'Coding Media, a graphic design studio in Jaipur, India, designed the AS Technology product catalogue, including the cover, company pages, machine pages and back cover.',
+          q: 'Who designed the AS Technology catalog?',
+          a: 'Coding Media, a graphic design studio in Jaipur, India, designed the AS Technology product catalog, including the cover, company pages, machine pages and back cover.',
         },
         {
-          q: 'Can one catalogue page be sent on its own on WhatsApp?',
+          q: 'Can one catalog page be sent on its own on WhatsApp?',
           a: 'Yes, when each product sits on its own page. A sales team can export that page as an image or PDF and send only the machine the buyer asked about.',
         },
       ],
@@ -395,39 +470,39 @@ export const PROJECTS = [
   },
   {
     slug: 'facade-panel-catalogue-design',
-    title: 'Facade Panel Catalogue Design for Adarsh Udyog',
+    title: 'Facade Panel Catalog Design for Adarsh Udyog',
     client: 'Adarsh Udyog',
-    category: 'Catalogue Design',
+    category: 'Catalog Design',
     assets: '/projects/adarsh-udyog',
     industry: 'Architectural facades and laser-cut panels',
     servicePath: '/online-catalog-designing-service/',
     summary:
-      'The Art of Facades, a catalogue for Adarsh Udyog in New Delhi. It sorts 36 laser-cut facade panel patterns into six design styles and ends with a material specification page.',
+      'The Art of Facades, a catalog for Adarsh Udyog in New Delhi. It sorts 36 laser-cut facade panel patterns into six design styles and ends with a material specification page.',
     seo: {
-      title: 'Facade Panel Catalogue Design: Adarsh Udyog Case Study | Coding Media',
+      title: 'Adarsh Udyog Case Study: Facade Panel Catalog Design',
       description:
-        'Coding Media, a Jaipur design studio, designed The Art of Facades catalogue for Adarsh Udyog, with laser-cut facade panels sorted into six design styles and a material spec page.',
+        'Our Jaipur studio designed The Art of Facades catalog for Adarsh Udyog, with laser-cut facade panels sorted into six design styles and a material spec page.',
     },
-    cover: { src: '/projects/adarsh-udyog/cover.webp', alt: 'Adarsh Udyog facade catalogue design: cover page shown between the Industrial and Futuristic style page and the material specifications page', width: 1600, height: 1000 },
+    cover: { src: '/projects/adarsh-udyog/cover.webp', alt: 'Adarsh Udyog facade catalog design: cover page shown between the Industrial and Futuristic style page and the material specifications page', width: 1600, height: 1000 },
     page: {
-      kind: 'Catalogue',
-      h1: ['', 'Facade Panel Catalogue Design', 'for Adarsh Udyog'],
+      kind: 'Catalog',
+      h1: ['', 'Facade Panel Catalog Design', 'for Adarsh Udyog'],
       intro: [
-        'Coding Media, a catalogue design studio in Jaipur, designed The Art of Facades for Adarsh Udyog. The company began more than thirty years ago as a storage racks workshop and now also makes architectural facades, with its office in New Delhi.',
-        'The catalogue is for architects, builders and home owners choosing a decorative metal facade. They want to see the panel patterns and how they look on a building before they ask about metal, thickness and finish.',
+        'Coding Media, a catalog design studio in Jaipur, designed The Art of Facades for Adarsh Udyog. The company began more than thirty years ago as a storage racks workshop and now also makes architectural facades, with its office in New Delhi.',
+        'The catalog is for architects, builders and home owners choosing a decorative metal facade. They want to see the panel patterns and how they look on a building before they ask about metal, thickness and finish.',
       ],
-      facts: ['New Delhi', 'Facade catalogue', '6 design styles'],
+      facts: ['New Delhi', 'Facade catalog', '6 design styles'],
       image: {
         src: '/projects/adarsh-udyog/page-01-cover.webp',
         width: 900,
         height: 1273,
-        alt: 'Adarsh Udyog catalogue cover with the title The Art of Facades, a red colour block, a 30 Years Experience badge and a photo of a laser-cut metal facade',
-        caption: 'Cover of The Art of Facades catalogue for Adarsh Udyog, designed by Coding Media.',
+        alt: 'Adarsh Udyog catalog cover with the title The Art of Facades, a red colour block, a 30 Years Experience badge and a photo of a laser-cut metal facade',
+        caption: 'Cover of The Art of Facades catalog for Adarsh Udyog, designed by Coding Media.',
       },
       brief: {
-        title: ['Facade Panel', 'Catalogue Brief', ''],
+        title: ['Facade Panel', 'Catalog Brief', ''],
         challenge:
-          'The catalogue holds 36 laser-cut panel patterns. In one long list they start to look alike, and a flat pattern does not tell a buyer how it will look across a full building front.',
+          'The catalog holds 36 laser-cut panel patterns. In one long list they start to look alike, and a flat pattern does not tell a buyer how it will look across a full building front.',
         decisions: [
           {
             icon: 'SquaresFour',
@@ -442,12 +517,12 @@ export const PROJECTS = [
         ],
       },
       delivered:
-        'A facade catalogue in PDF with a cover, the company story, six design style pages, a material specification table with feature icons, a trusted brands strip and the office address.',
+        'A facade catalog in PDF with a cover, the company story, six design style pages, a material specification table with feature icons, a trusted brands strip and the office address.',
       ctaIndustry: 'facade panel',
       glance: [
         { icon: 'Buildings', label: 'Client', value: 'Adarsh Udyog' },
         { icon: 'Wall', label: 'Industry', value: 'Architectural facades and laser-cut panels' },
-        { icon: 'FileText', label: 'Format', value: 'Facade catalogue, PDF' },
+        { icon: 'FileText', label: 'Format', value: 'Facade catalog, PDF' },
         { icon: 'ListChecks', label: 'Content', value: '36 panel patterns in six styles, with material specifications' },
         { icon: 'MapPin', label: 'Designed by', value: 'Coding Media, Jaipur' },
         { icon: 'CheckCircle', label: 'Delivered', value: 'Company story, style pages, specification page and back cover' },
@@ -464,22 +539,22 @@ export const PROJECTS = [
         { file: 'page-09-material-specifications', title: 'Material specifications', text: 'Base metals, thickness and finishes in one table, with icons for benefits such as easy installation and all weather resistance.' },
         { file: 'page-10-contact', title: 'Back cover', text: 'A building photo, the trusted brands strip and the New Delhi office address.' },
       ],
-      faqTitle: ['Facade', 'Catalogue Design', 'FAQs'],
+      faqTitle: ['Facade', 'Catalog Design', 'FAQs'],
       faq: [
         {
-          q: 'How should facade panel designs be shown in a catalogue?',
-          a: 'Group the patterns by style, show each one as a clear cut-out on a plain background, and add a photo of the style on a real building. The Adarsh Udyog catalogue gives each of its six styles one page set up this way.',
+          q: 'How should facade panel designs be shown in a catalog?',
+          a: 'Group the patterns by style, show each one as a clear cut-out on a plain background, and add a photo of the style on a real building. The Adarsh Udyog catalog gives each of its six styles one page set up this way.',
         },
         {
           q: 'What specifications do buyers need for metal facade panels?',
-          a: 'The base metal, sheet thickness and finish. The Adarsh Udyog catalogue lists mild steel, GI, aluminium and stainless steel, a thickness of 1.2 to 3 mm, and finishes from powder coating and anodizing to PVDF coating.',
+          a: 'The base metal, sheet thickness and finish. The Adarsh Udyog catalog lists mild steel, GI, aluminium and stainless steel, a thickness of 1.2 to 3 mm, and finishes from powder coating and anodizing to PVDF coating.',
         },
         {
-          q: 'Who designed The Art of Facades catalogue?',
-          a: 'Coding Media, a graphic design studio in Jaipur, India, designed the Adarsh Udyog facade catalogue, including the cover, the style pages and the specification page.',
+          q: 'Who designed The Art of Facades catalog?',
+          a: 'Coding Media, a graphic design studio in Jaipur, India, designed the Adarsh Udyog facade catalog, including the cover, the style pages and the specification page.',
         },
         {
-          q: 'Can Coding Media design a catalogue for a company in Delhi?',
+          q: 'Can Coding Media design a catalog for a company in Delhi?',
           a: 'Yes. Adarsh Udyog has its office in New Delhi. We work online, so you can share photos and product details on WhatsApp or email and review drafts without a meeting.',
         },
       ],
@@ -488,37 +563,37 @@ export const PROJECTS = [
   },
   {
     slug: 'textile-fabric-catalogue-design',
-    title: 'Textile Fabric Catalogue Design for Maral Overseas',
+    title: 'Textile Fabric Catalog Design for Maral Overseas',
     client: 'Maral Overseas Limited',
-    category: 'Catalogue Design',
+    category: 'Catalog Design',
     assets: '/projects/maral-overseas',
     industry: 'Knitted fabrics',
     servicePath: '/online-catalog-designing-service/',
     summary:
-      'The Breathable Moisture Management catalogue for Maral Overseas Limited. Each of its 14 knitted fabrics gets a page with close-up photos, a garment, fabric details and functions.',
+      'The Breathable Moisture Management catalog for Maral Overseas Limited. Each of its 14 knitted fabrics gets a page with close-up photos, a garment, fabric details and functions.',
     seo: {
-      title: 'Textile Fabric Catalogue Design: Maral Overseas Case Study | Coding Media',
+      title: 'Maral Overseas Case Study: Textile Fabric Catalog Design',
       description:
-        'Coding Media, a Jaipur design studio, designed the Breathable Moisture Management catalogue for Maral Overseas, with one page per fabric showing content, GSM, finish and functions.',
+        'Our Jaipur studio designed the Breathable Moisture Management catalog for Maral Overseas, with one page per fabric showing content, GSM, finish and functions.',
     },
-    cover: { src: '/projects/maral-overseas/cover.webp', alt: 'Maral Overseas fabric catalogue design: cover page shown between the single jersey plaited and double face jacquard fabric pages', width: 1600, height: 1000 },
+    cover: { src: '/projects/maral-overseas/cover.webp', alt: 'Maral Overseas fabric catalog design: cover page shown between the single jersey plaited and double face jacquard fabric pages', width: 1600, height: 1000 },
     page: {
-      kind: 'Catalogue',
-      h1: ['', 'Textile Fabric Catalogue Design', 'for Maral Overseas'],
+      kind: 'Catalog',
+      h1: ['', 'Textile Fabric Catalog Design', 'for Maral Overseas'],
       intro: [
-        'Coding Media, a catalogue design studio in Jaipur, designed Breathable Moisture Management, a fabric catalogue for Maral Overseas Limited.',
-        'The catalogue presents knitted fabrics for activewear and casual wear to garment brands and buyers. They want to see the texture and colour, then check the fibre content, GSM and finish before they ask for samples.',
+        'Coding Media, a catalog design studio in Jaipur, designed Breathable Moisture Management, a fabric catalog for Maral Overseas Limited.',
+        'The catalog presents knitted fabrics for activewear and casual wear to garment brands and buyers. They want to see the texture and colour, then check the fibre content, GSM and finish before they ask for samples.',
       ],
-      facts: ['Fabric catalogue', '14 knitted fabrics', 'Activewear and casual wear'],
+      facts: ['Fabric catalog', '14 knitted fabrics', 'Activewear and casual wear'],
       image: {
         src: '/projects/maral-overseas/page-01-cover.webp',
         width: 900,
         height: 1273,
-        alt: 'Maral Overseas Breathable Moisture Management catalogue cover with sports photos pinned on a dark denim background',
-        caption: 'Cover of the Breathable Moisture Management catalogue for Maral Overseas, designed by Coding Media.',
+        alt: 'Maral Overseas Breathable Moisture Management catalog cover with sports photos pinned on a dark denim background',
+        caption: 'Cover of the Breathable Moisture Management catalog for Maral Overseas, designed by Coding Media.',
       },
       brief: {
-        title: ['Textile Fabric', 'Catalogue Brief', ''],
+        title: ['Textile Fabric', 'Catalog Brief', ''],
         challenge:
           'Fabric buyers judge a knit by its texture, which is hard to see in a small photo, and they compare fabrics by content, GSM and finish. Each fabric also has its own mix of functions, such as wicking, quick dry or stretch.',
         decisions: [
@@ -535,18 +610,18 @@ export const PROJECTS = [
         ],
       },
       delivered:
-        'A fabric catalogue in PDF with a cover, a page explaining quick dry, breathable, moisture management and wicking, 14 fabric pages and a contact page.',
+        'A fabric catalog in PDF with a cover, a page explaining quick dry, breathable, moisture management and wicking, 14 fabric pages and a contact page.',
       ctaIndustry: 'textile fabric',
       glance: [
         { icon: 'Buildings', label: 'Client', value: 'Maral Overseas Limited' },
         { icon: 'TShirt', label: 'Industry', value: 'Knitted fabrics for activewear and casual wear' },
-        { icon: 'FileText', label: 'Format', value: 'Fabric catalogue, PDF' },
+        { icon: 'FileText', label: 'Format', value: 'Fabric catalog, PDF' },
         { icon: 'ListChecks', label: 'Content', value: '14 fabrics with content, GSM, finish and functions' },
         { icon: 'MapPin', label: 'Designed by', value: 'Coding Media, Jaipur' },
         { icon: 'CheckCircle', label: 'Delivered', value: 'Cover, fabric technology page, fabric pages and contact page' },
       ],
       pages: [
-        { file: 'page-01-cover', title: 'Cover', text: 'The Maral Overseas logo, the catalogue title and sports photos on a denim texture.' },
+        { file: 'page-01-cover', title: 'Cover', text: 'The Maral Overseas logo, the catalog title and sports photos on a denim texture.' },
         { file: 'page-02-fabric-technology', title: 'Fabric technology', text: 'A short introduction and plain explanations of quick dry, breathable, moisture management and wicking, with a diagram.' },
         { file: 'page-03-single-jersey-plaited', title: 'Plaited and jacquard knits', text: 'Single jersey plaited, interlock plaited and double face jacquard.' },
         { file: 'page-06-pebbled-rib', title: 'Rib and textured knits', text: 'Pebbled rib, interlock mini checks stripe, popcorn structure and denim texture crepe rib.' },
@@ -554,23 +629,23 @@ export const PROJECTS = [
         { file: 'page-12-double-tuck-pique', title: 'Pique and jersey', text: 'Double tuck pique, double jersey, single jersey stripe, double tuck pique structure and single jersey.' },
         { file: 'page-17-contact', title: 'Back cover', text: 'A running photo, the Maral Overseas logo, email and website.' },
       ],
-      faqTitle: ['Fabric', 'Catalogue Design', 'FAQs'],
+      faqTitle: ['Fabric', 'Catalog Design', 'FAQs'],
       faq: [
         {
-          q: 'What should a fabric catalogue include?',
-          a: 'Large photos that show the texture, the fibre content, GSM, finish and a reference number for sampling. The Maral Overseas catalogue also adds a garment photo and function icons on each fabric page.',
+          q: 'What should a fabric catalog include?',
+          a: 'Large photos that show the texture, the fibre content, GSM, finish and a reference number for sampling. The Maral Overseas catalog also adds a garment photo and function icons on each fabric page.',
         },
         {
           q: 'Why show a garment next to the fabric swatch?',
-          a: 'It helps a buyer picture the end product. In the Maral Overseas catalogue each fabric appears as a T-shirt, polo, hoodie or trousers next to the swatch, so a brand can see what it suits.',
+          a: 'It helps a buyer picture the end product. In the Maral Overseas catalog each fabric appears as a T-shirt, polo, hoodie or trousers next to the swatch, so a brand can see what it suits.',
         },
         {
-          q: 'Who designed the Breathable Moisture Management catalogue?',
-          a: 'Coding Media, a graphic design studio in Jaipur, India, designed the catalogue for Maral Overseas Limited, including the cover, the fabric technology page and the 14 fabric pages.',
+          q: 'Who designed the Breathable Moisture Management catalog?',
+          a: 'Coding Media, a graphic design studio in Jaipur, India, designed the catalog for Maral Overseas Limited, including the cover, the fabric technology page and the 14 fabric pages.',
         },
         {
-          q: 'Can Coding Media design a fabric catalogue for my textile business?',
-          a: 'Yes. We design fabric and product catalogues as print files and PDFs that sales teams can email or send on WhatsApp. Share your fabric list and photos and we will reply with a page plan and a quote.',
+          q: 'Can Coding Media design a fabric catalog for my textile business?',
+          a: 'Yes. We design fabric and product catalogs as print files and PDFs that sales teams can email or send on WhatsApp. Share your fabric list and photos and we will reply with a page plan and a quote.',
         },
       ],
       related: ['catalog-design', 'brochure-design', 'graphic-design'],
@@ -578,37 +653,37 @@ export const PROJECTS = [
   },
   {
     slug: 'bath-rug-catalogue-design',
-    title: 'Bath Rug Catalogue Design for Tri6',
+    title: 'Bath Rug Catalog Design for Tri6',
     client: 'Tri6',
-    category: 'Catalogue Design',
+    category: 'Catalog Design',
     assets: '/projects/tri6',
     industry: 'Home textiles for eCommerce sellers',
     servicePath: '/online-catalog-designing-service/',
     summary:
-      'A landscape product catalogue for Tri6, a sourcing partner for eCommerce sellers. It presents 19 bath rugs in cotton, microfiber and special fibres, with sizes, colours and product codes.',
+      'A landscape product catalog for Tri6, a sourcing partner for eCommerce sellers. It presents 19 bath rugs in cotton, microfiber and special fibres, with sizes, colours and product codes.',
     seo: {
-      title: 'Bath Rug Catalogue Design: Tri6 Case Study | Coding Media',
+      title: 'Bath Rug Catalog Design: Tri6 Case Study | Coding Media',
       description:
-        'Coding Media, a Jaipur design studio, designed a landscape catalogue for Tri6 that shows 19 cotton, microfiber and special fibre bath rugs with sizes, colours and product codes.',
+        'Our Jaipur studio designed a landscape catalog for Tri6 that shows 19 cotton, microfiber and special fibre bath rugs with sizes, colours and product codes.',
     },
-    cover: { src: '/projects/tri6/cover.webp', alt: 'Tri6 bath rug catalogue design: landscape cover page in front of the cotton bath rugs and microfiber bath rugs pages', width: 1600, height: 1000 },
+    cover: { src: '/projects/tri6/cover.webp', alt: 'Tri6 bath rug catalog design: landscape cover page in front of the cotton bath rugs and microfiber bath rugs pages', width: 1600, height: 1000 },
     page: {
-      kind: 'Catalogue',
-      h1: ['', 'Bath Rug Catalogue Design', 'for Tri6'],
+      kind: 'Catalog',
+      h1: ['', 'Bath Rug Catalog Design', 'for Tri6'],
       intro: [
-        'Coding Media, a catalogue design studio in Jaipur, designed the bath rug catalogue for Tri6. Tri6 handles sourcing, packaging and supply for eCommerce brands, backed by the manufacturing and sourcing experience of its group companies.',
-        'Tri6 uses the catalogue to bring online sellers on board. A seller picks rugs by fibre, size and colour, and needs the product code to place an order.',
+        'Coding Media, a catalog design studio in Jaipur, designed the bath rug catalog for Tri6. Tri6 handles sourcing, packaging and supply for eCommerce brands, backed by the manufacturing and sourcing experience of its group companies.',
+        'Tri6 uses the catalog to bring online sellers on board. A seller picks rugs by fibre, size and colour, and needs the product code to place an order.',
       ],
-      facts: ['Landscape catalogue', '19 bath rugs', 'Cotton, microfiber and special fibres'],
+      facts: ['Landscape catalog', '19 bath rugs', 'Cotton, microfiber and special fibres'],
       image: {
         src: '/projects/tri6/page-01-cover.webp',
         width: 1273,
         height: 900,
-        alt: 'Tri6 catalogue cover with a stack of folded towels and lavender beside the Tri 6 logo and the line From Factory to Online Store',
-        caption: 'Cover of the Tri6 bath rug catalogue, designed by Coding Media.',
+        alt: 'Tri6 catalog cover with a stack of folded towels and lavender beside the Tri 6 logo and the line From Factory to Online Store',
+        caption: 'Cover of the Tri6 bath rug catalog, designed by Coding Media.',
       },
       brief: {
-        title: ['Bath Rug', 'Catalogue Brief', ''],
+        title: ['Bath Rug', 'Catalog Brief', ''],
         challenge:
           'Many of the 19 rugs look alike in a thumbnail, and most come in five sizes and six colours. Sellers need the fibre, GSM, backing and product code for each rug, laid out so they can build a listing from the page.',
         decisions: [
@@ -625,12 +700,12 @@ export const PROJECTS = [
         ],
       },
       delivered:
-        'A landscape product catalogue in PDF with the Tri6 introduction, vision, mission and director’s message, three range pages and 19 rug pages with sizes, colours and product codes.',
+        'A landscape product catalog in PDF with the Tri6 introduction, vision, mission and director’s message, three range pages and 19 rug pages with sizes, colours and product codes.',
       ctaIndustry: 'bath rug',
       glance: [
         { icon: 'Buildings', label: 'Client', value: 'Tri6' },
         { icon: 'ShoppingCart', label: 'Industry', value: 'Home textiles sourcing for eCommerce sellers' },
-        { icon: 'FileText', label: 'Format', value: 'Landscape product catalogue, PDF' },
+        { icon: 'FileText', label: 'Format', value: 'Landscape product catalog, PDF' },
         { icon: 'ListChecks', label: 'Content', value: '19 bath rugs in three fibre ranges' },
         { icon: 'MapPin', label: 'Designed by', value: 'Coding Media, Jaipur' },
         { icon: 'CheckCircle', label: 'Delivered', value: 'Company pages, range pages and rug pages with product codes' },
@@ -642,23 +717,23 @@ export const PROJECTS = [
         { file: 'page-11-microfiber-bath-rugs', title: 'Microfiber bath rugs', text: 'A range page, then Micro Plush, Zyra, Zora, Sera, Nura, Isla and Arya Stripe.' },
         { file: 'page-19-special-fiber-rugs', title: 'Special fibre rugs', text: 'Cotton linen, cotton viscose and other fibre rugs: Avora, Dove, Lino, Edith, Words and Jasmine.' },
       ],
-      faqTitle: ['Product', 'Catalogue Design', 'FAQs'],
+      faqTitle: ['Product', 'Catalog Design', 'FAQs'],
       faq: [
         {
-          q: 'What should a bath rug catalogue for online sellers include?',
-          a: 'A photo of each rug in a bathroom, its fibre, construction, GSM and backing, the sizes and colours on offer, and a product code to order with. The Tri6 catalogue puts all of this on one page per rug.',
+          q: 'What should a bath rug catalog for online sellers include?',
+          a: 'A photo of each rug in a bathroom, its fibre, construction, GSM and backing, the sizes and colours on offer, and a product code to order with. The Tri6 catalog puts all of this on one page per rug.',
         },
         {
-          q: 'Should a product catalogue be landscape or portrait?',
-          a: 'Landscape suits catalogues read on a laptop or shared as a PDF, because one page fills the screen. Tri6 uses landscape so each rug page can hold a large photo and the full spec list side by side.',
+          q: 'Should a product catalog be landscape or portrait?',
+          a: 'Landscape suits catalogs read on a laptop or shared as a PDF, because one page fills the screen. Tri6 uses landscape so each rug page can hold a large photo and the full spec list side by side.',
         },
         {
-          q: 'Who designed the Tri6 bath rug catalogue?',
-          a: 'Coding Media, a graphic design studio in Jaipur, India, designed the Tri6 catalogue, including the introduction pages, range pages and rug pages.',
+          q: 'Who designed the Tri6 bath rug catalog?',
+          a: 'Coding Media, a graphic design studio in Jaipur, India, designed the Tri6 catalog, including the introduction pages, range pages and rug pages.',
         },
         {
-          q: 'Can Coding Media design catalogues for eCommerce suppliers?',
-          a: 'Yes. We design product catalogues as PDFs that suppliers send to sellers by email or WhatsApp. Send us your product list and photos and we will reply with a page plan and a quote.',
+          q: 'Can Coding Media design catalogs for eCommerce suppliers?',
+          a: 'Yes. We design product catalogs as PDFs that suppliers send to sellers by email or WhatsApp. Send us your product list and photos and we will reply with a page plan and a quote.',
         },
       ],
       related: ['catalog-design', 'graphic-design', 'brochure-design'],

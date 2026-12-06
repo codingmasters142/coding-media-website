@@ -1,0 +1,446 @@
+{
+  "services": [
+    {
+      "id": "catalog-design",
+      "path": "/online-catalog-designing-service/",
+      "name": "Catalog Design"
+    },
+    {
+      "id": "website-development",
+      "path": "/website-development-services/",
+      "name": "Website Development"
+    },
+    {
+      "id": "static-website",
+      "path": "/static-website-designing-service/",
+      "name": "Static Website Development"
+    },
+    {
+      "id": "website-redesign",
+      "path": "/website-redesigning-service/",
+      "name": "Website Redesign"
+    },
+    {
+      "id": "fashion-website",
+      "path": "/fashion-website-designing-service/",
+      "name": "Fashion Website Design"
+    },
+    {
+      "id": "e-commerce-website-design",
+      "path": "/e-commerce-website-design/",
+      "name": "E-commerce Website Design"
+    },
+    {
+      "id": "graphic-design",
+      "path": "/graphic-design-service/",
+      "name": "Graphic Design"
+    },
+    {
+      "id": "label-design",
+      "path": "/label-design-service/",
+      "name": "Label Design"
+    },
+    {
+      "id": "video-editing",
+      "path": "/digital-video-editing-service/",
+      "name": "Digital Video Editing"
+    },
+    {
+      "id": "ui-ux-design",
+      "path": "/ui-ux-design/",
+      "name": "UI/UX Design"
+    },
+    {
+      "id": "logo-design",
+      "path": "/logo-design-service/",
+      "name": "Logo Design"
+    },
+    {
+      "id": "brochure-design",
+      "path": "/brochure-design-service/",
+      "name": "Brochure Design"
+    },
+    {
+      "id": "packaging-design",
+      "path": "/packaging-design-service/",
+      "name": "Packaging Design"
+    },
+    {
+      "id": "book-cover-design",
+      "path": "/book-cover-design-service/",
+      "name": "Book Cover Design"
+    },
+    {
+      "id": "industrial-catalogue-design",
+      "path": "/industrial-catalogue-design-service/",
+      "name": "Industrial Catalog Design",
+      "footerLabel": "Industrial catalog design",
+      "menu": false,
+      "footerGroup": "catalog"
+    },
+    {
+      "id": "electrical-catalogue-design",
+      "path": "/electrical-product-catalogue-design-service/",
+      "name": "Electrical Product Catalog Design",
+      "footerLabel": "Electrical catalog design",
+      "menu": false,
+      "footerGroup": "catalog"
+    },
+    {
+      "id": "mattress-catalogue-design",
+      "path": "/mattress-catalogue-design-service/",
+      "name": "Mattress Catalog Design",
+      "footerLabel": "Mattress catalog design",
+      "menu": false,
+      "footerGroup": "catalog"
+    },
+    {
+      "id": "company-profile-design",
+      "path": "/company-profile-design-service/",
+      "name": "Company Profile Design",
+      "footerLabel": "Company profile design",
+      "menu": false,
+      "footerGroup": "brochure"
+    },
+    {
+      "id": "custom-website",
+      "path": "/custom-website-development-service/",
+      "name": "Custom Website Development"
+    },
+    {
+      "id": "wordpress-website",
+      "path": "/wordpress-website-development-service/",
+      "name": "WordPress Website Development"
+    },
+    {
+      "id": "hospital-website",
+      "path": "/hospital-website-development-service/",
+      "name": "Hospital Website Development"
+    },
+    {
+      "id": "furniture-website",
+      "path": "/furniture-websites-development/",
+      "name": "Furniture Website Development"
+    },
+    {
+      "id": "shopify",
+      "path": "/shopify-website-development-services/",
+      "name": "Shopify Website Development"
+    },
+    {
+      "id": "woocommerce",
+      "path": "/woocommerce-website-development-service/",
+      "name": "WooCommerce Website Development"
+    },
+    {
+      "id": "custom-ecommerce",
+      "path": "/custom-ecommerce-website-development-service/",
+      "name": "Custom E-commerce Development"
+    },
+    {
+      "id": "catalog-website",
+      "path": "/catalog-website-development-service/",
+      "name": "Catalog Website Development"
+    },
+    {
+      "id": "seo",
+      "path": "/seo-service/",
+      "name": "SEO Services"
+    },
+    {
+      "id": "social-media",
+      "path": "/social-media-marketing-service/",
+      "name": "Social Media Marketing"
+    },
+    {
+      "id": "google-ads",
+      "path": "/google-ads-service/",
+      "name": "Google Ads Management"
+    },
+    {
+      "id": "content-marketing",
+      "path": "/content-marketing-service/",
+      "name": "Content Marketing"
+    },
+    {
+      "id": "ai-chatbot",
+      "path": "/ai-chatbot-development-service/",
+      "name": "AI Chatbot Development"
+    },
+    {
+      "id": "whatsapp-ai-agent",
+      "path": "/whatsapp-ai-agent-service/",
+      "name": "WhatsApp AI Agent"
+    },
+    {
+      "id": "business-automation",
+      "path": "/business-automation-service/",
+      "name": "AI Business Automation"
+    },
+    {
+      "id": "lead-generation-agent",
+      "path": "/lead-generation-ai-agent-service/",
+      "name": "Lead Generation AI Agent"
+    },
+    {
+      "id": "website-ui",
+      "path": "/website-ui-design-service/",
+      "name": "Website UI Design"
+    },
+    {
+      "id": "app-ui",
+      "path": "/app-ui-design-service/",
+      "name": "Mobile App UI Design"
+    },
+    {
+      "id": "ux-audit",
+      "path": "/ux-audit-service/",
+      "name": "UX Audit"
+    },
+    {
+      "id": "landing-page",
+      "path": "/landing-page-design-service/",
+      "name": "Landing Page Design"
+    },
+    {
+      "id": "real-estate-website",
+      "path": "/real-estate-website-development-service/",
+      "name": "Real Estate Website Development",
+      "footerLabel": "Real estate websites",
+      "menu": false,
+      "footerGroup": "web"
+    },
+    {
+      "id": "restaurant-website",
+      "path": "/restaurant-website-design-service/",
+      "name": "Restaurant Website Design",
+      "footerLabel": "Restaurant websites",
+      "menu": false,
+      "footerGroup": "web"
+    },
+    {
+      "id": "school-website",
+      "path": "/school-website-design-service/",
+      "name": "School Website Design",
+      "footerLabel": "School websites",
+      "menu": false,
+      "footerGroup": "web"
+    },
+    {
+      "id": "hotel-website",
+      "path": "/hotel-website-design-service/",
+      "name": "Hotel Website Design",
+      "footerLabel": "Hotel websites",
+      "menu": false,
+      "footerGroup": "web"
+    },
+    {
+      "id": "diagnostic-lab-website",
+      "path": "/diagnostic-lab-website-development-service/",
+      "name": "Diagnostic Lab Website Development",
+      "footerLabel": "Diagnostic lab websites",
+      "menu": false,
+      "footerGroup": "web"
+    },
+    {
+      "id": "jewellery-ecommerce-website",
+      "path": "/jewellery-ecommerce-website-development-service/",
+      "name": "Jewellery E-commerce Website Development",
+      "footerLabel": "Jewellery e-commerce websites",
+      "menu": false,
+      "footerGroup": "web"
+    },
+    {
+      "id": "dental-social-media",
+      "path": "/social-media-marketing-for-dentists/",
+      "name": "Social Media Marketing for Dentists",
+      "footerLabel": "Social media for dentists",
+      "menu": false,
+      "footerGroup": "social"
+    },
+    {
+      "id": "coaching-social-media",
+      "path": "/social-media-marketing-for-coaching-institutes/",
+      "name": "Social Media Marketing for Coaching Institutes",
+      "footerLabel": "Social media for coaching institutes",
+      "menu": false,
+      "footerGroup": "social"
+    },
+    {
+      "id": "car-dealer-facebook-ads",
+      "path": "/facebook-ads-for-car-dealerships/",
+      "name": "Facebook Ads for Car Dealerships",
+      "footerLabel": "Facebook ads for car dealers",
+      "menu": false,
+      "footerGroup": "social"
+    },
+    {
+      "id": "furniture-catalog-design",
+      "path": "/furniture-catalog-design-service/",
+      "name": "Furniture Catalog Design",
+      "footerLabel": "Furniture catalog design",
+      "menu": false,
+      "footerGroup": "catalog"
+    },
+    {
+      "id": "lighting-catalog-design",
+      "path": "/lighting-catalog-design-service/",
+      "name": "Lighting Catalog Design",
+      "footerLabel": "Lighting catalog design",
+      "menu": false,
+      "footerGroup": "catalog"
+    },
+    {
+      "id": "textile-catalog-design",
+      "path": "/textile-fabric-catalog-design-service/",
+      "name": "Textile Catalog Design",
+      "footerLabel": "Textile and fabric catalog design",
+      "menu": false,
+      "footerGroup": "catalog"
+    },
+    {
+      "id": "tile-sanitaryware-catalog-design",
+      "path": "/tile-sanitaryware-catalog-design-service/",
+      "name": "Tile and Sanitaryware Catalog Design",
+      "footerLabel": "Tile and sanitaryware catalogs",
+      "menu": false,
+      "footerGroup": "catalog"
+    },
+    {
+      "id": "handicraft-export-catalog-design",
+      "path": "/handicraft-export-catalog-design-service/",
+      "name": "Handicraft Export Catalog Design",
+      "footerLabel": "Handicraft export catalogs",
+      "menu": false,
+      "footerGroup": "catalog"
+    },
+    {
+      "id": "cosmetics-packaging-design",
+      "path": "/cosmetics-packaging-design-service/",
+      "name": "Cosmetics Packaging Design",
+      "footerLabel": "Cosmetics packaging design",
+      "menu": false,
+      "footerGroup": "graphic"
+    },
+    {
+      "id": "pharma-brochure-design",
+      "path": "/pharmaceutical-brochure-design-service/",
+      "name": "Pharmaceutical Brochure Design",
+      "footerLabel": "Pharmaceutical brochures",
+      "menu": false,
+      "footerGroup": "brochure"
+    },
+    {
+      "id": "car-service-whatsapp-agent",
+      "path": "/whatsapp-ai-booking-agent-for-car-service-centres/",
+      "name": "WhatsApp AI Booking Agent for Car Service",
+      "footerLabel": "WhatsApp booking for car service",
+      "menu": false,
+      "footerGroup": "ai"
+    },
+    {
+      "id": "recruitment-screening-agent",
+      "path": "/ai-candidate-screening-agent-for-recruitment-agencies/",
+      "name": "AI Candidate Screening Agent",
+      "footerLabel": "AI screening for recruiters",
+      "menu": false,
+      "footerGroup": "ai"
+    },
+    {
+      "id": "chemical-quotation-agent",
+      "path": "/ai-quotation-assistant-for-chemical-distributors/",
+      "name": "AI Quotation Assistant for Chemical Distributors",
+      "footerLabel": "AI quotes for chemical distributors",
+      "menu": false,
+      "footerGroup": "ai"
+    }
+  ],
+  "groups": [
+    {
+      "id": "ai",
+      "title": "AI Agent Development",
+      "icon": "Robot",
+      "items": [
+        "ai-chatbot",
+        "whatsapp-ai-agent",
+        "business-automation",
+        "lead-generation-agent"
+      ]
+    },
+    {
+      "id": "design",
+      "title": "Graphic Design",
+      "icon": "PaintBrush",
+      "items": [
+        "catalog-design",
+        "graphic-design",
+        "label-design",
+        "logo-design",
+        "brochure-design",
+        "packaging-design",
+        "book-cover-design"
+      ]
+    },
+    {
+      "id": "web",
+      "title": "Website Development",
+      "icon": "Code",
+      "items": [
+        "website-development",
+        "static-website",
+        "website-redesign",
+        "custom-website",
+        "wordpress-website",
+        "hospital-website",
+        "furniture-website"
+      ]
+    },
+    {
+      "id": "marketing",
+      "title": "Digital Marketing and SEO",
+      "icon": "Megaphone",
+      "items": [
+        "video-editing",
+        "seo",
+        "social-media",
+        "google-ads",
+        "content-marketing"
+      ]
+    },
+    {
+      "id": "ecommerce",
+      "title": "E-commerce Websites",
+      "icon": "ShoppingCart",
+      "items": [
+        "fashion-website",
+        "e-commerce-website-design",
+        "shopify",
+        "woocommerce",
+        "custom-ecommerce",
+        "catalog-website"
+      ]
+    },
+    {
+      "id": "uiux",
+      "title": "UI/UX Design",
+      "icon": "Layout",
+      "items": [
+        "ui-ux-design",
+        "website-ui",
+        "app-ui",
+        "ux-audit",
+        "landing-page"
+      ]
+    }
+  ],
+  "blog": {
+    "catalogueCost": "/blog/product-catalogue-design-costs-in-india/",
+    "guides": [
+      "/blog/brochure-design-quotation-india/",
+      "/blog/company-profile-design-package-india/",
+      "/blog/packaging-design-cost-per-variant/",
+      "/blog/product-label-design-quotation/",
+      "/blog/small-business-website-design-quotation-india/"
+    ]
+  }
+}

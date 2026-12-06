@@ -1,18 +1,8 @@
 import { Link } from 'react-router-dom'
 import Reveal from '../ui/Reveal'
 import Icon from '../ui/Icon'
-import { CATALOG_PORTFOLIO, CATALOG_SEO } from '../../data/catalogDesign'
 import { PROJECTS } from '../../data/projects'
 import { ROUTES } from '../../data/site'
-
-const sampleSlugs = ['industrial-catalogue', 'furniture-catalogue', 'lighting-catalogue']
-const samples = CATALOG_PORTFOLIO.filter(({ slug }) => sampleSlugs.includes(slug)).map((sample) => ({
-  ...sample,
-  category: 'Design sample',
-  cover: { src: `/portfolio/${sample.slug}.webp`, alt: sample.alt, width: 640, height: 480 },
-  to: `${CATALOG_SEO.path}#cd-work`,
-  action: 'Explore catalog examples',
-}))
 
 const projects = PROJECTS.slice(0, 3).map((project) => ({
   ...project,
@@ -21,7 +11,8 @@ const projects = PROJECTS.slice(0, 3).map((project) => ({
   action: 'View case study',
 }))
 
-const cards = [...projects, ...samples].slice(0, 3)
+// Homepage shows the first three case studies; the rest are on /case-studies/.
+const cards = projects
 
 export default function CaseStudies() {
   return (
@@ -29,7 +20,7 @@ export default function CaseStudies() {
       <div className="container">
         <Reveal className="section-head">
           <h2 id="cs-title" className="section-head__title">
-            Catalogue and Brochure <span className="text-accent">Case Studies</span>
+            Catalog and Brochure <span className="text-accent">Case Studies</span>
           </h2>
           <p className="section-head__desc">Read the brief, how we planned the pages and what each client received.</p>
         </Reveal>

@@ -2,10 +2,14 @@
 // Also used by scripts/prerender-head.mjs, which writes it into the static
 // HTML for each service URL. Every fact comes from the page's visible content.
 import { ROUTES, SITE } from '../site'
+import { navService } from './nav'
 
 export function serviceSchema(s) {
   const url = `${SITE.url}${s.path}`
   const image = s.ogImage ? `${SITE.url}${s.ogImage}` : null
+  // Same trail as the visible breadcrumb: industry pages add their parent service.
+  const parent = s.parent && navService(s.parent)
+  const trail = [['Home', `${SITE.url}/`], ['Services', `${SITE.url}${ROUTES.services}`], ...(parent ? [[parent.name, `${SITE.url}${parent.path}`]] : []), [s.crumb || s.name, url]]
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -28,11 +32,7 @@ export function serviceSchema(s) {
       {
         '@type': 'BreadcrumbList',
         '@id': `${url}#breadcrumb`,
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
-          { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE.url}${ROUTES.services}` },
-          { '@type': 'ListItem', position: 3, name: s.name, item: url },
-        ],
+        itemListElement: trail.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
       },
       {
         '@type': 'Service',

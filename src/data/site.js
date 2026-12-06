@@ -39,10 +39,9 @@ export const SITE = {
 // Paths that exist on the live site and must be preserved exactly (trailing slash).
 export const ROUTES = {
   home: '/',
-  // The old /our-services/ hub page was removed; Services is now a header
-  // dropdown and links point to the services section on the home page.
+  // Services in the header is a dropdown pointing to the homepage section.
   services: '/#services',
-  servicesHub: '/our-services/', // redirects to `services`
+  servicesHub: '/our-services/', // full page (6 Dec 2026), linked from the footer only
   about: '/about-us/',
   careers: '/careers/',
   contact: '/contact-us/',
@@ -55,9 +54,22 @@ export const ROUTES = {
   hospitalWebsites: '/hospital-website-development-service/',
   wordpressWebsites: '/wordpress-website-development-service/',
   bookCoverDesign: '/book-cover-design-service/',
+  caseStudies: '/case-studies/',
   caseStudy: (slug) => `/case-studies/${slug}/`,
 }
 
+// Footer Quick links (owner, 6 Dec 2026): Services opens /our-services/, Case
+// Studies and Careers sit here only, no FAQ (it stays in the footer bottom row).
+export const FOOTER_LINKS = [
+  { label: 'Services', to: ROUTES.servicesHub },
+  { label: 'Case Studies', to: ROUTES.caseStudies },
+  { label: 'About Us', to: ROUTES.about },
+  { label: 'Careers', to: ROUTES.careers },
+  { label: 'Blogs', to: ROUTES.blog },
+  { label: 'Contact Us', to: ROUTES.contact },
+]
+
+// Header menu (desktop and mobile). Case Studies removed from the header by the owner, 6 Dec 2026.
 export const NAV_LINKS = [
   { label: 'Services', to: ROUTES.services },
   { label: 'About Us', to: ROUTES.about },

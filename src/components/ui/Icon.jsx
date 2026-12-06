@@ -5,7 +5,8 @@ import {
 import {
   Lightbulb, Bed, Television, FirstAidKit, Drop, Car, Wall, Plant, PencilSimple, Factory, Handbag,
   Buildings, HardHat, GraduationCap, CookingPot, Gift, Airplane, Couch, Eye, Syringe, Cylinder, Tag, PenNib, Scales, Scissors, User,
-  Truck, Plug, Power, Fan, SolarPanel, BatteryFull, Ruler, Table, Stack, SealCheck, ClipboardText, Cpu,
+  Truck, Plug, Power, Fan, SolarPanel, BatteryFull, Ruler, Table, Stack, SealCheck, ClipboardText, Cpu, House, FilmSlate,
+  Tooth, Barbell, PawPrint, Flask, ShieldCheck, Briefcase, GameController, Bathtub, Wine, Key, Certificate, ChartBar, Student, Toolbox, Bank, Coffee, Translate, Scan,
 } from '@phosphor-icons/react'
 
 // Every icon on the site is a flat SVG from one family (Phosphor). Filled weight by
@@ -16,7 +17,8 @@ const ICONS = {
   ImageSquare, Layout, List, MapPin, Megaphone, Package, PaintBrush, PencilRuler, Robot, RocketLaunch, ShoppingCart, Sparkle, Storefront, TrendUp, UsersThree, WhatsappLogo, X, CalendarCheck, ArrowLeft, Phone, Envelope, PaperPlaneTilt, MagnifyingGlass, ShareNetwork, Target, Article, ShoppingBag, ChatCircleDots, Lightning, Funnel, Browser, DeviceMobile, ListChecks, Gear, Check, Diamond, TShirt, Wrench, Pill, ForkKnife, Lamp, Boat, FileText, Receipt, Printer, ArrowsClockwise, Clock, SquaresFour, FilePdf, Plus, Minus, FacebookLogo, InstagramLogo, LinkedinLogo, YoutubeLogo, Link, FolderOpen, Image, CaretDown, ArrowDown, CurrencyInr,
   Lightbulb, Bed, Television, FirstAidKit, Drop, Car, Wall, Plant, PencilSimple, Factory, Handbag,
   Buildings, HardHat, GraduationCap, CookingPot, Gift, Airplane, Couch, Eye, Syringe, Cylinder, Tag, PenNib, Scales, Scissors, User,
-  Truck, Plug, Power, Fan, SolarPanel, BatteryFull, Ruler, Table, Stack, SealCheck, ClipboardText, Cpu,
+  Truck, Plug, Power, Fan, SolarPanel, BatteryFull, Ruler, Table, Stack, SealCheck, ClipboardText, Cpu, House, FilmSlate,
+  Tooth, Barbell, PawPrint, Flask, ShieldCheck, Briefcase, GameController, Bathtub, Wine, Key, Certificate, ChartBar, Student, Toolbox, Bank, Coffee, Translate, Scan,
 }
 
 export default function Icon({ name, size = 24, className = '', ...rest }) {

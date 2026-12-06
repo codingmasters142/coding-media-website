@@ -41,3 +41,27 @@ shown as a still frame under reduced motion.
 | `earth-shine-nano-plastia-bottles-on-podium.webp` | Owner-supplied mockup, 4 Dec 2026 |
 | `earth-shine-hair-treatment-bottle-labels.webp` | Owner-supplied mockup (earlier) |
 | `cleome-skincare-gift-box-packaging.webp` | Owner-supplied mockup (earlier) |
+
+## Industry page heroes and share images (6 Dec 2026)
+
+Made with a PIL script from files already in the project. Each hero is `public/brand/service-heroes/<id>.webp` plus a 640px copy, and each share image is `public/brand/og/<id>.jpg`.
+
+| Page id | Source |
+|---|---|
+| real-estate-website | Our Jaipur Plots Dekho site screenshot (`public/projects/websites/`) in a plain browser frame. The share image is a text card with the same screenshot |
+| restaurant-website, school-website, hotel-website | Grid of four live client site screenshots (Aditya Enterprises, Soft Comfort, Advance Engineers, Task Riders). Share images are text cards |
+| diagnostic-lab-website | Copy of the hospital-website sample hero |
+| jewellery-ecommerce-website | Copy of the e-commerce sample hero |
+| dental-social-media, coaching-social-media | Copy of the social-media sample hero |
+| car-dealer-facebook-ads | Copy of the google-ads sample hero |
+| car-service-whatsapp-agent | Copy of the whatsapp-ai-agent sample hero |
+| recruitment-screening-agent, chemical-quotation-agent | Copy of the business-automation sample hero |
+| furniture-catalog-design | Nakhtal Living owner mockup, cropped to 5:4 |
+| lighting-catalog-design | AG Light owner mockup |
+| textile-catalog-design | Maral Overseas Breathable owner mockup |
+| tile-sanitaryware-catalog-design | Adarsh Udyog owner mockup |
+| handicraft-export-catalog-design | Tri6 owner mockup |
+| cosmetics-packaging-design | Cleome packaging owner mockup |
+| pharma-brochure-design | Helium Foils owner mockup |
+
+Text-card share images (web, social media and AI pages) use the Coding Media logo and Segoe UI.

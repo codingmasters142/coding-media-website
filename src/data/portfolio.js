@@ -35,7 +35,7 @@ const HOME_SITE_TITLES = {
   taskriders: 'Bike Rental Website for Task Riders',
 }
 
-// Catalogue and brochure cards use the owner's printed mockups (src/data/mockups.js).
+// Catalog and brochure cards use the owner's printed mockups (src/data/mockups.js).
 // Every card opens the matching service page, not a case study (owner, 5 Dec 2026).
 const projectBySlug = (slug) => PROJECTS.find((p) => p.slug === slug)
 const caseCard = (slug, image, type = 'catalog') => {
@@ -50,11 +50,11 @@ const homeProjectCards = [
   caseCard('led-lighting-catalogue-design', MOCKUPS.agLight),
   caseCard('textile-fabric-catalogue-design', MOCKUPS.breathable),
   caseCard('bath-rug-catalogue-design', MOCKUPS.tri6),
-  // Sixth catalogue card (owner, 4 Dec 2026), printed mockup supplied the same day.
+  // Sixth catalog card (owner, 4 Dec 2026), printed mockup supplied the same day.
   caseCard('jewellery-machinery-catalogue-design', MOCKUPS.asTechnology),
   // Owner-supplied mockups, 4 Dec 2026. Adarsh Udyog, Nakhtal and TSS Vision
   // removed from the homepage by the owner the same day (6 cards).
-  workCard('seizo', 'catalog', 'Company Profile and Capability Catalogue for Seizo Technology', 'Precision sheet metal parts', CATALOG_PATH, MOCKUPS.seizo),
+  workCard('seizo', 'catalog', 'Company Profile and Capability Catalog for Seizo Technology', 'Precision sheet metal parts', CATALOG_PATH, MOCKUPS.seizo),
   workCard('intellibyte-catalog', 'catalog', 'Company Profile Design for Intellibyte Digital Systems', 'AI platform for public safety and retail security', BROCHURE_PATH, MOCKUPS.intellibyte),
   caseCard('pharma-packaging-brochure-design', MOCKUPS.heliumFoils, 'brochure'),
   workCard('intellibyte', 'brochure', 'Company Profile Design for Intellibyte Digital Systems', 'AI platform for public safety and retail security', BROCHURE_PATH, MOCKUPS.intellibyte),
@@ -97,7 +97,7 @@ const homeCards = [...homeProjectCards, ...homeSiteCards, ...homePackagingCards]
 
 export const HOME_PORTFOLIO = {
   filters: [
-    { id: 'catalog', label: 'Catalogue' },
+    { id: 'catalog', label: 'Catalog' },
     { id: 'brochure', label: 'Brochure & Company Profile' },
     { id: 'website', label: 'Website' },
     { id: 'packaging', label: 'Packaging & Labels' },

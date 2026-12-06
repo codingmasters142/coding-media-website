@@ -97,11 +97,8 @@ function WorkCard({ w }) {
       </figcaption>
     </figure>
   )
-  return w.to ? (
-    <Link to={w.to} className="cd-work__link">
-      {fig}
-    </Link>
-  ) : (
+  // No link to a case study: visitors enquire from the page (owner, 6 Dec 2026).
+  return (
     fig
   )
 }
@@ -125,6 +122,9 @@ export default function ServiceDetailPage({ s }) {
   // Real work only (owner, 5 Dec 2026): drawn sample layouts (items with no
   // picture) are dropped, and a page with no real work has no portfolio section.
   const work = s.portfolio.items.filter((w) => w.src)
+  // Industry pages carry a short enquiry label such as "Catalog enquiry".
+  const quoteBtn = <QuoteBtn href={quote}>{s.ctaLabel || 'Get a free quote'}</QuoteBtn>
+  const parent = s.parent && serviceById(s.parent)
 
   return (
     <div className="cd">
@@ -141,7 +141,12 @@ export default function ServiceDetailPage({ s }) {
               <li>
                 <Link to={ROUTES.services}>Services</Link>
               </li>
-              <li aria-current="page">{s.name}</li>
+              {parent && (
+                <li>
+                  <Link to={parent.path}>{parent.name}</Link>
+                </li>
+              )}
+              <li aria-current="page">{s.crumb || s.name}</li>
             </ol>
           </nav>
           <div className="cd-hero__grid">
@@ -159,7 +164,7 @@ export default function ServiceDetailPage({ s }) {
                 ))}
               </ul>
               <div className="cd-actions">
-                <QuoteBtn href={quote} />
+                {quoteBtn}
                 {work.length > 0 && (
                   <a className="cd-btn cd-btn--ghost" href="#cd-work">
                     See our work <Line name="ArrowDown" size={18} />
@@ -247,7 +252,7 @@ export default function ServiceDetailPage({ s }) {
                     </figure>
                   </a>
                 ) : w.to || w.title ? (
-                  // Real work with a caption; links to its case study when it has one
+                  // Real work with a caption (no link)
                   <WorkCard w={w} />
                 ) : (
                   <figure>
@@ -264,16 +269,39 @@ export default function ServiceDetailPage({ s }) {
               Send your requirement on WhatsApp and get a price and delivery date.
             </p>
             <div className="cd-work__ask-btns">
-              <QuoteBtn href={quote} />
-              {s.caseStudy && (
-                <Link to={s.caseStudy.to} className="cd-btn cd-btn--ghost">
-                  {s.caseStudy.label} <Line name="ArrowRight" size={18} />
-                </Link>
-              )}
+              {quoteBtn}
             </div>
           </div>
         </div>
       </section>
+      )}
+
+      {s.workflow && (
+        <section className="cd-sec cd-sec--tint" aria-labelledby="cd-flow">
+          <div className="cd-wrap">
+            <Head id="cd-flow" t={s.workflow.t} sub={s.workflow.sub} />
+            <figure className="cd-flow">
+              <ol className="cd-flow__steps">
+                {s.workflow.steps.map((st, i) => (
+                  <li key={st.title} className="cd-flow__step">
+                    <span className="cd-flow__num" aria-hidden="true">
+                      {i + 1}
+                    </span>
+                    <span className="cd-flow__icon" aria-hidden="true">
+                      <Icon name={st.icon} size={22} />
+                    </span>
+                    <h3>{st.title}</h3>
+                    <p>{st.text}</p>
+                  </li>
+                ))}
+              </ol>
+              <figcaption className="cd-flow__note">
+                <Icon name="Lightbulb" size={16} />
+                {s.workflow.note}
+              </figcaption>
+            </figure>
+          </div>
+        </section>
       )}
 
       <section className="cd-sec" aria-labelledby="cd-design">
@@ -322,6 +350,7 @@ export default function ServiceDetailPage({ s }) {
         </div>
       </section>
 
+      {s.why && (
       <section className="cd-sec" aria-labelledby="cd-why">
         <div className="cd-wrap">
           <Head id="cd-why" t={s.why.t} sub={s.why.sub} />
@@ -340,6 +369,7 @@ export default function ServiceDetailPage({ s }) {
           </ul>
         </div>
       </section>
+      )}
 
       <section className="cd-sec cd-sec--tint" aria-labelledby="cd-steps">
         <div className="cd-wrap">
@@ -385,7 +415,7 @@ export default function ServiceDetailPage({ s }) {
                   <p key={p.slice(0, 24)}>{p}</p>
                 ))}
                 <div className="cd-actions">
-                  <QuoteBtn href={quote} />
+                  {quoteBtn}
                 </div>
               </div>
               <div className="cd-factors">
@@ -414,8 +444,21 @@ export default function ServiceDetailPage({ s }) {
               {s.cost.paras.map((p) => (
                 <p key={p.slice(0, 24)}>{p}</p>
               ))}
+              {s.inputs && (
+                <div className="cd-inputs">
+                  <h3 className="cd-inputs__title">What to send us for a quote</h3>
+                  <ul className="cd-checks">
+                    {s.inputs.map((x) => (
+                      <li key={x}>
+                        <Line name="Check" size={18} weight="bold" />
+                        {x}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               <div className="cd-actions">
-                <QuoteBtn href={quote} />
+                {quoteBtn}
               </div>
             </div>
             <div className="cd-factors">
@@ -493,7 +536,7 @@ export default function ServiceDetailPage({ s }) {
                 ))}
               </ul>
               <div className="cd-actions">
-                <QuoteBtn href={quote} />
+                {quoteBtn}
                 <a className="cd-btn cd-btn--ghost" href={SITE.phoneHref}>
                   <Line name="Phone" size={18} />
                   Call us
@@ -513,4 +556,10 @@ export default function ServiceDetailPage({ s }) {
       </a>
     </div>
   )
+}
+
+// Router entry: App.jsx only has the service id (nav.json), so the full
+// service data is read here, inside this page's lazy chunk.
+export function ServiceRoute({ id }) {
+  return <ServiceDetailPage key={id} s={serviceById(id)} />
 }

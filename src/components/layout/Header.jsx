@@ -102,6 +102,18 @@ export default function Header() {
     a.blur()
   }
   const location = useLocation()
+  const closeRef = useRef(null)
+
+  // Phones: the menu is a sidebar. While it is open the page behind it does
+  // not scroll and focus moves to its close button.
+  useEffect(() => {
+    if (!open) return undefined
+    document.body.style.overflow = 'hidden'
+    closeRef.current?.focus()
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [open])
 
   // Close the menus after navigating.
   useEffect(() => {
@@ -130,19 +142,27 @@ export default function Header() {
   return (
     <header className={`site-header ${open ? 'is-open' : ''}`.trim()}>
       <div className="container site-header__inner">
-        {/* Phones and tablets: three-dot menu on the left of the logo (owner, 6 Dec 2026) */}
+        {/* Phones and tablets: three-line menu on the left of the logo, opening a
+            sidebar with the logo and a close button (owner, 6 Dec 2026) */}
         <button
           type="button"
           className="menu-toggle"
           aria-expanded={open}
-          aria-controls="site-nav-list"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          onClick={() => setOpen((v) => !v)}
+          aria-controls="site-nav"
+          aria-label="Open menu"
+          onClick={() => setOpen(true)}
         >
-          <Icon name={open ? 'X' : 'List'} size={28} weight="bold" />
+          <Icon name="List" size={25} weight="bold" />
         </button>
         <Wordmark />
-        <nav className="site-nav" aria-label="Main" onClick={onNavClick}>
+        <div className="site-nav__backdrop" aria-hidden="true" onClick={() => setOpen(false)} />
+        <nav id="site-nav" className="site-nav" aria-label="Main" onClick={onNavClick}>
+          <div className="site-nav__head">
+            <Wordmark />
+            <button ref={closeRef} type="button" className="site-nav__close" aria-label="Close menu" onClick={() => setOpen(false)}>
+              <Icon name="X" size={20} weight="bold" />
+            </button>
+          </div>
           <ul id="site-nav-list" className="site-nav__list">
             {NAV_LINKS.map((link) =>
               link.to === ROUTES.services ? (
@@ -162,6 +182,18 @@ export default function Header() {
               ),
             )}
           </ul>
+          {/* Bottom of the phone sidebar (owner, 6 Dec 2026) */}
+          <div className="site-nav__foot">
+            <p className="site-nav__tagline">Build digital trust</p>
+            <a href={SITE.whatsappHref} className="btn btn--md site-nav__wa" target="_blank" rel="noopener noreferrer">
+              <Icon name="WhatsappLogo" size={20} />
+              Chat on WhatsApp
+            </a>
+            <a href={SITE.phoneHref} className="site-nav__call">
+              <Icon name="Phone" size={16} />
+              Call us: {SITE.phone}
+            </a>
+          </div>
         </nav>
         <div className="site-header__actions">
           <a

@@ -352,7 +352,7 @@ export default function ServiceDetailPage({ s }) {
       </section>
 
       {s.why && (
-      <section className="cd-sec" aria-labelledby="cd-why">
+      <section className="cd-sec cd-sec--why" aria-labelledby="cd-why">
         <div className="cd-wrap">
           <Head id="cd-why" t={s.why.t} sub={s.why.sub} />
           <ul className="cd-grid cd-grid--2">

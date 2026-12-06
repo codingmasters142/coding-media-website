@@ -139,6 +139,66 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* The sidebar's logo row, backdrop, close button and bottom block exist only on phones */
+.site-nav__head,
+.site-nav__backdrop,
+.site-nav__foot {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .site-nav__head {
+    display: flex;
+  }
+
+  /* Sidebar is a column so the bottom block sits at the bottom when there is room */
+  .site-nav {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .site-nav__foot {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 1.5rem;
+  }
+
+  .site-nav__tagline {
+    color: var(--c-text);
+    font-size: var(--fs-h4, 1.15rem);
+    font-weight: var(--fw-bold);
+    text-align: center;
+  }
+
+  .site-nav__wa {
+    width: 100%;
+    background: var(--c-whatsapp);
+    color: var(--c-white);
+  }
+
+  .site-nav__wa:hover {
+    background: #166534;
+    color: var(--c-white);
+  }
+
+  .site-nav__call {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    color: var(--c-text);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-semibold);
+    text-decoration: none;
+  }
+
+  .site-nav__backdrop {
+    display: block;
+  }
+}
+
 /* Plain three-line icon: no circle or fill. Keyboard users still get a tight focus ring. */
 .menu-toggle:focus-visible {
   outline-width: 2px;
@@ -160,26 +220,80 @@
   }
 
 
+  /* Sidebar menu: slides in from the left with the logo and a close button
+     at the top, over a dimmed page (owner, 6 Dec 2026). */
   .site-nav {
     position: fixed;
-    inset: var(--header-h) 0 auto 0;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(320px, 86vw);
     background: var(--c-white);
-    border-bottom: 1px solid var(--c-line);
-    padding: 1rem var(--gutter) 1.5rem;
-    transform: translateY(-8px);
-    opacity: 0;
+    padding: 0 1.25rem 2rem;
+    box-shadow: 8px 0 30px rgba(18, 48, 74, 0.18);
+    transform: translateX(-100%);
     visibility: hidden;
-    transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0.25s;
+    transition: transform 0.3s var(--ease), visibility 0.3s;
   }
 
   .site-header.is-open .site-nav {
     transform: none;
+    visibility: visible;
+  }
+
+  /* Above the bottom app bar and the cookie notice while the menu is open */
+  .site-header.is-open {
+    z-index: 80;
+  }
+
+  .site-nav__backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 48, 74, 0.45);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s var(--ease), visibility 0.3s;
+  }
+
+  .site-header.is-open .site-nav__backdrop {
     opacity: 1;
     visibility: visible;
   }
 
-  .site-header.is-open {
+  .site-nav__head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-h);
+    margin-bottom: 0.25rem;
     background: var(--c-white);
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .site-nav__head .wordmark__logo {
+    height: 30px;
+  }
+
+  .site-nav__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--c-line);
+    border-radius: 50%;
+    background: var(--c-white);
+    color: var(--c-text);
+    cursor: pointer;
+  }
+
+  .site-nav__close:hover {
+    border-color: var(--c-primary);
+    color: var(--c-primary);
   }
 
   .site-nav__list {
@@ -425,13 +539,14 @@
 
 @media (max-width: 900px) {
   .site-nav {
-    max-height: calc(100vh - var(--header-h));
     overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .site-nav__trigger {
     width: 100%;
     justify-content: space-between;
+    padding: 0.95rem 0;
     text-align: left;
   }
 
@@ -709,10 +824,17 @@
   }
 }
 
+/* Phones: Quick links and Services side by side, brand and contact full
+   width (owner, 6 Dec 2026) */
 @media (max-width: 560px) {
   .site-footer__grid {
-    grid-template-columns: 1fr;
-    gap: 2rem;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 1.25rem;
+  }
+
+  .site-footer__brand,
+  .site-footer__col--contact {
+    grid-column: 1 / -1;
   }
 }
 
@@ -987,5 +1109,43 @@
   .trust-band__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 2rem;
+  }
+}
+
+/* Phones: a smaller strip (owner, 6 Dec 2026) */
+@media (max-width: 560px) {
+  .trust-band {
+    padding-block: 1.5rem;
+  }
+
+  .trust-band__list {
+    gap: 1.1rem 0.75rem;
+  }
+
+  .trust-band__item {
+    gap: 0.4rem;
+  }
+
+  .trust-band__stars {
+    height: 32px;
+  }
+
+  .trust-band__stars svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .trust-band__icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .trust-band__icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .trust-band__text {
+    font-size: var(--fs-small);
   }
 }

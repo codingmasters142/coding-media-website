@@ -122,7 +122,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="site-footer__col">
+          <div className="site-footer__col site-footer__col--contact">
             <h2 className="site-footer__title">Contact</h2>
             <ul className="site-footer__contact">
               <li>

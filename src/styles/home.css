@@ -507,6 +507,12 @@
   .hero__light {
     display: none;
   }
+
+  /* Phones and tablets (owner, 6 Dec 2026): heading and buttons first on a
+     soft blue-grey tint, the photo card underneath. */
+  .hero {
+    background: linear-gradient(180deg, var(--c-bg-soft, #f4f8fb) 0%, var(--c-white) 85%);
+  }
 }
 
 @media (max-width: 520px) {
@@ -523,7 +529,13 @@
   }
 
   .hero__visual {
-    grid-row: 1;
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .hero__title {
+    font-size: clamp(1.85rem, 1.2rem + 3.4vw, 2.3rem);
+    line-height: 1.15;
   }
 
   .hero__actions .btn {
@@ -790,13 +802,13 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /* Phones show 10 logos only (owner, 6 Dec 2026); the 100+ card spans the row */
-  .clients__item:nth-child(n + 11):not(.clients__item--total) {
+  /* Phones show 9 logos (owner, 6 Dec 2026); the 100+ card fills the tenth cell */
+  .clients__item:nth-child(n + 10):not(.clients__item--total) {
     display: none;
   }
 
   .clients__item--total {
-    grid-column: 1 / -1;
+    grid-column: auto;
     min-height: 72px;
   }
 }
@@ -1231,6 +1243,11 @@
 @media (max-width: 900px) {
   .about__inner {
     grid-template-columns: 1fr;
+  }
+
+  /* No subtitle under "Why Businesses Choose" on phones (owner, 6 Dec 2026) */
+  .about .section-head__desc {
+    display: none;
   }
 }
 

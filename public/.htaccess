@@ -3,6 +3,7 @@
 # site needs no catch-all rewrite. Unknown paths get a real 404 status with
 # the not-found page, instead of the homepage with 200 (a soft 404).
 DirectoryIndex index.html
+AddType application/manifest+json .webmanifest
 ErrorDocument 404 /404.html
 
 <IfModule mod_headers.c>

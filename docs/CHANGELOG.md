@@ -1,5 +1,13 @@
 # Changelog
 
+## 6 Dec 2026: mobile menu sidebar, mobile layout fixes, share banner
+
+- Header: menu icon 10% smaller (25px); on phones the menu is a left sidebar with the logo and close button at the top, "Build digital trust", Chat on WhatsApp and Call us at the bottom, a dimmed backdrop, no page scroll behind it (`Header.jsx`, `layout.css`).
+- Homepage hero on phones: heading and buttons first, smaller photo card below, soft tint (`home.css`). 9 client logos plus the 100+ card on phones.
+- No subtitle under the "why choose" headings on phones (`home.css`, `catalog-page.css`, `ServiceDetailPage.jsx`). Smaller ratings strip and two-column footer links on phones (`layout.css`, `Footer.jsx`).
+- New share banner `public/og-home.png` replaces `og-image.png` (new name so WhatsApp refreshes); `icon-192.png`, `icon-512.png`, `site.webmanifest`, manifest MIME type in `.htaccess`.
+- Tests: eslint clean, `npm run build`, homepage checked at 375px (sidebar open and close, 10 cards in the logo grid, footer, ratings strip, no horizontal overflow).
+
 ## 6 Dec 2026: deploy branch
 
 - `npm run deploy` builds the site and force-pushes only the contents of `dist/` to the `deploy` branch (`scripts/push-deploy.mjs`), for Hostinger's Git deployment. `docs/DEPLOYMENT.md` updated with the one-time hPanel setting (branch `deploy`).

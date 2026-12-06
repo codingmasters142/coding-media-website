@@ -44,7 +44,7 @@ function Schema({ p }) {
           '@id': `${SITE.url}/#organization`,
           name: SITE.name,
           url: `${SITE.url}/`,
-          address: { '@type': 'PostalAddress', addressLocality: 'Jaipur', addressRegion: 'Rajasthan', addressCountry: 'IN' },
+          address: { '@type': 'PostalAddress', streetAddress: SITE.streetAddress, addressLocality: SITE.locality, postalCode: SITE.postalCode, addressRegion: SITE.region, addressCountry: SITE.country },
         },
       },
       ...(p.page.faq?.length

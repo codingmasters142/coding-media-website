@@ -96,7 +96,7 @@ function AboutSchema() {
       {
         '@type': 'Organization', '@id': organization, name: SITE.name, url: home,
         logo: `${SITE.url}${SITE.logo}`, email: SITE.email, telephone: SITE.phone, sameAs: SITE.socialProfiles,
-        address: { '@type': 'PostalAddress', addressLocality: SITE.locality, addressRegion: SITE.region, addressCountry: SITE.country },
+        address: { '@type': 'PostalAddress', streetAddress: SITE.streetAddress, addressLocality: SITE.locality, postalCode: SITE.postalCode, addressRegion: SITE.region, addressCountry: SITE.country },
         areaServed: { '@type': 'Country', name: SITE.countryName },
       },
       {

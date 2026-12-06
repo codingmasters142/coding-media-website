@@ -1,6 +1,8 @@
 // Shared building blocks for the service pages. Each category file calls svc()
 // with the page's own content; svc() adds the sections every page shares.
 
+import { PAGE_COPY } from './webCopy'
+
 const STEPS = {
   design: {
     sub: 'Four steps from your brief to final files.',
@@ -131,9 +133,13 @@ const CAT_FAQ = {
 
 // Skip the timing question when the page already answers one.
 const TIME_Q = /^how (long|soon|quickly)/i
+const UPDATE_Q = /^Can I update/
+
 const catFaq = (cat, lower, own) => {
   const hasTime = own.some((f) => TIME_Q.test(f.q))
-  return CAT_FAQ[cat](lower).filter((f) => !(hasTime && TIME_Q.test(f.q)))
+  // A page that answers "Can I update ..." itself skips the shared one.
+  const hasUpdate = own.some((f) => UPDATE_Q.test(f.q))
+  return CAT_FAQ[cat](lower).filter((f) => !(hasTime && TIME_Q.test(f.q)) && !(hasUpdate && UPDATE_Q.test(f.q)))
 }
 
 const abroadFaq = (name) => ({
@@ -186,11 +192,19 @@ const portfolioItems = (p) =>
 const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1)
 
 export const svc = (cat, p) => {
-  const steps = p.steps || STEPS[cat]
+  const o = PAGE_COPY[p.id] || {}
+  const steps = p.steps || o.steps || STEPS[cat]
   const lower = p.lower || lowerName(p.name)
   const getTitles = p.get.items.slice(0, 3).map((g) => lowerName(g.title))
+  const ownAnswer = (f) => {
+    if (o.send && f.q.startsWith('What do I need to send')) return { ...f, a: o.send }
+    if (o.update && f.q.startsWith('Can I update')) return { ...f, a: o.update }
+    return f
+  }
   return {
     ...p,
+    choose: p.choose || o.choose,
+    compare: p.compare || o.compare,
     group: p.group || cat,
     waTopic: p.waTopic || lower,
     glance: [
@@ -215,7 +229,7 @@ export const svc = (cat, p) => {
     why: {
       t: ['Why Choose', 'Coding Media', `for ${p.whyFor || p.name}`],
       sub: 'What you can expect when you work with us.',
-      items: [...COMMON_WHY, p.whyExtra || WHY_EXTRA[cat]],
+      items: [...COMMON_WHY, p.whyExtra || o.whyExtra || WHY_EXTRA[cat]],
     },
     steps: { t: [`How Our ${p.name}`, 'Process', 'Works'], sub: steps.sub, items: steps.items },
     get: { t: ["What's Included in Our", p.name, ''], ...p.get },
@@ -232,7 +246,7 @@ export const svc = (cat, p) => {
     faq: {
       t: [p.name, 'FAQs', ''],
       sub: 'Straight answers to what clients ask us before they start.',
-      items: [...p.faq, ...catFaq(cat, lower, p.faq), abroadFaq(p.faqName || p.name)],
+      items: [...p.faq, ...catFaq(cat, lower, p.faq).map(ownAnswer), abroadFaq(p.faqName || p.name)],
     },
     related: { t: ['Related', 'Services', ''], sub: RELATED_SUB[cat], items: p.related },
     cta: {

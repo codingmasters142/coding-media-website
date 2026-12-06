@@ -18,8 +18,10 @@ export const SITE = {
   // Web3Forms access key (public by design: it only lets forms post to the
   // owner's inbox). While null, enquiry forms open WhatsApp instead of emailing.
   formKey: null,
-  // Not yet supplied by the business. Do not fill with guesses.
-  streetAddress: null,
+  // Supplied by the owner, 6 Dec 2026. Shown in the footer and contact
+  // section and used in the PostalAddress schema; keep them identical.
+  streetAddress: 'Near Nagar Nigam Office, Sanganer',
+  postalCode: '302029',
   logo: '/brand/coding-media-logo.webp',
   // Ratings and delivery record given by the owner (6 Dec 2026), shown in the
   // footer on every page. Visible text only: no AggregateRating schema, as

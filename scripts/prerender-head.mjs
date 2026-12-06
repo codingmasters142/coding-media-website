@@ -357,6 +357,9 @@ try {
 
   // llms.txt (optional, experimental): a plain list of the service pages with
   // starting prices, built from the same data so it never goes stale.
+  const { PROJECTS: llmProjects } = await server.ssrLoadModule('/src/data/projects.js')
+  const { blogCards: llmGuides } = await server.ssrLoadModule('/src/data/blog.js')
+  const { ROUTES: llmRoutes } = await server.ssrLoadModule('/src/data/site.js')
   const llmLine = (name, path, short, price) =>
     `- [${name}](${SITE.url}${path}): ${short}${price ? ` ${price.label}, ${price.timeLabel.toLowerCase()}.` : ''}`
   const llms = [
@@ -371,9 +374,19 @@ try {
     llmLine(cat.CATALOG_NAME, cat.CATALOG_SEO.path, 'Product catalogs for print and WhatsApp PDF.', cat.CATALOG_PRICE),
     ...ALL_SERVICES.map((s) => llmLine(s.name, s.path, s.short || s.seo.description, s.price?.from ? s.price : null)),
     '',
+    '## Case studies (real client projects)',
+    '',
+    `- [All case studies](${SITE.url}/case-studies/)`,
+    ...llmProjects.filter((p) => p.page).map((p) => `- [${p.title}](${SITE.url}${llmRoutes.caseStudy(p.slug)}): ${p.summary}`),
+    '',
+    '## Buying guides',
+    '',
+    ...llmGuides.map((c) => `- [${c.label}](${SITE.url}${c.path}): ${c.description}`),
+    '',
     '## Company',
     '',
     `- [About Coding Media](${SITE.url}/about-us/)`,
+    `- [Careers](${SITE.url}/careers/)`,
     `- [Contact](${SITE.url}/contact-us/)`,
     `- [FAQ](${SITE.url}/faq/)`,
     `- [Privacy Policy](${SITE.url}/privacy-policy/)`,

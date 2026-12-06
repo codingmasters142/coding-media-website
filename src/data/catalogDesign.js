@@ -69,6 +69,7 @@ export const CATALOG_HERO = {
   // Closing CTA picture: another real catalog from our portfolio.
   ctaImage: {
     src: '/portfolio/mockups/nakhtal-living.webp',
+    alt: 'Nakhtal Furniture The Living Collection catalog designed by Coding Media',
     width: 800,
     height: 533,
   },

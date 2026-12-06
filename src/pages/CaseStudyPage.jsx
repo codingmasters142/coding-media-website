@@ -395,8 +395,8 @@ export default function CaseStudyPage() {
               </div>
             </Reveal>
             {/* Static picture: no fade-in or float (owner, 4 Dec 2026) */}
-            <div className="cd-cta__media" aria-hidden="true">
-              <img src={ctaImg.src} width={ctaImg.width} height={ctaImg.height} loading="lazy" decoding="async" alt="" />
+            <div className="cd-cta__media">
+              <img src={ctaImg.src} width={ctaImg.width} height={ctaImg.height} loading="lazy" decoding="async" alt={ctaImg.alt} />
             </div>
           </div>
         </div>

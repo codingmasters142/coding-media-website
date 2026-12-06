@@ -544,9 +544,9 @@ export default function ServiceDetailPage({ s }) {
                 </a>
               </div>
             </Reveal>
-            <div className={`cd-cta__media cta-work cta-work--${ctaImg.kind}`} aria-hidden="true">
-              {ctaImg.kind === 'site' && <span className="cta-work__bar"><i /><i /><i /></span>}
-              <img src={ctaImg.src} width={ctaImg.width} height={ctaImg.height} loading="lazy" decoding="async" alt="" />
+            <div className={`cd-cta__media cta-work cta-work--${ctaImg.kind}`}>
+              {ctaImg.kind === 'site' && <span className="cta-work__bar" aria-hidden="true"><i /><i /><i /></span>}
+              <img src={ctaImg.src} width={ctaImg.width} height={ctaImg.height} loading="lazy" decoding="async" alt={ctaImg.alt} />
             </div>
           </div>
         </div>

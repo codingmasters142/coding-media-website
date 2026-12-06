@@ -79,8 +79,8 @@ function StoryGraphic() {
 function EndGraphic() {
   const img = ABOUT_CTA_IMAGE
   return (
-    <div className="cd-cta__media cta-work" aria-hidden="true">
-      <img src={img.src} width={img.width} height={img.height} loading="lazy" decoding="async" alt="" />
+    <div className="cd-cta__media cta-work">
+      <img src={img.src} width={img.width} height={img.height} loading="lazy" decoding="async" alt={img.alt} />
     </div>
   )
 }

@@ -36,14 +36,12 @@ function useInView(ref) {
   return inView
 }
 
+// Shows the real number until the animation starts, so the HTML, crawlers
+// and screenshots never read 0.
 function CountUp({ to, start }) {
-  const [n, setN] = useState(0)
+  const [n, setN] = useState(to)
   useEffect(() => {
-    if (!start) return undefined
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setN(to)
-      return undefined
-    }
+    if (!start || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
     let frame = 0
     let t0 = 0
     const tick = (t) => {
@@ -103,14 +101,8 @@ export default function About() {
               <strong className="about-fact__value">
                 {f.count ? (
                   <>
-                    <span className="sr-only">
-                      {f.count}
-                      {f.suffix}
-                    </span>
-                    <span aria-hidden="true">
-                      <CountUp to={f.count} start={inView} />
-                      <span className={`about-fact__suffix${f.suffix === '+' ? ' about-fact__suffix--plus' : ''}`}>{f.suffix}</span>
-                    </span>
+                    <CountUp to={f.count} start={inView} />
+                    <span className={`about-fact__suffix${f.suffix === '+' ? ' about-fact__suffix--plus' : ''}`}>{f.suffix}</span>
                   </>
                 ) : (
                   f.value

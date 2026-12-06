@@ -1,5 +1,5 @@
 import { ROUTES, SITE } from './site'
-import { servicePath } from './services/index'
+import { servicePath } from './services/nav'
 import { SERVICE_PRICING, inr } from './services/pricing'
 import { CATALOG_PRICE } from './catalogDesign'
 
@@ -72,7 +72,7 @@ export const FAQ_GROUPS = [
       },
       {
         q: 'How much do catalog design, SEO and AI chatbots cost?',
-        a: `Catalogue design costs ${CATALOG} per page, SEO and GEO plans from ${SEO} a month, and AI chatbots and agents from ${AI}. Other design services such as logos, brochures and packaging are quoted after we see your brief.`,
+        a: `Catalog design costs ${CATALOG} per page, SEO and GEO plans from ${SEO} a month, and AI chatbots and agents from ${AI}. Other design services such as logos, brochures and packaging are quoted after we see your brief.`,
         link: { to: ROUTES.services, label: 'Compare services' },
       },
       {

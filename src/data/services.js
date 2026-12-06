@@ -1,5 +1,5 @@
 import { ROUTES } from './site'
-import { servicePath } from './services/index'
+import { servicePath } from './services/nav'
 
 // Homepage services, in the order the user asked for: AI Agent Development
 // first, then Graphic Design, Website Development and the rest. Each

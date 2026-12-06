@@ -1,11 +1,10 @@
-import { useEffect } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import ContactForm from '../components/home/ContactForm'
 import Services from '../components/home/Services'
 import Icon from '../components/ui/Icon'
-import { PROJECTS } from '../data/projects'
+import { ROUTES, SITE } from '../data/site'
 import Seo from '../components/ui/Seo'
-import { articleSchema, blogCards, blogSeo, catalogueCost } from '../data/blog'
+import { articleSchema, blogCards, blogSeo, catalogueCost, faqSchema, guidePosts } from '../data/blog'
 import { CATALOG_PRICE, CATALOG_SEO } from '../data/catalogDesign'
 import '../styles/blog.css'
 
@@ -17,6 +16,126 @@ function Featured({ pic }) {
     <figure className="blog__featured">
       <img src={pic.src} alt={pic.alt} width={pic.width} height={pic.height} fetchPriority="high" decoding="async" />
     </figure>
+  )
+}
+
+// Sidebar quote card (owner, 6 Dec 2026). No name or phone fields: WhatsApp
+// already shows us both. Two one-tap questions, then the chat opens with the
+// answers and the article title filled in. Call us is the second choice.
+const CONTENT_OPTIONS = ['Text and photos ready', 'Need help with content']
+
+function ChoiceGroup({ legend, name, options, value, onChange }) {
+  return (
+    <fieldset className="wq__group">
+      <legend>{legend}</legend>
+      <div className="wq__chips">
+        {options.map((o) => (
+          <label key={o} className={`wq__chip${value === o ? ' is-on' : ''}`}>
+            <input type="radio" name={name} value={o} checked={value === o} onChange={() => onChange(o)} />
+            {o}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  )
+}
+
+function WhatsAppQuote({ quote, article }) {
+  const [type, setType] = useState('')
+  const [content, setContent] = useState('')
+  const lines = [
+    `Hi Coding Media, I read "${article}" and I need ${quote.need}.`,
+    type && `What I need: ${type}`,
+    content && `Content: ${content}`,
+    'Please share a quote.',
+  ].filter(Boolean)
+  const href = `${SITE.whatsappHref}?text=${encodeURIComponent(lines.join('\n'))}`
+  return (
+    <div className="wq">
+      <h2 className="wq__title">Get a quote on WhatsApp</h2>
+      <p className="wq__note">Tap your answers and send. No forms to fill.</p>
+      <ChoiceGroup legend="What do you need?" name="wq-type" options={quote.options} value={type} onChange={setType} />
+      <ChoiceGroup legend="Is your content ready?" name="wq-content" options={CONTENT_OPTIONS} value={content} onChange={setContent} />
+      <a className="btn btn--md wq__send" href={href} target="_blank" rel="noopener noreferrer">
+        <Icon name="WhatsappLogo" size={20} />
+        Chat on WhatsApp
+      </a>
+      <a className="wq__call" href={SITE.phoneHref}>
+        <Icon name="Phone" size={16} />
+        Call us: {SITE.phone}
+      </a>
+      <p className="wq__trust">
+        <Icon name="SealCheck" size={16} />
+        Working with businesses since 2017, 100+ clients across India
+      </p>
+    </div>
+  )
+}
+
+// Tinted title band at the top of every post (owner, 6 Dec 2026).
+function PostHero({ title, lede }) {
+  return (
+    <section className="blog__hero">
+      <div className="container">
+        <div className="section-head section-head--left blog__post-heading">
+          <h1 className="section-head__title">{title}</h1>
+          {lede && <p className="section-head__desc">{lede}</p>}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+// Same accordion as the homepage and service pages (<details>, works without JS).
+function FaqAccordion({ items }) {
+  if (!items?.length) return null
+  return (
+    <section className="blog__faq faq">
+      <h2>Frequently asked questions</h2>
+      <ul className="faq__list">
+        {items.map(([q, a], i) => (
+          <li key={q}>
+            <details className="faq-item" open={i === 0}>
+              <summary className="faq-item__q">
+                <span>{q}</span>
+                <span className="faq-item__icon" aria-hidden="true" />
+              </summary>
+              <div className="faq-item__a"><p>{a}</p></div>
+            </details>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+// At least four pictures of real client work, then the enquiry button
+// (owner, 6 Dec 2026). Plain pictures with no link, like other portfolios.
+function WorkGallery({ work, article }) {
+  if (!work) return null
+  return (
+    <section className="blog__work" aria-labelledby="blog-work-title">
+      <h2 id="blog-work-title">{work.title}</h2>
+      <p>Real projects for our clients. Your brand can be presented with the same care.</p>
+      <ul className="blog__work-grid">
+        {work.items.map((img) => (
+          <li key={img.src}>
+            <img src={img.src} srcSet={img.srcSet} sizes="(max-width: 640px) 100vw, 380px" alt={img.alt} width={img.width} height={img.height} loading="lazy" decoding="async" />
+          </li>
+        ))}
+      </ul>
+      {/* WhatsApp and phone right in the article: on phones the sidebar card sits below the whole post */}
+      <div className="blog__work-actions">
+        <a className="btn btn--md wq__send" href={`${SITE.whatsappHref}?text=${encodeURIComponent(`Hi Coding Media, I read "${article}" and would like a quote.`)}`} target="_blank" rel="noopener noreferrer">
+          <Icon name="WhatsappLogo" size={20} />
+          Chat on WhatsApp
+        </a>
+        <a className="btn btn--secondary btn--md" href={SITE.phoneHref}>
+          <Icon name="Phone" size={18} />
+          Call us: {SITE.phone}
+        </a>
+      </div>
+    </section>
   )
 }
 
@@ -47,10 +166,6 @@ export function BlogIndex() {
   )
 }
 
-const catalogueExamples = ['led-lighting-catalogue-design', 'facade-panel-catalogue-design'].map(
-  (slug) => PROJECTS.find((project) => project.slug === slug),
-)
-
 export function CatalogueCostPost() {
   useEffect(() => {
     document.getElementById('ld-static-page')?.remove()
@@ -58,29 +173,21 @@ export function CatalogueCostPost() {
 
   return (
     <>
-    <div className="blog container">
-      <Seo {...catalogueCost} />
-      <script type="application/ld+json">{JSON.stringify(articleSchema())}</script>
+    <Seo {...catalogueCost} />
+    <script type="application/ld+json">{JSON.stringify(articleSchema())}</script>
+    <script type="application/ld+json">{JSON.stringify(faqSchema(catalogueCost))}</script>
+    <PostHero title={<>Product Catalog Design <span className="text-accent">Costs in India</span></>} lede={catalogueCost.lede} />
+    <div className="blog blog--post container">
       <div className="blog__detail">
         <article className="blog__article">
-          <header className="section-head section-head--left blog__post-heading">
-            <h1 className="section-head__title">Product Catalogue Design <span className="text-accent">Costs in India</span></h1>
-          </header>
           <Featured pic={catalogueCost.cover} />
           <div className="blog__body">
             <p className="blog__intro">{catalogueCost.intro}</p>
-            <div className="blog__examples">
-              {catalogueExamples.map(({ slug, cover }) => (
-                <Link className="blog__example" key={slug} to={`/case-studies/${slug}/`}>
-                  <img src={cover.src} alt={cover.alt} width={cover.width} height={cover.height} loading="lazy" />
-                </Link>
-              ))}
-            </div>
             <section>
-              <h2>Product catalogue design price examples</h2>
+              <h2>Product catalog design price examples</h2>
               <table>
                 <thead>
-                  <tr><th scope="col">Catalogue size</th><th scope="col">Minimum rate</th><th scope="col">Design budget</th></tr>
+                  <tr><th scope="col">Catalog size</th><th scope="col">Minimum rate</th><th scope="col">Design budget</th></tr>
                 </thead>
                 <tbody>
                   {catalogueCost.priceRows.map(([size, rate, total]) => (
@@ -88,29 +195,87 @@ export function CatalogueCostPost() {
                   ))}
                 </tbody>
               </table>
-              <p>Coding Media lists its catalogue design package at {CATALOG_PRICE.label}. Ask whether the quote includes the front and back covers, revisions and any additional pages.</p>
+              <p>Coding Media lists its catalog design package at {CATALOG_PRICE.label}. Ask whether the quote includes the front and back covers, revisions and any additional pages.</p>
             </section>
-            {catalogueCost.sections.map(({ title, items }) => (
-              <section key={title}>
+            {catalogueCost.sections.filter((s) => s.title !== 'Frequently asked questions').map(({ title, items }, idx) => (
+              <Fragment key={title}>
+              {idx === 1 && <WorkGallery work={catalogueCost.work} article={catalogueCost.headline} />}
+              <section>
                 <h2>{title}</h2>
                 {items.map(([heading, copy]) => (
                   <div key={heading}><h3>{heading}</h3><p>{copy}</p></div>
                 ))}
               </section>
+              </Fragment>
             ))}
+            <FaqAccordion items={catalogueCost.faqs} />
             <section>
-              <h2>Get a product catalogue design quote</h2>
+              <h2>Get a product catalog design quote</h2>
               <p>Share your product list and a few sample photos with Coding Media for an estimated page count and design cost.</p>
-              <Link className="btn btn--primary btn--md blog__cta" to={CATALOG_SEO.path}>Explore catalogue design <Icon name="ArrowRight" size={18} /></Link>
+              <Link className="btn btn--primary btn--md blog__cta" to={CATALOG_SEO.path}>Explore catalog design <Icon name="ArrowRight" size={18} /></Link>
             </section>
           </div>
         </article>
-        <aside className="blog__sidebar" aria-label="Catalogue quote">
-          <ContactForm service="catalogue design" title="Get a free catalogue quote" titleId="blog-quote" className="blog__contact-form" />
+        <aside className="blog__sidebar" aria-label="Catalog quote">
+          <WhatsAppQuote quote={catalogueCost.quote} article={catalogueCost.headline} />
         </aside>
       </div>
     </div>
     <Services />
+    </>
+  )
+}
+
+// A paragraph is a string, or an array mixing strings and { label, to } links.
+function Para({ p }) {
+  if (!Array.isArray(p)) return <p>{p}</p>
+  return (
+    <p>
+      {p.map((part, i) => (typeof part === 'string' ? part : <Link key={i} to={part.to}>{part.label}</Link>))}
+    </p>
+  )
+}
+
+// Long-form article body (guides with `article`): paragraphs, h3 items, a
+// comparison table, a checklist and an FAQ built from the same list as its schema.
+function ArticleBody({ post }) {
+  const intro = Array.isArray(post.intro) ? post.intro : [post.intro]
+  return (
+    <>
+      {intro.map((p, i) => <p key={i} className={i === 0 ? 'blog__intro' : undefined}>{p}</p>)}
+      {post.article.map((s, idx) => (
+        <Fragment key={s.h2}>
+        <section>
+          <h2>{s.h2}</h2>
+          {s.paras?.map((p, i) => <Para key={i} p={p} />)}
+          {s.table && (
+            <div className="blog__table-wrap">
+              <table>
+                <thead>
+                  <tr>{s.table.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {s.table.rows.map(([first, ...cells]) => (
+                    <tr key={first}><th scope="row">{first}</th>{cells.map((c, i) => <td key={i}>{c}</td>)}</tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          {s.items?.map(([h, copy]) => (
+            <div key={h}><h3>{h}</h3><p>{copy}</p></div>
+          ))}
+          {s.list && (
+            <ul className="blog__checklist">
+              {s.list.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          )}
+        </section>
+        {/* Our work sits inside the article, after the first section (owner, 6 Dec 2026) */}
+        {idx === 0 && <WorkGallery work={post.work} article={post.headline} />}
+        </Fragment>
+      ))}
+      <FaqAccordion items={post.faqs} />
     </>
   )
 }
@@ -122,20 +287,28 @@ export function BuyingGuidePost({ post }) {
 
   return (
     <>
-    <div className="blog container">
-      <Seo {...post} />
-      <script type="application/ld+json">{JSON.stringify(articleSchema(post))}</script>
+    <Seo {...post} />
+    <script type="application/ld+json">{JSON.stringify(articleSchema(post))}</script>
+    {faqSchema(post) && <script type="application/ld+json">{JSON.stringify(faqSchema(post))}</script>}
+    <PostHero title={post.headline} lede={post.lede || post.description} />
+    <div className="blog blog--post container">
       <div className="blog__detail">
         <article className="blog__article">
-          <header className="section-head section-head--left blog__post-heading">
-            <h1 className="section-head__title">{post.headline}</h1>
-          </header>
           <Featured pic={post.cover} />
           <div className="blog__body">
-            <p className="blog__intro">{post.intro}</p>
-            {post.sections.map(([title, copy]) => (
-              <section key={title}><h2>{title}</h2><p>{copy}</p></section>
-            ))}
+            {post.article ? (
+              <ArticleBody post={post} />
+            ) : (
+              <>
+                <p className="blog__intro">{post.intro}</p>
+                {post.sections.map(([title, copy], idx) => (
+                  <Fragment key={title}>
+                    <section><h2>{title}</h2><p>{copy}</p></section>
+                    {idx === 0 && <WorkGallery work={post.work} article={post.headline} />}
+                  </Fragment>
+                ))}
+              </>
+            )}
             <section>
               <h2>Get a quote for your project</h2>
               <p>Send your requirements and any reference files so Coding Media can estimate your scope.</p>
@@ -144,11 +317,18 @@ export function BuyingGuidePost({ post }) {
           </div>
         </article>
         <aside className="blog__sidebar" aria-label="Project quote">
-          <ContactForm service={post.serviceName} title="Get a Project Quote" titleId="blog-quote" className="blog__contact-form" />
+          <WhatsAppQuote quote={post.quote} article={post.headline} />
         </aside>
       </div>
     </div>
     <Services />
     </>
   )
+}
+
+// Router entry for a buying guide post: App.jsx only knows the light path
+// list (nav.json), so the post data is looked up here, inside the lazy chunk.
+export function GuidePostRoute({ path }) {
+  const post = guidePosts.find((p) => p.path === path)
+  return <BuyingGuidePost key={path} post={post} />
 }

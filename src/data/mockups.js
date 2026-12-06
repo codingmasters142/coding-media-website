@@ -16,18 +16,18 @@ const hi = (file, alt) => ({
 })
 
 export const MOCKUPS = {
-  agLight: hi('ag-light-catalogue', "AG Light LED lighting catalogue design: printed AG's Customz Catalogue cover next to the Hanging Light Series spread"),
+  agLight: hi('ag-light-catalogue', "AG Light LED lighting catalog design: printed AG's Customz Catalogue cover next to the Hanging Light Series spread"),
   heliumFoils: hi('helium-foils', 'Helium Foils pharma packaging brochure design: printed covers next to the Alu-Alu foil and PVC film pages'),
-  adarshUdyog: m('adarsh-udyog', 'Adarsh Udyog facade panel catalogue design: printed The Art of Facades covers'),
-  breathable: hi('breathable', 'Maral Overseas Breathable moisture management fabric catalogue design: printed cover next to the Single Jersey Plaited fabric page'),
-  tri6: m('tri6', 'Tri6 bath rug catalogue design: printed landscape covers with folded towels'),
-  nakhtalLiving: m('nakhtal-living', 'Nakhtal Furniture The Living Collection catalogue design: printed covers with a sofa set'),
-  nakhtalHomeOffice: m('nakhtal-home-office', 'Nakhtal Furniture Home and Office Collection catalogue design: printed covers'),
+  adarshUdyog: m('adarsh-udyog', 'Adarsh Udyog facade panel catalog design: printed The Art of Facades covers'),
+  breathable: hi('breathable', 'Maral Overseas Breathable moisture management fabric catalog design: printed cover next to the Single Jersey Plaited fabric page'),
+  tri6: m('tri6', 'Tri6 bath rug catalog design: printed landscape covers with folded towels'),
+  nakhtalLiving: m('nakhtal-living', 'Nakhtal Furniture The Living Collection catalog design: printed covers with a sofa set'),
+  nakhtalHomeOffice: m('nakhtal-home-office', 'Nakhtal Furniture Home and Office Collection catalog design: printed covers'),
   microtek: m('microtek-transformers', 'Microtek Transformers brochure design: printed covers with a power transformer photo'),
   roadrock: m('roadrock', 'Roadrock heavy equipment rental brochure design: printed covers'),
   robotek: m('robotek-science', 'Robotek Science brochure design for STEM, robotics and coding programs: printed covers'),
-  asTechnology: hi('as-technology', 'AS Technology jewellery machinery catalogue design: printed cover next to the Flashforge WaxJet 530 specification page'),
-  seizo: m('seizo', 'Seizo Technology Solutions company profile and capability catalogue design for a precision sheet metal maker: printed cover and contents page'),
-  tssVision: m('tss-vision', 'TSS Vision catalogue design for CCTV, networking and LED TVs: printed cover next to the LED TV Series page'),
+  asTechnology: hi('as-technology', 'AS Technology jewellery machinery catalog design: printed cover next to the Flashforge WaxJet 530 specification page'),
+  seizo: m('seizo', 'Seizo Technology Solutions company profile and capability catalog design for a precision sheet metal maker: printed cover and contents page'),
+  tssVision: m('tss-vision', 'TSS Vision catalog design for CCTV, networking and LED TVs: printed cover next to the LED TV Series page'),
   intellibyte: hi('intellibyte', 'Intellibyte Digital Systems company profile design for an AI public safety platform: printed covers next to the AI surveillance system page'),
 }

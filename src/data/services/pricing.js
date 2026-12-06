@@ -16,11 +16,110 @@ export const inr = (n) => `₹${n.toLocaleString('en-IN')}`
 
 const WEB = 24000
 const AI = 96000
-// Catalogue design is priced per page (same rate as CATALOG_PRICE in
-// src/data/catalogDesign.js). The three catalogue landing pages use it.
+// Catalog design is priced per page (same rate as CATALOG_PRICE in
+// src/data/catalogDesign.js). The three catalog landing pages use it.
 const CAT_PAGE = 959
 
 export const SERVICE_PRICING = {
+  // Industry pages (owner's 60-topic brief, 6 Dec 2026). Same owner prices as
+  // the parent service: websites from ₹24,000, catalog design ₹959 per page,
+  // AI agents from ₹96,000; social media, packaging and brochure design are quoted.
+  'real-estate-website': {
+    from: WEB, time: '2 weeks',
+    title: 'Real Estate Website Development Agency in Jaipur',
+    desc: 'Real estate website development for builders and brokers: project pages, plot and flat filters and site-visit enquiries on WhatsApp. From ₹24,000. Get a quote.',
+  },
+  'restaurant-website': {
+    from: WEB, time: '1 week',
+    title: 'Restaurant Website Design with Online Ordering',
+    desc: 'Restaurant website design with an editable menu, online ordering, table booking and local SEO. From ₹24,000, ready from 1 week. Send your menu for a quote.',
+  },
+  'school-website': {
+    from: WEB, time: '2 weeks',
+    title: 'School Website Design with Online Admissions',
+    desc: 'School website design with online admission forms, a notice board, event gallery and local SEO. From ₹24,000. Send your admission dates for a quote.',
+  },
+  'hotel-website': {
+    from: WEB, time: '2 weeks',
+    title: 'Hotel Website Design with a Booking Engine',
+    desc: 'Hotel and resort website design with room pages, a connected booking engine for direct bookings and local SEO. From ₹24,000. Send your room list for a quote.',
+  },
+  'diagnostic-lab-website': {
+    from: WEB, time: '2 weeks',
+    title: 'Diagnostic Lab Website Development | Test Booking',
+    desc: 'Diagnostic lab website development with test search, prices, preparation notes and home collection booking. From ₹24,000. Send your test list for a quote.',
+  },
+  'jewellery-ecommerce-website': {
+    from: WEB, time: '2 weeks',
+    title: 'Jewellery E-commerce Website Development Company',
+    desc: 'E-commerce websites for jewellery brands: purity, weight and size on every product, size guides and secure payments. From ₹24,000. Get a quote on WhatsApp.',
+  },
+  'dental-social-media': {
+    from: null, time: '1 week', start: true,
+    title: 'Social Media Marketing Agency for Dentists in Jaipur',
+    desc: 'Instagram and Facebook marketing for dental clinics: treatment posts, doctor reels and local ads for appointment enquiries. Starts within 1 week. Get a quote.',
+  },
+  'coaching-social-media': {
+    from: null, time: '1 week', start: true,
+    title: 'Social Media Marketing for Coaching Institutes',
+    desc: 'Admission campaigns for coaching institutes: faculty reels, results posts and lead form ads for new batches. Work starts within 1 week. Get a monthly quote.',
+  },
+  'car-dealer-facebook-ads': {
+    from: null, time: '1 week', start: true,
+    title: 'Facebook Ads Agency for Car Dealerships | Coding Media',
+    desc: 'Facebook and Instagram lead ads for car showrooms and used car dealers: test drive forms, launch campaigns and stock ads. Starts within 1 week. Get a quote.',
+  },
+  'furniture-catalog-design': {
+    from: CAT_PAGE, per: 'page', time: '1 week',
+    title: 'Furniture Catalog Design Company | ₹959 per Page',
+    desc: 'Furniture product catalog design with dimensions, finishes and product codes for dealers. ₹959 per page, print file and WhatsApp PDF. Get a quote.',
+  },
+  'lighting-catalog-design': {
+    from: CAT_PAGE, per: 'page', time: '1 week',
+    title: 'Lighting Catalog Design with Spec Tables | ₹959/Page',
+    desc: 'LED and lighting product catalog design with wattage, size, CCT and IP rating tables for each series. ₹959 per page, print file and WhatsApp PDF. Get a quote.',
+  },
+  'textile-catalog-design': {
+    from: CAT_PAGE, per: 'page', time: '1 week',
+    title: 'Textile Fabric Catalog Design in India | ₹959/Page',
+    desc: 'Textile and fabric catalog design with close-ups, composition, GSM and article numbers for buyers. ₹959 per page, print file and WhatsApp PDF. Get a quote.',
+  },
+  'tile-sanitaryware-catalog-design': {
+    from: CAT_PAGE, per: 'page', time: '1 week',
+    title: 'Tile and Sanitaryware Catalog Design | ₹959/Page',
+    desc: 'Tile and sanitaryware catalog design for manufacturers: series pages, sizes, finishes, codes and room photos. ₹959 per page, print file and PDF. Get a quote.',
+  },
+  'handicraft-export-catalog-design': {
+    from: CAT_PAGE, per: 'page', time: '1 week',
+    title: 'Handicraft Export Catalog Design in Jaipur | ₹959/Page',
+    desc: 'Export catalog design for Jaipur handicraft and home decor businesses: item codes, sizes, materials and MOQ for overseas buyers. ₹959 per page. Get a quote.',
+  },
+  'cosmetics-packaging-design': {
+    from: null, time: '1 week',
+    title: 'Cosmetics Packaging Design Agency | Coding Media',
+    desc: 'Cosmetics packaging and label design for skincare and haircare brands: boxes, bottles, tubes and jars on your printer’s dieline. From 1 week. Get a quote.',
+  },
+  'pharma-brochure-design': {
+    from: null, time: '1 week',
+    title: 'Pharmaceutical Brochure Design Agency | Coding Media',
+    desc: 'Pharmaceutical product brochure design: composition, pack sizes and certifications in one clear format, with a print file and WhatsApp PDF. Get a quote.',
+  },
+  'car-service-whatsapp-agent': {
+    from: AI, time: '2 weeks',
+    title: 'WhatsApp AI Booking Agent for Car Service Centres',
+    desc: 'A WhatsApp AI agent that books car service slots, collects car details and sends reminders, on the official WhatsApp Business API. From ₹96,000. Get a quote.',
+  },
+  'recruitment-screening-agent': {
+    from: AI, time: '2 weeks',
+    title: 'AI Candidate Screening Agent for Recruitment Agencies',
+    desc: 'An AI agent that asks candidates your screening questions on WhatsApp or web and gives recruiters a shortlist to review. From ₹96,000. Get a quote on WhatsApp.',
+  },
+  'chemical-quotation-agent': {
+    from: AI, time: '2 weeks',
+    title: 'AI Quotation Assistant for Chemical Distributors',
+    desc: 'An AI assistant that reads chemical enquiries, matches grades and pack sizes to your price list and drafts quotes for your team to approve. From ₹96,000.',
+  },
+
   'website-development': {
     from: WEB, time: '1 week',
     title: 'Website Development Company in India | From ₹24,000',
@@ -79,23 +178,23 @@ export const SERVICE_PRICING = {
   // Footer-only landing pages (owner's keyword plan, 4 Dec 2026).
   'industrial-catalogue-design': {
     from: CAT_PAGE, per: 'page', time: '1 week',
-    title: 'Industrial Catalogue Design for Manufacturers | ₹959/Page',
-    desc: 'Industrial catalogue design services for manufacturers: machine pages, spec tables and model charts. ₹959 per page, print file and WhatsApp PDF. Get a quote.',
+    title: 'Industrial Catalog Design for Manufacturers | ₹959/Page',
+    desc: 'Industrial catalog design services for manufacturers: machine pages, spec tables and model charts. ₹959 per page, print file and WhatsApp PDF. Get a quote.',
   },
   'electrical-catalogue-design': {
     from: CAT_PAGE, per: 'page', time: '1 week',
-    title: 'Electrical Product Catalogue Design | ₹959 per Page',
-    desc: 'Electrical product catalogue design for lighting, cable, switchgear and panel makers: product tables and specifications. ₹959 per page. Get a quote on WhatsApp.',
+    title: 'Electrical Product Catalog Design | ₹959 per Page',
+    desc: 'Electrical product catalog design for lighting, cable, switchgear and panel makers: product tables and specifications. ₹959 per page. Get a quote on WhatsApp.',
   },
   'mattress-catalogue-design': {
     from: CAT_PAGE, per: 'page', time: '1 week',
-    title: 'Mattress Catalogue Design Services | ₹959 per Page',
-    desc: 'Mattress catalogue design for manufacturers and brands: size charts, model comparison pages and layer details. ₹959 per page, print and WhatsApp PDF. Get a quote.',
+    title: 'Mattress Catalog Design Services | ₹959 per Page',
+    desc: 'Mattress catalog design for manufacturers and brands: size charts, model comparison pages and layer details. ₹959 per page, print and WhatsApp PDF. Get a quote.',
   },
   'company-profile-design': {
     from: null, time: '1 week',
     title: 'Company Profile Design Services in India | Coding Media',
-    desc: 'Company profile design services for manufacturers, exporters and service firms in India. Print-ready file and WhatsApp PDF from 1 week. Send your details for a quote.',
+    desc: 'Company profile design services for manufacturers, exporters and service firms in India. Print-ready file and WhatsApp PDF from 1 week. Ask for a quote.',
   },
   'packaging-design': {
     from: null, time: '1 week',

@@ -1,7 +1,8 @@
 import Icon from '../ui/Icon'
 import useCountUp from '../../lib/useCountUp'
 
-// Real facts only. `count` badges count up from 0 on load.
+// Real facts only. `count` badges show the real number in the HTML and
+// count up from 0 shortly after load (useCountUp).
 const BADGES = [
   { icon: 'UsersThree', className: 'hv__badge--a', count: 10, text: (n) => `${n} Years' Experience` },
   { icon: 'Handshake', className: 'hv__badge--b', count: 100, text: (n) => `${n}+ Clients` },
@@ -15,8 +16,7 @@ function Badge({ badge, index }) {
       <span className="hv__badge-icon">
         <Icon name={badge.icon} size={16} />
       </span>
-      <span className="sr-only">{badge.text(badge.count)}</span>
-      <span aria-hidden="true">{badge.text(n)}</span>
+      <span>{badge.text(n)}</span>
     </li>
   )
 }

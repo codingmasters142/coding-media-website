@@ -58,7 +58,7 @@ export const DESIGN_SERVICES = [
         { icon: 'Scales', label: 'Law firm and CA logos', text: 'Calm, formal logos for legal, tax and consulting firms.' },
         { icon: 'Storefront', label: 'Retail shops', text: 'Logos that work on signboards, bills and packing material.' },
         { icon: 'ForkKnife', label: 'Restaurants and cafés', text: 'Logos for menus, boards, delivery apps and packaging.' },
-        { icon: 'Factory', label: 'Manufacturers and exporters', text: 'Professional logos for catalogues, products and trade fairs.' },
+        { icon: 'Factory', label: 'Manufacturers and exporters', text: 'Professional logos for catalogs, products and trade fairs.' },
         { icon: 'RocketLaunch', label: 'Startups and tech companies', text: 'Simple marks that work as app icons and on websites.' },
         { icon: 'Diamond', label: 'Jewellery brands', text: 'Elegant logos for boxes, tags and showroom boards.' },
         { icon: 'Buildings', label: 'Real estate and builders', text: 'Logos for projects, site boards and brochures.' },

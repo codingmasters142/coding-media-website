@@ -1,0 +1,13 @@
+# Apache only (cPanel, Hostinger and similar); other hosts ignore this file.
+# Every real page is a prerendered folder with its own index.html, so the
+# site needs no catch-all rewrite. Unknown paths get a real 404 status with
+# the not-found page, instead of the homepage with 200 (a soft 404).
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>

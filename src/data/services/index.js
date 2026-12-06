@@ -8,9 +8,14 @@ import { AI_SERVICES } from './ai'
 import { UIUX_SERVICES } from './uiux'
 import { LIVE_SERVICES } from './live'
 import { LANDING_SERVICES } from './landing'
+import { INDUSTRY_WEB } from './industries-web'
+import { INDUSTRY_MARKETING } from './industries-marketing'
+import { INDUSTRY_DESIGN } from './industries-design'
+import { INDUSTRY_AI } from './industries-ai'
 import { SERVICE_EXTRAS } from './extras'
 import { SERVICE_PRICING, inr, priceLabel, timeLabel } from './pricing'
 import { quickAnswers, brandFaq } from './answers'
+import { INDUSTRY_TOPICS } from './industry-topics'
 
 const CATALOG = {
   id: 'catalog-design',
@@ -73,7 +78,7 @@ const withPricing = (s) => {
   const after = pr.start ? `Work starts within ${pr.time} of saying yes.` : `A simple project is delivered from ${pr.time}.`
   const answer = pr.from
     ? pr.per === 'page'
-      ? `${s.name} at Coding Media costs ${inr(pr.from)} per page, so an 8-page catalogue costs ${inr(pr.from * 8)}. ${after}`
+      ? `${s.name} at Coding Media costs ${inr(pr.from)} per page, so an 8-page catalog costs ${inr(pr.from * 8)}. ${after}`
       : `${pr.costLine || `${s.name} at Coding Media starts from ${price.replace('Starts from ', '')}.`} ${after}`
     : `${s.name} is quoted after we see your brief, so you know the price before work starts. ${after}`
   const glance = [...s.glance]
@@ -103,16 +108,31 @@ const withAnswers = (s) => {
   return { ...s, answers: quickAnswers(s, cat), faq: { ...s.faq, items } }
 }
 
-export const ALL_SERVICES = [...LIVE_SERVICES, ...DESIGN_SERVICES, ...LANDING_SERVICES, ...WEB_SERVICES, ...MARKETING_SERVICES, ...AI_SERVICES, ...UIUX_SERVICES]
+// Industry topics answered on an existing page (industry-topics.js, 6 Dec 2026):
+// topic cards first in the industries section, one buyer FAQ before the
+// closing question, and links to the new industry pages in Related services.
+const withIndustryTopics = (s) => {
+  const t = INDUSTRY_TOPICS[s.id]
+  if (!t) return s
+  const drop = new Set([...(t.drop || []), ...t.items.map((x) => x.label)])
+  const items = [...t.items, ...s.industries.items.filter((x) => !drop.has(x.label))].slice(0, Math.max(12, t.items.length))
+  const faq = [...s.faq.items]
+  if (t.faq) faq.splice(Math.max(faq.length - 1, 0), 0, t.faq)
+  const related = [...new Set([...(t.related || []), ...s.related.items])].filter((id) => id !== s.id).slice(0, 6)
+  return { ...s, industries: { ...s.industries, items }, faq: { ...s.faq, items: faq }, related: { ...s.related, items: related } }
+}
+
+export const ALL_SERVICES = [...LIVE_SERVICES, ...DESIGN_SERVICES, ...LANDING_SERVICES, ...WEB_SERVICES, ...MARKETING_SERVICES, ...AI_SERVICES, ...UIUX_SERVICES, ...INDUSTRY_WEB, ...INDUSTRY_MARKETING, ...INDUSTRY_DESIGN, ...INDUSTRY_AI]
   .map(withExtras)
   .map(withPricing)
   .map(withAnswers)
+  .map(withIndustryTopics)
 
 // Pages with menu: false (the footer-only keyword pages in landing.js) stay
 // out of the header Services dropdown.
 const inGroup = (g) => ALL_SERVICES.filter((s) => s.group === g && s.menu !== false)
 
-// Footer-only keyword pages (owner, 4 Dec 2026): linked from the footer only.
+// Footer-only keyword and industry pages (owner, 4 and 6 Dec 2026): linked from the footer only.
 export const FOOTER_ONLY_SERVICES = ALL_SERVICES.filter((s) => s.menu === false)
 
 const BY_ID = Object.fromEntries([CATALOG, ...ALL_SERVICES].map((s) => [s.id, s]))

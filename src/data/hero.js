@@ -17,7 +17,7 @@ export const HERO_LEAD =
 
 // Homepage title and description (also in index.html for crawlers).
 export const HOME_SEO = {
-  title: 'Website Development & Digital Marketing Company in India | Coding Media',
+  title: 'Web Development & Digital Marketing in India | Coding Media',
   description:
     'Website development, catalog and graphic design, SEO, GEO and AI agents for businesses across India. 100+ clients since 2017. Get a free quote.',
 }

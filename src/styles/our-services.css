@@ -1,0 +1,20 @@
+/* Our Services page (OurServicesPage.jsx). Cards, section heads and FAQ come from home.css. */
+.os-hero { padding-block: 56px var(--section-y); background: var(--c-white, #fff); }
+.os-hero__inner { display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: center; }
+.os-hero__title { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.15; color: var(--c-text); margin: 0 0 18px; }
+.os-hero__desc { font-size: 1.125rem; line-height: 1.65; color: var(--c-text); margin: 0 0 28px; }
+.os-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.os-hero__media img { display: block; width: 100%; height: auto; border-radius: 20px; box-shadow: 0 18px 40px rgba(18, 48, 74, 0.12); }
+.os-btn--whatsapp { background: var(--c-whatsapp); color: #fff; border: 1px solid var(--c-whatsapp); }
+.os-btn--whatsapp:hover { background: var(--c-whatsapp-hover); border-color: var(--c-whatsapp-hover); color: #fff; }
+#os-services { scroll-margin-top: 90px; }
+.os-links { list-style: none; margin: auto 0 0; padding: 12px 0 0; display: grid; gap: 8px; }
+.os-links a { display: inline-flex; align-items: center; gap: 6px; color: var(--c-link, #248ACC); font-weight: 600; font-size: 0.95rem; }
+.os-links a:hover { text-decoration: underline; }
+.os-tint { background: #F3F3F3; }
+.os-why { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.os-cta { margin-top: 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 24px; text-align: center; }
+.os-cta p { margin: 0; font-size: 1.15rem; font-weight: 600; color: var(--c-text); }
+@media (max-width: 1024px) { .os-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .os-hero__inner { grid-template-columns: 1fr; gap: 32px; } }
+@media (max-width: 760px) { .os-grid, .os-why { grid-template-columns: 1fr; } .os-hero { padding-top: 32px; } }

@@ -1,4 +1,4 @@
-// Client logos from codingmedia.in and the supplied catalogue portfolio.
+// Client logos from codingmedia.in and the supplied catalog portfolio.
 
 // Era93, Microtek Transformers and Roadrock logos removed at the owner's request (5 Dec 2026).
 export const CLIENTS = [

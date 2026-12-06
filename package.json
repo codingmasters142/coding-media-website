@@ -4,8 +4,9 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/gen-service-nav.mjs",
     "dev": "vite",
-    "build": "vite build && node scripts/prerender-head.mjs",
+    "build": "node scripts/gen-service-nav.mjs && vite build && node scripts/prerender-head.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },
@@ -18,6 +19,7 @@
   "devDependencies": {
     "@eslint/js": "^9.37.0",
     "@vitejs/plugin-react": "^4.7.0",
+    "beasties": "^0.5.7",
     "eslint": "^9.37.0",
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.24",

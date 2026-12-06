@@ -1,10 +1,10 @@
 import Reveal from '../ui/Reveal'
 import Button from '../ui/Button'
 import Icon from '../ui/Icon'
-import { STRENGTHS } from '../../data/compare'
+import { STRENGTHS, STRENGTHS_HEAD } from '../../data/compare'
 import { ROUTES } from '../../data/site'
 
-// "What You Get With Coding Media": six feature cards (icon and title on one
+// "Why Businesses Hire Us": six feature cards (icon and title on one
 // line, a short line under them) and the quote button. About Coding Media
 // only, at the owner's request (4 Dec 2026).
 export default function Compare() {
@@ -13,11 +13,9 @@ export default function Compare() {
       <div className="container">
         <Reveal className="section-head">
           <h2 id="compare-title" className="section-head__title">
-            What You Get When You Work With <span className="text-accent">Coding Media</span>
+            {STRENGTHS_HEAD.title[0]} <span className="text-accent">{STRENGTHS_HEAD.title[1]}</span>
           </h2>
-          <p className="section-head__desc">
-            One team for your website, design and marketing, and the same people from the brief to after launch.
-          </p>
+          <p className="section-head__desc">{STRENGTHS_HEAD.desc}</p>
         </Reveal>
 
         <Reveal as="ul" className="strengths stagger">

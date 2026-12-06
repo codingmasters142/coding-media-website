@@ -1,8 +1,8 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import Wordmark from '../ui/Wordmark'
 import Icon from '../ui/Icon'
-import { NAV_LINKS, ROUTES, SITE } from '../../data/site'
-import { servicePath, FOOTER_ONLY_SERVICES } from '../../data/services/index'
+import { FOOTER_LINKS, ROUTES, SITE } from '../../data/site'
+import { servicePath, FOOTER_ONLY_SERVICES, footerGroupFor } from '../../data/services/nav'
 
 const SERVICE_LINKS = [
   { label: 'Catalog design', to: servicePath('catalog-design') },
@@ -13,9 +13,24 @@ const SERVICE_LINKS = [
   { label: 'AI chatbots', to: servicePath('ai-chatbot') },
 ]
 
-// Keyword pages that are linked from the footer only, not the header menu
-// (owner, 4 Dec 2026). Pages come from src/data/services/landing.js.
-const DESIGN_LINKS = FOOTER_ONLY_SERVICES.map((s) => ({ label: s.footerLabel || s.name, to: s.path }))
+// Keyword and industry pages that are linked from the footer only, not the
+// header menu (owner, 4 and 6 Dec 2026), grouped by service. Only service
+// pages show the band, with the group of the page's own main category. Pages come from
+// src/data/services/landing.js and industries-*.js (footerGroup).
+const INDUSTRY_GROUPS = [
+  ['web', 'Website design'],
+  ['social', 'Social media marketing'],
+  ['catalog', 'Catalog design'],
+  ['graphic', 'Graphic design'],
+  ['brochure', 'Brochure design'],
+  ['ai', 'AI agent development'],
+]
+  .map(([id, title]) => ({
+    id,
+    title,
+    links: FOOTER_ONLY_SERVICES.filter((s) => s.footerGroup === id).map((s) => ({ label: s.footerLabel || s.name, to: s.path })),
+  }))
+  .filter((g) => g.links.length > 0)
 
 const LEGAL_LINKS = [
   { label: 'FAQ', to: ROUTES.faq },
@@ -26,6 +41,8 @@ const LEGAL_LINKS = [
 
 export default function Footer() {
   const year = new Date().getFullYear()
+  const groupId = footerGroupFor(useLocation().pathname)
+  const industries = INDUSTRY_GROUPS.find((g) => g.id === groupId)
   return (
     <footer className="site-footer">
       <div className="container site-footer__grid">
@@ -62,14 +79,11 @@ export default function Footer() {
         <nav className="site-footer__col" aria-label="Footer">
           <h2 className="site-footer__title">Quick links</h2>
           <ul>
-            {NAV_LINKS.map((l) => (
+            {FOOTER_LINKS.map((l) => (
               <li key={l.to}>
                 <Link to={l.to}>{l.label}</Link>
               </li>
             ))}
-            <li>
-              <Link to={ROUTES.faq}>FAQ</Link>
-            </li>
           </ul>
         </nav>
 
@@ -77,17 +91,6 @@ export default function Footer() {
           <h2 className="site-footer__title">Services</h2>
           <ul>
             {SERVICE_LINKS.map((l) => (
-              <li key={l.to}>
-                <Link to={l.to}>{l.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="site-footer__col">
-          <h2 className="site-footer__title">Catalogue and profile design</h2>
-          <ul>
-            {DESIGN_LINKS.map((l) => (
               <li key={l.to}>
                 <Link to={l.to}>{l.label}</Link>
               </li>
@@ -121,6 +124,19 @@ export default function Footer() {
           </ul>
         </div>
       </div>
+
+      {industries && (
+        <nav className="container site-footer__industries" aria-label={`${industries.title} by industry`}>
+          <h2 className="site-footer__title site-footer__industries-title">{industries.title} by industry</h2>
+          <ul className="site-footer__industries-list">
+            {industries.links.map((l) => (
+              <li key={l.to}>
+                <Link to={l.to}>{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
       <div className="container site-footer__bottom">
         <div className="site-footer__bottom-inner">

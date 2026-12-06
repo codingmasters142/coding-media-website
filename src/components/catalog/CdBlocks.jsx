@@ -69,8 +69,8 @@ export function Faq({ items, firstOpen = true }) {
   )
 }
 
-// Worked price example for per-page catalogue pricing (catalog page and the
-// catalogue keyword pages): page plan, total, what is included, and the totals
+// Worked price example for per-page catalog pricing (catalog page and the
+// catalog keyword pages): page plan, total, what is included, and the totals
 // for other page counts. Data: CATALOG_PACKAGE in src/data/catalogDesign.js.
 export function PriceExample({ pkg }) {
   return (
@@ -100,7 +100,7 @@ export function PriceExample({ pkg }) {
       </div>
       {pkg.sizes && (
       <table className="cd-table cd-pkg__sizes">
-        <caption>Catalogue design cost by number of pages</caption>
+        <caption>Catalog design cost by number of pages</caption>
         <thead>
           <tr>
             <th scope="col">Pages</th>

@@ -595,6 +595,11 @@
     height: 15px;
   }
 
+  /* 1px smaller on phones so the three points fit on two lines at 360px (owner, 7 Dec 2026) */
+  .hero__points li {
+    font-size: calc(1em - 1px);
+  }
+
   .hero__rating {
     flex-wrap: nowrap;
     justify-content: space-between;

@@ -246,7 +246,7 @@ export default function ServiceDetailPage({ s }) {
                     <figure>
                       <img className="cd-work__shot" src={w.src} width="800" height="500" loading="lazy" decoding="async" alt={w.alt} />
                       <figcaption>
-                        <h3>{w.name}</h3>
+                        <h3>{w.title || w.name}</h3>
                         <p>{w.domain}<span className="sr-only"> (opens in a new tab)</span></p>
                       </figcaption>
                     </figure>

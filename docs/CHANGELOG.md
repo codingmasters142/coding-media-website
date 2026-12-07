@@ -1,5 +1,11 @@
 # Changelog
 
+## 7 Dec 2026: website card titles, hero points on small phones
+
+- Live website cards read "<Industry> Website Design for <Client>" (owner), for example "Real Estate Website Design for JaipurPlotsDekho". One list, `SITE_TITLES` in `src/data/portfolio.js`, feeds the homepage Website filter and the website portfolio on every service and industry page (`ServiceDetailPage.jsx` shows `w.title`). The domain line under each card stays.
+- Homepage hero points are 1px smaller on phones (`calc(1em - 1px)`, 11.8px) so the three points take two lines at 360px wide instead of three (owner, OnePlus).
+- Tests: `npm run build`; card titles read from the built WordPress page; hero points measured at 360px and 412px (two lines each).
+
 ## 7 Dec 2026: IndiaMART logo in the hero ratings
 
 - The homepage hero shows IndiaMART's own mark beside the 4.7 rating, as Google's G sits beside 4.9 (owner). The mark is cut from IndiaMART's official 192px app icon (m.indiamart.com), with the folded corner and white tile removed: `public/brand/indiamart-mark.webp` (72x67, lossless). Used in `src/components/home/Hero.jsx`.

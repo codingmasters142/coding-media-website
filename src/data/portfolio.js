@@ -4,6 +4,17 @@
 import { PROJECTS } from './projects'
 import { MOCKUPS } from './mockups'
 
+// Card titles: "<Industry> Website Design for <Client>" (owner, 7 Dec 2026).
+// Also used as the card heading on every website service page.
+export const SITE_TITLES = {
+  jaipurplotsdekho: 'Real Estate Website Design for JaipurPlotsDekho',
+  astechnology: 'Jewellery Machinery Website Design for AS Technology',
+  adityaaem: 'Steel Fabrication Website Design for Aditya Enterprises',
+  softcomfort: 'Mattress Brand Website Design for Soft Comfort',
+  advanceengineers: 'MEP Engineering Website Design for Advance Engineers',
+  taskriders: 'Bike Rental Website Design for Task Riders',
+}
+
 // Live client websites. Screenshots captured 4 Dec 2026 (Jaipur Plots Dekho and Advance Engineers
 // cropped from the owner's own browser captures the same day); recapture when a site changes.
 const site = (key, name, type, url) => ({
@@ -12,6 +23,7 @@ const site = (key, name, type, url) => ({
   type,
   href: url,
   domain: new URL(url).hostname.replace(/^www\./, ''),
+  title: SITE_TITLES[key],
   image: { src: `/projects/websites/${key}.webp`, alt: `${name} website home page`, width: 800, height: 500 },
 })
 
@@ -26,14 +38,6 @@ export const LIVE_SITES = [
 
 // Homepage portfolio section (src/components/home/OurWork.jsx): real work only,
 // in the card style of the catalog design page. `type` drives the filter chips.
-const HOME_SITE_TITLES = {
-  jaipurplotsdekho: 'Real Estate Website Design for Jaipur Plots Dekho',
-  astechnology: 'Jewellery Machinery Website for AS Technology',
-  adityaaem: 'Steel Fabrication Website for Aditya Enterprises',
-  softcomfort: 'Mattress Brand Website for Soft Comfort',
-  advanceengineers: 'MEP Engineering Website for Advance Engineers',
-  taskriders: 'Bike Rental Website for Task Riders',
-}
 
 // Catalog and brochure cards use the owner's printed mockups (src/data/mockups.js).
 // Every card opens the matching service page, not a case study (owner, 5 Dec 2026).
@@ -66,7 +70,7 @@ const homeSiteCards = LIVE_SITES.map((s) => ({
   key: s.key,
   type: 'website',
   shape: 'site',
-  title: HOME_SITE_TITLES[s.key],
+  title: SITE_TITLES[s.key],
   line: `Live site: ${s.domain}`,
   href: s.href,
   image: s.image,

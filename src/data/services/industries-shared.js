@@ -20,7 +20,7 @@ const SITE_ORDER = ['jaipurplotsdekho', 'astechnology', 'adityaaem', 'softcomfor
 export const liveSites = (...first) =>
   [...first, ...SITE_ORDER.filter((k) => !first.includes(k))].map((k) => {
     const w = LIVE_SITES.find((x) => x.key === k)
-    return { src: w.image.src, alt: w.image.alt, href: w.href, name: w.name, domain: w.domain }
+    return { src: w.image.src, alt: w.image.alt, href: w.href, name: w.name, title: w.title, domain: w.domain }
   })
 export const SITES_SUB =
   'Live websites we have built for clients in real estate, manufacturing, engineering and travel. Open any site to see how it works on your phone.'

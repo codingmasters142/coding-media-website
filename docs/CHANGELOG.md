@@ -1,5 +1,14 @@
 # Changelog
 
+## 7 Dec 2026: agent readiness (Markdown copies, WebMCP, Content-Signal)
+
+- An AI-readability scan listed 10 checks. Six already passed on the live site when rechecked (sitemap, llms.txt heading, Organization phone and address, sameAs, Terms link, one H1); the scan was older than the 7 Dec deploy.
+- `robots.txt`: `Content-Signal: search=yes, ai-input=yes, ai-train=yes`, matching the existing Allow rules for GPTBot and Google-Extended.
+- New `scripts/build-markdown.mjs` (last step of `npm run build`) writes `index.md` beside every prerendered page; `.htaccess` serves it for `Accept: text/markdown`, with `Cache-Control: private, no-store`, `X-Robots-Tag: noindex` and `Vary: Accept`.
+- New `src/lib/webmcp.js`, registered from `Layout.jsx`: read-only WebMCP tools `list_services`, `get_contact_details` and `prepare_whatsapp_enquiry` (builds a link, sends nothing). The enquiry form carries `toolname` and `tooldescription`.
+- Not done: MCP Server Card. The site has no MCP server, so publishing a card would point agents at an endpoint that does not exist.
+- Tests: eslint clean, `npm run build` (91 Markdown copies), contact page in the preview with no console errors, tools checked with a stand-in `navigator.modelContext`.
+
 ## 6 Dec 2026: mobile hero photo on top, facts side by side
 
 - Homepage hero on phones: the photo card is back on top (max 360px), heading and buttons below, soft tint kept (`home.css`).

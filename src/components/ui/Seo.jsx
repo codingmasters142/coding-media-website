@@ -10,7 +10,7 @@ function setMeta(selector, attr, value) {
 // description, canonical and Open Graph values without duplicate tags.
 // Note: this runs client-side. See docs/SEO_GUIDELINES.md on prerendering.
 // Site-wide share image from index.html; a page can pass its own image and alt.
-const DEFAULT_IMAGE = '/og-home.png'
+const DEFAULT_IMAGE = '/og-brand.png'
 const DEFAULT_IMAGE_ALT = 'Coding Media: website development, digital marketing and creative design in Jaipur'
 
 export default function Seo({ title, description, path = '/', robots = 'index, follow', image = DEFAULT_IMAGE, imageAlt = DEFAULT_IMAGE_ALT }) {

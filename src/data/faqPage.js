@@ -19,7 +19,7 @@ export const FAQ_SEO = {
   path: FAQ_PATH,
   title: 'FAQs: Website, Design and SEO Prices | Coding Media Jaipur',
   description: `Answers before you hire Coding Media in Jaipur: website cost from ${WEB}, timelines, payments, ownership, revisions, SEO results and how projects work.`,
-  image: '/og-home.png',
+  image: '/og-brand.png',
   imageAlt: 'Coding Media: website development, digital marketing and creative design in Jaipur',
 }
 

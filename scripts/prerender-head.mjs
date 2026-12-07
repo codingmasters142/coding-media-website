@@ -112,7 +112,7 @@ function pageHtml(base, { siteUrl, seo, schema, noscript, body }) {
   return body ? withBody(html, body) : html
 }
 
-const DEFAULT_OG = { image: '/og-home.png', imageAlt: 'Coding Media: website development and digital marketing company in India' }
+const DEFAULT_OG = { image: '/og-brand.png', imageAlt: 'Coding Media logo: AI agents, websites, catalogs and packaging design' }
 
 async function companyPages({ SITE, esc, box, contact, qa }) {
   const seo = await server.ssrLoadModule('/src/data/pageSeo.js')
@@ -318,7 +318,7 @@ try {
     // Privacy Policy, Terms and Conditions, Cookie Policy (4 Dec 2026).
     ...legal.LEGAL_PAGES.map((doc) => ({
       siteUrl: SITE.url,
-      seo: { path: doc.path, title: doc.title, description: doc.description, image: '/og-home.png', imageAlt: 'Coding Media: website development and digital marketing company in India' },
+      seo: { path: doc.path, title: doc.title, description: doc.description, image: '/og-brand.png', imageAlt: 'Coding Media logo: AI agents, websites, catalogs and packaging design' },
       schema: legal.legalSchema(doc),
       noscript: box(
         [

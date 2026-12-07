@@ -1,5 +1,10 @@
 # Changelog
 
+## 7 Dec 2026: new default share image
+
+- Owner-supplied logo image (AI Agent Development, Website Development, Catalog Design, Packaging Design) is the new default social, WhatsApp and ad preview: `public/og-brand-3.png`, 1200x630, resized from the owner's 1729x910 file. Pages without their own share image (homepage, about, contact, blog index, FAQ, legal) use it; alt text matches the picture. `og-brand-2.png` stays on the server so old shared links keep their picture.
+- Files: `index.html`, `src/components/ui/Seo.jsx`, `scripts/prerender-head.mjs`, `src/data/blog.js`, `src/data/faqPage.js`, `CLAUDE.md`.
+
 ## 7 Dec 2026: website card titles, hero points on small phones
 
 - Live website cards read "<Industry> Website Design for <Client>" (owner), for example "Real Estate Website Design for JaipurPlotsDekho". One list, `SITE_TITLES` in `src/data/portfolio.js`, feeds the homepage Website filter and the website portfolio on every service and industry page (`ServiceDetailPage.jsx` shows `w.title`). The domain line under each card stays.

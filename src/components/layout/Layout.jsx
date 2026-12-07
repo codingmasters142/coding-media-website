@@ -4,6 +4,7 @@ import Header from './Header'
 import Footer from './Footer'
 import CookieNotice from './CookieNotice'
 import MobileBar from './MobileBar'
+import { registerWebMcpTools } from '../../lib/webmcp'
 
 // Keeps the live site's trailing-slash URLs, handles scroll on navigation and
 // renders the shared header/footer.
@@ -33,6 +34,8 @@ function useRouteHousekeeping() {
 
 export default function Layout() {
   useRouteHousekeeping()
+  // WebMCP tools for in-browser AI agents (src/lib/webmcp.js); no-op elsewhere.
+  useEffect(() => registerWebMcpTools(), [])
   return (
     <>
       <a className="skip-link" href="#main">

@@ -1,6 +1,10 @@
 # Search engines and AI assistants may crawl the whole site.
 # AI crawlers are listed by name so the intent is clear (4 Dec 2026).
+# Content-Signal (contentsignals.org, 7 Dec 2026): search, AI answers and AI
+# training are all allowed, matching the Allow rules for GPTBot and
+# Google-Extended below. Change ai-train to "no" to opt out of training.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: GPTBot

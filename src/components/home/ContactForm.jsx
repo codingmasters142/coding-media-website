@@ -72,8 +72,18 @@ export default function ContactForm({ standalone = false, service = '', title = 
     }
   }
 
+  // toolname / tooldescription: declarative WebMCP, naming this form as a tool
+  // for in-browser AI agents (7 Dec 2026). Browsers without it ignore them.
   return (
-    <Reveal as="form" className={['contact__form', className].filter(Boolean).join(' ')} onSubmit={onSubmit} aria-labelledby={titleId} noValidate={false}>
+    <Reveal
+      as="form"
+      className={['contact__form', className].filter(Boolean).join(' ')}
+      onSubmit={onSubmit}
+      aria-labelledby={titleId}
+      noValidate={false}
+      toolname="send_enquiry_to_coding_media"
+      tooldescription="Send a project enquiry to Coding Media with the visitor's name, phone number and project details."
+    >
       <FormHeading id={titleId} className="contact__form-title">{title}</FormHeading>
       <p className="contact__form-note">
         {byEmail ? 'We reply within one working day.' : 'Review and send your message in WhatsApp.'}

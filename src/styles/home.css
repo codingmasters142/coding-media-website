@@ -131,6 +131,27 @@
   color: var(--c-primary);
 }
 
+/* Google and IndiaMART ratings under the hero points (owner, 7 Dec 2026) */
+.hero__rating {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.75rem;
+  margin-top: 1rem;
+  list-style: none;
+  color: var(--c-text);
+  font-size: var(--fs-small);
+}
+
+.hero__rating li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.hero__rating strong {
+  font-weight: 800;
+}
+
 /* Copy rises in on load, one line after another */
 .hero-in {
   animation: hero-rise 0.8s var(--ease) both;

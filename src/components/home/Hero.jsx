@@ -1,7 +1,11 @@
 import Button from '../ui/Button'
 import Icon from '../ui/Icon'
 import HeroVisual from './HeroVisual'
+import { GoogleMark, Stars } from '../ui/GoogleRating'
 import { ROUTES, SITE } from '../../data/site'
+
+// Star ratings from the owner's figures (SITE.trust): Google and IndiaMART.
+const RATINGS = SITE.trust.filter((t) => t.stars)
 import { HERO_LEAD, HERO_POINTS as POINTS, HERO_WORDS as WORDS } from '../../data/hero'
 
 // `visual` swaps the right column: the photo panel (default) or the laptop
@@ -49,6 +53,17 @@ export default function Hero({ visual = <HeroVisual /> }) {
               <li key={p}>
                 <Icon name="CheckCircle" size={18} />
                 {p}
+              </li>
+            ))}
+          </ul>
+          <ul className="hero__rating hero-in" style={{ '--in': 4 }} aria-label="Client ratings">
+            {RATINGS.map((r) => (
+              <li key={r.label}>
+                {r.label.includes('Google') && <GoogleMark size={20} />}
+                <strong>{r.value}</strong>
+                <Stars rating={r.stars} size={16} />
+                <span>{r.label.replace('Rating on ', '')}</span>
+                <span className="sr-only">{` rating, ${r.value} out of 5`}</span>
               </li>
             ))}
           </ul>

@@ -1,5 +1,10 @@
 # Changelog
 
+## 7 Dec 2026: opening hours corrected
+
+- Owner: open Monday to Saturday, 10am to 7pm (closed Sunday). Updated `SITE.hours` and `openingHoursSpecification` in `index.html`.
+- Tests: `npm run build`, live contact page and schema checked after deploy.
+
 ## 7 Dec 2026: opening hours and blog author
 
 - Opening hours (owner): every day, 9am to 7pm. Shown as "Open" in the contact section (`SITE.hours`) and as `openingHoursSpecification` (Monday to Sunday, 09:00 to 19:00) on the site-wide business entity in `index.html`.

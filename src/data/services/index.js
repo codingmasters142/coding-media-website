@@ -15,8 +15,9 @@ import { INDUSTRY_AI } from './industries-ai'
 import { SOFTWARE_SERVICES } from './software'
 import { SERVICE_EXTRAS } from './extras'
 import { SERVICE_PRICING, inr, priceLabel, timeLabel } from './pricing'
-import { quickAnswers, brandFaq } from './answers'
+import { quickAnswers, brandFaq, uniqueAnswers } from './answers'
 import { INDUSTRY_TOPICS } from './industry-topics'
+import { PROJECTS } from '../projects'
 
 const CATALOG = {
   id: 'catalog-design',
@@ -79,7 +80,7 @@ const withPricing = (s) => {
   const after = pr.start ? `Work starts within ${pr.time} of saying yes.` : `A simple project is delivered from ${pr.time}.`
   const answer = pr.from
     ? pr.per === 'page'
-      ? `${s.name} at Coding Media costs ${inr(pr.from)} per page, so an 8-page catalog costs ${inr(pr.from * 8)}. ${after}`
+      ? `${s.name} at Coding Media costs ${inr(pr.from)} per page, so a ${s.pricePages || 8}-page catalog costs ${inr(pr.from * (s.pricePages || 8))}. ${after}`
       : `${pr.costLine || `${s.name} at Coding Media starts from ${price.replace('Starts from ', '')}.`} ${after}`
     : `${s.name} is quoted after we see your brief, so you know the price before work starts. ${after}`
   const glance = [...s.glance]
@@ -103,6 +104,7 @@ const withPricing = (s) => {
 // brand FAQ, added before the "outside India" FAQ that closes each list.
 const ANSWER_CAT = { ecommerce: 'web', 'video-editing': 'design' }
 const withAnswers = (s) => {
+  if (s.unique) return { ...s, answers: uniqueAnswers(s) }
   const cat = ANSWER_CAT[s.id] || ANSWER_CAT[s.group] || s.group
   const items = [...s.faq.items]
   items.splice(Math.max(items.length - 1, 0), 0, brandFaq(s))
@@ -123,11 +125,20 @@ const withIndustryTopics = (s) => {
   return { ...s, industries: { ...s.industries, items }, faq: { ...s.faq, items: faq }, related: { ...s.related, items: related } }
 }
 
+// Real case study for an industry page (industry-own.js): title and summary
+// from projects.js, shown under the portfolio (7 Dec 2026).
+const withCaseStudy = (s) => {
+  const pr = s.caseStudy?.slug && PROJECTS.find((x) => x.slug === s.caseStudy.slug)
+  if (s.caseStudy?.slug && !pr) throw new Error(`No project ${s.caseStudy.slug} for ${s.id}`)
+  return pr ? { ...s, caseStudy: { ...s.caseStudy, title: pr.title, summary: pr.summary } } : s
+}
+
 export const ALL_SERVICES = [...LIVE_SERVICES, ...DESIGN_SERVICES, ...LANDING_SERVICES, ...WEB_SERVICES, ...MARKETING_SERVICES, ...AI_SERVICES, ...UIUX_SERVICES, ...INDUSTRY_WEB, ...INDUSTRY_MARKETING, ...INDUSTRY_DESIGN, ...INDUSTRY_AI, ...SOFTWARE_SERVICES]
   .map(withExtras)
   .map(withPricing)
   .map(withAnswers)
   .map(withIndustryTopics)
+  .map(withCaseStudy)
 
 // Pages with menu: false (the footer-only keyword pages in landing.js) stay
 // out of the header Services dropdown.

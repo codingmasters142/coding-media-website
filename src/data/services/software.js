@@ -6,7 +6,7 @@
 import { svc } from './shared'
 import { g, i, f, q, r, P } from './industries-shared'
 
-const sw = (p) => svc('software', { group: 'software', portfolio: [], ctaLabel: 'Discuss your project', ogImage: `/brand/og/${p.id}.jpg`, ...p })
+const sw = (p) => svc('software', { group: 'software', unique: true, portfolio: [], ctaLabel: 'Discuss your project', ogImage: `/brand/og/${p.id}.jpg`, ...p })
 
 const HOSTING_INPUT = 'Where you want it to run (our cloud setup or your own server)'
 

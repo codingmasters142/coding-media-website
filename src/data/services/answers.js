@@ -115,3 +115,34 @@ export const brandFaq = (s) => {
     a: `Coding Media is a Jaipur-based design, website and marketing company working with businesses across India since 2017. For ${l}, you get a fixed quote before work starts${s.price?.from ? `, prices from ${s.price.label.replace('Starts from ', '')}` : ''}, updates on WhatsApp and the right to ask for changes before final delivery. The best way to judge is to look at the portfolio and case studies, then send your brief for a free quote.`,
   }
 }
+
+// Industry, landing and software pages (unique: true, 7 Dec 2026). Their
+// quick answers come from the page's own content (what buyers look for, what
+// to send, who it suits, its own process and cost notes), so similar pages no
+// longer share the same paragraphs. The generic questions (who provides it in
+// Jaipur, how to choose, why Coding Media) stay on the main service pages.
+const sentence = (x) => `${x.title || x.label}: ${(x.text || '').replace(/.?$/, '.')}`
+export function uniqueAnswers(s) {
+  const l = s.faqName ? low(s.faqName) : low(s.name)
+  const out = [
+    { q: `What does ${l} include?`, a: s.types.items.slice(0, 4).map(sentence).join(' ') },
+  ]
+  const p = s.price
+  const example = p?.from && p.per === 'page' && s.pricePages
+    ? ` For example, a ${s.pricePages}-page ${l.replace(/ design$/, '')} costs ₹${(p.from * s.pricePages).toLocaleString('en-IN')} (${s.pricePages} pages at ${p.label}).`
+    : ''
+  out.push({
+    q: `How much does ${l} cost?`,
+    a: p?.from
+      ? `${p.per === 'page' ? `It costs ${p.label}.` : `It starts from ${p.label.replace('Starts from ', '')}.`}${example} ${p.per === 'page' ? s.costLead.replace(/^Catalog design is priced per page. /, '') : s.costLead}`
+      : `${s.costLead} You get a fixed quote on WhatsApp before any work starts.`,
+  })
+  const steps = s.steps.items.map((x) => x.title.charAt(0).toLowerCase() + x.title.slice(1))
+  out.push({
+    q: `How does ${an(l)} ${l} project work?`,
+    a: `${s.steps.sub} The work runs in ${steps.length} steps: ${list(steps)}.${p?.time ? ` ${p.start ? 'Work starts within' : 'A simple project is ready from'} ${p.time}.` : ''}`,
+  })
+  if (s.inputs?.length) out.push({ q: `What do I need to send for ${l}?`, a: `${cap(list(s.inputs.map((x) => x.charAt(0).toLowerCase() + x.slice(1))))}. If something is missing, we tell you before the work starts.` })
+  out.push({ q: `Who is ${l} for?`, a: s.industries.items.slice(0, 4).map(sentence).join(' ') })
+  return out
+}

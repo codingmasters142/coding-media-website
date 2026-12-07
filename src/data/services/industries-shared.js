@@ -30,6 +30,7 @@ export const SITES_SUB =
 export const industryPage = (cat, footerGroup, p) => ({
   ...svc(cat, {
     menu: false,
+    unique: true,
     footerGroup,
     ogImage: `/brand/og/${p.id}.jpg`,
     ...p,

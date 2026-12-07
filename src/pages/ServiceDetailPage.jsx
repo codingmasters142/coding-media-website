@@ -262,6 +262,14 @@ export default function ServiceDetailPage({ s }) {
               </li>
             ))}
           </ul>
+          {/* The real project closest to this industry (industry-own.js, 7 Dec 2026) */}
+          {s.caseStudy?.summary && (
+            <div className="cd-work__case">
+              <h3>{s.caseStudy.title}</h3>
+              <p>{s.caseStudy.note} {s.caseStudy.summary}</p>
+              <Link className="btn btn--primary btn--lg" to={s.caseStudy.to}>Read the case study</Link>
+            </div>
+          )}
           {/* Enquiry prompt right after the proof (owner, 5 Dec 2026) */}
           <div className="cd-work__ask">
             <p>

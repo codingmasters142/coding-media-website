@@ -1598,6 +1598,11 @@
 .cd-work__ask p { margin: 0; max-width: 60ch; color: var(--c-text, #323232); font-size: 1.0625rem; line-height: 1.6; }
 .cd-work__ask p strong { display: block; font-size: 1.1875rem; margin-bottom: 2px; }
 .cd-work__ask-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+/* Real case study under an industry page portfolio (7 Dec 2026) */
+.cd-work__case { margin-top: 32px; padding: 24px 28px; border: 1px solid var(--border); border-radius: 14px; background: #fff; }
+.cd-work__case h3 { margin: 0 0 8px; font-size: 1.1875rem; color: var(--c-text, #323232); }
+.cd-work__case p { margin: 0 0 16px; max-width: 75ch; color: var(--c-text, #323232); font-size: 1.0625rem; line-height: 1.6; }
+@media (max-width: 640px) { .cd-work__case { padding: 20px; } .cd-work__case .btn { width: 100%; justify-content: center; } }
 @media (max-width: 640px) {
   .cd-work__ask { padding: 20px; }
   .cd-work__ask-btns, .cd-work__ask-btns .cd-btn { width: 100%; justify-content: center; }

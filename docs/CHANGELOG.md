@@ -1,5 +1,12 @@
 # Changelog
 
+## 7 Dec 2026: unique industry pages, Bing verification
+
+- 33 industry, landing and software pages (`unique: true`) now carry their own material: a four-step process per industry and real case study links (`src/data/services/industry-own.js`), worked per-page price examples on catalog pages, and quick answers built from the page's own content (`uniqueAnswers` in `answers.js`). They drop the shared Why Choose block, the shared cost line and the category, abroad and brand FAQs. Six pages show a real case study box under the portfolio (AG Light, Maral Overseas, Adarsh Udyog, Tri6, Helium Foils, Aditya Enterprises). No page removed.
+- Shared wording between similar industry pages fell from 55-62% to 20-35% (5-word overlap on the Markdown copies).
+- `public/BingSiteAuth.xml` for Bing Webmaster Tools verification.
+- Tests: eslint clean, `npm run build`, lighting page checked in the preview.
+
 ## 7 Dec 2026: logo portfolio and portfolio headings
 
 - Logo page portfolio: HBI hospital and Vihan Child & Neuro Clinic first, then The Wonder Horse, Cut & Gloww, SRK Jurispath, VMT Fashion House and N.T. Electricals, as clean 1200x800 logo files (`public/portfolio/logos/`). The old blurry mockups and the Cut & Gloww concepts picture were removed (owner).

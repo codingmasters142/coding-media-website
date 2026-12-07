@@ -2,6 +2,7 @@
 // with the page's own content; svc() adds the sections every page shares.
 
 import { PAGE_COPY } from './webCopy'
+import { INDUSTRY_OWN } from './industry-own'
 
 const STEPS = {
   design: {
@@ -193,7 +194,11 @@ const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1)
 
 export const svc = (cat, p) => {
   const o = PAGE_COPY[p.id] || {}
-  const steps = p.steps || o.steps || STEPS[cat]
+  // unique: true (industry, landing and software pages, 7 Dec 2026): own
+  // process, no shared why block, no shared cost line or category FAQs.
+  const own = p.unique ? INDUSTRY_OWN[p.id] : null
+  if (p.unique && !own?.steps) throw new Error(`industry-own.js has no steps for ${p.id}`)
+  const steps = own?.steps || p.steps || o.steps || STEPS[cat]
   const lower = p.lower || lowerName(p.name)
   const getTitles = p.get.items.slice(0, 3).map((g) => lowerName(g.title))
   const ownAnswer = (f) => {
@@ -226,7 +231,9 @@ export const svc = (cat, p) => {
       note: INDUSTRY_NOTE,
       ...p.industries,
     },
-    why: {
+    pricePages: own?.pricePages,
+    caseStudy: own?.caseStudy ? { ...own.caseStudy, to: `/case-studies/${own.caseStudy.slug}/`, label: 'Read the case study' } : p.caseStudy,
+    why: p.unique ? null : {
       t: ['Why Choose', 'Coding Media', `for ${p.whyFor || p.name}`],
       sub: 'What you can expect when you work with us.',
       items: [...COMMON_WHY, p.whyExtra || o.whyExtra || WHY_EXTRA[cat]],
@@ -238,15 +245,15 @@ export const svc = (cat, p) => {
       sub: p.costSub || `What changes the price of ${lower}, and how we quote.`,
       paras: [
         p.costLead,
-        'Tell us what you need on WhatsApp and we will send a clear quote before any work starts, wherever you are.',
+        !p.unique && 'Tell us what you need on WhatsApp and we will send a clear quote before any work starts, wherever you are.',
         `When you compare quotes, check what each one includes. Ours covers ${p.costIncludes}.`,
-      ],
+      ].filter(Boolean),
       factors: p.factors,
     },
     faq: {
       t: [p.name, 'FAQs', ''],
       sub: 'Straight answers to what clients ask us before they start.',
-      items: [...p.faq, ...catFaq(cat, lower, p.faq).map(ownAnswer), abroadFaq(p.faqName || p.name)],
+      items: p.unique ? [...p.faq] : [...p.faq, ...catFaq(cat, lower, p.faq).map(ownAnswer), abroadFaq(p.faqName || p.name)],
     },
     related: { t: ['Related', 'Services', ''], sub: RELATED_SUB[cat], items: p.related },
     cta: {

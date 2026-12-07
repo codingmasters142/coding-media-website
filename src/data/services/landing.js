@@ -43,6 +43,7 @@ const CATALOGUE_INCLUDES = 'the print file, the WhatsApp PDF, the cover and back
 export const LANDING_SERVICES = [
   // 1. Industrial catalog design services for manufacturers
   svc('design', {
+    unique: true,
     menu: false,
     id: 'industrial-catalogue-design',
     // Shows our wider catalog design work, so the heading names the main service (owner, 7 Dec 2026).
@@ -131,6 +132,7 @@ export const LANDING_SERVICES = [
 
   // 2. Electrical product catalog design services
   svc('design', {
+    unique: true,
     menu: false,
     id: 'electrical-catalogue-design',
     // Shows our wider catalog design work, so the heading names the main service (owner, 7 Dec 2026).
@@ -217,6 +219,7 @@ export const LANDING_SERVICES = [
 
   // 3. Mattress catalog design services
   svc('design', {
+    unique: true,
     menu: false,
     id: 'mattress-catalogue-design',
     // Shows our wider catalog design work, so the heading names the main service (owner, 7 Dec 2026).
@@ -307,6 +310,7 @@ export const LANDING_SERVICES = [
 
   // 4. Company profile design services in Jaipur
   svc('design', {
+    unique: true,
     menu: false,
     id: 'company-profile-design',
     // Shows our wider brochure design work, so the heading names the main service (owner, 7 Dec 2026).

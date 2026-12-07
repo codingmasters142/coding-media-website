@@ -6,6 +6,15 @@ DirectoryIndex index.html
 AddType application/manifest+json .webmanifest
 ErrorDocument 404 /404.html
 
+# One host only (7 Dec 2026): www.codingmedia.in served full pages with a
+# 200, a duplicate copy of the site. Send it to codingmedia.in with a 301,
+# keeping the path and query string.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.codingmedia\.in$ [NC]
+  RewriteRule ^(.*)$ https://codingmedia.in/$1 [R=301,L]
+</IfModule>
+
 # Markdown for AI agents (7 Dec 2026). scripts/build-markdown.mjs writes an
 # index.md beside every page's index.html. A request that asks for
 # "Accept: text/markdown" gets that file; browsers never send it, so they get

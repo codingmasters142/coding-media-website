@@ -137,7 +137,7 @@ const guidePosts = buyingGuides.map((guide) => {
     path: `${ROUTES.blog}${guide.slug}/`,
     servicePath: service.path,
     serviceName: service.name,
-    image: service.ogImage || '/og-brand.png',
+    image: service.ogImage || '/og-brand-2.png',
     imageAlt: service.ogAlt || 'Coding Media',
     cover: COVERS[guide.slug],
     work: work(guide.slug),

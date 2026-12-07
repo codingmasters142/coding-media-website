@@ -560,8 +560,24 @@
     line-height: 1.15;
   }
 
+  /* Small hero bottom padding on phones: the services section below already
+     adds its own top space, so the gap stays tight (owner, 7 Dec 2026). */
+  .home-page > :is(.hero, .hero-c) {
+    padding-block-end: 0.75rem;
+  }
+
+  /* Both hero buttons on one row on phones (owner, 7 Dec 2026) */
+  .hero__actions {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+
   .hero__actions .btn {
-    width: 100%;
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 0.35rem;
+    padding-inline: 0.5rem;
+    white-space: nowrap;
   }
 
   /* Points and ratings stay compact on phones (owner, 7 Dec 2026):

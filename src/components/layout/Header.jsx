@@ -21,7 +21,14 @@ function ServicesMenu({ active, open, setOpen, held, setHeld }) {
   // Close when clicking anywhere outside the dropdown.
   useEffect(() => {
     if (!open) return undefined
-    const onDown = (e) => ref.current && !ref.current.contains(e.target) && setOpen(false)
+    const onDown = (e) => {
+      if (!ref.current || ref.current.contains(e.target)) return
+      // Phone sidebar: a tap on About Us, Blogs or Contact must not collapse the
+      // list first, or the link jumps away before the tap lands (7 Dec 2026).
+      // The link click itself closes everything (onNavClick).
+      if (e.target.closest('.site-header.is-open .site-nav')) return
+      setOpen(false)
+    }
     document.addEventListener('mousedown', onDown)
     return () => document.removeEventListener('mousedown', onDown)
   }, [open, setOpen])

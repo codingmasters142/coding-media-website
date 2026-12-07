@@ -564,6 +564,39 @@
     width: 100%;
   }
 
+  /* Points and ratings stay compact on phones (owner, 7 Dec 2026):
+     points wrap two to a row, both ratings share one line. */
+  .hero__points {
+    gap: 0.45rem 1rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+  }
+
+  .hero__points svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .hero__rating {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  .hero__rating li {
+    gap: 0.3rem;
+  }
+
+  .hero__rating .g-mark {
+    width: 15px;
+    height: 15px;
+  }
+
+  .hero__rating .g-stars {
+    --s: 11px !important;
+  }
+
   .hv__badge {
     gap: 0.4rem;
     padding: 0.4rem 0.75rem 0.4rem 0.45rem;

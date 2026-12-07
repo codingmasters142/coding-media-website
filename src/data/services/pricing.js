@@ -254,8 +254,8 @@ export const SERVICE_PRICING = {
   },
   'book-cover-design': {
     from: null, time: '1 week',
-    title: 'Book Cover Design Service for Authors | Coding Media',
-    desc: 'Book cover design for authors and publishers: ebook, paperback and hardcover covers sized for Amazon KDP and print. Covers from 1 week. Get a quote on WhatsApp.',
+    title: 'Book Cover Design Service in Jaipur for Authors | Coding Media',
+    desc: 'Book cover design in Jaipur for authors and publishers: ebook, paperback and hardcover covers sized for Amazon KDP and print. Covers from 1 week. Get a quote on WhatsApp.',
   },
   'custom-website': {
     from: WEB, time: '3 weeks',

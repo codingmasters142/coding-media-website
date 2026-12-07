@@ -1930,21 +1930,6 @@
   box-shadow: 0 30px 50px -28px rgba(18, 48, 74, 0.4);
 }
 
-.cd-hero__lottie {
-  position: absolute;
-  z-index: 2;
-  top: -18px;
-  right: -14px;
-  display: block;
-  width: 84px;
-  height: 84px;
-  padding: 6px;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  background: #fff;
-  box-shadow: 0 12px 26px -16px rgba(18, 48, 74, 0.45);
-}
-
 .cd-hero__media--photo .cd-badge--a { top: 0; left: -14px; }
 .cd-hero__media--photo .cd-badge--c,
 .cd-hero__media--photo .cd-badge--b { bottom: 0; }
@@ -1955,11 +1940,6 @@
   .cd-hero__media--photo .cd-badge--a,
   .cd-hero__media--photo .cd-badge--c { left: 8px; }
   .cd-hero__media--photo .cd-badge--b { right: 8px; }
-  .cd-hero__lottie { right: 8px; }
-}
-
-@media (max-width: 640px) {
-  .cd-hero__lottie { width: 64px; height: 64px; border-radius: 16px; top: -12px; }
 }
 
 /* Quick answers for AI search, under "What is" on service pages (4 Dec 2026) */

@@ -231,8 +231,8 @@ export const LANDING_SERVICES = [
       { icon: 'Ruler', label: 'Size charts' },
       { icon: 'WhatsappLogo', label: 'PDF for WhatsApp' },
     ],
-    ogImage: '/brand/og/mattress-catalogue-design.jpg',
-    ogAlt: 'Soft Comfort mattress brochure covers designed by Coding Media',
+    ogImage: '/brand/og/furniture-catalog-design.jpg',
+    ogAlt: 'Nakhtal Furniture The Living Collection catalog designed by Coding Media',
     about: {
       t: ['What Is', 'Mattress Catalog Design', '?'],
       paras: [
@@ -245,7 +245,6 @@ export const LANDING_SERVICES = [
     audience: 'Mattress manufacturers, bedding brands, furniture showrooms and dealers',
     portfolioSub: 'Mattress, furniture and home textile catalogs we designed. Soft Comfort is a mattress brand we work with; its website is live too.',
     portfolio: [
-      { src: '/portfolio/mattress-catalogue.webp', alt: 'Soft Comfort mattress brochure design: three printed covers with a bedroom photo and the title Loving Partner Mattress', title: 'Soft Comfort mattress brochure', text: 'Cover design' },
       { ...M.nakhtalLiving, title: 'Nakhtal Furniture', text: 'The Living Collection catalog' },
       { ...M.nakhtalHomeOffice, title: 'Nakhtal Furniture', text: 'Home and Office Collection' },
       study('bath-rug-catalogue-design', '/projects/tri6/cover.webp', 'Tri6 bath rug catalog design: landscape cover between two product pages', 'Tri6', 'Bath rug and home textile catalog'),

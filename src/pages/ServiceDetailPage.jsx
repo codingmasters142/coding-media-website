@@ -4,7 +4,6 @@ import Seo from '../components/ui/Seo'
 import Icon from '../components/ui/Icon'
 import LineIcon from '../components/ui/LineIcon.jsx'
 import Reveal from '../components/ui/Reveal'
-import LottieAccent from '../components/ui/LottieAccent'
 import { T, Head, Faq, PriceExample } from '../components/catalog/CdBlocks'
 import { ROUTES, SITE } from '../data/site'
 import { serviceById } from '../data/services/index'
@@ -59,8 +58,9 @@ function HeroArt({ s, small = false }) {
   )
 }
 
-// Hero picture (src/data/services/heroVisuals.js) with a small Lottie
-// animation in its corner. It is the page's largest image, so it loads first.
+// Hero picture (src/data/services/heroVisuals.js). No corner animation since
+// 7 Dec 2026: it showed as a near-empty white card. It is the page's largest
+// image, so it loads first.
 function HeroPhoto({ v }) {
   return (
     <figure className="cd-hero__photo">
@@ -74,7 +74,6 @@ function HeroPhoto({ v }) {
         fetchPriority="high"
         decoding="async"
       />
-      <LottieAccent name={v.lottie} className="cd-hero__lottie" />
     </figure>
   )
 }

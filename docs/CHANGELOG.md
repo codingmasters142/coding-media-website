@@ -1,5 +1,14 @@
 # Changelog
 
+## 7 Dec 2026: low-quality images removed
+
+- Every image in `public/` was scored for sharpness (how much detail survives halving and scaling back). The blurry ones were the old 640x480 portfolio pictures and the 600x480 Soft Comfort mattress brochure.
+- Mattress catalog page: hero now shows the sharp Nakhtal Living catalog (same file as the furniture catalog page), the blurry Soft Comfort card is gone from the portfolio, and the share image is `furniture-catalog-design.jpg`.
+- Brochure page: the unused blurry mattress and industrial covers removed from `design.js` (the page shows the sharp mockups from `extras.js`). Unused `CATALOG_PORTFOLIO` list removed from `catalogDesign.js`.
+- Service page heroes: the small corner animation (`LottieAccent`) removed; it showed as a near-empty white card. CSS removed from `catalog-page.css`. The homepage laptop hero keeps its own.
+- Deleted: `portfolio/{mattress,industrial,lighting,furniture}-catalogue.webp`, `service-heroes/mattress-catalogue-design(.webp, -640.webp)`, `og/mattress-catalogue-design.jpg`.
+- Tests: eslint clean, `npm run build`, mattress page checked in the preview (sharp hero, no console errors), every image referenced by the built pages exists.
+
 ## 7 Dec 2026: agent readiness (Markdown copies, WebMCP, Content-Signal)
 
 - An AI-readability scan listed 10 checks. Six already passed on the live site when rechecked (sitemap, llms.txt heading, Organization phone and address, sameAs, Terms link, one H1); the scan was older than the 7 Dec deploy.

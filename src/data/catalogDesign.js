@@ -99,18 +99,6 @@ export const CATALOG_CASE_STUDIES = {
   })),
 }
 
-// Drawn sample designs, still used by the homepage Case Studies and Our Work
-// sections (src/components/home/). The service page itself now shows the real
-// case studies above.
-export const CATALOG_PORTFOLIO = [
-  { slug: 'lighting-catalogue', title: 'Lighting catalog', text: 'Dark product pages with light shapes, codes and sizes.', alt: 'Lighting catalog design: open dark spread with ceiling light models and size tables, held in hand' },
-  { slug: 'furniture-catalogue', title: 'Home and mattress catalog', text: 'Product spreads for beds, mattresses and home furniture.', alt: 'Home and mattress catalog design: three open spreads with bed and mattress product pages' },
-  { slug: 'mattress-catalogue', title: 'Mattress brochure', text: 'Brochure covers with a warm bedroom photo and bold title.', alt: 'Mattress brochure design: three printed brochure covers with a bedroom photo' },
-  { slug: 'industrial-catalogue', title: 'Industrial solutions catalog', text: 'Navy covers with project photos for an industrial company.', alt: 'Industrial solutions catalog design: three navy covers with steel structure photos' },
-  { slug: 'packaging-catalogue', title: 'Packaging catalog', text: 'Product grids for non-woven, paper and PLA bags.', alt: 'Packaging catalog design: open spread showing non-woven and paper bag products, held in hand' },
-  { slug: 'cctv-catalogue', title: 'CCTV and LED TV catalog', text: 'Product pages for LED TVs, CCTV and networking items.', alt: 'CCTV and LED TV catalog design: open spread with LED TV models, held in hand' },
-]
-
 export const CATALOG_OFFERS = {
   t: ['Types of', 'Catalog Design', ''],
   sub: 'Pick the format your buyers use. Many clients order a print catalog and a WhatsApp PDF together.',

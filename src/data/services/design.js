@@ -104,8 +104,6 @@ export const DESIGN_SERVICES = [
     caseStudy: { to: '/case-studies/pharma-packaging-brochure-design/', label: 'Read the Helium Foils brochure case study' },
     portfolio: [
       { src: '/projects/helium-foils/cover.webp', alt: 'Helium Foils product brochure design: cover and inside pages of a packaging product brochure' },
-      { src: '/portfolio/mattress-catalogue.webp', alt: 'Mattress brochure design: three printed brochure covers with a bedroom photo' },
-      { src: '/portfolio/industrial-catalogue.webp', alt: 'Industrial company brochure design: three navy covers with steel structure photos' },
     ],
     name: 'Brochure Design',
     icon: 'Books',

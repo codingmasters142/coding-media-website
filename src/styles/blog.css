@@ -282,6 +282,13 @@
   text-align: left;
 }
 
+/* Publish and update dates under the post heading */
+.blog__dates {
+  margin: 12px 0 0;
+  font-size: 0.875rem;
+  color: var(--c-muted, #667085);
+}
+
 .blog__hero h1.section-head__title {
   font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem);
   line-height: 1.2;

@@ -93,12 +93,8 @@ function AboutSchema() {
   const data = {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': 'Organization', '@id': organization, name: SITE.name, url: home,
-        logo: `${SITE.url}${SITE.logo}`, email: SITE.email, telephone: SITE.phone, sameAs: SITE.socialProfiles,
-        address: { '@type': 'PostalAddress', streetAddress: SITE.streetAddress, addressLocality: SITE.locality, postalCode: SITE.postalCode, addressRegion: SITE.region, addressCountry: SITE.country },
-        areaServed: { '@type': 'Country', name: SITE.countryName },
-      },
+      // The full business entity is declared once, site-wide, in index.html
+      // (#organization). This page only points to it, so it is not listed twice.
       {
         '@type': 'AboutPage', '@id': `${url}#webpage`, url, name: title, description,
         mainEntity: { '@id': organization }, breadcrumb: { '@id': breadcrumbs },

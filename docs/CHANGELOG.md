@@ -1,5 +1,15 @@
 # Changelog
 
+## 7 Dec 2026: mobile hero order, blog dates, schema clean-up, HSTS
+
+- Homepage hero: the photo card sits above the heading on every width up to 900px (it was only on top below 520px), in `src/styles/home.css`.
+- Blog posts show "Published 5 December 2026, updated 6 December 2026" under the heading, and the BlogPosting schema carries `datePublished` and `dateModified` (dates from the project history, `DATES` in `src/data/blog.js`). The blog index has a Blog schema that lists every post.
+- The business entity is declared once, in `index.html` (`#organization`), now typed Organization and ProfessionalService with the Google Maps pin (`hasMap`). The About page, blog posts and case studies point to it by `@id` instead of repeating it.
+- The contact page has ContactPage and BreadcrumbList schema.
+- `.htaccess` sends `Strict-Transport-Security: max-age=31536000` (no includeSubDomains).
+- Not done yet: opening hours and the named blog author wait for the owner's details. No geo coordinates added (none supplied).
+- Tests: `npm run build`; schema types and dates read from the built HTML; homepage at 690px and a blog post checked in the preview, no console errors.
+
 ## 7 Dec 2026: unique industry pages, Bing verification
 
 - 33 industry, landing and software pages (`unique: true`) now carry their own material: a four-step process per industry and real case study links (`src/data/services/industry-own.js`), worked per-page price examples on catalog pages, and quick answers built from the page's own content (`uniqueAnswers` in `answers.js`). They drop the shared Why Choose block, the shared cost line and the category, abroad and brand FAQs. Six pages show a real case study box under the portfolio (AG Light, Maral Overseas, Adarsh Udyog, Tri6, Helium Foils, Aditya Enterprises). No page removed.

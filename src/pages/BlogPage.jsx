@@ -4,7 +4,7 @@ import Services from '../components/home/Services'
 import Icon from '../components/ui/Icon'
 import { ROUTES, SITE } from '../data/site'
 import Seo from '../components/ui/Seo'
-import { articleSchema, blogCards, blogSeo, catalogueCost, faqSchema, guidePosts } from '../data/blog'
+import { blogIndexSchema, articleSchema, blogCards, blogSeo, catalogueCost, faqSchema, guidePosts } from '../data/blog'
 import { CATALOG_PRICE, CATALOG_SEO } from '../data/catalogDesign'
 import '../styles/blog.css'
 
@@ -73,13 +73,23 @@ function WhatsAppQuote({ quote, article }) {
 }
 
 // Tinted title band at the top of every post (owner, 6 Dec 2026).
-function PostHero({ title, lede }) {
+// Fixed format so the server and the browser print the same text.
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+const longDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}` }
+
+function PostHero({ title, lede, post }) {
   return (
     <section className="blog__hero">
       <div className="container">
         <div className="section-head section-head--left blog__post-heading">
           <h1 className="section-head__title">{title}</h1>
           {lede && <p className="section-head__desc">{lede}</p>}
+          {post?.published && (
+            <p className="blog__dates">
+              Published <time dateTime={post.published}>{longDate(post.published)}</time>
+              {post.updated && post.updated !== post.published && <>, updated <time dateTime={post.updated}>{longDate(post.updated)}</time></>}
+            </p>
+          )}
         </div>
       </div>
     </section>
@@ -144,6 +154,7 @@ export function BlogIndex() {
     <>
     <section className="blog container">
       <Seo {...blogSeo} />
+      <script type="application/ld+json">{JSON.stringify(blogIndexSchema())}</script>
       <header className="section-head">
         <h1 className="section-head__title">Coding Media <span className="text-accent">Blog</span></h1>
       </header>
@@ -176,7 +187,7 @@ export function CatalogueCostPost() {
     <Seo {...catalogueCost} />
     <script type="application/ld+json">{JSON.stringify(articleSchema())}</script>
     <script type="application/ld+json">{JSON.stringify(faqSchema(catalogueCost))}</script>
-    <PostHero title={<>Product Catalog Design <span className="text-accent">Costs in India</span></>} lede={catalogueCost.lede} />
+    <PostHero title={<>Product Catalog Design <span className="text-accent">Costs in India</span></>} lede={catalogueCost.lede} post={catalogueCost} />
     <div className="blog blog--post container">
       <div className="blog__detail">
         <article className="blog__article">
@@ -290,7 +301,7 @@ export function BuyingGuidePost({ post }) {
     <Seo {...post} />
     <script type="application/ld+json">{JSON.stringify(articleSchema(post))}</script>
     {faqSchema(post) && <script type="application/ld+json">{JSON.stringify(faqSchema(post))}</script>}
-    <PostHero title={post.headline} lede={post.lede || post.description} />
+    <PostHero title={post.headline} lede={post.lede || post.description} post={post} />
     <div className="blog blog--post container">
       <div className="blog__detail">
         <article className="blog__article">

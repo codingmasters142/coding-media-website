@@ -39,13 +39,7 @@ function Schema({ p }) {
         genre: p.category,
         about: p.industry,
         locationCreated: { '@type': 'Place', name: 'Jaipur, Rajasthan, India' },
-        creator: {
-          '@type': 'Organization',
-          '@id': `${SITE.url}/#organization`,
-          name: SITE.name,
-          url: `${SITE.url}/`,
-          address: { '@type': 'PostalAddress', streetAddress: SITE.streetAddress, addressLocality: SITE.locality, postalCode: SITE.postalCode, addressRegion: SITE.region, addressCountry: SITE.country },
-        },
+        creator: { '@id': `${SITE.url}/#organization` }, // full entity in index.html
       },
       ...(p.page.faq?.length
         ? [

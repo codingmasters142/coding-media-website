@@ -518,7 +518,9 @@
     grid-template-columns: 1fr;
   }
 
+  /* Photo card on top on phones and tablets too, not only below 520px (owner, 7 Dec 2026) */
   .hero__visual {
+    grid-row: 1;
     max-width: 520px;
     margin-inline: auto;
   }

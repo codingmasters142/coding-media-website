@@ -6,6 +6,10 @@ import { MOCKUPS as M } from './mockups'
 
 // Featured picture for each post (owner, 5 Dec 2026): a real piece of our work
 // that matches the topic. The share image (image) stays the service's og image.
+// Real dates from the project history: every post went live on 5 Dec 2026 and was
+// last edited on 6 Dec 2026. Change updated when a post's content changes.
+const DATES = { published: '2026-12-05', updated: '2026-12-06' }
+
 const pic = (src, alt, width, height) => ({ src, alt, width, height })
 const COVERS = {
   catalog: pic(M.agLight.src, M.agLight.alt, 1536, 1024),
@@ -84,6 +88,7 @@ const catalogueCost = {
   cover: COVERS.catalog,
   work: work('catalog'),
   quote: QUOTE.catalog,
+  ...DATES,
   lede: 'What decides the cost of a product catalog, with worked examples and what to ask for in your quote.',
   intro: `Product catalog design at Coding Media costs ${PER}. At this rate, an 8-page catalog costs ${inr(RATE * 8)} and a 20-page catalog costs ${inr(RATE * 20)}. Your final quote depends on the layout, product photos, technical details and files you need.`,
   priceRows: [
@@ -141,6 +146,7 @@ const guidePosts = buyingGuides.map((guide) => {
     imageAlt: service.ogAlt || 'Coding Media',
     cover: COVERS[guide.slug],
     work: work(guide.slug),
+    ...DATES,
     quote: QUOTE[guide.slug] || { need: service.name.toLowerCase(), options: ['New design', 'Redesign', 'Not sure yet'] },
   }
 })
@@ -169,8 +175,11 @@ function articleSchema(post = catalogueCost) {
         description: post.description,
         image: `${SITE.url}${post.image}`,
         mainEntityOfPage: url,
-        author: { '@type': 'Organization', name: 'Coding Media', url: SITE.url },
-        publisher: { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: 'Coding Media', url: SITE.url, logo: { '@type': 'ImageObject', url: `${SITE.url}/brand/coding-media-logo.webp` } },
+        datePublished: `${post.published}T10:00:00+05:30`,
+        dateModified: `${post.updated}T10:00:00+05:30`,
+        // Points to the site-wide business entity in index.html (one declaration).
+        author: { '@id': `${SITE.url}/#organization` },
+        publisher: { '@id': `${SITE.url}/#organization` },
       },
       {
         '@type': 'BreadcrumbList',
@@ -201,4 +210,26 @@ const blogCards = [
   }),
 ]
 
-export { articleSchema, blogCards, blogSeo, catalogueCost, faqSchema, guidePosts, plain }
+// Blog schema for the index page: the posts it lists, published by the site-wide business entity.
+function blogIndexSchema() {
+  const url = `${SITE.url}${ROUTES.blog}`
+  const posts = [catalogueCost, ...guidePosts]
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    '@id': `${url}#blog`,
+    url,
+    name: 'Coding Media Blog',
+    description: blogSeo.description,
+    publisher: { '@id': `${SITE.url}/#organization` },
+    blogPost: posts.map((p) => ({
+      '@type': 'BlogPosting',
+      headline: p.headline,
+      url: `${SITE.url}${p.path}`,
+      datePublished: `${p.published}T10:00:00+05:30`,
+      dateModified: `${p.updated}T10:00:00+05:30`,
+    })),
+  }
+}
+
+export { blogIndexSchema, articleSchema, blogCards, blogSeo, catalogueCost, faqSchema, guidePosts, plain }

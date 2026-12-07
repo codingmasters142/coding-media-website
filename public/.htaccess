@@ -42,4 +42,7 @@ AddType "text/markdown; charset=utf-8" .md
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
   Header always set X-Frame-Options "SAMEORIGIN"
+  # HSTS: browsers use HTTPS only for a year. No includeSubDomains, because other
+  # subdomains (astechnologyorg) are hosted elsewhere and may not have HTTPS.
+  Header always set Strict-Transport-Security "max-age=31536000"
 </IfModule>

@@ -1,5 +1,12 @@
 # Changelog
 
+## 7 Dec 2026: opening hours and blog author
+
+- Opening hours (owner): every day, 9am to 7pm. Shown as "Open" in the contact section (`SITE.hours`) and as `openingHoursSpecification` (Monday to Sunday, 09:00 to 19:00) on the site-wide business entity in `index.html`.
+- Blog author (owner): Lokesh, founder. Each post shows "By Lokesh, founder of Coding Media" above the dates; BlogPosting `author` is a Person (`#founder`) who works for `#organization`, and the Organization lists him as `founder`. No author page or LinkedIn link yet (no bio or profile link supplied).
+- Address stays Sanganer (owner: the GST registration says Balawala, but the office is in Sanganer). No geo coordinates: the point on the Google Maps page (26.9976, 75.6796) does not match Sanganer, so it was not used.
+- Tests: eslint clean, `npm run build`, schema read from the built HTML, contact page checked in the preview with no console errors.
+
 ## 7 Dec 2026: mobile hero order, blog dates, schema clean-up, HSTS
 
 - Homepage hero: the photo card sits above the heading on every width up to 900px (it was only on top below 520px), in `src/styles/home.css`.

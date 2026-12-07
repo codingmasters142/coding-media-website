@@ -35,6 +35,11 @@ export const SITE = {
   // Google Business Profile (link from the owner, 6 Dec 2026; same listing as
   // the Place ID in src/lib/googlePlace.js). Used for the address link and hasMap.
   mapsUrl: 'https://www.google.com/maps?cid=9576048912535870108',
+  // Owner, 7 Dec 2026: open 9am to 7pm, every day. Shown in the contact section
+  // and matched by openingHoursSpecification in index.html; keep them identical.
+  hours: 'Every day, 9am to 7pm',
+  // Owner, 7 Dec 2026: the founder writes the blog posts (byline and Person schema).
+  founder: { name: 'Lokesh', jobTitle: 'Founder, Coding Media' },
   logo: '/brand/coding-media-logo.webp',
   // Ratings and delivery record given by the owner (6 Dec 2026), shown in the
   // footer on every page. Visible text only: no AggregateRating schema, as

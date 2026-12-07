@@ -86,7 +86,7 @@ function PostHero({ title, lede, post }) {
           {lede && <p className="section-head__desc">{lede}</p>}
           {post?.published && (
             <p className="blog__dates">
-              Published <time dateTime={post.published}>{longDate(post.published)}</time>
+              By {SITE.founder.name}, founder of Coding Media. Published <time dateTime={post.published}>{longDate(post.published)}</time>
               {post.updated && post.updated !== post.published && <>, updated <time dateTime={post.updated}>{longDate(post.updated)}</time></>}
             </p>
           )}

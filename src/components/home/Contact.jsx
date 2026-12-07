@@ -8,6 +8,7 @@ const CHANNELS = [
   { icon: 'Phone', label: 'Call us', value: SITE.phone, href: SITE.phoneHref },
   { icon: 'Envelope', label: 'Email', value: SITE.email, href: `mailto:${SITE.email}` },
   { icon: 'MapPin', label: 'Location', value: `${SITE.streetAddress}, ${SITE.locality}, ${SITE.region} ${SITE.postalCode}`, href: SITE.mapsUrl, external: true },
+  { icon: 'Clock', label: 'Open', value: SITE.hours },
 ]
 
 export default function Contact({ standalone = false }) {

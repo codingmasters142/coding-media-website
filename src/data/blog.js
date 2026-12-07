@@ -177,8 +177,8 @@ function articleSchema(post = catalogueCost) {
         mainEntityOfPage: url,
         datePublished: `${post.published}T10:00:00+05:30`,
         dateModified: `${post.updated}T10:00:00+05:30`,
-        // Points to the site-wide business entity in index.html (one declaration).
-        author: { '@id': `${SITE.url}/#organization` },
+        // Written by the founder (owner, 7 Dec 2026); publisher is the site-wide entity in index.html.
+        author: { '@type': 'Person', '@id': `${SITE.url}/#founder`, name: SITE.founder.name, jobTitle: SITE.founder.jobTitle, worksFor: { '@id': `${SITE.url}/#organization` } },
         publisher: { '@id': `${SITE.url}/#organization` },
       },
       {

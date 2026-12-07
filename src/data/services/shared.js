@@ -215,7 +215,7 @@ export const svc = (cat, p) => {
       { icon: 'WhatsappLogo', label: 'How to start', value: 'Send your enquiry on WhatsApp' },
     ],
     portfolio: {
-      t: [p.name, 'Portfolio', ''],
+      t: p.portfolioT || [p.name, 'Portfolio', ''],
       sub: p.portfolioSub || `Examples of the ${lower.replace(/^an? /, '')} work we deliver for businesses in India and abroad.`,
       items: portfolioItems(p),
     },

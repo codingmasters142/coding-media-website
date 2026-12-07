@@ -45,6 +45,8 @@ export const LANDING_SERVICES = [
   svc('design', {
     menu: false,
     id: 'industrial-catalogue-design',
+    // Shows our wider catalog design work, so the heading names the main service (owner, 7 Dec 2026).
+    portfolioT: ['Catalog Design', 'Portfolio', ''],
     footerLabel: 'Industrial catalog design',
     footerGroup: 'catalog',
     path: '/industrial-catalogue-design-service/',
@@ -131,6 +133,8 @@ export const LANDING_SERVICES = [
   svc('design', {
     menu: false,
     id: 'electrical-catalogue-design',
+    // Shows our wider catalog design work, so the heading names the main service (owner, 7 Dec 2026).
+    portfolioT: ['Catalog Design', 'Portfolio', ''],
     footerLabel: 'Electrical catalog design',
     footerGroup: 'catalog',
     path: '/electrical-product-catalogue-design-service/',
@@ -215,6 +219,8 @@ export const LANDING_SERVICES = [
   svc('design', {
     menu: false,
     id: 'mattress-catalogue-design',
+    // Shows our wider catalog design work, so the heading names the main service (owner, 7 Dec 2026).
+    portfolioT: ['Catalog Design', 'Portfolio', ''],
     footerLabel: 'Mattress catalog design',
     footerGroup: 'catalog',
     path: '/mattress-catalogue-design-service/',
@@ -303,6 +309,8 @@ export const LANDING_SERVICES = [
   svc('design', {
     menu: false,
     id: 'company-profile-design',
+    // Shows our wider brochure design work, so the heading names the main service (owner, 7 Dec 2026).
+    portfolioT: ['Brochure Design', 'Portfolio', ''],
     footerLabel: 'Company profile design',
     footerGroup: 'brochure',
     path: '/company-profile-design-service/',

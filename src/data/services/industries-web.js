@@ -4,7 +4,7 @@
 // Prices: websites from ₹24,000 (pricing.js). No client results claimed.
 import { industryPage, g, i, f, q, r, P, liveSites, SITES_SUB } from './industries-shared'
 
-const web = (p) => industryPage('web', 'web', { ctaLabel: 'Website enquiry', portfolioSub: SITES_SUB, ...p })
+const web = (p) => industryPage('web', 'web', { ctaLabel: 'Website enquiry', portfolioSub: SITES_SUB, portfolioT: ['Website Design', 'Portfolio', ''], ...p })
 
 export const INDUSTRY_WEB = [
   web({

@@ -36,6 +36,8 @@ const catalog = (p) =>
 export const INDUSTRY_DESIGN = [
   catalog({
     id: 'furniture-catalog-design',
+    // Shows our wider catalog design work, so the heading names the main service (owner, 7 Dec 2026).
+    portfolioT: ['Catalog Design', 'Portfolio', ''],
     path: '/furniture-catalog-design-service/',
     name: 'Furniture Catalog Design',
     crumb: 'Furniture catalogs',
@@ -124,6 +126,8 @@ export const INDUSTRY_DESIGN = [
 
   catalog({
     id: 'lighting-catalog-design',
+    // Shows our wider catalog design work, so the heading names the main service (owner, 7 Dec 2026).
+    portfolioT: ['Catalog Design', 'Portfolio', ''],
     path: '/lighting-catalog-design-service/',
     name: 'Lighting Catalog Design',
     crumb: 'Lighting catalogs',
@@ -212,6 +216,8 @@ export const INDUSTRY_DESIGN = [
 
   catalog({
     id: 'textile-catalog-design',
+    // Shows our wider catalog design work, so the heading names the main service (owner, 7 Dec 2026).
+    portfolioT: ['Catalog Design', 'Portfolio', ''],
     path: '/textile-fabric-catalog-design-service/',
     name: 'Textile Catalog Design',
     crumb: 'Textile catalogs',
@@ -300,6 +306,8 @@ export const INDUSTRY_DESIGN = [
 
   catalog({
     id: 'tile-sanitaryware-catalog-design',
+    // Shows our wider catalog design work, so the heading names the main service (owner, 7 Dec 2026).
+    portfolioT: ['Catalog Design', 'Portfolio', ''],
     path: '/tile-sanitaryware-catalog-design-service/',
     name: 'Tile and Sanitaryware Catalog Design',
     crumb: 'Tile and sanitaryware catalogs',
@@ -388,6 +396,8 @@ export const INDUSTRY_DESIGN = [
 
   catalog({
     id: 'handicraft-export-catalog-design',
+    // Shows our wider catalog design work, so the heading names the main service (owner, 7 Dec 2026).
+    portfolioT: ['Catalog Design', 'Portfolio', ''],
     path: '/handicraft-export-catalog-design-service/',
     name: 'Handicraft Export Catalog Design',
     crumb: 'Handicraft export catalogs',
@@ -476,6 +486,8 @@ export const INDUSTRY_DESIGN = [
 
   industryPage('design', 'graphic', {
     id: 'cosmetics-packaging-design',
+    // Shows our wider packaging design work, so the heading names the main service (owner, 7 Dec 2026).
+    portfolioT: ['Packaging Design', 'Portfolio', ''],
     parent: 'packaging-design',
     path: '/cosmetics-packaging-design-service/',
     name: 'Cosmetics Packaging Design',
@@ -573,6 +585,8 @@ export const INDUSTRY_DESIGN = [
 
   industryPage('design', 'brochure', {
     id: 'pharma-brochure-design',
+    // Shows our wider brochure design work, so the heading names the main service (owner, 7 Dec 2026).
+    portfolioT: ['Brochure Design', 'Portfolio', ''],
     parent: 'brochure-design',
     path: '/pharmaceutical-brochure-design-service/',
     name: 'Pharmaceutical Brochure Design',

@@ -1,5 +1,11 @@
 # Changelog
 
+## 7 Dec 2026: logo portfolio and portfolio headings
+
+- Logo page portfolio: HBI hospital and Vihan Child & Neuro Clinic first, then The Wonder Horse, Cut & Gloww, SRK Jurispath, VMT Fashion House and N.T. Electricals, as clean 1200x800 logo files (`public/portfolio/logos/`). The old blurry mockups and the Cut & Gloww concepts picture were removed (owner).
+- Portfolio headings: pages that show our general live websites say "Website Design Portfolio" instead of the page name (`portfolioT`, set by `web()` in `extras.js` and `industries-web.js`). Industry catalog, brochure and packaging pages say "Catalog Design", "Brochure Design" or "Packaging Design Portfolio" (owner: apply to all pages).
+- Tests: eslint clean, `npm run build`, headings listed from every built page, logo page checked in the preview.
+
 ## 7 Dec 2026: low-quality images removed
 
 - Every image in `public/` was scored for sharpness (how much detail survives halving and scaling back). The blurry ones were the old 640x480 portfolio pictures and the 600x480 Soft Comfort mattress brochure.

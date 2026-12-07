@@ -20,7 +20,10 @@ const sites = (...first) =>
     return { src: w.image.src, alt: w.image.alt, href: w.href, name: w.name, domain: w.domain }
   })
 const SITES_SUB = 'Live websites we have built for clients in real estate, manufacturing, engineering and travel. Open any site to see it working.'
-const web = (...first) => ({ portfolio: sites(...first), portfolioSub: SITES_SUB })
+// These are general website work, not built for this page's industry, so the
+// heading says Website Design Portfolio (owner, 7 Dec 2026).
+export const SITES_T = ['Website Design', 'Portfolio', '']
+const web = (...first) => ({ portfolio: sites(...first), portfolioSub: SITES_SUB, portfolioT: SITES_T })
 
 const P = (t, sub, paras, results) => ({ t, sub, paras, results })
 const r = (icon, label) => ({ icon, label })

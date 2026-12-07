@@ -5,15 +5,18 @@ export const DESIGN_SERVICES = [
   svc('design', {
     id: 'logo-design',
     path: '/logo-design-service/',
+    // Clean logo files from the owner (7 Dec 2026) replace the older, blurry
+    // mockups. HBI, Vihan and N.T. Electricals are enlarged from the client strip files.
     portfolio: [
-      { src: '/portfolio/logos/cut-and-gloww-salon-logo-signage.webp', alt: 'Cut & Gloww salon logo design: barber face and scissors mark on a shop signboard' },
-      { src: '/portfolio/logos/vmt-fashion-house-logo-colour-versions.webp', alt: 'VMT Fashion House logo design in three colour versions: navy on white, white on teal and cream on navy' },
-      { src: '/portfolio/logos/the-wonder-horse-logo-design.webp', alt: 'The Wonder Horse logo design: stacked horse and rider logo with horizontal versions on white and maroon' },
-      { src: '/portfolio/logos/srk-jurispath-llp-law-firm-logo.webp', alt: 'SRK Jurispath LLP law firm logo design with scales of justice, pillar and laurel wreath' },
-      { src: '/portfolio/logos/vmt-monogram-icon-design.webp', alt: 'VMT monogram icon design: suit collar and tie letters with an eagle, flat and embossed app icon versions' },
-      { src: '/portfolio/logos/cut-and-gloww-logo-concepts.webp', alt: 'Cut & Gloww salon logo concepts: three logo options shown on hanging sign, wall sign and shopfront' },
+      { src: '/portfolio/logos/hbi-hospital-logo.webp', alt: 'HBI Multi-Super Speciality Hospital logo designed by Coding Media: gold monogram with the hospital name', width: 1200, height: 800 },
+      { src: '/portfolio/logos/vihan-child-neuro-clinic-logo.webp', alt: 'Vihan Child & Neuro Clinic logo designed by Coding Media: brain tree with children and the clinic name', width: 1200, height: 800 },
+      { src: '/portfolio/logos/the-wonder-horse-logo.webp', alt: 'The Wonder Horse logo designed by Coding Media: maroon horse and rider mark with the brand name', width: 1200, height: 800 },
+      { src: '/portfolio/logos/cut-and-gloww-salon-logo.webp', alt: 'Cut & Gloww salon logo designed by Coding Media: barber face and scissors mark with the salon name', width: 1200, height: 800 },
+      { src: '/portfolio/logos/srk-jurispath-llp-logo.webp', alt: 'SRK Jurispath LLP law firm logo designed by Coding Media: scales of justice, pillar and laurel wreath', width: 1200, height: 800 },
+      { src: '/portfolio/logos/vmt-fashion-house-logo.webp', alt: 'VMT Fashion House logo designed by Coding Media: suit collar and tie letters with an eagle, cream on navy', width: 1200, height: 800 },
+      { src: '/portfolio/logos/nt-electricals-logo.webp', alt: 'N.T. Electricals logo designed by Coding Media: company name with a blue and green ring', width: 1200, height: 800 },
     ],
-    portfolioSub: 'Real logos we designed for a salon, a fashion house, a law firm and more, shown in the colours and places they are used.',
+    portfolioSub: 'Real logos we designed for a salon, a fashion house, a law firm, a hospital, a child clinic and an electrical company.',
     name: 'Logo Design',
     icon: 'PenNib',
     short: 'Logos, icons and brand colours for new and growing businesses.',

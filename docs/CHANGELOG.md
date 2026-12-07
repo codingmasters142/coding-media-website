@@ -1,5 +1,10 @@
 # Changelog
 
+## 7 Dec 2026: IndiaMART logo in the hero ratings
+
+- The homepage hero shows IndiaMART's own mark beside the 4.7 rating, as Google's G sits beside 4.9 (owner). The mark is cut from IndiaMART's official 192px app icon (m.indiamart.com), with the folded corner and white tile removed: `public/brand/indiamart-mark.webp` (72x67, lossless). Used in `src/components/home/Hero.jsx`.
+- Tests: `npm run build`; hero checked in the preview on desktop and at 375px (both marks 15px on phones).
+
 ## 7 Dec 2026: opening hours corrected
 
 - Owner: open Monday to Saturday, 10am to 7pm (closed Sunday). Updated `SITE.hours` and `openingHoursSpecification` in `index.html`.

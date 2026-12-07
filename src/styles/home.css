@@ -607,7 +607,7 @@
   }
 
   .hero__rating .g-mark {
-    width: 15px;
+    width: auto;
     height: 15px;
   }
 

@@ -60,6 +60,8 @@ export default function Hero({ visual = <HeroVisual /> }) {
             {RATINGS.map((r) => (
               <li key={r.label}>
                 {r.label.includes('Google') && <GoogleMark size={20} />}
+                {/* IndiaMART's own mark, cut from its app icon (owner, 7 Dec 2026) */}
+                {r.label.includes('IndiaMART') && <img className="g-mark" src="/brand/indiamart-mark.webp" alt="" width={21} height={20} />}
                 <strong>{r.value}</strong>
                 <Stars rating={r.stars} size={16} />
                 <span>{r.label.replace('Rating on ', '')}</span>

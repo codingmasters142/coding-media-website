@@ -1,5 +1,12 @@
 # Changelog
 
+## 8 Dec 2026: SEO audit tool report checked
+
+- An audit tool reported 0 words, no title, no lang, no robots.txt, sitemap or favicon, and a noindex. The live site serves all of these correctly (full prerendered HTML, `lang="en-IN"`, `index, follow`, robots.txt and sitemap.xml 200), so the tool did not read the page. Details in `docs/SEO_AUDIT_2026-12-08.md`.
+- New `npm run check:seo` (`scripts/check-seo.mjs`) checks every prerendered page for lang, title and description length, canonical, noindex, hreflang, H1, heading order and JSON-LD.
+- Book cover meta description shortened from 170 to 151 characters (`src/data/services/pricing.js`).
+- Tests: `npm run build`, `npm run check:seo` (91 pages, 0 issues), `eslint scripts/check-seo.mjs`.
+
 ## 7 Dec 2026: new default share image
 
 - Owner-supplied logo image (AI Agent Development, Website Development, Catalog Design, Packaging Design) is the new default social, WhatsApp and ad preview: `public/og-brand-3.png`, 1200x630, resized from the owner's 1729x910 file. Pages without their own share image (homepage, about, contact, blog index, FAQ, legal) use it; alt text matches the picture. `og-brand-2.png` stays on the server so old shared links keep their picture.

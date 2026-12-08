@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "node scripts/gen-service-nav.mjs && vite build && node scripts/prerender-head.mjs && node scripts/build-markdown.mjs",
     "lint": "eslint .",
+    "check:seo": "node scripts/check-seo.mjs",
     "preview": "vite preview",
     "deploy": "npm run build && node scripts/push-deploy.mjs"
   },

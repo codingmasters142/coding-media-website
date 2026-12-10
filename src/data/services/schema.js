@@ -66,6 +66,7 @@ export function serviceSchema(s) {
               minPrice: s.price.from,
               ...(s.price.per === 'month' && { unitCode: 'MON', unitText: 'month' }),
               ...(s.price.per === 'page' && { unitText: 'page' }),
+              ...(s.price.per === 'product' && { unitText: 'product' }),
               description: s.price.label,
             },
           },

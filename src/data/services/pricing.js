@@ -4,8 +4,9 @@
 // - from: starting price in INR as given by the owner. null = no price given,
 //   the page asks for a quote instead. Never invent a price here.
 //     Catalog design ₹959, websites ₹24,000, SEO and GEO ₹18,000 a month,
-//     AI agents ₹96,000.
-// - per: 'month' for monthly plans.
+//     AI agents ₹96,000, packaging design ₹4,000 per product, book design
+//     ₹600 per page, brochure design ₹959 per page (owner, 10 Dec 2026).
+// - per: 'month' for monthly plans, 'page' for catalogs, 'product' for packaging.
 // - time: shortest delivery time for a simple project ("from 1 week").
 //   start: true means it is when the monthly work starts, not a delivery date.
 //   Times are estimates built from the owner's "1 week", to be confirmed.
@@ -19,6 +20,12 @@ const AI = 96000
 // Catalog design is priced per page (same rate as CATALOG_PRICE in
 // src/data/catalogDesign.js). The three catalog landing pages use it.
 const CAT_PAGE = 959
+// Packaging design starts from ₹4,000 per product and book design from ₹600
+// per page (owner, 10 Dec 2026).
+export const PACK_PRODUCT = 4000
+export const BOOK_PAGE = 600
+// Brochure design starts from ₹959 per page (owner, 10 Dec 2026).
+export const BROCHURE_PAGE = 959
 
 export const SERVICE_PRICING = {
   // Business software (owner, 6 Dec 2026): quoted per project, no owner price yet.
@@ -74,7 +81,8 @@ export const SERVICE_PRICING = {
   },
   // Industry pages (owner's 60-topic brief, 6 Dec 2026). Same owner prices as
   // the parent service: websites from ₹24,000, catalog design ₹959 per page,
-  // AI agents from ₹96,000; social media, packaging and brochure design are quoted.
+  // AI agents from ₹96,000, packaging from ₹4,000 per product, brochures from
+  // ₹959 per page; social media is quoted.
   'real-estate-website': {
     from: WEB, time: '2 weeks',
     title: 'Real Estate Website Development Agency in Jaipur',
@@ -146,14 +154,14 @@ export const SERVICE_PRICING = {
     desc: 'Export catalog design for Jaipur handicraft and home decor businesses: item codes, sizes, materials and MOQ for overseas buyers. ₹959 per page. Get a quote.',
   },
   'cosmetics-packaging-design': {
-    from: null, time: '1 week',
+    from: PACK_PRODUCT, per: 'product', time: '1 week',
     title: 'Cosmetics Packaging Design Agency | Coding Media',
-    desc: 'Cosmetics packaging and label design for skincare and haircare brands: boxes, bottles, tubes and jars on your printer’s dieline. From 1 week. Get a quote.',
+    desc: 'Cosmetics packaging and label design for skincare and haircare brands: boxes, bottles, tubes and jars. From ₹4,000 per product. Get a quote.',
   },
   'pharma-brochure-design': {
-    from: null, time: '1 week',
+    from: BROCHURE_PAGE, per: 'page', starting: true, time: '1 week',
     title: 'Pharmaceutical Brochure Design Agency | Coding Media',
-    desc: 'Pharmaceutical product brochure design: composition, pack sizes and certifications in one clear format, with a print file and WhatsApp PDF. Get a quote.',
+    desc: 'Pharmaceutical product brochure design: composition, pack sizes and certifications in one clear format, print file and WhatsApp PDF. From ₹959 per page.',
   },
   'car-service-whatsapp-agent': {
     from: AI, time: '2 weeks',
@@ -222,9 +230,9 @@ export const SERVICE_PRICING = {
     desc: 'Hire a logo design company in India for a custom logo, icon and brand colours, with vector and web files. Logos from 1 week. Send your brief for a quote.',
   },
   'brochure-design': {
-    from: null, time: '1 week',
+    from: BROCHURE_PAGE, per: 'page', starting: true, time: '1 week',
     title: 'Brochure Design Company in India | Coding Media',
-    desc: 'Brochure design company for corporate brochures, company profiles and product brochures across India. Print file and WhatsApp PDF from 1 week. Get a quote.',
+    desc: 'Brochure design company for corporate brochures, company profiles and product brochures across India. From ₹959 per page, print file and WhatsApp PDF.',
   },
   // Footer-only landing pages (owner's keyword plan, 4 Dec 2026).
   'industrial-catalogue-design': {
@@ -248,14 +256,14 @@ export const SERVICE_PRICING = {
     desc: 'Company profile design services for manufacturers, exporters and service firms in India. Print-ready file and WhatsApp PDF from 1 week. Ask for a quote.',
   },
   'packaging-design': {
-    from: null, time: '1 week',
+    from: PACK_PRODUCT, per: 'product', time: '1 week',
     title: 'Packaging Design Company for Product Brands | Coding Media',
-    desc: 'Packaging design for boxes, cartons, labels and pouches, set up on your printer’s dieline. Designs from 1 week. Send product details for a quote.',
+    desc: 'Packaging design for boxes, cartons, labels and pouches on your printer’s dieline. From ₹4,000 per product, ready from 1 week. Get a free quote.',
   },
   'book-cover-design': {
-    from: null, time: '1 week',
+    from: BOOK_PAGE, per: 'page', starting: true, time: '1 week',
     title: 'Book Cover Design Service in Jaipur for Authors | Coding Media',
-    desc: 'Book cover design in Jaipur for authors and publishers: ebook, paperback and hardcover covers sized for Amazon KDP and print, from 1 week. Get a quote.',
+    desc: 'Book cover design in Jaipur for authors and publishers: ebook, paperback and hardcover covers for KDP and print. From ₹600 per page. Get a quote.',
   },
   'custom-website': {
     from: WEB, time: '3 weeks',
@@ -361,6 +369,14 @@ export const SERVICE_PRICING = {
 }
 
 // Short labels used on the page and in the schema.
+// A fixed page rate (catalogs) reads "₹959 per page"; a starting page rate
+// (book design, starting: true) and product rates read "Starts from ...".
+export const isFixedPage = (p) => p.per === 'page' && !p.starting
+export const unitSuffix = (p) => (p.per === 'product' || p.per === 'page' ? ` per ${p.per}` : p.per ? ` a ${p.per}` : '')
 export const priceLabel = (p) =>
-  p.from ? (p.per === 'page' ? `${inr(p.from)} per page` : `Starts from ${inr(p.from)}${p.per ? ` a ${p.per}` : ''}`) : 'Custom quote'
+  p.from
+    ? isFixedPage(p)
+      ? `${inr(p.from)} per page`
+      : `Starts from ${inr(p.from)}${unitSuffix(p)}`
+    : 'Custom quote'
 export const timeLabel = (p) => (p.start ? `Work starts within ${p.time}` : `Delivery from ${p.time}`)

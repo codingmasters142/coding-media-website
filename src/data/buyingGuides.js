@@ -84,7 +84,7 @@ export const buyingGuides = [
       },
     ],
     faqs: [
-      ['Does Coding Media have a fixed price for brochure design?', 'No. Each brochure is quoted after we see the content and the page count, because ready copy and photos take far less work than content that has to be written and edited. The written quote lists every task, so you can compare it line by line.'],
+      ['Does Coding Media have a fixed price for brochure design?', 'Brochure design starts from ₹959 per page. The final quote comes after we see the content and the page count, because ready copy and photos take far less work than content that has to be written and edited. The written quote lists every task, so you can compare it line by line.'],
       ['Is printing included in the brochure design cost?', 'No. Design and printing are quoted separately. We prepare the print-ready file to your printer’s specifications, and your printer quotes for paper, quantity and finishing.'],
       ['Can you write the brochure text for us?', 'Yes. Send your notes, website or old brochure and we shape them into short, clear text for each page. You approve the wording before the design is final, and the writing appears as its own task in the quote.'],
     ],

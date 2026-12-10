@@ -12,6 +12,9 @@ const WEB = inr(SERVICE_PRICING['website-development'].from)
 const SEO = inr(SERVICE_PRICING.seo.from)
 const AI = inr(SERVICE_PRICING['ai-chatbot'].from)
 const CATALOG = inr(CATALOG_PRICE.from)
+const PACKAGING = inr(SERVICE_PRICING['packaging-design'].from)
+const BOOK = inr(SERVICE_PRICING['book-cover-design'].from)
+const BROCHURE = inr(SERVICE_PRICING['brochure-design'].from)
 
 export const FAQ_PATH = ROUTES.faq
 
@@ -71,8 +74,8 @@ export const FAQ_GROUPS = [
         link: { to: servicePath('website-development'), label: 'Website development' },
       },
       {
-        q: 'How much do catalog design, SEO and AI chatbots cost?',
-        a: `Catalog design costs ${CATALOG} per page, SEO and GEO plans from ${SEO} a month, and AI chatbots and agents from ${AI}. Other design services such as logos, brochures and packaging are quoted after we see your brief.`,
+        q: 'How much do catalog design, packaging design, SEO and AI chatbots cost?',
+        a: `Catalog design costs ${CATALOG} per page, packaging design starts from ${PACKAGING} per product, book design from ${BOOK} per page, brochure design from ${BROCHURE} per page, SEO and GEO plans from ${SEO} a month, and AI chatbots and agents from ${AI}. Other design services such as logos are quoted after we see your brief.`,
         link: { to: ROUTES.services, label: 'Compare services' },
       },
       {

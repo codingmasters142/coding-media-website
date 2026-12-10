@@ -9,6 +9,7 @@ import { UIUX_SERVICES } from './uiux'
 import { LIVE_SERVICES } from './live'
 import { LANDING_SERVICES } from './landing'
 import { MORBI_SERVICES } from './morbi'
+import { KISHANGARH_SERVICES } from './kishangarh'
 import { INDUSTRY_WEB } from './industries-web'
 import { INDUSTRY_MARKETING } from './industries-marketing'
 import { INDUSTRY_DESIGN } from './industries-design'
@@ -135,7 +136,7 @@ const withCaseStudy = (s) => {
   return pr ? { ...s, caseStudy: { ...s.caseStudy, title: pr.title, summary: pr.summary } } : s
 }
 
-export const ALL_SERVICES = [...LIVE_SERVICES, ...DESIGN_SERVICES, ...LANDING_SERVICES, ...WEB_SERVICES, ...MARKETING_SERVICES, ...AI_SERVICES, ...UIUX_SERVICES, ...INDUSTRY_WEB, ...INDUSTRY_MARKETING, ...INDUSTRY_DESIGN, ...INDUSTRY_AI, ...SOFTWARE_SERVICES, ...MORBI_SERVICES]
+export const ALL_SERVICES = [...LIVE_SERVICES, ...DESIGN_SERVICES, ...LANDING_SERVICES, ...WEB_SERVICES, ...MARKETING_SERVICES, ...AI_SERVICES, ...UIUX_SERVICES, ...INDUSTRY_WEB, ...INDUSTRY_MARKETING, ...INDUSTRY_DESIGN, ...INDUSTRY_AI, ...SOFTWARE_SERVICES, ...MORBI_SERVICES, ...KISHANGARH_SERVICES]
   .map(withExtras)
   .map(withPricing)
   .map(withAnswers)

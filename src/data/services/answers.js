@@ -6,7 +6,7 @@
 // industries, price and time), so every page gets its own wording. Facts only:
 // no rankings, reviews, statistics or "best" claims.
 
-const KEEP = new Set(['Shopify', 'Google', 'Ads', 'WordPress', 'WooCommerce', 'WhatsApp', 'Amazon', 'KDP', 'Morbi'])
+const KEEP = new Set(['Shopify', 'Google', 'Ads', 'WordPress', 'WooCommerce', 'WhatsApp', 'Amazon', 'KDP', 'Morbi', 'Kishangarh'])
 const low = (n) =>
   n.split(' ').map((w) => (KEEP.has(w) || /[A-Z]/.test(w.slice(1)) ? w : w.toLowerCase())).join(' ').replace(/Google business profile/g, 'Google Business Profile')
 const an = (w) => (/^([aeio]|SEO|AI |SMS)/i.test(w) ? 'an' : 'a')

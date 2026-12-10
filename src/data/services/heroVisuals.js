@@ -113,6 +113,12 @@ Object.entries({
   'morbi-brochure-design': 'brochure-design',
   'morbi-digital-marketing': 'seo',
   'morbi-packaging-design': 'packaging-design',
+  // Kishangarh location pages (10 Dec 2026).
+  'kishangarh-catalog-design': 'tile-sanitaryware-catalog-design',
+  'kishangarh-website-development': 'website-development',
+  'kishangarh-brochure-design': 'brochure-design',
+  'kishangarh-digital-marketing': 'seo',
+  'kishangarh-packaging-design': 'packaging-design',
 }).forEach(([id, from]) => { HERO_VISUALS[id] = HERO_VISUALS[from] })
 
 export function heroVisualFor(s) {

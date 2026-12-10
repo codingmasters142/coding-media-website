@@ -1,5 +1,11 @@
 # Changelog
 
+## 10 Dec 2026: design links order in the Services menu
+
+- The header Services menu (desktop and mobile) now lists Graphic Design links as Catalog, Brochure, Packaging, Book Cover, Graphic, Label, Logo design, at the owner's request.
+- Files: `src/data/services/index.js` (SERVICE_GROUPS), `src/data/services/nav.json` (regenerated).
+- Checks: eslint on the changed file, `npm run build`, menu order read from the prerendered homepage.
+
 ## 8 Dec 2026: SEO audit tool report checked
 
 - An audit tool reported 0 words, no title, no lang, no robots.txt, sitemap or favicon, and a noindex. The live site serves all of these correctly (full prerendered HTML, `lang="en-IN"`, `index, follow`, robots.txt and sitemap.xml 200), so the tool did not read the page. Details in `docs/SEO_AUDIT_2026-12-08.md`.

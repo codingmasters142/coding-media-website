@@ -2,8 +2,8 @@
 // Portfolio pictures are real client work already on the site (mockups.js,
 // projects.js, public/portfolio/). Captions say what each project really was,
 // so related work is never presented as work for that exact industry.
-// Catalog design is ₹959 per page (pricing.js); packaging and brochure
-// design have no owner price yet, so those pages ask for a quote.
+// Catalog design is ₹959 per page, brochure design from ₹959 per page and
+// packaging design from ₹4,000 per product (pricing.js).
 import { industryPage, g, i, f, q, r, P, work } from './industries-shared'
 import { MOCKUPS as M } from '../mockups'
 import { CATALOG_PACKAGE } from '../catalogDesign'
@@ -554,7 +554,7 @@ export const INDUSTRY_DESIGN = [
       'Your logo and brand colours, if you have them',
       'Brands whose packaging you like',
     ],
-    costLead: 'Packaging design is quoted per project. The total depends on the number of products and variants, the pack types and whether you need a brand identity first.',
+    costLead: 'Packaging design is priced per product. The total depends on the number of products and variants, the pack types and whether you need a brand identity first.',
     costIncludes: 'dieline-based artwork, label text layout, a range system, mockups, print-ready files and editable source files',
     factors: [
       f('Package', 'Number of products and variants'),
@@ -564,7 +564,7 @@ export const INDUSTRY_DESIGN = [
       f('Clock', 'Your launch date'),
     ],
     faq: [
-      q('How much does cosmetics packaging design cost?', 'It is quoted per project, based on products, variants and pack types. A master design plus colour variants costs less than separate designs for each product. Send your range on WhatsApp for a quote.'),
+      q('How much does cosmetics packaging design cost?', 'It is priced per product, based on variants and pack types. A master design plus colour variants costs less than separate designs for each product. Send your range on WhatsApp for a fixed quote.'),
       q('Do you check the legal text on the label?', 'We lay out the text you approve and make sure required areas such as net quantity, batch and expiry have space. Your regulatory adviser or manufacturer should confirm the wording meets current rules.'),
       q('Can you work with our printer’s dieline?', 'Yes. Send the dieline for each pack and we design on it, so the artwork fits when it is printed and folded.'),
       q('Can you design one look for many variants?', 'Yes. We create a master design and then adapt colours, names and ingredients for each variant, so the range looks consistent.'),
@@ -653,7 +653,7 @@ export const INDUSTRY_DESIGN = [
       'Certifications and company details',
       'Your logo and any old brochure',
     ],
-    costLead: 'Brochure design is quoted per project. The total depends on the number of pages and products, whether you need a visual aid as well, and how much photo work the packs need.',
+    costLead: 'Brochure design is priced per page. The total depends on the number of pages and products, whether you need a visual aid as well, and how much photo work the packs need.',
     costIncludes: 'product section layout, a certification page, the print file, the WhatsApp PDF, photo cleanup and editable source files',
     factors: [
       f('FileText', 'Number of pages'),
@@ -663,7 +663,7 @@ export const INDUSTRY_DESIGN = [
       f('Clock', 'Your deadline'),
     ],
     faq: [
-      q('How much does a pharmaceutical brochure cost to design?', 'It is quoted per project, based on pages, products and any extra pieces such as a visual aid. Send your product list on WhatsApp for a quote.'),
+      q('How much does a pharmaceutical brochure cost to design?', 'It is priced per page, and the total depends on pages, products and any extra pieces such as a visual aid. Send your product list on WhatsApp for a fixed quote.'),
       q('Do you write the medical claims?', 'No. Product claims and medical content must come from your medical or regulatory team. We lay out the approved text clearly and do not add claims of our own.'),
       q('Can the brochure follow promotion rules for doctors?', 'We follow the text and disclaimers your compliance team gives us and leave space for required details. Your team should check the final proof against the rules that apply to you.'),
       q('Can you design a brochure for a pharma packaging company?', 'Yes. We designed the Helium Foils product brochure for a pharma packaging supplier, with product sections, specifications, certifications and an export map.'),

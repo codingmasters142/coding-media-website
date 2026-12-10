@@ -14,7 +14,7 @@ import { INDUSTRY_DESIGN } from './industries-design'
 import { INDUSTRY_AI } from './industries-ai'
 import { SOFTWARE_SERVICES } from './software'
 import { SERVICE_EXTRAS } from './extras'
-import { SERVICE_PRICING, inr, priceLabel, timeLabel } from './pricing'
+import { SERVICE_PRICING, inr, isFixedPage, priceLabel, timeLabel } from './pricing'
 import { quickAnswers, brandFaq, uniqueAnswers } from './answers'
 import { INDUSTRY_TOPICS } from './industry-topics'
 import { PROJECTS } from '../projects'
@@ -62,8 +62,10 @@ const withPricing = (s) => {
   const time = timeLabel(pr)
   const costFaqLead = !pr.from
     ? ''
-    : pr.per === 'page'
+    : isFixedPage(pr)
       ? `Design costs ${inr(pr.from)} per page. `
+      : pr.per === 'product' || pr.per === 'page'
+      ? `Prices start from ${inr(pr.from)} per ${pr.per}. `
       : pr.per
       ? `Plans start from ${inr(pr.from)} a ${pr.per}. `
       : s.group === 'ai'
@@ -79,14 +81,14 @@ const withPricing = (s) => {
   const costFirst = [...faqItems.filter(isCost), ...faqItems.filter((f) => !isCost(f))]
   const after = pr.start ? `Work starts within ${pr.time} of saying yes.` : `A simple project is delivered from ${pr.time}.`
   const answer = pr.from
-    ? pr.per === 'page'
+    ? isFixedPage(pr)
       ? `${s.name} at Coding Media costs ${inr(pr.from)} per page, so a ${s.pricePages || 8}-page catalog costs ${inr(pr.from * (s.pricePages || 8))}. ${after}`
       : `${pr.costLine || `${s.name} at Coding Media starts from ${price.replace('Starts from ', '')}.`} ${after}`
     : `${s.name} is quoted after we see your brief, so you know the price before work starts. ${after}`
   const glance = [...s.glance]
   const at = glance.findIndex((g) => g.label === 'Where we work')
   glance.splice(at < 0 ? glance.length : at, 0,
-    { icon: 'CurrencyInr', label: pr.per === 'page' ? 'Price' : 'Starting price', value: pr.from ? price : 'Custom quote on WhatsApp' },
+    { icon: 'CurrencyInr', label: isFixedPage(pr) ? 'Price' : 'Starting price', value: pr.from ? price : 'Custom quote on WhatsApp' },
     { icon: 'Clock', label: pr.start ? 'Start time' : 'Delivery time', value: `${pr.start ? 'Within' : 'From'} ${pr.time}` })
   return {
     ...s,

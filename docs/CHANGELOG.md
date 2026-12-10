@@ -1,5 +1,10 @@
 # Changelog
 
+## 10 Dec 2026: packaging, book and brochure design starting prices
+
+- Owner prices: packaging design from ₹4,000 per product (`packaging-design` and `cosmetics-packaging-design`), book design from ₹600 per page (`book-cover-design`), brochure design from ₹959 per page (`brochure-design` and `pharma-brochure-design`; 8-page example now "From ₹7,672"). Set in `src/data/services/pricing.js` (`PACK_PRODUCT`, `BOOK_PAGE`, `BROCHURE_PAGE`, new `per: 'product'` and `starting: true` for a starting page rate), so the cost section, at-a-glance box, Quick Answers, FAQs, meta descriptions, Offer schema (`unitText`), prerendered HTML and llms.txt all follow.
+- Cost text and FAQ answers on those pages now say "priced per product" / "priced per page" instead of "quoted per project/book" (`design.js`, `industries-design.js`, brochure buying guide FAQ in `buyingGuides.js`); the general FAQ page lists the new prices (`faqPage.js`).
+
 ## 8 Dec 2026: SEO audit tool report checked
 
 - An audit tool reported 0 words, no title, no lang, no robots.txt, sitemap or favicon, and a noindex. The live site serves all of these correctly (full prerendered HTML, `lang="en-IN"`, `index, follow`, robots.txt and sitemap.xml 200), so the tool did not read the page. Details in `docs/SEO_AUDIT_2026-12-08.md`.

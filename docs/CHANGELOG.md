@@ -1,5 +1,10 @@
 # Changelog
 
+## 10 Dec 2026: hero picture first on phones
+
+- On screens 900px and below, the hero picture now sits above the heading, text and buttons on the homepage (`home.css`), every service and landing page and the catalog page (`.cd-hero__media` in `catalog-page.css`), case studies (`.cd-cs__figure`) and /our-services/ (`our-services.css`). Desktop layout unchanged. The About page already showed its picture first.
+- Tests: `npm run build`; screenshots at 390px and 1366px of the homepage, /our-services/, website development, hospital website, catalog design and the Helium Foils case study.
+
 ## 6 Dec 2026: target markets, .gitignore, deployment guide
 
 - Target markets from the owner: Mumbai, Delhi, Pune, all of Rajasthan and all of India. `SITE.serviceAreas` and `SITE.areaServed` (`site.js`) feed the Service and catalog schema; Organization `areaServed` in `index.html`; city mentions in `answers.js`, `faqPage.js`, `faqs.js` and `catalogDesign.js`; CLAUDE.md updated. No new offices or city pages.

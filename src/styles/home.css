@@ -497,7 +497,9 @@
     grid-template-columns: 1fr;
   }
 
+  /* phones and tablets: the hero picture comes first (owner, 10 Dec 2026) */
   .hero__visual {
+    grid-row: 1;
     max-width: 520px;
     margin-inline: auto;
   }
@@ -520,10 +522,6 @@
 
   .hero__copy {
     padding-block: 0;
-  }
-
-  .hero__visual {
-    grid-row: 1;
   }
 
   .hero__actions .btn {

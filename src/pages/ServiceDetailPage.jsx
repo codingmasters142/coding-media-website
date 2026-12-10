@@ -358,6 +358,30 @@ export default function ServiceDetailPage({ s }) {
         </div>
       </section>
 
+      {s.areas && (
+      <section className="cd-sec" aria-labelledby="cd-areas">
+        <div className="cd-wrap">
+          <Head id="cd-areas" t={s.areas.t} sub={s.areas.sub} />
+          <ul className="cd-inds">
+            {s.areas.items.map((c) => (
+              <li key={c.label} className="cd-inds__card">
+                <span className="cd-inds__icon" aria-hidden="true">
+                  <Icon name={c.icon} size={22} />
+                </span>
+                <div>
+                  <h3>{c.label}</h3>
+                  <p>{c.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="cd-note">
+            {s.areas.note} Call or WhatsApp <a href={SITE.phoneHref}>{SITE.phone}</a>.
+          </p>
+        </div>
+      </section>
+      )}
+
       {s.why && (
       <section className="cd-sec cd-sec--why" aria-labelledby="cd-why">
         <div className="cd-wrap">

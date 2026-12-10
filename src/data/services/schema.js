@@ -43,7 +43,8 @@ export function serviceSchema(s) {
         description: s.intro,
         provider: { '@id': `${SITE.url}/#organization` },
         ...(image && { image: { '@id': `${url}#primaryimage` } }),
-        areaServed: [...SITE.areaServed, { '@type': 'Place', name: 'Worldwide' }],
+        // Location pages (Morbi) name their own area.
+        areaServed: s.areaServed || [...SITE.areaServed, { '@type': 'Place', name: 'Worldwide' }],
         ...(s.audience && { audience: { '@type': 'BusinessAudience', audienceType: s.audience } }),
         availableChannel: {
           '@type': 'ServiceChannel',

@@ -403,6 +403,46 @@
       "id": "school-management-software",
       "path": "/school-management-software/",
       "name": "School Management Software"
+    },
+    {
+      "id": "morbi-catalog-design",
+      "path": "/catalog-designing-services-morbi/",
+      "name": "Catalog Designing Services in Morbi",
+      "footerLabel": "Catalog design in Morbi",
+      "menu": false,
+      "footerGroup": "morbi"
+    },
+    {
+      "id": "morbi-website-development",
+      "path": "/website-development-company-morbi/",
+      "name": "Website Development Company in Morbi",
+      "footerLabel": "Website development in Morbi",
+      "menu": false,
+      "footerGroup": "morbi"
+    },
+    {
+      "id": "morbi-brochure-design",
+      "path": "/brochure-design-services-morbi/",
+      "name": "Brochure Design Services in Morbi",
+      "footerLabel": "Brochure design in Morbi",
+      "menu": false,
+      "footerGroup": "morbi"
+    },
+    {
+      "id": "morbi-digital-marketing",
+      "path": "/digital-marketing-agency-morbi/",
+      "name": "Digital Marketing Agency in Morbi",
+      "footerLabel": "Digital marketing in Morbi",
+      "menu": false,
+      "footerGroup": "morbi"
+    },
+    {
+      "id": "morbi-packaging-design",
+      "path": "/packaging-design-services-morbi/",
+      "name": "Packaging Design Services in Morbi",
+      "footerLabel": "Packaging design in Morbi",
+      "menu": false,
+      "footerGroup": "morbi"
     }
   ],
   "groups": [

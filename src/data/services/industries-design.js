@@ -379,7 +379,7 @@ export const INDUSTRY_DESIGN = [
       q('Can tiles and sanitaryware go in one catalog?', 'Yes. We can design one catalog with separate sections or two catalogs in the same style, depending on how your dealers buy.'),
       q('Will tile colours print accurately?', 'We match photos to your samples as closely as screens allow. Printed colour depends on paper and press, so a printed proof is worth checking for colour-critical series.'),
     ],
-    related: ['catalog-design', 'industrial-catalogue-design', 'brochure-design'],
+    related: ['catalog-design', 'industrial-catalogue-design', 'brochure-design', 'morbi-catalog-design'],
     problem: P(['Why Dealers Struggle', 'with Tile Catalogs', ''], 'A tile catalog with hundreds of designs can be hard to order from.', [
       'Dealers and homeowners want to find a series, see it in a room and note the size and code.',
       'When designs are scattered, codes are tiny and sizes are missing, buyers ask your sales team for every detail, or pick the wrong size.',

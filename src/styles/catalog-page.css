@@ -961,6 +961,16 @@
   color: var(--muted);
 }
 
+.cd-note a {
+  color: #248acc;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cd-note a:hover {
+  color: #12304a;
+}
+
 .cd-note--top {
   margin: -16px auto 32px;
 }

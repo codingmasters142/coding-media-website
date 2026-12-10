@@ -106,6 +106,15 @@ export const LOTTIE_FOR_GROUP = {
   uiux: 'uiux',
 }
 
+// Morbi location pages (10 Dec 2026) reuse the picture of their main service.
+Object.entries({
+  'morbi-catalog-design': 'tile-sanitaryware-catalog-design',
+  'morbi-website-development': 'website-development',
+  'morbi-brochure-design': 'brochure-design',
+  'morbi-digital-marketing': 'seo',
+  'morbi-packaging-design': 'packaging-design',
+}).forEach(([id, from]) => { HERO_VISUALS[id] = HERO_VISUALS[from] })
+
 export function heroVisualFor(s) {
   const v = HERO_VISUALS[s.id]
   if (!v) return null

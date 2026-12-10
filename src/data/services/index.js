@@ -144,6 +144,9 @@ export const ALL_SERVICES = [...LIVE_SERVICES, ...DESIGN_SERVICES, ...LANDING_SE
 // out of the header Services dropdown.
 const inGroup = (g) => ALL_SERVICES.filter((s) => s.group === g && s.menu !== false)
 
+// Puts the listed ids first, in that order, and keeps the rest as they were.
+const orderFirst = (list, ids) => [...ids.map((id) => list.find((s) => s.id === id)).filter(Boolean), ...list.filter((s) => !ids.includes(s.id))]
+
 // Footer-only keyword and industry pages (owner, 4 and 6 Dec 2026): linked from the footer only.
 export const FOOTER_ONLY_SERVICES = ALL_SERVICES.filter((s) => s.menu === false)
 
@@ -159,7 +162,8 @@ export const SERVICE_PATHS = [CATALOG, ...ALL_SERVICES].map((s) => s.path)
 // Service groups for the header Services dropdown, in the homepage order.
 export const SERVICE_GROUPS = [
   { id: 'ai', title: 'AI Agent Development', icon: 'Robot', items: inGroup('ai') },
-  { id: 'design', title: 'Graphic Design', icon: 'PaintBrush', items: [CATALOG, ...inGroup('design')] },
+  // Brochure, packaging and book cover sit right under catalog design (owner, 10 Dec 2026).
+  { id: 'design', title: 'Graphic Design', icon: 'PaintBrush', items: [CATALOG, ...orderFirst(inGroup('design'), ['brochure-design', 'packaging-design', 'book-cover-design'])] },
   // Website and e-commerce share one group (owner, 6 Dec 2026), which makes room for business software.
   { id: 'web', title: 'Website and E-commerce', icon: 'Code', items: [...inGroup('web'), ...inGroup('ecommerce')] },
   { id: 'software', title: 'Business Software and CRM', icon: 'Database', items: inGroup('software') },

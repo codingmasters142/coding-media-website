@@ -423,12 +423,12 @@
       "icon": "PaintBrush",
       "items": [
         "catalog-design",
-        "graphic-design",
-        "label-design",
-        "logo-design",
         "brochure-design",
         "packaging-design",
-        "book-cover-design"
+        "book-cover-design",
+        "graphic-design",
+        "label-design",
+        "logo-design"
       ]
     },
     {

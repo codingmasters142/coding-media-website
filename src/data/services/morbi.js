@@ -50,7 +50,7 @@ const areas = (sub) => ({
   t: ['Serving Factories Across', 'Morbi', ''],
   sub,
   items: AREA_ITEMS,
-  note: 'Our office is in Jaipur. Morbi clients work with us on WhatsApp, phone, video calls and email, so you never wait for a visit.',
+  note: 'Our office is in Jaipur. Morbi clients work with us on WhatsApp, phone, video calls and email, and files are shared the same way.',
 })
 
 const MORBI_INDUSTRIES = {
@@ -120,7 +120,7 @@ export const MORBI_SERVICES = [
       sub: 'What a Morbi tile catalog has to do, and how we design one.',
       paras: [
         'A Morbi tile catalog has one job: help a dealer, architect or overseas buyer pick a series and order the right size, finish and quantity. Each series needs a room photo, the designs and their codes, sizes and thickness, the surface finish, and the packing details buyers plan with, such as pieces and square metres per box and box weight.',
-        'Morbi has about 1,200 ceramic units, and many launch new designs every season. Buyers compare several catalogs before they call. A catalog that keeps every series in the same layout, with codes large enough to quote on WhatsApp, is easier to order from and easier for your team to update.',
+        'Morbi has about 1,200 ceramic units, and many launch new designs every season, so buyers usually have several catalogs open before they call. If every series sits in the same layout, with codes large enough to quote on WhatsApp, dealers can order from it and your team can update it next season without starting over.',
         'Coding Media designs catalogs from Jaipur for clients across India, Morbi included. We have not yet published a catalog for a Morbi tile company. The closest work on our site is a building material catalog for Adarsh Udyog, built around design styles and a specification page.',
       ],
     },
@@ -171,7 +171,7 @@ export const MORBI_SERVICES = [
       f('Airplane', 'Export version'),
       f('Clock', 'Your deadline'),
     ],
-    problem: P(['Why Morbi Buyers', 'Skip Some Catalogs', ''], 'Dealers compare many Morbi catalogs. The ones that are hard to read get set aside.', [
+    problem: P(['Why Morbi Buyers', 'Skip Some Catalogs', ''], 'Dealers compare many Morbi catalogs and put aside the ones that are hard to read.', [
       'Many tile catalogs show designs with tiny codes, and leave sizes and box details out or move them around from page to page.',
       'A dealer building a quote then has to message your team for each detail, and an export buyer comparing three suppliers may pick the one whose catalog answers first.',
       'When every series follows one layout, with room photo, codes, sizes and packing details in the same place, buyers can order from the PDF and your sales team answers fewer questions.',
@@ -240,7 +240,7 @@ export const MORBI_SERVICES = [
       t: ['What the Best', 'Tile Company Websites in Morbi', 'Get Right'],
       sub: 'Who visits a ceramic company’s website, and what they look for.',
       paras: [
-        'A Morbi tile company’s website is visited by dealers checking a new series, architects looking for a size and finish, and importers deciding whether to send an enquiry. Each of them wants the same things fast: your ranges by size and finish, the catalog PDF, your certifications and a way to reach sales.',
+        'A Morbi tile company’s website is visited by dealers checking a new series, architects looking for a size and finish, and importers deciding whether to send an enquiry. All of them look for your ranges by size and finish, the catalog PDF, your certifications and a way to reach sales.',
         'We build the site around your series. Each one gets its own page with designs, sizes, finishes and a catalog download, and visitors can filter by size, finish and use, such as floor, wall or outdoor. Enquiries reach you on WhatsApp or by email, with the series name already in the message.',
         'We have built websites for manufacturers such as AS Technology and Aditya Enterprises, both live today. We have not yet built a website for a Morbi tile company. The work runs online from our Jaipur office.',
       ],
@@ -266,7 +266,7 @@ export const MORBI_SERVICES = [
     },
     areas: areas('Websites for tile, sanitaryware and clock companies anywhere in Morbi.'),
     get: {
-      sub: 'Everything a buyer needs before they call your sales team.',
+      sub: 'What goes on the site, so buyers can check your range before they call.',
       items: [
         g('SquaresFour', 'Series and product pages', 'Designs, sizes, finishes and codes for each range.'),
         g('MagnifyingGlass', 'Size and finish filters', 'Buyers narrow hundreds of designs down in a few taps.'),
@@ -291,10 +291,10 @@ export const MORBI_SERVICES = [
       f('Translate', 'Export version'),
       f('Clock', 'Your deadline'),
     ],
-    problem: P(['Is Your Website Showing', 'Last Year’s Series', '?'], 'Dealers and importers check your website before they call. An old site costs enquiries.', [
+    problem: P(['Is Your Website Showing', 'Last Year’s Series', '?'], 'Dealers and importers check your website before they call, and an out-of-date site sends them to the next supplier.', [
       'Many ceramic company websites still show a few photos, an old catalog and a contact page that is hard to use on a phone.',
-      'An importer comparing Morbi suppliers looks for current series, sizes, certifications and a clear way to ask for prices. If they cannot find them, they move to the next site.',
-      'A site built around your series, with filters, catalog downloads and WhatsApp on every page, keeps the range current and turns visits into enquiries.',
+      'An importer comparing Morbi suppliers looks for current series, sizes, certifications and a clear way to ask for prices. If those are missing, they open the next supplier’s site.',
+      'A site built around your series, with filters, catalog downloads and WhatsApp on every page, keeps the range current and gives buyers a quick way to ask for prices.',
     ], [r('SquaresFour', 'Current series online'), r('MagnifyingGlass', 'Designs easy to filter'), r('FilePdf', 'Catalogs ready to download'), r('WhatsappLogo', 'Enquiries on WhatsApp')]),
     own: {
       steps: {
@@ -309,7 +309,7 @@ export const MORBI_SERVICES = [
     },
     faq: [
       q('How much does a website for a Morbi tile company cost?', 'The total depends on the number of series and designs, the filters and the enquiry forms. You get a fixed quote on WhatsApp before work starts.'),
-      q('Can my team add new designs every season?', 'Yes. You are shown how to add a series, its designs and its catalog PDF yourself. For bigger changes, send a message and you get a quote first.'),
+      q('Can my team add new designs every season?', 'Yes. At launch we show your team how to add a series, its designs and its catalog PDF. For bigger changes, send a message and you get a quote first.'),
       ownerQ,
       q('How do I choose the best website development company in Morbi?', 'Open live websites the company has built and try them on your phone. Check that it can show hundreds of designs with filters and catalog downloads, that the price is fixed before work starts, and that the domain and site stay in your name.'),
       q('Can buyers download our catalog from the website?', 'Yes. Each series page can carry its own PDF, and the full catalog can sit on a downloads page. If you want, visitors can leave their number before downloading.'),
@@ -355,7 +355,7 @@ export const MORBI_SERVICES = [
       t: ['What the Best', 'Morbi Company Brochures', 'Do'],
       sub: 'Where a brochure fits next to your full catalog.',
       paras: [
-        'A catalog lists every design. A brochure tells buyers who you are and why to order from you: your plant, capacity, product range, certifications and export markets, in a few pages. Morbi companies use one at trade fairs, in dealer meetings and as the first PDF they send an importer.',
+        'Your catalog lists every design. A brochure covers the company itself: your plant, capacity, product range, certifications and export markets, in a few pages. Morbi companies use one at trade fairs, in dealer meetings and as the first PDF they send an importer.',
         'We also design short leaflets for a new size or finish, dealer scheme flyers and brochures for sanitaryware and wall clock ranges. Each one comes as a print file and a light PDF that opens quickly on WhatsApp.',
         'Our brochure work so far is for clients outside Morbi, including Helium Foils, Microtek Transformers and Seizo Technology Solutions. We plan the pages with you over WhatsApp and calls from our Jaipur office.',
       ],
@@ -409,7 +409,7 @@ export const MORBI_SERVICES = [
     problem: P(['Does Your Company Profile', 'Win the First Meeting', '?'], 'Importers and big dealers often see your brochure before they see your factory.', [
       'Many Morbi company profiles are long paragraphs and stock photos, with the facts buyers care about buried on the last page.',
       'A buyer comparing suppliers wants capacity, sizes, certifications, export markets and a contact person within a minute. If those are hard to find, the brochure gets set aside.',
-      'A planned brochure puts those facts first and keeps every page short, so it works at a stall, in a meeting and as a WhatsApp PDF.',
+      'A planned brochure puts those facts first and keeps each page short. The same file then works at a fair stall and as a WhatsApp PDF.',
     ], [r('SealCheck', 'Facts and certifications first'), r('FileText', 'Short, clear pages'), r('QrCode', 'Link to the full catalog'), r('WhatsappLogo', 'PDF that opens fast')]),
     own: {
       steps: {
@@ -424,10 +424,10 @@ export const MORBI_SERVICES = [
     },
     faq: [
       q('How much does brochure design cost in Morbi?', 'The total depends on the number of pages, the writing help you need and photo editing. You get a fixed quote on WhatsApp before work starts.'),
-      q('What is the difference between a brochure and a catalog?', 'A catalog lists every design with codes and sizes. A brochure is a few pages about your company and range, used to win the first meeting. Many Morbi companies order both in the same style.'),
+      q('What is the difference between a brochure and a catalog?', 'A catalog lists every design with codes and sizes. A brochure is a few pages about your company and range, sent before the first meeting or handed out at a fair. Many Morbi companies order both in the same style.'),
       ownerQ,
       q('How do I choose the best brochure designer in Morbi?', 'Look at real brochures and company profiles the designer has made, ask whether they help with the text, and check that you get both a print file and a WhatsApp PDF. A fixed quote and editable source files are worth asking for too.'),
-      q('Can you write the text for our company profile?', 'Yes. Send notes, a voice message or your old profile, and the text is written in clear, short English for you to check before design starts.'),
+      q('Can you write the text for our company profile?', 'Yes. Send notes, a voice message or your old profile, and we write the text in short, plain English for you to check before design starts.'),
       q('Can the brochure link to our full catalog?', 'Yes. A QR code and a link can open your catalog PDF or website, so the brochure stays short.'),
       q('What is your contact number for brochure design in Morbi?', `Call or WhatsApp ${PHONE}, ${SITE.hours}. Send your old brochure or notes in the chat for a quote.`),
     ],
@@ -461,7 +461,7 @@ export const MORBI_SERVICES = [
       desc: `Looking for the best digital marketing agency in Morbi? SEO, Google Business Profile, social media and Google Ads for tile companies. From ${inr(SEO.from)} a month.`,
     },
     h1: ['', 'Digital Marketing Agency', 'in Morbi'],
-    intro: 'We run SEO, Google Business Profile, social media and Google Ads for Morbi tile and ceramic companies, so dealers, architects and importers find you when they search.',
+    intro: 'We run SEO, Google Business Profile, social media and Google Ads for Morbi tile and ceramic companies, so buyers searching for your sizes and series can find you.',
     points: ['SEO for series and size searches', `Call or WhatsApp ${PHONE}`],
     badges: [
       { icon: 'MagnifyingGlass', label: 'SEO' },
@@ -474,9 +474,9 @@ export const MORBI_SERVICES = [
       t: ['How the Best', 'Morbi Tile Brands', 'Get Found Online'],
       sub: 'Who searches for Morbi tiles online, and how we help them find you.',
       paras: [
-        'Buyers search before they call. A dealer in another state types a size and finish, an architect looks for a slab or a wall tile series, and an importer searches for tile manufacturers in Morbi. Digital marketing puts your company in those results and turns the visit into an enquiry.',
+        'A dealer in another state types a size and finish into Google. An architect looks for a slab or a wall tile series, and an importer searches for tile manufacturers in Morbi. Digital marketing puts your company in those results and turns the visit into an enquiry.',
         'For Morbi companies we start with SEO on your website, built around your series, sizes and finishes, and your Google Business Profile for the factory and showroom. Social media shows new designs to dealers and architects, and Google Ads can bring export or dealer enquiries for chosen sizes and markets.',
-        'Every plan comes with a monthly report on what was done and what changed. Nobody can honestly promise a top ranking, and we do not. We work with you online from our Jaipur office.',
+        'You get a monthly report on what was done and what changed. We do not promise a top ranking, because no agency controls Google’s results. The work runs online from our Jaipur office.',
       ],
     },
     glanceWhat: 'SEO, Google Business Profile, social media and Google Ads for Morbi companies',
@@ -485,7 +485,7 @@ export const MORBI_SERVICES = [
       t: ['Digital Marketing Services for', 'Morbi Companies', ''],
       sub: 'Pick the channels that match the buyers you want.',
       items: [
-        g('MagnifyingGlass', 'SEO for tile searches', 'Pages for each series, size and finish, so buyers searching for them find you.'),
+        g('MagnifyingGlass', 'SEO for tile searches', 'Pages for each series, size and finish that buyers search for.'),
         g('MapPin', 'Google Business Profile', 'Factory and showroom listings with photos, products and reviews from real customers.'),
         g('InstagramLogo', 'Social media for new designs', 'Posts and reels of new series for dealers, architects and builders.'),
         g('Target', 'Google Ads for enquiries', 'Ads for chosen sizes, states or export markets, with a set monthly budget.'),
@@ -525,7 +525,7 @@ export const MORBI_SERVICES = [
       f('Article', 'Content each month'),
       f('Target', 'Ad budget'),
     ],
-    problem: P(['Do Buyers Find', 'Another Morbi Brand', 'First?'], 'Hundreds of Morbi companies sell similar sizes. Buyers enquire with the ones they find first.', [
+    problem: P(['Do Buyers Find', 'Another Morbi Brand', 'First?'], 'Hundreds of Morbi companies sell similar sizes, and buyers usually enquire with the ones they find first.', [
       'Many ceramic company websites have one page for all products, an old Google listing and social accounts that post rarely.',
       'When a dealer or importer searches for a size, finish or tile manufacturer in Morbi, those companies do not appear, so the enquiry goes to a competitor.',
       'Pages for each series, a current Google Business Profile and regular posts of new designs give buyers more ways to find you and a reason to call.',
@@ -613,7 +613,7 @@ export const MORBI_SERVICES = [
     },
     areas: areas('Box and label design for factories across Morbi.'),
     get: {
-      sub: 'Files your box maker can print from without questions.',
+      sub: 'Files set up so your box maker can print straight away.',
       items: [
         g('PencilRuler', 'Artwork on your dieline', 'Set on the dieline your box maker sends.'),
         g('Stack', 'Box set by size and grade', 'One layout with the variants your range needs.'),
@@ -656,7 +656,7 @@ export const MORBI_SERVICES = [
     },
     faq: [
       q('How much does tile box design cost in Morbi?', 'The total depends on the number of box sizes, grades and export versions. You get a fixed quote on WhatsApp before work starts.'),
-      q('Can you work with my box maker’s dieline?', 'Yes. Send the dieline your box maker uses, and the artwork is set on it for their print method. If you do not have one, ask them for it first.'),
+      q('Can you work with my box maker’s dieline?', 'Yes. Send the dieline your box maker uses and we set the artwork on it for their print method. If you do not have one, ask them for it first.'),
       ownerQ,
       q('How do I choose the best packaging designer in Morbi?', 'Check real packaging the designer has made, confirm they can work on your box maker’s dieline, and ask how they handle sizes, grades and export marks across a range. Get a fixed quote and the editable source files.'),
       q('Do you print the boxes?', 'No. We design the artwork and send print-ready files to you or your box maker in Morbi, who prints and makes the boxes.'),

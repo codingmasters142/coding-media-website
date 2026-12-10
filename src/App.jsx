@@ -24,6 +24,8 @@ const ContactPage = lazy(() => import('./pages/ContactPage'))
 const AboutStudioPage = lazy(() => import('./pages/AboutStudioPage'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 const FaqPage = lazy(() => import('./pages/FaqPage'))
+const LocationPage = lazy(() => import('./pages/LocationPage'))
+const LocationsIndex = named(() => import('./pages/LocationPage'), 'LocationsIndex')
 const LegalPage = lazy(() => import('./pages/LegalPage'))
 const BlogIndex = named(loadBlog, 'BlogIndex')
 const CatalogueCostPost = named(loadBlog, 'CatalogueCostPost')
@@ -60,6 +62,8 @@ export default function App() {
           />
         ))}
         <Route path={ROUTES.faq} element={<FaqPage />} />
+        <Route path={ROUTES.locations} element={<LocationsIndex />} />
+        <Route path="/locations/:city/" element={<LocationPage />} />
         {LEGAL_PAGES.map((doc) => (
           <Route key={doc.path} path={doc.path} element={<LegalPage key={doc.id} doc={doc} />} />
         ))}

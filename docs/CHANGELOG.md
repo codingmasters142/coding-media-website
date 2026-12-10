@@ -1,11 +1,46 @@
 # Changelog
 
+## 10 Dec 2026: SEO skill audit of the location pages
+
+- Two page-specific FAQs on each of the 46 location pages, shown on the page and as FAQPage JSON-LD (`LOCATION_FAQS` in `src/data/locations.js`, `src/pages/LocationPage.jsx`, `src/styles/locations.css`, `scripts/prerender-head.mjs`).
+- Shorter shared card text per service family; body-copy uniqueness against the nearest sibling page rose from 34 to 50% to 50 to 64%.
+- Location pages listed in `llms.txt`.
+- Tests: eslint, `npm run build`, `npm run check:seo` (0 issues), FAQPage and H1/canonical checks on all location pages. Report: `docs/SEO_AUDIT_2026-12-10.md`.
+
+## 10 Dec 2026: 46 location pages rewritten around one service each
+
+- Every page under `/locations/` now follows the owner's mapping: 24 product catalog, 6 industrial catalog, 9 website, 4 brochure or company profile and 3 packaging pages. URLs unchanged; Surat stays one page with separate textile and diamond sections.
+- Each page has its own H1 (service plus location), meta title (60 characters or fewer) and description (160 or fewer), intro, "what to include" list, quote checklist and related links. Shared per-family sections cover what the buyer receives (photos, variants, specs, print file and WhatsApp PDF for catalogs; model tables, part numbers and drawings for industrial catalogs; product pages and enquiry flows for websites; facilities and process for brochures; dieline artwork and pack text for packaging). Prices come from `pricing.js`; Belagavi (company profile) shows "Custom quote".
+- Main CTA "Project Enquiry". Links: parent or industry service page, a real case study where one fits (Helium Foils, Aditya Enterprises, AS Technology, Maral Overseas, Tri6), other pages in the same state and the directory. Links change colour on hover and no longer underline.
+- Breadcrumb Home > Locations > City, visible and in JSON-LD, with a Service node per page (`scripts/prerender-head.mjs`).
+- Morbi and Kishangarh: the location pages link to the five local service pages, and those ten pages now show the breadcrumb Home > Locations > Morbi/Kishangarh (`location` field in `morbi.js` / `kishangarh.js`, read by `ServiceDetailPage.jsx` and `schema.js`). The directory lists them under each city.
+- Files: `src/data/locations.js`, `src/pages/LocationPage.jsx`, `src/styles/locations.css`, `scripts/prerender-head.mjs`, `src/data/services/morbi.js`, `src/data/services/kishangarh.js`, `src/data/services/schema.js`, `src/pages/ServiceDetailPage.jsx`.
+- Checks: `npm run lint`, `npm run build` (147 pages), `npm run check:seo` (148 pages, 0 issues), a script over all 47 location URLs in the sitemap (one H1, self canonical, breadcrumb JSON-LD, unique titles and descriptions, no broken internal links), and the browser at desktop and 375px (Morbi, Pune, Kannauj, Belagavi, Surat, directory; no horizontal overflow).
+
+## 10 Dec 2026: hero picture first on phones
+
+- On screens 900px and below, the hero picture now sits above the heading, text and buttons on every service and landing page and the catalog page (`.cd-hero__media` in `catalog-page.css`), case studies (`.cd-cs__figure`) and /our-services/ (`our-services.css`). The homepage already did this.
+
+## 10 Dec 2026: design links order in the Services menu
+
+- The header Services menu (desktop and mobile) now lists Graphic Design links as Catalog, Brochure, Packaging, Book Cover, Graphic, Label, Logo design, at the owner's request.
+- Files: `src/data/services/index.js` (SERVICE_GROUPS), `src/data/services/nav.json` (regenerated).
+- Checks: eslint on the changed file, `npm run build`, menu order read from the prerendered homepage.
+
+## 10 Dec 2026: packaging, book and brochure design starting prices
+
+- Owner prices: packaging design from ₹4,000 per product (`packaging-design` and `cosmetics-packaging-design`), book design from ₹600 per page (`book-cover-design`), brochure design from ₹959 per page (`brochure-design` and `pharma-brochure-design`; 8-page example now "From ₹7,672"). Set in `src/data/services/pricing.js` (`PACK_PRODUCT`, `BOOK_PAGE`, `BROCHURE_PAGE`, new `per: 'product'` and `starting: true` for a starting page rate), so the cost section, at-a-glance box, Quick Answers, FAQs, meta descriptions, Offer schema (`unitText`), prerendered HTML and llms.txt all follow.
+- Cost text and FAQ answers on those pages now say "priced per product" / "priced per page" instead of "quoted per project/book" (`design.js`, `industries-design.js`, brochure buying guide FAQ in `buyingGuides.js`); the general FAQ page lists the new prices (`faqPage.js`).
+
 ## 8 Dec 2026: SEO audit tool report checked
 
 - An audit tool reported 0 words, no title, no lang, no robots.txt, sitemap or favicon, and a noindex. The live site serves all of these correctly (full prerendered HTML, `lang="en-IN"`, `index, follow`, robots.txt and sitemap.xml 200), so the tool did not read the page. Details in `docs/SEO_AUDIT_2026-12-08.md`.
 - New `npm run check:seo` (`scripts/check-seo.mjs`) checks every prerendered page for lang, title and description length, canonical, noindex, hreflang, H1, heading order and JSON-LD.
 - Book cover meta description shortened from 170 to 151 characters (`src/data/services/pricing.js`).
 - Tests: `npm run build`, `npm run check:seo` (91 pages, 0 issues), `eslint scripts/check-seo.mjs`.
+## 10 Dec 2026: industry-cluster location pages
+
+- Added a footer-linked location directory and 46 city or regional pages with industry-specific design briefs, enquiry links, sitemap entries and prerendered HTML.
 
 ## 7 Dec 2026: new default share image
 
@@ -430,7 +465,7 @@
 **Notes:** the legal text describes only what the site does today (no analytics or tracking cookies, WhatsApp form, Google reviews cached in sessionStorage). Retention periods, the 60-day on-hold rule, refund rule, portfolio rule and Jaipur jurisdiction are drafts for the owner to confirm; a lawyer should review before launch. If analytics or ad tags are added, the cookie notice must become a real consent choice and the policies must be updated.
 
 **Tests run:** lint clean; `npm run build` OK (prerender wrote 38 pages); Playwright at 1366px and 390px on all four pages: one H1 each, no horizontal overflow, no console errors; cookie notice hides after OK and stays hidden on reload.
-=======
+
 ## 4 Dec 2026: cleaner website screenshots
 
 **Task:** owner sent browser captures of jaipurplotsdekho.com and advanceengineers.org and asked for website-only images.

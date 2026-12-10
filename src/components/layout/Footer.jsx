@@ -25,6 +25,10 @@ const INDUSTRY_GROUPS = [
   ['graphic', 'Graphic design'],
   ['brochure', 'Brochure design'],
   ['ai', 'AI agent development'],
+  // Morbi location pages (src/data/services/morbi.js, 10 Dec 2026).
+  ['morbi', 'Services in Morbi'],
+  // Kishangarh location pages (src/data/services/kishangarh.js, 10 Dec 2026).
+  ['kishangarh', 'Services in Kishangarh'],
 ]
   .map(([id, title]) => ({
     id,

@@ -9,7 +9,11 @@ export function serviceSchema(s) {
   const image = s.ogImage ? `${SITE.url}${s.ogImage}` : null
   // Same trail as the visible breadcrumb: industry pages add their parent service.
   const parent = s.parent && navService(s.parent)
-  const trail = [['Home', `${SITE.url}/`], ['Services', `${SITE.url}${ROUTES.services}`], ...(parent ? [[parent.name, `${SITE.url}${parent.path}`]] : []), [s.crumb || s.name, url]]
+  // City service pages (Morbi, Kishangarh) sit under Locations instead.
+  const middle = s.location
+    ? [['Locations', `${SITE.url}${ROUTES.locations}`], [s.location.name, `${SITE.url}${s.location.path}`]]
+    : [['Services', `${SITE.url}${ROUTES.services}`], ...(parent ? [[parent.name, `${SITE.url}${parent.path}`]] : [])]
+  const trail = [['Home', `${SITE.url}/`], ...middle, [s.crumb || s.name, url]]
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -43,7 +47,8 @@ export function serviceSchema(s) {
         description: s.intro,
         provider: { '@id': `${SITE.url}/#organization` },
         ...(image && { image: { '@id': `${url}#primaryimage` } }),
-        areaServed: [...SITE.areaServed, { '@type': 'Place', name: 'Worldwide' }],
+        // Location pages (Morbi) name their own area.
+        areaServed: s.areaServed || [...SITE.areaServed, { '@type': 'Place', name: 'Worldwide' }],
         ...(s.audience && { audience: { '@type': 'BusinessAudience', audienceType: s.audience } }),
         availableChannel: {
           '@type': 'ServiceChannel',
@@ -66,6 +71,7 @@ export function serviceSchema(s) {
               minPrice: s.price.from,
               ...(s.price.per === 'month' && { unitCode: 'MON', unitText: 'month' }),
               ...(s.price.per === 'page' && { unitText: 'page' }),
+              ...(s.price.per === 'product' && { unitText: 'product' }),
               description: s.price.label,
             },
           },

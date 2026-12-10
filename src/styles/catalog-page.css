@@ -870,6 +870,12 @@
     grid-template-columns: 1fr;
     gap: 40px;
   }
+
+  /* phones and tablets: the hero picture comes first, above the heading (owner, 10 Dec 2026) */
+  .cd-hero__media,
+  .cd-cs__figure {
+    order: -1;
+  }
 }
 
 @media (max-width: 760px) {
@@ -959,6 +965,16 @@
   margin: 32px auto 0;
   text-align: center;
   color: var(--muted);
+}
+
+.cd-note a {
+  color: #248acc;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cd-note a:hover {
+  color: #12304a;
 }
 
 .cd-note--top {

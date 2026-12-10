@@ -1247,6 +1247,10 @@
   margin-top: 2rem;
 }
 
+.about__btn--after {
+  display: none;
+}
+
 .about__facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1321,6 +1325,17 @@
 @media (max-width: 900px) {
   .about__inner {
     grid-template-columns: 1fr;
+  }
+
+  /* Button moves under the facts on phones and tablets (owner, 7 Dec 2026) */
+  .about__copy .about__btn {
+    display: none;
+  }
+
+  .about__btn--after {
+    display: inline-flex;
+    justify-self: start;
+    margin-top: 0;
   }
 
   /* No subtitle under "Why Businesses Choose" on phones (owner, 6 Dec 2026) */

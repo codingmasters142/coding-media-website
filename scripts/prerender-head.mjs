@@ -45,6 +45,7 @@ const pageModule = (path) => {
     PAGE_MODULE[path] ||
     (path.startsWith('/blog/') && 'BlogPage') ||
     (path.startsWith('/case-studies/') && 'CaseStudyPage') ||
+    (path.startsWith('/locations/') && 'LocationPage') ||
     (legalPaths.has(path) && 'LegalPage') ||
     'ServiceDetailPage'
   return `src/pages/${name}.jsx`
@@ -116,6 +117,7 @@ const DEFAULT_OG = { image: '/og-brand-3.png', imageAlt: 'Coding Media logo: AI 
 
 async function companyPages({ SITE, esc, box, contact, qa }) {
   const seo = await server.ssrLoadModule('/src/data/pageSeo.js')
+  const { LOCATION_PAGES, LOCATION_FAQS } = await server.ssrLoadModule('/src/data/locations.js')
   const { ROUTES } = await server.ssrLoadModule('/src/data/site.js')
   const { PROJECTS } = await server.ssrLoadModule('/src/data/projects.js')
   const home = `${SITE.url}/`
@@ -134,6 +136,51 @@ async function companyPages({ SITE, esc, box, contact, qa }) {
   const hub = seo.OUR_SERVICES_SEO
   const studies = PROJECTS.filter((p) => p.page)
   return [
+    // Location pages (10 Dec 2026): breadcrumb Home > Locations > City, the
+    // same trail as the visible one, plus the page's one Service.
+    {
+      siteUrl: SITE.url,
+      seo: { ...DEFAULT_OG, ...seo.LOCATIONS_SEO },
+      schema: webPage('CollectionPage', seo.LOCATIONS_SEO, 'Locations'),
+      noscript: box(`<h1>Design Services by Location</h1><p>${esc(seo.LOCATIONS_SEO.description)}</p>${contact}`),
+    },
+    ...LOCATION_PAGES.map((page) => {
+      const url = `${SITE.url}${page.path}`
+      return {
+        siteUrl: SITE.url,
+        seo: { ...DEFAULT_OG, ...page },
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            { '@type': 'WebPage', name: page.title, url, description: page.description, about: { '@id': `${url}#service` } },
+            crumbs(['Locations', `${SITE.url}${ROUTES.locations}`], [page.city, url]),
+            {
+              '@type': 'Service',
+              '@id': `${url}#service`,
+              name: `${page.service} in ${page.city}`,
+              serviceType: page.service,
+              url,
+              description: page.intro,
+              provider: { '@id': `${SITE.url}/#organization` },
+              areaServed: { '@type': 'Place', name: `${page.city}, ${page.state}, India` },
+              audience: { '@type': 'BusinessAudience', audienceType: page.audience },
+            },
+            ...((LOCATION_FAQS[page.slug] || []).length
+              ? [{
+                  '@type': 'FAQPage',
+                  '@id': `${url}#faq`,
+                  mainEntity: LOCATION_FAQS[page.slug].map((f) => ({
+                    '@type': 'Question',
+                    name: f.q,
+                    acceptedAnswer: { '@type': 'Answer', text: f.a },
+                  })),
+                }]
+              : []),
+          ],
+        },
+        noscript: box(`<h1>${esc(page.service)} in ${esc(page.city)}</h1><p>${esc(page.intro)}</p>${contact}`),
+      }
+    }),
     {
       siteUrl: SITE.url,
       seo: { ...DEFAULT_OG, ...seo.ABOUT_SEO },
@@ -360,6 +407,7 @@ try {
   const { PROJECTS: llmProjects } = await server.ssrLoadModule('/src/data/projects.js')
   const { blogCards: llmGuides } = await server.ssrLoadModule('/src/data/blog.js')
   const { ROUTES: llmRoutes } = await server.ssrLoadModule('/src/data/site.js')
+  const { LOCATION_PAGES: llmPlaces } = await server.ssrLoadModule('/src/data/locations.js')
   const llmLine = (name, path, short, price) =>
     `- [${name}](${SITE.url}${path}): ${short}${price ? ` ${price.label}, ${price.timeLabel.toLowerCase()}.` : ''}`
   const llms = [
@@ -378,6 +426,11 @@ try {
     '',
     `- [All case studies](${SITE.url}/case-studies/)`,
     ...llmProjects.filter((p) => p.page).map((p) => `- [${p.title}](${SITE.url}${llmRoutes.caseStudy(p.slug)}): ${p.summary}`),
+    '',
+    '## Locations (served online from the Jaipur studio; no office in other cities)',
+    '',
+    `- [All locations](${SITE.url}${llmRoutes.locations})`,
+    ...llmPlaces.map((p) => `- [${p.titleService || p.service} in ${p.city}](${SITE.url}${p.path}): ${p.intro}`),
     '',
     '## Buying guides',
     '',

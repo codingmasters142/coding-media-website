@@ -8,13 +8,15 @@ import { AI_SERVICES } from './ai'
 import { UIUX_SERVICES } from './uiux'
 import { LIVE_SERVICES } from './live'
 import { LANDING_SERVICES } from './landing'
+import { MORBI_SERVICES } from './morbi'
+import { KISHANGARH_SERVICES } from './kishangarh'
 import { INDUSTRY_WEB } from './industries-web'
 import { INDUSTRY_MARKETING } from './industries-marketing'
 import { INDUSTRY_DESIGN } from './industries-design'
 import { INDUSTRY_AI } from './industries-ai'
 import { SOFTWARE_SERVICES } from './software'
 import { SERVICE_EXTRAS } from './extras'
-import { SERVICE_PRICING, inr, priceLabel, timeLabel } from './pricing'
+import { SERVICE_PRICING, inr, isFixedPage, priceLabel, timeLabel } from './pricing'
 import { quickAnswers, brandFaq, uniqueAnswers } from './answers'
 import { INDUSTRY_TOPICS } from './industry-topics'
 import { PROJECTS } from '../projects'
@@ -56,14 +58,17 @@ const GEO_FAQ = {
 }
 
 const withPricing = (s) => {
-  const pr = SERVICE_PRICING[s.id]
+  // Morbi pages carry their own entry (s.pricing), built from the parent page's price.
+  const pr = SERVICE_PRICING[s.id] || s.pricing
   if (!pr) return s
   const price = priceLabel(pr)
   const time = timeLabel(pr)
   const costFaqLead = !pr.from
     ? ''
-    : pr.per === 'page'
+    : isFixedPage(pr)
       ? `Design costs ${inr(pr.from)} per page. `
+      : pr.per === 'product' || pr.per === 'page'
+      ? `Prices start from ${inr(pr.from)} per ${pr.per}. `
       : pr.per
       ? `Plans start from ${inr(pr.from)} a ${pr.per}. `
       : s.group === 'ai'
@@ -79,14 +84,14 @@ const withPricing = (s) => {
   const costFirst = [...faqItems.filter(isCost), ...faqItems.filter((f) => !isCost(f))]
   const after = pr.start ? `Work starts within ${pr.time} of saying yes.` : `A simple project is delivered from ${pr.time}.`
   const answer = pr.from
-    ? pr.per === 'page'
+    ? isFixedPage(pr)
       ? `${s.name} at Coding Media costs ${inr(pr.from)} per page, so a ${s.pricePages || 8}-page catalog costs ${inr(pr.from * (s.pricePages || 8))}. ${after}`
       : `${pr.costLine || `${s.name} at Coding Media starts from ${price.replace('Starts from ', '')}.`} ${after}`
     : `${s.name} is quoted after we see your brief, so you know the price before work starts. ${after}`
   const glance = [...s.glance]
   const at = glance.findIndex((g) => g.label === 'Where we work')
   glance.splice(at < 0 ? glance.length : at, 0,
-    { icon: 'CurrencyInr', label: pr.per === 'page' ? 'Price' : 'Starting price', value: pr.from ? price : 'Custom quote on WhatsApp' },
+    { icon: 'CurrencyInr', label: isFixedPage(pr) ? 'Price' : 'Starting price', value: pr.from ? price : 'Custom quote on WhatsApp' },
     { icon: 'Clock', label: pr.start ? 'Start time' : 'Delivery time', value: `${pr.start ? 'Within' : 'From'} ${pr.time}` })
   return {
     ...s,
@@ -133,7 +138,7 @@ const withCaseStudy = (s) => {
   return pr ? { ...s, caseStudy: { ...s.caseStudy, title: pr.title, summary: pr.summary } } : s
 }
 
-export const ALL_SERVICES = [...LIVE_SERVICES, ...DESIGN_SERVICES, ...LANDING_SERVICES, ...WEB_SERVICES, ...MARKETING_SERVICES, ...AI_SERVICES, ...UIUX_SERVICES, ...INDUSTRY_WEB, ...INDUSTRY_MARKETING, ...INDUSTRY_DESIGN, ...INDUSTRY_AI, ...SOFTWARE_SERVICES]
+export const ALL_SERVICES = [...LIVE_SERVICES, ...DESIGN_SERVICES, ...LANDING_SERVICES, ...WEB_SERVICES, ...MARKETING_SERVICES, ...AI_SERVICES, ...UIUX_SERVICES, ...INDUSTRY_WEB, ...INDUSTRY_MARKETING, ...INDUSTRY_DESIGN, ...INDUSTRY_AI, ...SOFTWARE_SERVICES, ...MORBI_SERVICES, ...KISHANGARH_SERVICES]
   .map(withExtras)
   .map(withPricing)
   .map(withAnswers)
@@ -143,6 +148,9 @@ export const ALL_SERVICES = [...LIVE_SERVICES, ...DESIGN_SERVICES, ...LANDING_SE
 // Pages with menu: false (the footer-only keyword pages in landing.js) stay
 // out of the header Services dropdown.
 const inGroup = (g) => ALL_SERVICES.filter((s) => s.group === g && s.menu !== false)
+
+// Puts the listed ids first, in that order, and keeps the rest as they were.
+const orderFirst = (list, ids) => [...ids.map((id) => list.find((s) => s.id === id)).filter(Boolean), ...list.filter((s) => !ids.includes(s.id))]
 
 // Footer-only keyword and industry pages (owner, 4 and 6 Dec 2026): linked from the footer only.
 export const FOOTER_ONLY_SERVICES = ALL_SERVICES.filter((s) => s.menu === false)
@@ -159,7 +167,8 @@ export const SERVICE_PATHS = [CATALOG, ...ALL_SERVICES].map((s) => s.path)
 // Service groups for the header Services dropdown, in the homepage order.
 export const SERVICE_GROUPS = [
   { id: 'ai', title: 'AI Agent Development', icon: 'Robot', items: inGroup('ai') },
-  { id: 'design', title: 'Graphic Design', icon: 'PaintBrush', items: [CATALOG, ...inGroup('design')] },
+  // Brochure, packaging and book cover sit right under catalog design (owner, 10 Dec 2026).
+  { id: 'design', title: 'Graphic Design', icon: 'PaintBrush', items: [CATALOG, ...orderFirst(inGroup('design'), ['brochure-design', 'packaging-design', 'book-cover-design'])] },
   // Website and e-commerce share one group (owner, 6 Dec 2026), which makes room for business software.
   { id: 'web', title: 'Website and E-commerce', icon: 'Code', items: [...inGroup('web'), ...inGroup('ecommerce')] },
   { id: 'software', title: 'Business Software and CRM', icon: 'Database', items: inGroup('software') },

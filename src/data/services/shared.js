@@ -196,7 +196,8 @@ export const svc = (cat, p) => {
   const o = PAGE_COPY[p.id] || {}
   // unique: true (industry, landing and software pages, 7 Dec 2026): own
   // process, no shared why block, no shared cost line or category FAQs.
-  const own = p.unique ? INDUSTRY_OWN[p.id] : null
+  // Pages can carry their own process (own), as the Morbi pages do.
+  const own = p.unique ? p.own || INDUSTRY_OWN[p.id] : null
   if (p.unique && !own?.steps) throw new Error(`industry-own.js has no steps for ${p.id}`)
   const steps = own?.steps || p.steps || o.steps || STEPS[cat]
   const lower = p.lower || lowerName(p.name)
@@ -216,7 +217,7 @@ export const svc = (cat, p) => {
       { icon: p.icon, label: 'What it is', value: p.glanceWhat },
       { icon: 'UsersThree', label: 'Who it is for', value: p.audience },
       { icon: 'Package', label: 'What you get', value: cap(`${getTitles.slice(0, -1).join(', ')} and ${getTitles.at(-1)}`) },
-      { icon: 'Globe', label: 'Where we work', value: 'From Jaipur, for clients across India and abroad, fully online' },
+      { icon: 'Globe', label: 'Where we work', value: p.whereWeWork || 'From Jaipur, for clients across India and abroad, fully online' },
       { icon: 'WhatsappLogo', label: 'How to start', value: 'Send your enquiry on WhatsApp' },
     ],
     portfolio: {

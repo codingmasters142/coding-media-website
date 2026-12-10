@@ -1,0 +1,358 @@
+/* Location pages (src/pages/LocationPage.jsx). Homepage type, colours and
+   spacing: sections use .section (80px / 48px on phones), headings use
+   .section-head, links change colour on hover and never underline. */
+.loc a:not(.btn) {
+  color: var(--c-secondary);
+  text-decoration: none;
+  transition: color 0.2s var(--ease);
+}
+
+.loc a:not(.btn):hover {
+  color: var(--c-cta);
+}
+
+/* Hero */
+.loc-hero {
+  padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem) var(--section-y);
+  background: var(--c-bg-soft);
+}
+
+.loc-hero__title {
+  max-width: 22ch;
+  margin: 0;
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  font-weight: 800;
+  color: var(--c-text);
+}
+
+.loc-hero__intro {
+  max-width: 62ch;
+  margin: 1.25rem 0 0;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+}
+
+.loc-hero__points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-weight: var(--fw-semibold);
+}
+
+.loc-hero__points li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.loc-hero__points svg {
+  color: var(--c-primary);
+  flex: none;
+}
+
+.loc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 1.75rem;
+}
+
+.loc-actions .btn--secondary svg {
+  color: var(--c-whatsapp);
+}
+
+/* Breadcrumb: flat SVG chevron between crumbs */
+.loc-crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-small);
+  color: var(--c-muted);
+}
+
+.loc-crumbs li {
+  display: inline-flex;
+  align-items: center;
+}
+
+.loc-crumbs li + li::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  margin: 0 8px;
+  background-color: var(--c-muted);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M181.66 133.66l-80 80a8 8 0 0 1-11.32-11.32L164.69 128 90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M181.66 133.66l-80 80a8 8 0 0 1-11.32-11.32L164.69 128 90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.loc .loc-crumbs a {
+  color: var(--c-muted);
+}
+
+.loc .loc-crumbs a:hover {
+  color: var(--c-primary-strong);
+}
+
+.loc-crumbs [aria-current='page'] {
+  color: var(--c-text);
+  font-weight: var(--fw-semibold);
+}
+
+/* "What you get" cards: icon and title on one line */
+.loc-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.loc-cards__item {
+  padding: 1.5rem;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-white);
+}
+
+.loc-cards__item h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.loc-cards__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--c-primary);
+  color: var(--c-white);
+}
+
+.loc-cards__item p {
+  margin: 0;
+}
+
+/* Check lists and panels */
+.loc-panel {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-white);
+}
+
+.loc-panel--narrow {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.loc-panel h3 {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+}
+
+.loc-checks {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.loc-checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.loc-checks svg {
+  flex: none;
+  margin-top: 0.2em;
+  color: var(--c-primary);
+}
+
+.loc-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+/* Quote checklist and price box */
+.loc-quote {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.loc-price {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: var(--radius);
+  background: var(--c-navy);
+  color: var(--c-white);
+}
+
+.loc-price p {
+  margin: 0;
+}
+
+.loc-price__label {
+  color: var(--c-on-dark-muted);
+  font-size: var(--fs-small);
+}
+
+.loc-price__value {
+  margin-top: 0.35rem !important;
+  font-size: 1.6rem;
+  font-weight: var(--fw-bold);
+  line-height: 1.25;
+}
+
+.loc-price__time {
+  margin: 0.35rem 0 1.25rem !important;
+  color: var(--c-on-dark-muted);
+}
+
+.loc-price .btn--primary {
+  background: var(--c-white);
+  color: var(--c-navy);
+}
+
+.loc-price .btn--primary:hover {
+  background: var(--c-bg-soft);
+  color: var(--c-navy);
+}
+
+/* Local service page links (Morbi, Kishangarh) */
+.loc-links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.loc-links-grid a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-white);
+  font-weight: var(--fw-semibold);
+}
+
+/* Related links */
+.loc-related {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1.5rem 2rem;
+}
+
+.loc-related h3,
+.loc-card h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+}
+
+.loc-list {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.loc-list a {
+  font-weight: var(--fw-semibold);
+}
+
+.loc-list li > span {
+  display: block;
+  color: var(--c-muted);
+  font-size: var(--fs-small);
+}
+
+.loc-list .loc-list__local {
+  margin-top: 0.15rem;
+}
+
+/* Directory */
+.loc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1.25rem;
+}
+
+.loc-card {
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-white);
+}
+
+@media (max-width: 900px) {
+  .loc-quote,
+  .loc-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .loc-actions .btn {
+    width: 100%;
+  }
+}
+
+/* Page-specific FAQs: open question and answer pairs, same text as the FAQPage JSON-LD */
+.loc-faq {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+}
+
+.loc-faq__item {
+  padding: 1.5rem;
+  border: 1px solid var(--c-line);
+  border-radius: 16px;
+  background: var(--c-white);
+}
+
+.loc-faq__item dt {
+  margin-bottom: 0.6rem;
+  color: var(--c-text);
+  font-weight: var(--fw-bold);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+.loc-faq__item dd {
+  margin: 0;
+  color: var(--c-text);
+  line-height: 1.65;
+}
+
+@media (max-width: 900px) {
+  .loc-faq {
+    grid-template-columns: 1fr;
+  }
+}

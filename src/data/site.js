@@ -74,6 +74,7 @@ export const ROUTES = {
   about: '/about-us/',
   careers: '/careers/',
   contact: '/contact-us/',
+  locations: '/locations/',
   blog: '/blog/', // new page, not on the old site
   faq: '/faq/', // new page (4 Dec 2026)
   privacy: '/privacy-policy/', // new page (4 Dec 2026)
@@ -92,6 +93,7 @@ export const ROUTES = {
 export const FOOTER_LINKS = [
   { label: 'Services', to: ROUTES.servicesHub },
   { label: 'Case Studies', to: ROUTES.caseStudies },
+  { label: 'Locations', to: ROUTES.locations },
   { label: 'About Us', to: ROUTES.about },
   { label: 'Careers', to: ROUTES.careers },
   { label: 'Blogs', to: ROUTES.blog },

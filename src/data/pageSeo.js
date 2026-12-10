@@ -3,6 +3,12 @@
 // crawlers that do not run JavaScript) always use the same words.
 import { ROUTES } from './site'
 
+export const LOCATIONS_SEO = {
+  path: ROUTES.locations,
+  title: 'Design Services by Location in India | Coding Media',
+  description: 'Browse Coding Media’s catalog design, website and packaging services by city and industry cluster across India.',
+}
+
 export const ABOUT_SEO = {
   path: ROUTES.about,
   title: 'About Coding Media | Jaipur Digital Agency Since 2017',

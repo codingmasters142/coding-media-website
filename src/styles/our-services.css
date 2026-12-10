@@ -16,5 +16,5 @@
 .os-cta { margin-top: 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 24px; text-align: center; }
 .os-cta p { margin: 0; font-size: 1.15rem; font-weight: 600; color: var(--c-text); }
 @media (max-width: 1024px) { .os-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 900px) { .os-hero__inner { grid-template-columns: 1fr; gap: 32px; } }
+@media (max-width: 900px) { .os-hero__inner { grid-template-columns: 1fr; gap: 32px; } .os-hero__media { order: -1; } }
 @media (max-width: 760px) { .os-grid, .os-why { grid-template-columns: 1fr; } .os-hero { padding-top: 32px; } }

@@ -90,6 +90,18 @@ export const SERVICE_CTA_IMAGES = {
   'car-service-whatsapp-agent': SOFT,
   'recruitment-screening-agent': PLOTS,
   'chemical-quotation-agent': ADITYA,
+  // Morbi location pages (10 Dec 2026).
+  'morbi-catalog-design': mockup('adarsh-udyog', 'Adarsh Udyog facade panel catalog'),
+  'morbi-website-development': AST,
+  'morbi-brochure-design': mockup('helium-foils', 'Helium Foils pharma packaging brochure'),
+  'morbi-digital-marketing': PLOTS,
+  'morbi-packaging-design': pack('cleome-skincare-gift-box-packaging', 'Cleome skincare gift box packaging'),
+  // Kishangarh location pages (10 Dec 2026).
+  'kishangarh-catalog-design': mockup('adarsh-udyog', 'Adarsh Udyog facade panel catalog'),
+  'kishangarh-website-development': ADITYA,
+  'kishangarh-brochure-design': mockup('seizo', 'Seizo Technology Solutions company profile'),
+  'kishangarh-digital-marketing': PLOTS,
+  'kishangarh-packaging-design': pack('cleome-skincare-gift-box-packaging', 'Cleome skincare gift box packaging'),
 }
 
 export const ABOUT_CTA_IMAGE = mockup('ag-light-catalogue', 'AG Light LED lighting catalog')

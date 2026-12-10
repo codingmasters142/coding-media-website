@@ -138,13 +138,26 @@ export default function ServiceDetailPage({ s }) {
               <li>
                 <Link to={ROUTES.home}>Home</Link>
               </li>
-              <li>
-                <Link to={ROUTES.services}>Services</Link>
-              </li>
-              {parent && (
-                <li>
-                  <Link to={parent.path}>{parent.name}</Link>
-                </li>
+              {s.location ? (
+                <>
+                  <li>
+                    <Link to={ROUTES.locations}>Locations</Link>
+                  </li>
+                  <li>
+                    <Link to={s.location.path}>{s.location.name}</Link>
+                  </li>
+                </>
+              ) : (
+                <>
+                  <li>
+                    <Link to={ROUTES.services}>Services</Link>
+                  </li>
+                  {parent && (
+                    <li>
+                      <Link to={parent.path}>{parent.name}</Link>
+                    </li>
+                  )}
+                </>
               )}
               <li aria-current="page">{s.crumb || s.name}</li>
             </ol>
@@ -357,6 +370,30 @@ export default function ServiceDetailPage({ s }) {
           <p className="cd-note">{s.industries.note}</p>
         </div>
       </section>
+
+      {s.areas && (
+      <section className="cd-sec" aria-labelledby="cd-areas">
+        <div className="cd-wrap">
+          <Head id="cd-areas" t={s.areas.t} sub={s.areas.sub} />
+          <ul className="cd-inds">
+            {s.areas.items.map((c) => (
+              <li key={c.label} className="cd-inds__card">
+                <span className="cd-inds__icon" aria-hidden="true">
+                  <Icon name={c.icon} size={22} />
+                </span>
+                <div>
+                  <h3>{c.label}</h3>
+                  <p>{c.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="cd-note">
+            {s.areas.note} Call or WhatsApp <a href={SITE.phoneHref}>{SITE.phone}</a>.
+          </p>
+        </div>
+      </section>
+      )}
 
       {s.why && (
       <section className="cd-sec cd-sec--why" aria-labelledby="cd-why">

@@ -175,15 +175,15 @@ export const DESIGN_SERVICES = [
       ],
     },
     costT: ['Corporate Brochure Design', 'Cost', 'in India'],
-    costSub: 'How a corporate brochure is quoted, and what moves the price up or down.',
-    costLead: 'A corporate brochure is quoted on its page count and the work behind it. A two-page leaflet costs less than a 16-page corporate brochure with written text and many photos.',
+    costSub: 'How a corporate brochure is priced, and what moves the price up or down.',
+    costLead: 'A corporate brochure is priced per page, plus the work behind it. A two-page leaflet costs less than a 16-page corporate brochure with written text and many photos.',
         costIncludes: 'the print file, the WhatsApp PDF, help with the text, basic photo editing and the editable source files',
-    // Worked example for "corporate brochure design cost". No owner price for
-    // brochures yet, so it shows the page plan and a fixed quote, not a number.
+    // Worked example for "corporate brochure design cost": 8 pages at the
+    // owner's starting rate of ₹959 per page (10 Dec 2026).
     package: {
       heading: 'Example: 8-page A4 corporate brochure',
-      totalLabel: 'Fixed quote before work starts',
-      calc: 'Priced on page count, text help and photo editing',
+      totalLabel: 'From ₹7,672',
+      calc: '8 pages × ₹959 per page, before text help or photo editing',
       plan: [
         { pages: 'Page 1', text: 'Cover with your logo, one strong photo and a contact strip' },
         { pages: 'Page 2', text: 'About the company, key figures and certifications' },
@@ -201,7 +201,7 @@ export const DESIGN_SERVICES = [
       { icon: 'Clock', label: 'Your deadline' },
     ],
     faq: [
-      { q: 'How much does corporate brochure design cost?', a: 'Corporate brochure design is priced per project. The cost depends on the number of pages, whether it is folded or bound, how much help you need with the text and photos, and your deadline. Send your details on WhatsApp and we will reply with a quote.' },
+      { q: 'How much does corporate brochure design cost?', a: 'Corporate brochure design is priced per page. The total depends on the number of pages, whether it is folded or bound, how much help you need with the text and photos, and your deadline. Send your details on WhatsApp and we will reply with a quote.' },
       { q: 'What is the difference between a brochure and a company profile?', a: 'A company profile presents your whole business: who you are, what you make or do, your facilities and your clients. A brochure is usually shorter and focuses on one product line, service or offer. Many businesses use both.' },
       { q: 'Can you write the content for my brochure?', a: 'Yes. Send us your notes, old brochure or website and we will shape them into clear, short text for each page. You review and approve the wording before the design is final.' },
       { q: 'Which size is best for a brochure?', a: 'A4 is the most common size for company profiles and product brochures. Tri-fold A4 works well for counters and events. We suggest a size based on how you plan to use it and set up the file for your printer.' },
@@ -277,7 +277,7 @@ export const DESIGN_SERVICES = [
         { icon: 'Image', title: 'Images for online stores', text: 'Pack images sized for Amazon, Flipkart and your website.' },
       ],
     },
-    costLead: 'The cost of packaging design depends on the number of packs and variants. A single label costs less than a full range of boxes in several sizes and flavours.',
+    costLead: 'Packaging design is priced per product. The total depends on how many products and variants you have. A single label costs less than a full range of boxes in several sizes and flavours.',
     costIncludes: 'the print-ready dieline files, 3D mockups, label text layout, images for online stores and the editable source files',
     factors: [
       { icon: 'Package', label: 'Number of packs' },
@@ -287,7 +287,7 @@ export const DESIGN_SERVICES = [
       { icon: 'Clock', label: 'Your deadline' },
     ],
     faq: [
-      { q: 'How much does packaging design cost?', a: 'Packaging design is priced per project. The cost depends on the number of packs, sizes and variants, the type of pack, and your deadline. Send us your product details on WhatsApp and we will reply with a quote.' },
+      { q: 'How much does packaging design cost?', a: 'Packaging design is priced per product. The total depends on the number of products, sizes and variants, the type of pack, and your deadline. Send us your product details on WhatsApp and we will reply with a fixed quote.' },
       { q: 'What is a dieline and do I need one?', a: 'A dieline is the flat outline of your box or pouch that shows where it is cut and folded. Your printer usually provides it. If you do not have one yet, tell us the pack size and we will help you get it from your printer.' },
       { q: 'Do you add the legal details on food and cosmetic labels?', a: 'Yes. We lay out the ingredients, nutrition table, MRP, batch and date spaces, barcode and other text you provide. You or your compliance adviser should confirm the wording, since rules differ by product and country.' },
       { q: 'Can you design packaging for Amazon and online stores?', a: 'Yes. Along with the print files we make pack images and mockups sized for Amazon, Flipkart, Shopify and your own website.' },
@@ -360,7 +360,7 @@ export const DESIGN_SERVICES = [
         { icon: 'BookOpen', title: 'Spine sized to your book', text: 'Spine width set from your page count and paper type.' },
       ],
     },
-    costLead: 'The cost of book cover design depends on what you need. An ebook front cover costs less than a hardcover with a dust jacket and custom illustration.',
+    costLead: 'Book design is priced per page. The total depends on what you need: an ebook front cover costs less than a hardcover with a dust jacket and custom illustration.',
     costIncludes: 'the print-ready wrap, the ebook cover, 3D mockups, back cover layout and the editable source files',
     factors: [
       { icon: 'BookOpen', label: 'Ebook, paperback or hardcover' },
@@ -370,7 +370,7 @@ export const DESIGN_SERVICES = [
       { icon: 'Clock', label: 'Your deadline' },
     ],
     faq: [
-      { q: 'How much does book cover design cost?', a: 'Book cover design is priced per book. The cost depends on whether you need an ebook cover, a paperback wrap or a hardcover, whether the cover uses a photo or a custom illustration, and your deadline. Send us your details on WhatsApp for a quote.' },
+      { q: 'How much does book cover design cost?', a: 'Book design is priced per page. The total depends on whether you need an ebook cover, a paperback wrap or a hardcover, whether the cover uses a photo or a custom illustration, and your deadline. Send us your details on WhatsApp for a quote.' },
       { q: 'Do you design covers for Amazon KDP?', a: 'Yes. We set up the paperback wrap to KDP’s size and bleed rules for your page count, and make a separate front cover for Kindle.' },
       { q: 'What do you need from me to start?', a: 'Your book title and subtitle, author name, genre, a short summary, the back cover text, your page count and trim size, and any covers you like. If you do not have all of this yet, we can start with the front cover.' },
       { q: 'Can you design covers in Hindi and other languages?', a: 'Yes. We design covers in English, Hindi and other Indian languages, using fonts that read clearly in print and online.' },

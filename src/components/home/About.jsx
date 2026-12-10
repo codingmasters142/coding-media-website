@@ -112,6 +112,11 @@ export default function About() {
             </li>
           ))}
         </ul>
+        {/* Phones and tablets: the button sits under the facts, after Pan India (owner, 7 Dec 2026) */}
+        <Button to={ROUTES.about} className="about__btn about__btn--after">
+          More about us
+          <Icon name="ArrowRight" size={18} />
+        </Button>
       </div>
     </section>
   )

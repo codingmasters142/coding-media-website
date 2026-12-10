@@ -443,6 +443,46 @@
       "footerLabel": "Packaging design in Morbi",
       "menu": false,
       "footerGroup": "morbi"
+    },
+    {
+      "id": "kishangarh-catalog-design",
+      "path": "/catalog-designing-services-kishangarh/",
+      "name": "Catalog Designing Services in Kishangarh",
+      "footerLabel": "Catalog design in Kishangarh",
+      "menu": false,
+      "footerGroup": "kishangarh"
+    },
+    {
+      "id": "kishangarh-website-development",
+      "path": "/website-development-company-kishangarh/",
+      "name": "Website Development Company in Kishangarh",
+      "footerLabel": "Website development in Kishangarh",
+      "menu": false,
+      "footerGroup": "kishangarh"
+    },
+    {
+      "id": "kishangarh-brochure-design",
+      "path": "/brochure-design-services-kishangarh/",
+      "name": "Brochure Design Services in Kishangarh",
+      "footerLabel": "Brochure design in Kishangarh",
+      "menu": false,
+      "footerGroup": "kishangarh"
+    },
+    {
+      "id": "kishangarh-digital-marketing",
+      "path": "/digital-marketing-agency-kishangarh/",
+      "name": "Digital Marketing Agency in Kishangarh",
+      "footerLabel": "Digital marketing in Kishangarh",
+      "menu": false,
+      "footerGroup": "kishangarh"
+    },
+    {
+      "id": "kishangarh-packaging-design",
+      "path": "/packaging-design-services-kishangarh/",
+      "name": "Packaging Design Services in Kishangarh",
+      "footerLabel": "Packaging design in Kishangarh",
+      "menu": false,
+      "footerGroup": "kishangarh"
     }
   ],
   "groups": [

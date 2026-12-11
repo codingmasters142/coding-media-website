@@ -10,6 +10,7 @@ import { serviceById } from '../data/services/index'
 import { serviceSchema } from '../data/services/schema'
 import { heroVisualFor } from '../data/services/heroVisuals'
 import { ctaImageFor } from '../data/ctaImages'
+import LocationLinks from '../components/catalog/LocationLinks'
 import '../styles/catalog-page.css'
 
 // Shared service page in the same design as the catalog design page.
@@ -559,6 +560,7 @@ export default function ServiceDetailPage({ s }) {
               </li>
             ))}
           </ul>
+          <LocationLinks id={s.id} />
           <p className="cd-note">
             Want to know more first? Read <Link to={ROUTES.about}>about Coding Media</Link> or{' '}
             <Link to={ROUTES.contact}>contact the team</Link>.

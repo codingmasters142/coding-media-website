@@ -1,5 +1,13 @@
 # Changelog
 
+## 11 Dec 2026: content and internal linking audit, top 4 fixes
+
+- Headings on the 10 Morbi and Kishangarh pages and /seo-service/ read correctly ("How Much Does Website Development in Morbi Cost?", "How Our SEO Process Works"). New optional `label` / `labelIn` fields in `src/data/services/shared.js`, set by the wrappers in `morbi.js` and `kishangarh.js` and on SEO in `marketing.js`.
+- /locations/morbi/ and /locations/kishangarh/ are now city hubs ("Design, Website and Marketing Services in ..."): the five local service pages with one line each, the businesses served and three hub FAQs. They no longer target the catalog keyword that /catalog-designing-services-morbi/ and /catalog-designing-services-kishangarh/ own. The two catalog FAQs moved to those service pages. URLs unchanged.
+- Service pages link to their location pages: `src/components/catalog/LocationLinks.jsx` under Related services on `ServiceDetailPage.jsx` and `CatalogDesignPage.jsx`, from `src/data/locationLinks.json` (written by `scripts/gen-service-nav.mjs` from each location's `related` list). "More in <state>" on location pages now rotates through the state and tops up with the same service family, so every location page has at least 2 in-content links (17 had only 1).
+- Related services: school website now links to school management software (it had no links in the prerendered HTML, because the header shows only 4 items per group); website development, custom website, WordPress, landing page, social media and content marketing now link to the old indexed pages /website-redesigning-service/, /static-website-designing-service/ and /digital-video-editing-service/.
+- Tests: `npm run lint`, `npm run build` (147 pages), link audit over the built HTML (no broken links, all 46 location pages linked from non-location pages, no bad headings), screenshots of /locations/morbi/ at 1366 and 390px.
+
 ## 10 Dec 2026: SEO skill audit of the location pages
 
 - Two page-specific FAQs on each of the 46 location pages, shown on the page and as FAQPage JSON-LD (`LOCATION_FAQS` in `src/data/locations.js`, `src/pages/LocationPage.jsx`, `src/styles/locations.css`, `scripts/prerender-head.mjs`).

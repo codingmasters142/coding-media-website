@@ -84,22 +84,32 @@ export const FAMILIES = {
 // study: case study slug; brief: how we lay the project out.
 const pages = [
   {
-    slug: 'morbi', city: 'Morbi', state: 'Gujarat', family: 'catalog', service: 'Tile Catalog Design', audience: 'tile manufacturers',
-    intro: 'Catalogs for Morbi tile makers that group every series by size and finish, so dealers and exporters can pick a design and order the right box quantity.',
-    hook: 'series, sizes, finishes and box details',
-    include: ['Series and design codes, with a room photo for each series', 'Sizes, thickness and surface finish, such as glossy, matt or carving', 'Pieces and square metres per box, and box weight', 'Where each tile goes: wall, floor, parking or elevation'],
-    quote: ['How many series and designs go in this edition', 'Whether you also need an export version with different packing details'],
-    related: ['tile-sanitaryware-catalog-design', 'catalog-design'],
-    brief: 'Group tiles by collection and show finish, dimensions and application beside room previews. Give dealers a compact PDF they can send when a buyer asks to see a specific range.',
+    // City hub (content audit, 11 Dec 2026): the catalog keyword belongs to
+    // /catalog-designing-services-morbi/, so this page introduces all five
+    // Morbi service pages instead of competing with one of them.
+    slug: 'morbi', city: 'Morbi', state: 'Gujarat', family: 'catalog', hub: true,
+    service: 'Design, Website and Marketing Services', audience: 'tile, sanitaryware and wall clock companies',
+    metaTitle: 'Design, Website and Marketing Services in Morbi | Coding Media',
+    metaDesc: 'Catalogs, websites, brochures, tile box packaging and digital marketing for Morbi tile, sanitaryware and wall clock companies. Served online from Jaipur.',
+    intro: 'Catalogs, websites, brochures, packaging and digital marketing for Morbi tile, sanitaryware and wall clock companies. One team plans all of it and works with you online from our Jaipur studio.',
+    hook: 'catalogs, websites, brochures, packaging and marketing',
+    include: ['Wall, floor and vitrified tile manufacturers', 'Sanitaryware makers and bathroom brands', 'Wall clock makers and brands', 'Tile traders and merchant exporters'],
+    brief: 'Products sold by series, size and box to dealers, and by the container to buyers abroad.',
+    quote: [],
+    related: ['tile-sanitaryware-catalog-design', 'catalog-design', 'website-development', 'brochure-design', 'packaging-design', 'seo'],
   },
   {
-    slug: 'kishangarh', city: 'Kishangarh', state: 'Rajasthan', family: 'catalog', service: 'Marble Catalog Design', audience: 'marble dealers and processors',
-    intro: 'Marble catalogs for Kishangarh dealers and processors, with slab photos, veining close-ups and codes that architects and buyers can quote when they ask about stock.',
-    hook: 'slab photos, codes, thickness and finish',
-    include: ['A full-slab photo and a close-up of the veining for each stone', 'Stone name, origin and your slab or lot code', 'Thickness, slab size range and finish, such as polished, honed or leather', 'Suggested uses: flooring, wall cladding or countertops'],
-    quote: ['Whether the catalog covers Indian marble, imported marble or both', 'If you want a separate stock list you can update every month'],
-    related: ['catalog-design'],
-    brief: 'Pair full-slab photos with close-ups of veining. Add slab codes, thickness and finish so architects can identify the piece they want and ask about current stock.',
+    // City hub (content audit, 11 Dec 2026), as for Morbi above.
+    slug: 'kishangarh', city: 'Kishangarh', state: 'Rajasthan', family: 'catalog', hub: true,
+    service: 'Design, Website and Marketing Services', audience: 'marble, granite and stone businesses',
+    metaTitle: 'Design, Website and Marketing Services in Kishangarh',
+    metaDesc: 'Catalogs, websites, brochures, packaging and digital marketing for Kishangarh stone traders, processors and exporters. Served online from Jaipur.',
+    intro: 'Catalogs, websites, brochures, packaging and digital marketing for Kishangarh marble, granite and stone businesses. One team plans all of it from our Jaipur studio, about two hours away, and works with you online.',
+    hook: 'catalogs, websites, brochures, packaging and marketing',
+    include: ['Indian and imported marble traders', 'Granite processors and gang saw units', 'Marble handicraft, temple and CNC carving studios', 'Stone exporters and marble powder units'],
+    brief: 'Stone sold slab by slab to architects, builders and buyers in India and abroad.',
+    quote: [],
+    related: ['catalog-design', 'handicraft-export-catalog-design', 'website-development', 'brochure-design', 'packaging-design', 'seo'],
   },
   {
     slug: 'makrana', city: 'Makrana', state: 'Rajasthan', family: 'catalog', service: 'White Marble Catalog Design', audience: 'white marble suppliers',
@@ -519,6 +529,20 @@ const pages = [
 
 // Separate local service pages that exist for a location
 // (src/data/services/morbi.js and kishangarh.js, 10 Dec 2026).
+// One line per local service, shown on the city hub page.
+export const LOCAL_SERVICE_LINES = {
+  'morbi-catalog-design': 'Tile and sanitaryware catalogs grouped by series, size and finish, as a print file and a WhatsApp PDF.',
+  'morbi-website-development': 'Websites with series pages, catalog downloads and a WhatsApp button for dealers and exporters.',
+  'morbi-brochure-design': 'Company profiles, launch leaflets and trade fair brochures.',
+  'morbi-digital-marketing': 'SEO, Google Business Profile, social media and Google Ads for tile and ceramic companies.',
+  'morbi-packaging-design': "Tile box, sanitaryware carton and wall clock box artwork on your printer's dieline.",
+  'kishangarh-catalog-design': 'Marble and granite catalogs with slab photos, veining close-ups and stone codes.',
+  'kishangarh-website-development': 'Websites with stone galleries, slab enquiries and a WhatsApp button.',
+  'kishangarh-brochure-design': 'Company profiles, stone range brochures and trade fair leaflets.',
+  'kishangarh-digital-marketing': 'SEO, Google Business Profile, slab videos and Google Ads for stone businesses.',
+  'kishangarh-packaging-design': 'Handicraft gift boxes, export crate labels, slab stickers and powder bag artwork.',
+}
+
 export const LOCAL_SERVICES = {
   morbi: ['morbi-catalog-design', 'morbi-website-development', 'morbi-brochure-design', 'morbi-digital-marketing', 'morbi-packaging-design'],
   kishangarh: ['kishangarh-catalog-design', 'kishangarh-website-development', 'kishangarh-brochure-design', 'kishangarh-digital-marketing', 'kishangarh-packaging-design'],
@@ -564,12 +588,14 @@ export const CASE_STUDY_TITLES = {
 const q = (question, answer) => ({ q: question, a: answer })
 export const LOCATION_FAQS = {
   morbi: [
-    q('How many pages does a tile catalog need?', 'It depends on your series. Most factories give each series one or two pages: a room photo, then the designs with codes, sizes and finishes. A range of 20 series usually lands between 24 and 48 pages, including the cover, index and packing table.'),
-    q('Can one catalog serve both dealers and export buyers?', 'Yes, if the packing details are kept in one table that we can swap. We design one layout and make two versions: one with your domestic box details and one with export packing, pallet counts or a different language on the cover.'),
+    q('Which service should a Morbi tile company start with?', 'Dealers and export buyers usually ask for a catalog first, so many companies start there. A website with the same series and a downloadable PDF can come next, then Google Business Profile and ads once the site is live. We can quote for one service or several together.'),
+    q('Can one team handle the catalog, website and packaging?', 'Yes. The catalog, website, brochures and boxes use the same photos, series names and brand colours, so dealers see one range. You deal with one contact on WhatsApp for all of it.'),
+    q('Do you have an office in Morbi?', 'No. Our only office is in Sanganer, Jaipur. Morbi companies work with us over WhatsApp, phone, video calls and email, and the final files reach you the same way.'),
   ],
   kishangarh: [
-    q('How do you show marble colour accurately in a catalog?', 'We ask for slab photos taken in daylight or under the same light, then colour-match them so one stone does not look warmer than the next. We add a close-up of the veining, because buyers judge marble by pattern as much as by colour.'),
-    q('Can the catalog show stock that changes every month?', 'Yes. We keep the stone pages fixed and put lot codes and slab counts on a separate stock sheet. Your team updates that sheet in a spreadsheet, and we send a fresh PDF when you need one.'),
+    q('Which service should a Kishangarh marble business start with?', 'Architects and buyers often ask for a stone catalog or stock PDF after a visit, so many traders start there. A website with the same stone pages and a Google Business Profile then helps buyers find you before they come to the market.'),
+    q('Can one team handle the catalog, website and packaging?', 'Yes. The catalog, website, brochures and gift boxes use the same stone photos, names and brand colours, so buyers see one range. You deal with one contact on WhatsApp for all of it.'),
+    q('Do you have an office in Kishangarh?', 'No. Our office is in Sanganer, Jaipur, about two hours away on NH-48. Kishangarh businesses work with us over WhatsApp, phone, video calls and email. If you would like to meet in person, say so when you enquire.'),
   ],
   makrana: [
     q('How do buyers compare Makrana marble grades in a catalog?', 'We put the qualities side by side with the same crop and lighting, and label each one with the trade name you already use. A short note on tone, veining and typical use helps a buyer shortlist before asking for a sample.'),

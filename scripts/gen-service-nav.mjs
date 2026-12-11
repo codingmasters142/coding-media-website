@@ -7,6 +7,9 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { createServer } from 'vite'
 
 const OUT = new URL('../src/data/services/nav.json', import.meta.url)
+// Location pages for each service id (from each location's related list), so
+// service pages can link to them without loading all location data.
+const LOC_OUT = new URL('../src/data/locationLinks.json', import.meta.url)
 const server = await createServer({ logLevel: 'error', server: { middlewareMode: true }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } })
 try {
   const reg = await server.ssrLoadModule('/src/data/services/index.js')
@@ -25,12 +28,23 @@ try {
     groups: reg.SERVICE_GROUPS.map((g) => ({ id: g.id, title: g.title, icon: g.icon, items: g.items.map((s) => s.id) })),
     blog: { catalogueCost: blog.catalogueCost.path, guides: blog.guidePosts.map((p) => p.path) },
   }
-  const json = `${JSON.stringify(nav, null, 2)}\n`
-  const old = await readFile(OUT, 'utf8').catch(() => '')
-  if (old !== json) {
-    await writeFile(OUT, json)
-    console.log('gen-service-nav: wrote src/data/services/nav.json')
+  const { LOCATION_PAGES } = await server.ssrLoadModule('/src/data/locations.js')
+  const locLinks = {}
+  for (const p of LOCATION_PAGES) {
+    for (const id of p.related) {
+      ;(locLinks[id] ||= []).push({ path: p.path, label: `${p.titleService || p.service} in ${p.city}`.replace(/^./, (c) => c.toUpperCase()) })
+    }
   }
+  const write = async (url, data, name) => {
+    const json = `${JSON.stringify(data, null, 2)}\n`
+    const old = await readFile(url, 'utf8').catch(() => '')
+    if (old !== json) {
+      await writeFile(url, json)
+      console.log(`gen-service-nav: wrote ${name}`)
+    }
+  }
+  await write(OUT, nav, 'src/data/services/nav.json')
+  await write(LOC_OUT, locLinks, 'src/data/locationLinks.json')
 } finally {
   await server.close()
 }

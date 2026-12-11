@@ -111,7 +111,7 @@ export const WEB_SERVICES = [
       { q: 'Will I be able to update the website myself?', a: 'Yes. We set up an easy way to edit text, images and blog posts, and show you how to use it after launch.' },
       { q: 'Do you provide hosting and domain?', a: 'We can help you buy a domain and choose hosting in your own name, then set everything up. Keeping them in your name means you always control your website.' },
     ],
-    related: ['wordpress-website', 'seo', 'website-ui'],
+    related: ['wordpress-website', 'website-redesign', 'seo'],
   }),
 
   svc('web', {
@@ -179,7 +179,7 @@ export const WEB_SERVICES = [
       { q: 'Do you offer WordPress maintenance?', a: 'Yes. We can handle updates, backups, security checks and small changes so your site stays safe and working.' },
       { q: 'Can you move my existing site to WordPress?', a: 'Yes. We can move your content to WordPress and keep your page addresses or set up redirects, so you do not lose your Google rankings.' },
     ],
-    related: ['custom-website', 'woocommerce', 'seo'],
+    related: ['custom-website', 'woocommerce', 'website-redesign'],
   }),
 
   svc('web', {

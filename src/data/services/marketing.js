@@ -29,6 +29,7 @@ export const MARKETING_SERVICES = [
     path: '/seo-service/',
     name: 'SEO Services',
     lower: 'SEO',
+    label: 'SEO',
     icon: 'MagnifyingGlass',
     short: 'Rank higher on Google and get found by buyers.',
     whyFor: 'SEO',
@@ -153,7 +154,7 @@ export const MARKETING_SERVICES = [
       { q: 'Do I need to send photos and videos?', a: 'Real photos of your products, team and work perform best, so we will ask for them. Where you have none, we design posts from your brand, offers and product details.' },
       { q: 'Which platform is right for my business?', a: 'Instagram and Facebook suit most shops, brands and local services. LinkedIn suits manufacturers, exporters and B2B services. We suggest the mix after looking at who your buyers are.' },
     ],
-    related: ['google-ads', 'content-marketing', 'brochure-design'],
+    related: ['google-ads', 'video-editing', 'content-marketing'],
   }),
 
   svc('marketing', {
@@ -287,6 +288,6 @@ export const MARKETING_SERVICES = [
       { q: 'How many blog posts should I publish each month?', a: 'Quality matters more than volume. Two to four well-researched posts a month suit most businesses. We suggest a number based on your goals and competition.' },
       { q: 'Will the content help me show up in ChatGPT and Google AI answers?', a: 'It improves your chances. We open each section with a direct answer and keep facts clear, which makes content easier for AI tools to understand. No one can guarantee AI tools will cite you.' },
     ],
-    related: ['seo', 'social-media', 'custom-website'],
+    related: ['seo', 'social-media', 'video-editing'],
   }),
 ]

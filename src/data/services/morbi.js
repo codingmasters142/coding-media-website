@@ -66,12 +66,17 @@ const MORBI_INDUSTRIES = {
 const IND = (...keys) => keys.map((k) => MORBI_INDUSTRIES[k])
 
 // Same breadcrumb parent and footer group for all five pages.
+// "catalog design in Morbi" -> "Catalog Design in Morbi" for sentence headings.
+const titleCase = (t) => t.replace(/\b([a-z])([a-z]*)/g, (w, a, b) => (w === 'in' ? w : a.toUpperCase() + b))
+const labels = (lower) => ({ labelIn: titleCase(lower), label: titleCase(lower.replace(' in Morbi', '')) })
+
 const morbi = (cat, p) =>
   industryPage(cat, 'morbi', {
     areaServed: MORBI_AREA,
     // Breadcrumb Home > Locations > Morbi (owner, 10 Dec 2026: "make it location pages").
     location: { name: 'Morbi', path: '/locations/morbi/' },
     whereWeWork: 'Serving Morbi from our Jaipur office, fully online',
+    ...labels(p.lower),
     ...p,
   })
 
@@ -198,6 +203,7 @@ export const MORBI_SERVICES = [
       q('Can you add packing and container details for export buyers?', 'Yes. Pieces per box, square metres per box, box weight and pallet or container loading can go on each series page or on one packing page at the back, using the figures you supply.'),
       q('Can you work with my printer in Morbi?', 'Yes. Tell us the printer, page size and paper, and the print file is set up to their needs. We can also send a light PDF for WhatsApp from the same design.'),
       q('Will tile colours look right in print?', 'Photos are matched to your samples as closely as screens allow. Printed colour also depends on paper and press, so check a printed proof for colour-critical series.'),
+      q('How many pages does a tile catalog need?', 'It depends on your series. Most factories give each series one or two pages: a room photo, then the designs with codes, sizes and finishes. A range of 20 series usually lands between 24 and 48 pages, including the cover, index and packing table.'),
     ],
     related: ['catalog-design', 'tile-sanitaryware-catalog-design', 'morbi-brochure-design', 'morbi-website-development', 'morbi-packaging-design', 'morbi-digital-marketing'],
     portfolioSub: 'Real catalogs we designed for clients outside Morbi. Adarsh Udyog, a building material maker, is the closest to a tile catalog.',

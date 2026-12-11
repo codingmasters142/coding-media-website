@@ -11,6 +11,7 @@ import {
   CATALOG_INDUSTRIES, CATALOG_OFFERS, CATALOG_PROBLEM, CATALOG_QUOTE_HREF, CATALOG_RELATED, CATALOG_SEO, CATALOG_STEPS,
   CATALOG_WHY, catalogSchema,
 } from '../data/catalogDesign'
+import LocationLinks from '../components/catalog/LocationLinks'
 import '../styles/catalog-page.css'
 
 // Landing page for /online-catalog-designing-service/ (live indexed URL; H1 kept
@@ -399,6 +400,7 @@ export default function CatalogDesignPage() {
               </li>
             ))}
           </ul>
+          <LocationLinks id="catalog-design" />
           <p className="cd-note">
             Want to know more first? Read <Link to={ROUTES.about}>about Coding Media</Link> or{' '}
             <Link to={ROUTES.contact}>contact the team</Link> with your questions.

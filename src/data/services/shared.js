@@ -239,10 +239,14 @@ export const svc = (cat, p) => {
       sub: 'What you can expect when you work with us.',
       items: [...COMMON_WHY, p.whyExtra || o.whyExtra || WHY_EXTRA[cat]],
     },
-    steps: { t: [`How Our ${p.name}`, 'Process', 'Works'], sub: steps.sub, items: steps.items },
-    get: { t: ["What's Included in Our", p.name, ''], ...p.get },
+    // label: the service in plain words for sentence headings ("SEO",
+    // "Website Development"); labelIn adds the place ("Website Development
+    // in Morbi"). Page names such as "Website Development Company in Morbi"
+    // break these sentences, so local pages set both.
+    steps: { t: [`How Our ${p.label || p.name}`, 'Process', 'Works'], sub: steps.sub, items: steps.items },
+    get: { t: p.labelIn ? ["What's Included in", p.labelIn, ''] : ["What's Included in Our", p.name, ''], ...p.get },
     cost: {
-      t: p.costT || ['How Much Does', p.name, 'Cost?'],
+      t: p.costT || ['How Much Does', p.labelIn || p.label || p.name, 'Cost?'],
       sub: p.costSub || `What changes the price of ${lower}, and how we quote.`,
       paras: [
         p.costLead,
@@ -258,7 +262,7 @@ export const svc = (cat, p) => {
     },
     related: { t: ['Related', 'Services', ''], sub: RELATED_SUB[cat], items: p.related },
     cta: {
-      title: `Start Your ${p.name} Project`,
+      title: `Start Your ${p.label || p.name} Project`,
       text: p.ctaText || CTA[cat].text,
       points: [{ icon: 'Clock', label: 'Reply within a few hours' }, CTA[cat].extra, { icon: 'MapPin', label: 'India and worldwide' }],
     },

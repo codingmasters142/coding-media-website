@@ -274,7 +274,7 @@ export const INDUSTRY_WEB = [
       q('Can our staff post notices and photos?', 'Yes. Your office staff get a simple admin to post circulars, holidays and event albums, and we train them at launch.'),
       q('Can the site be ready before admissions open?', 'Tell us your admission dates when you enquire. We plan the timeline around them and launch the admission pages first if the full site needs more time.'),
     ],
-    related: ['website-development', 'social-media', 'ai-chatbot'],
+    related: ['website-development', 'school-management-software', 'social-media'],
     problem: P(['Why Parents Call', 'Instead of Applying Online', ''], 'Admission season brings the same questions every day.', [
       'Parents want to know the admission process, age criteria, documents and fees before they visit.',
       'When the school website is out of date or has no admission page, every one of those questions becomes a phone call to an already busy office, and some parents simply move to the next school on their list.',

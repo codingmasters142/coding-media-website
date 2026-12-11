@@ -66,12 +66,17 @@ const KISHANGARH_INDUSTRIES = {
 const IND = (...keys) => keys.map((k) => KISHANGARH_INDUSTRIES[k])
 
 // Same footer group, area and "where we work" line for all five pages.
+// "catalog design in Kishangarh" -> "Catalog Design in Kishangarh" for sentence headings.
+const titleCase = (t) => t.replace(/\b([a-z])([a-z]*)/g, (w, a, b) => (w === 'in' ? w : a.toUpperCase() + b))
+const labels = (lower) => ({ labelIn: titleCase(lower), label: titleCase(lower.replace(' in Kishangarh', '')) })
+
 const kgh = (cat, p) =>
   industryPage(cat, 'kishangarh', {
     areaServed: KISHANGARH_AREA,
     // Breadcrumb Home > Locations > Kishangarh (owner, 10 Dec 2026: "make it location pages").
     location: { name: 'Kishangarh', path: '/locations/kishangarh/' },
     whereWeWork: 'Serving Kishangarh from our Jaipur office, about two hours away, fully online',
+    ...labels(p.lower),
     ...p,
   })
 
@@ -198,6 +203,7 @@ export const KISHANGARH_SERVICES = [
       q('Marble changes from lot to lot. How do you show that in a catalog?', 'The main catalog shows each stone as a type, with a note that colour and veining vary in natural stone. For the slabs in your yard right now, we design a short lot PDF in the same style that your team can update and send on WhatsApp.'),
       q('Do you photograph the slabs?', 'No. We work with the photos you send and clean them up for the catalog. Before you shoot, we share simple tips for slab photos: even daylight, the whole slab in frame and one close-up of the veining.'),
       q('Can prices go in a separate list?', 'Yes. Most stone traders keep prices out of the catalog because rates change. We design a separate price list or rate card in the same style, so the catalog stays valid for longer.'),
+      q('How do you show marble colour accurately in a catalog?', 'We ask for slab photos taken in daylight or under the same light, then colour-match them so one stone does not look warmer than the next. We add a close-up of the veining, because buyers judge marble by pattern as much as by colour.'),
     ],
     related: ['catalog-design', 'handicraft-export-catalog-design', 'kishangarh-brochure-design', 'kishangarh-website-development', 'kishangarh-packaging-design', 'kishangarh-digital-marketing'],
     portfolioSub: 'Real catalogs we designed for clients outside Kishangarh. Adarsh Udyog, a building material maker, is the closest to a stone catalog.',

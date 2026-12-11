@@ -310,6 +310,6 @@ export const UIUX_SERVICES = [
       { q: 'What is the difference between a landing page and a website?', a: 'A website has many pages for many visitors. A landing page has one page, one offer and one action, which makes it better at turning ad clicks into enquiries.' },
       { q: 'Can the landing page run on my existing domain?', a: 'Yes. We can put it on a page of your current site or on a subdomain, depending on how your site is hosted.' },
     ],
-    related: ['google-ads', 'website-ui', 'social-media'],
+    related: ['google-ads', 'website-ui', 'static-website'],
   }),
 ]

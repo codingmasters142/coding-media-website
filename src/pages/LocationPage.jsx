@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import Seo from '../components/ui/Seo'
 import Button from '../components/ui/Button'
 import Icon from '../components/ui/Icon'
-import { LOCATION_PAGES, FAMILIES, LOCAL_SERVICES, CASE_STUDY_TITLES, LOCATION_FAQS } from '../data/locations'
+import { LOCATION_PAGES, FAMILIES, LOCAL_SERVICES, LOCAL_SERVICE_LINES, CASE_STUDY_TITLES, LOCATION_FAQS } from '../data/locations'
 import { LOCATIONS_SEO } from '../data/pageSeo'
 import { ROUTES, SITE } from '../data/site'
 import { navService } from '../data/services/nav'
@@ -116,6 +116,21 @@ export function LocationsIndex() {
   )
 }
 
+// Up to 4 other location pages: the next ones in the same state, wrapping
+// round, so every page in a state is linked from its neighbours (content
+// audit, 11 Dec 2026: taking the first 4 left most pages with one link in).
+// States with fewer pages are topped up with the next pages of the same
+// service family.
+function nearbyPages(page) {
+  const after = (list) => {
+    const i = list.indexOf(page)
+    return [...list.slice(i + 1), ...list.slice(0, i)]
+  }
+  const sameState = after(LOCATION_PAGES.filter((p) => p.state === page.state))
+  const sameFamily = after(LOCATION_PAGES.filter((p) => p.family === page.family || p === page)).filter((p) => p.state !== page.state)
+  return [...sameState, ...sameFamily].slice(0, 4)
+}
+
 export default function LocationPage() {
   const { city } = useParams()
   const page = LOCATION_PAGES.find(({ path }) => path === `/locations/${city}/`)
@@ -125,7 +140,7 @@ export default function LocationPage() {
   const Noun = page.noun.replace(/\b\w/g, (c) => c.toUpperCase())
   const isJaipur = page.slug === 'jaipur'
   const related = page.related.map(navService).filter(Boolean)
-  const nearby = LOCATION_PAGES.filter((p) => p.state === page.state && p.slug !== page.slug).slice(0, 4)
+  const nearby = nearbyPages(page)
   const local = (LOCAL_SERVICES[page.slug] || []).map(navService).filter(Boolean)
   const quoteItems = [...fam.quote, ...page.quote]
   const short = page.titleService || page.service
@@ -143,10 +158,12 @@ export default function LocationPage() {
           </h1>
           <p className="loc-hero__intro">{page.intro}</p>
           <ul className="loc-hero__points">
-            <li>
-              <Icon name="CheckCircle" size={18} />
-              {page.time}
-            </li>
+            {!page.hub && (
+              <li>
+                <Icon name="CheckCircle" size={18} />
+                {page.time}
+              </li>
+            )}
             <li>
               <Icon name="MapPin" size={18} />
               {isJaipur ? 'Studio in Sanganer, Jaipur' : `Jaipur studio, working with ${page.city} online`}
@@ -165,6 +182,43 @@ export default function LocationPage() {
         </div>
       </section>
 
+      {page.hub ? (
+        <>
+          <section className="section" aria-labelledby="loc-local">
+            <div className="container">
+              <Head
+                id="loc-local"
+                title="Our Services in"
+                accent={page.city}
+                desc={`Each service has its own ${page.city} page with prices, work samples and FAQs. Ask for a quote on one service or several.`}
+              />
+              <ul className="loc-cards">
+                {local.map((sv) => (
+                  <li key={sv.id} className="loc-cards__item">
+                    <h3>
+                      <span className="loc-cards__icon">
+                        <Icon name="CheckCircle" size={20} />
+                      </span>
+                      <Link to={sv.path}>{sv.name}</Link>
+                    </h3>
+                    <p>{LOCAL_SERVICE_LINES[sv.id]}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          <section className="section section--tint" aria-labelledby="loc-include">
+            <div className="container">
+              <Head id="loc-include" title="Businesses We Work With in" accent={page.city} desc={page.brief} />
+              <div className="loc-panel loc-panel--narrow">
+                <Checks items={page.include} />
+              </div>
+            </div>
+          </section>
+        </>
+      ) : (
+        <>
       <section className="section" aria-labelledby="loc-receive">
         <div className="container">
           <Head id="loc-receive" title="What You Get With" accent={short} desc={`Every ${page.noun} we make for ${page.audience} includes these four parts.`} />
@@ -223,28 +277,7 @@ export default function LocationPage() {
           </div>
         </div>
       </section>
-
-      {local.length > 0 && (
-        <section className="section section--tint" aria-labelledby="loc-local">
-          <div className="container">
-            <Head
-              id="loc-local"
-              title="All Our Services in"
-              accent={page.city}
-              desc={`This page covers ${page.service.toLowerCase()}. Each service below has its own ${page.city} page with prices, work samples and FAQs.`}
-            />
-            <ul className="loc-links-grid">
-              {local.map((s) => (
-                <li key={s.id}>
-                  <Link to={s.path}>
-                    {s.name}
-                    <Icon name="ArrowRight" size={16} />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        </>
       )}
 
       {faqs.length > 0 && (
@@ -252,8 +285,8 @@ export default function LocationPage() {
           <div className="container">
             <Head
               id="loc-faq"
-              title={`${short} Questions From`}
-              accent={page.city}
+              title={page.hub ? 'Questions From' : `${short} Questions From`}
+              accent={page.hub ? `${page.city} Businesses` : page.city}
               desc={`Short answers to what ${page.audience} ask before they send a brief.`}
             />
             <dl className="loc-faq">
@@ -305,7 +338,7 @@ export default function LocationPage() {
               </div>
             )}
             <div>
-              <h3>More in {page.state}</h3>
+              <h3>{nearby.every((p) => p.state === page.state) ? `More in ${page.state}` : 'More locations'}</h3>
               <ul className="loc-list">
                 {nearby.map((p) => (
                   <li key={p.path}>

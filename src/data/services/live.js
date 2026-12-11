@@ -93,7 +93,7 @@ export const LIVE_SERVICES = [
       { q: 'Will my website work on mobile phones?', a: 'Yes. Every site is designed for phones first and tested on phones, tablets and desktops before launch.' },
       { q: 'Do you provide hosting, domain and maintenance?', a: 'We help you buy a domain and hosting in your own name, set everything up and offer maintenance plans for updates, backups and small changes.' },
     ],
-    related: ['wordpress-website', 'e-commerce-website-design', 'seo'],
+    related: ['wordpress-website', 'static-website', 'website-redesign'],
   }),
 
   svc('web', {

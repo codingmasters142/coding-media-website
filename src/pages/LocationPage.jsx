@@ -7,6 +7,7 @@ import { LOCATIONS_SEO } from '../data/pageSeo'
 import { ROUTES, SITE } from '../data/site'
 import { navService } from '../data/services/nav'
 import { PROJECTS } from '../data/projects'
+import { HERO_VISUALS } from '../data/services/heroVisuals'
 import NotFoundPage from './NotFoundPage'
 import '../styles/locations.css'
 
@@ -117,6 +118,23 @@ export function LocationsIndex() {
   )
 }
 
+// Hero picture (owner, 12 Dec 2026: the right side of the hero was empty on
+// desktop). Real client work only: the first related service whose hero
+// picture shows our own work, else one per service family.
+const FAMILY_PICTURE = {
+  catalog: 'lighting-catalog-design',
+  industrial: 'industrial-catalogue-design',
+  website: 'app-ui',
+  brochure: 'brochure-design',
+  packaging: 'packaging-design',
+}
+const isRealWork = (v) => v && /(designed|built) by Coding Media/.test(v.alt)
+
+function heroPicture(page) {
+  const id = page.related.find((r) => isRealWork(HERO_VISUALS[r]))
+  return HERO_VISUALS[id] || HERO_VISUALS[FAMILY_PICTURE[page.family]]
+}
+
 // Real catalogs from projects.js (covers only), for every catalog design
 // location page (owner, 12 Dec 2026). The page's own case study comes first.
 const CATALOGS = PROJECTS.filter((p) => p.page?.kind === 'Catalog')
@@ -190,6 +208,7 @@ export default function LocationPage() {
   const quoteItems = [...fam.quote, ...page.quote]
   const short = page.titleService || page.service
   const faqs = LOCATION_FAQS[page.slug] || []
+  const pic = heroPicture(page)
   const showWork = SHOWS_CATALOGS.includes(page.family)
   // Sections alternate white and tint in the order they render.
   let bgIndex = 0
@@ -200,34 +219,49 @@ export default function LocationPage() {
       <Seo title={page.title} description={page.description} path={page.path} />
 
       <section className="loc-hero" aria-labelledby="loc-title">
-        <div className="container">
-          <Crumbs city={page.city} />
-          <h1 id="loc-title" className="loc-hero__title">
-            <span className="text-accent">{page.service}</span> in {page.city}
-          </h1>
-          <p className="loc-hero__intro">{page.intro}</p>
-          <ul className="loc-hero__points">
-            {!page.hub && (
+        <div className={`container${pic ? ' loc-hero__grid' : ''}`}>
+          <div className="loc-hero__text">
+            <Crumbs city={page.city} />
+            <h1 id="loc-title" className="loc-hero__title">
+              <span className="text-accent">{page.service}</span> in {page.city}
+            </h1>
+            <p className="loc-hero__intro">{page.intro}</p>
+            <ul className="loc-hero__points">
+              {!page.hub && (
+                <li>
+                  <Icon name="CheckCircle" size={18} />
+                  {page.time}
+                </li>
+              )}
               <li>
-                <Icon name="CheckCircle" size={18} />
-                {page.time}
+                <Icon name="MapPin" size={18} />
+                {isJaipur ? 'Studio in Sanganer, Jaipur' : `Jaipur studio, working with ${page.city} online`}
               </li>
-            )}
-            <li>
-              <Icon name="MapPin" size={18} />
-              {isJaipur ? 'Studio in Sanganer, Jaipur' : `Jaipur studio, working with ${page.city} online`}
-            </li>
-          </ul>
-          <div className="loc-actions">
-            <Button to={ROUTES.contact} size="lg">
-              Project Enquiry
-              <Icon name="ArrowRight" size={18} />
-            </Button>
-            <Button href={SITE.whatsappHref} variant="secondary" size="lg" target="_blank" rel="noopener noreferrer">
-              <Icon name="WhatsappLogo" size={18} />
-              Chat on WhatsApp
-            </Button>
+            </ul>
+            <div className="loc-actions">
+              <Button to={ROUTES.contact} size="lg">
+                Project Enquiry
+                <Icon name="ArrowRight" size={18} />
+              </Button>
+              <Button href={SITE.whatsappHref} variant="secondary" size="lg" target="_blank" rel="noopener noreferrer">
+                <Icon name="WhatsappLogo" size={18} />
+                Chat on WhatsApp
+              </Button>
+            </div>
           </div>
+          {pic && (
+            <figure className="loc-hero__photo">
+              <img
+                src={pic.src}
+                srcSet={`${pic.srcSmall} 640w, ${pic.src} ${pic.width}w`}
+                sizes="(max-width: 900px) 1px, 520px"
+                width={pic.width}
+                height={pic.height}
+                alt={pic.alt}
+                decoding="async"
+              />
+            </figure>
+          )}
         </div>
       </section>
 

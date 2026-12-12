@@ -1,5 +1,11 @@
 # Changelog
 
+## 12 Dec 2026: hero picture on location pages (desktop)
+
+- All 46 location pages show a real-work picture beside the hero text above 900px (the right side was empty, owner 12 Dec 2026). The picture is the hero image of the first related service that shows our own client work (`HERO_VISUALS` in `src/data/services/heroVisuals.js`), else one per family (catalog: AG Light, industrial: AS Technology, website: four live client sites, brochure: Helium Foils, packaging: Cleome). At 900px and below the hero stays text only.
+- Files: `src/pages/LocationPage.jsx`, `src/styles/locations.css`.
+- Tests: eslint, `npm run build` (picture in the prerendered HTML of all 46 pages), screenshots of /locations/meerut/ at 1366, 1024 and 390px and /locations/pune-pimpri-chinchwad/ at 1366px.
+
 ## 12 Dec 2026: catalog design portfolio on the catalog location pages
 
 - The 30 catalog and industrial location pages (/locations/<slug>/ with family `catalog` or `industrial`, including the Morbi and Kishangarh hubs) now show a "Catalog Design Portfolio" section: the six real catalog covers from `src/data/projects.js` (the page's own case study first), plain cards with no link, then a "Chat on WhatsApp" enquiry box. Pictures show on desktop, tablet (2 columns) and phones (1 column). Owner request, 12 Dec 2026.

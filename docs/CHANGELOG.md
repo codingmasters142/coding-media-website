@@ -1,5 +1,13 @@
 # Changelog
 
+## 12 Dec 2026: catalog design portfolio on the catalog location pages
+
+- The 30 catalog and industrial location pages (/locations/<slug>/ with family `catalog` or `industrial`, including the Morbi and Kishangarh hubs) now show a "Catalog Design Portfolio" section: the six real catalog covers from `src/data/projects.js` (the page's own case study first), plain cards with no link, then a "Chat on WhatsApp" enquiry box. Pictures show on desktop, tablet (2 columns) and phones (1 column). Owner request, 12 Dec 2026.
+- Section backgrounds on location pages now alternate white and tint in render order (`bg()` in `LocationPage.jsx`), so the new section fits in.
+- The service pages for catalog design (online catalog, industrial, electrical, mattress, furniture, lighting, textile, tile and sanitaryware, handicraft export, Morbi and Kishangarh) already had a portfolio with pictures; unchanged.
+- Files: `src/pages/LocationPage.jsx`, `src/styles/locations.css`.
+- Tests: `npx eslint src/pages/LocationPage.jsx`, `npm run build` (30 location pages carry the section in the prerendered HTML), screenshots of /locations/makrana/ and /locations/morbi/ at 1366 and 390px.
+
 ## 11 Dec 2026: content and internal linking audit, top 4 fixes
 
 - Headings on the 10 Morbi and Kishangarh pages and /seo-service/ read correctly ("How Much Does Website Development in Morbi Cost?", "How Our SEO Process Works"). New optional `label` / `labelIn` fields in `src/data/services/shared.js`, set by the wrappers in `morbi.js` and `kishangarh.js` and on SEO in `marketing.js`.

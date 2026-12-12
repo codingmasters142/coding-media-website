@@ -356,3 +356,109 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Catalog design portfolio (12 Dec 2026): real catalog covers, plain cards
+   with no link, then a WhatsApp enquiry box. Pictures show on every screen. */
+.loc-work {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.loc-work__item figure {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  border-radius: 16px;
+  background: var(--c-white);
+}
+
+.loc-work__item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.loc-work__item figcaption {
+  padding: 1.1rem 1.25rem 1.25rem;
+}
+
+.loc-work__item h3 {
+  margin: 0 0 0.35rem;
+  color: var(--c-text);
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+
+.loc-work__item p {
+  margin: 0;
+  color: var(--c-text);
+  line-height: 1.55;
+}
+
+.loc-work__ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-top: 2rem;
+  padding: 1.5rem 1.75rem;
+  border: 1px solid var(--c-line);
+  border-radius: 16px;
+  background: var(--c-white);
+}
+
+.loc-work__ask p {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--c-text);
+  line-height: 1.6;
+}
+
+.loc-work__ask strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 1.15rem;
+}
+
+.loc .btn.btn--whatsapp {
+  border-color: var(--c-whatsapp);
+  background: var(--c-whatsapp);
+  color: #fff;
+}
+
+.loc .btn.btn--whatsapp:hover {
+  border-color: var(--c-whatsapp-hover);
+  background: var(--c-whatsapp-hover);
+}
+
+@media (max-width: 1024px) {
+  .loc-work {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .loc-work {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .loc-work__ask {
+    padding: 1.25rem;
+  }
+
+  .loc-work__ask .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

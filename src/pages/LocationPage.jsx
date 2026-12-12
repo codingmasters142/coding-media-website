@@ -6,6 +6,7 @@ import { LOCATION_PAGES, FAMILIES, LOCAL_SERVICES, LOCAL_SERVICE_LINES, CASE_STU
 import { LOCATIONS_SEO } from '../data/pageSeo'
 import { ROUTES, SITE } from '../data/site'
 import { navService } from '../data/services/nav'
+import { PROJECTS } from '../data/projects'
 import NotFoundPage from './NotFoundPage'
 import '../styles/locations.css'
 
@@ -116,6 +117,50 @@ export function LocationsIndex() {
   )
 }
 
+// Real catalogs from projects.js (covers only), for every catalog design
+// location page (owner, 12 Dec 2026). The page's own case study comes first.
+const CATALOGS = PROJECTS.filter((p) => p.page?.kind === 'Catalog')
+const SHOWS_CATALOGS = ['catalog', 'industrial']
+
+function CatalogPortfolio({ page, bg }) {
+  const items = [...CATALOGS].sort((a, b) => (b.slug === page.study) - (a.slug === page.study))
+  return (
+    <section className={`section${bg}`} aria-labelledby="loc-portfolio">
+      <div className="container">
+        <Head
+          id="loc-portfolio"
+          title="Catalog Design"
+          accent="Portfolio"
+          desc={`Real catalogs we designed for manufacturers and exporters. Your ${page.city} catalog gets the same care with photos, codes and sizes.`}
+        />
+        <ul className="loc-work">
+          {items.map((p) => (
+            <li key={p.slug} className="loc-work__item">
+              <figure>
+                <img src={p.cover.src} width={p.cover.width} height={p.cover.height} loading="lazy" decoding="async" alt={p.cover.alt} />
+                <figcaption>
+                  <h3>{p.title}</h3>
+                  <p>{p.industry}</p>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+        <div className="loc-work__ask">
+          <p>
+            <strong>Want a catalog like this for your business?</strong>
+            Send your product list on WhatsApp and get a price and delivery date.
+          </p>
+          <Button href={SITE.whatsappHref} variant="whatsapp" target="_blank" rel="noopener noreferrer">
+            <Icon name="WhatsappLogo" size={18} />
+            Chat on WhatsApp
+          </Button>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 // Up to 4 other location pages: the next ones in the same state, wrapping
 // round, so every page in a state is linked from its neighbours (content
 // audit, 11 Dec 2026: taking the first 4 left most pages with one link in).
@@ -145,6 +190,10 @@ export default function LocationPage() {
   const quoteItems = [...fam.quote, ...page.quote]
   const short = page.titleService || page.service
   const faqs = LOCATION_FAQS[page.slug] || []
+  const showWork = SHOWS_CATALOGS.includes(page.family)
+  // Sections alternate white and tint in the order they render.
+  let bgIndex = 0
+  const bg = () => (bgIndex++ % 2 ? ' section--tint' : '')
 
   return (
     <div className="loc">
@@ -184,7 +233,7 @@ export default function LocationPage() {
 
       {page.hub ? (
         <>
-          <section className="section" aria-labelledby="loc-local">
+          <section className={`section${bg()}`} aria-labelledby="loc-local">
             <div className="container">
               <Head
                 id="loc-local"
@@ -208,7 +257,7 @@ export default function LocationPage() {
             </div>
           </section>
 
-          <section className="section section--tint" aria-labelledby="loc-include">
+          <section className={`section${bg()}`} aria-labelledby="loc-include">
             <div className="container">
               <Head id="loc-include" title="Businesses We Work With in" accent={page.city} desc={page.brief} />
               <div className="loc-panel loc-panel--narrow">
@@ -216,10 +265,11 @@ export default function LocationPage() {
               </div>
             </div>
           </section>
+          {showWork && <CatalogPortfolio page={page} bg={bg()} />}
         </>
       ) : (
         <>
-      <section className="section" aria-labelledby="loc-receive">
+      <section className={`section${bg()}`} aria-labelledby="loc-receive">
         <div className="container">
           <Head id="loc-receive" title="What You Get With" accent={short} desc={`Every ${page.noun} we make for ${page.audience} includes these four parts.`} />
           <ul className="loc-cards">
@@ -238,7 +288,9 @@ export default function LocationPage() {
         </div>
       </section>
 
-      <section className="section section--tint" aria-labelledby="loc-include">
+      {showWork && <CatalogPortfolio page={page} bg={bg()} />}
+
+      <section className={`section${bg()}`} aria-labelledby="loc-include">
         <div className="container">
           <Head id="loc-include" title="What to Include in Your" accent={`${page.city} ${Noun}`} desc={page.brief} />
           {page.split ? (
@@ -258,7 +310,7 @@ export default function LocationPage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="loc-quote">
+      <section className={`section${bg()}`} aria-labelledby="loc-quote">
         <div className="container">
           <Head id="loc-quote" title="What We Need to" accent={`Quote Your ${Noun}`} desc="Send these on WhatsApp or email. We reply with the scope, the price and a delivery date." />
           <div className="loc-quote">
@@ -281,7 +333,7 @@ export default function LocationPage() {
       )}
 
       {faqs.length > 0 && (
-        <section className={`section${local.length > 0 ? '' : ' section--tint'}`} aria-labelledby="loc-faq">
+        <section className={`section${bg()}`} aria-labelledby="loc-faq">
           <div className="container">
             <Head
               id="loc-faq"
@@ -301,7 +353,7 @@ export default function LocationPage() {
         </section>
       )}
 
-      <section className={`section${local.length > 0 ? ' section--tint' : ''}`} aria-labelledby="loc-work">
+      <section className={`section${bg()}`} aria-labelledby="loc-work">
         <div className="container">
           <Head
             id="loc-work"

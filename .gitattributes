@@ -1,0 +1,3 @@
+# Written by scripts/gen-service-nav.mjs; keep LF so a build does not show them as changed
+src/data/locationLinks.json text eol=lf
+src/data/services/nav.json text eol=lf

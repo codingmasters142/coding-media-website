@@ -37,7 +37,8 @@ try {
   }
   const write = async (url, data, name) => {
     const json = `${JSON.stringify(data, null, 2)}\n`
-    const old = await readFile(url, 'utf8').catch(() => '')
+    // Ignore CRLF from a Windows checkout, or every build marks the file changed
+    const old = (await readFile(url, 'utf8').catch(() => '')).replace(/\r\n/g, '\n')
     if (old !== json) {
       await writeFile(url, json)
       console.log(`gen-service-nav: wrote ${name}`)

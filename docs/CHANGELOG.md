@@ -1,5 +1,17 @@
 # Changelog
 
+## 13 Dec 2026: build no longer marks locationLinks.json as changed; location SEO map
+
+- `scripts/gen-service-nav.mjs` ignores CRLF line endings when it compares the old file, so a build on a Windows checkout no longer rewrites `src/data/locationLinks.json` and blocks `npm run deploy` ("commit your changes first"). New `.gitattributes` keeps both generated JSON files LF.
+- New `docs/LOCATION_SEO_MAP.md`: audit of the 46 location pages against the owner's two SEO, GEO and AI-search briefs, master keyword map, content plan and the decisions needed from the owner. Draft; nothing in it is implemented yet.
+- Tests: `node scripts/gen-service-nav.mjs` leaves `git status` clean; location pages measured on the `ec90eb6` build (30 of 46 over 3,000 characters).
+
+## 13 Dec 2026: "catalog design company" keyword on the catalog page
+
+- /online-catalog-designing-service/: title "Catalog Design Company & Services in India | ₹959/Page", new meta description, hero intro, "Why Choose Coding Media as Your Catalog Design Company?" heading and a new FAQ "How do I choose a catalog design company?" (also in the FAQPage schema). URL and H1 unchanged. Owner request, 13 Dec 2026.
+- Files: `src/data/catalogDesign.js` (commit `ec90eb6`).
+- Tests: eslint, `npm run build`, `npm run check:seo` (148 pages, 0 issues), new title, meta, heading and FAQ checked in the prerendered HTML and on the live page.
+
 ## 12 Dec 2026: hero picture on location pages (desktop)
 
 - All 46 location pages show a real-work picture beside the hero text above 900px (the right side was empty, owner 12 Dec 2026). The picture is the hero image of the first related service that shows our own client work (`HERO_VISUALS` in `src/data/services/heroVisuals.js`), else one per family (catalog: AG Light, industrial: AS Technology, website: four live client sites, brochure: Helium Foils, packaging: Cleome). At 900px and below the hero stays text only.

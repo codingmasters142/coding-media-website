@@ -12,14 +12,15 @@ import { PROJECTS } from './projects'
 // a studio to design a product catalog for print and WhatsApp PDF, working
 // online. Primary keyword: online catalog designing service. Secondary:
 // catalog design service, product catalog design, PDF catalog design, digital
-// catalog for WhatsApp, catalog design company, catalog redesign.
+// catalog for WhatsApp, catalog design company (in title, meta, intro and
+// a heading since 13 Dec 2026, owner), catalog redesign.
 // Kept apart from /brochure-design-service/ (company profiles and brochures)
 // and /catalog-website-development-service/ (catalog as a website).
 export const CATALOG_SEO = {
   path: '/online-catalog-designing-service/',
-  title: 'Product Catalog Design Services in India | ₹959/Page',
+  title: 'Catalog Design Company & Services in India | ₹959/Page',
   description:
-    'Product catalog design services for manufacturers and exporters at ₹959 per page. An 8-page catalog costs ₹7,672 with print file and WhatsApp PDF. Get a quote.',
+    'Catalog design company for manufacturers and exporters in India. Product catalog design services at ₹959 per page, with print file and WhatsApp PDF. Get a quote.',
   // Real catalog from the AG Light case study, cropped to 1200x630.
   image: '/brand/og/online-catalog-designing-service.jpg',
   imageAlt: 'AG Light LED lighting catalog designed by Coding Media: cover page between two product table pages',
@@ -57,7 +58,7 @@ export const CATALOG_PACKAGE = {
 export const CATALOG_HERO = {
   // Kept short on purpose (owner, 3 Dec 2026): one short paragraph, three points.
   intro:
-    'Coding Media is an online catalog designing service for manufacturers, wholesalers and exporters across India. You get a print-ready catalog and a PDF to send on WhatsApp.',
+    'Coding Media is a catalog design company with an online catalog designing service for manufacturers, wholesalers and exporters across India. You get a print-ready catalog and a PDF to send on WhatsApp.',
   points: ['Delivery from 1 week', 'Print-ready file and WhatsApp PDF', 'Product pages with codes, sizes and prices'],
   image: {
     // Real client work (owner, 4 Dec 2026: the old magazine mockup was not a catalog).
@@ -137,7 +138,7 @@ export const CATALOG_INDUSTRIES = {
 }
 
 export const CATALOG_WHY = {
-  t: ['Why Choose', 'Coding Media', 'for Catalog Design?'],
+  t: ['Why Choose', 'Coding Media', 'as Your Catalog Design Company?'],
   sub: 'What you can expect when Coding Media designs your catalog.',
   items: [
     { icon: 'BookOpen', title: 'Real catalogs you can check', text: 'Six catalog case studies on this site show the actual pages, from LED lighting to steel fabrication, so you can judge the work before you call.' },
@@ -229,6 +230,10 @@ export const CATALOG_FAQS = {
     {
       q: 'How long does it take to design a product catalog?',
       a: 'A short catalog is ready from 1 week. Beyond that, it depends mostly on the number of pages and products, and on how quickly content and feedback come in. A short price list moves faster than a catalog with hundreds of products. The timeline is agreed with you before the work starts.',
+    },
+    {
+      q: 'How do I choose a catalog design company?',
+      a: 'Ask to see real catalogs the company has designed, not mockups. The price per page and what you get (print file, WhatsApp PDF, source files) should be in writing before work starts, and you should be able to check drafts on WhatsApp. This site shows six real catalog case studies, and you get a fixed quote before any work begins.',
     },
     {
       q: 'What do I need to send to get started?',

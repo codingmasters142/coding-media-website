@@ -496,3 +496,74 @@
     display: none;
   }
 }
+
+/* Industry overview, sample hero caption and closing enquiry box
+   (owner's SEO and GEO briefs, 13 Dec 2026). */
+.loc-overview {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.loc-overview p {
+  margin: 0 0 1rem;
+  line-height: 1.7;
+}
+
+.loc-overview p:last-child {
+  margin-bottom: 0;
+}
+
+/* Owner-supplied sample catalog layouts are 3:2; show them whole. */
+.loc-hero__photo--sample img {
+  aspect-ratio: 3 / 2;
+}
+
+.loc-hero__photo figcaption {
+  margin-top: 0.6rem;
+  color: var(--c-text);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.loc-work__item h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.loc-work__item h3 a:hover {
+  color: var(--c-primary-strong);
+}
+
+.loc-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid var(--c-line);
+  border-radius: 16px;
+  background: var(--c-white);
+}
+
+.loc-cta > div:first-child {
+  max-width: 60ch;
+}
+
+.loc-cta__title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+  line-height: 1.25;
+}
+
+.loc-cta p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+  .loc-cta .loc-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

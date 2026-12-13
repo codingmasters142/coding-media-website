@@ -12,6 +12,7 @@
 // Rendered by src/pages/LocationPage.jsx and prerendered by
 // scripts/prerender-head.mjs. Prices come from services/pricing.js.
 import { SERVICE_PRICING, priceLabel, timeLabel } from './services/pricing'
+import { LOCATION_CONTENT } from './locationContent'
 
 const s = (title, text) => ({ title, text })
 
@@ -586,7 +587,7 @@ export const CASE_STUDY_TITLES = {
 // each trade, so no two location pages share the same body copy. Shown on the
 // page and used for its FAQPage JSON-LD (scripts/prerender-head.mjs).
 const q = (question, answer) => ({ q: question, a: answer })
-export const LOCATION_FAQS = {
+const BASE_FAQS = {
   morbi: [
     q('Which service should a Morbi tile company start with?', 'Dealers and export buyers usually ask for a catalog first, so many companies start there. A website with the same series and a downloadable PDF can come next, then Google Business Profile and ads once the site is live. We can quote for one service or several together.'),
     q('Can one team handle the catalog, website and packaging?', 'Yes. The catalog, website, brochures and boxes use the same photos, series names and brand colours, so dealers see one range. You deal with one contact on WhatsApp for all of it.'),
@@ -774,3 +775,8 @@ export const LOCATION_FAQS = {
     q('Can wholesale buyers place enquiries online?', 'Yes. The form asks for quantity, delivery location and how often they need supply, and it sends the request to your phone or email.'),
   ],
 }
+
+// The page's own FAQs, then the extra ones in src/data/locationContent.js.
+export const LOCATION_FAQS = Object.fromEntries(
+  Object.keys({ ...BASE_FAQS, ...LOCATION_CONTENT }).map((slug) => [slug, [...(BASE_FAQS[slug] || []), ...(LOCATION_CONTENT[slug]?.faqs || [])]]),
+)

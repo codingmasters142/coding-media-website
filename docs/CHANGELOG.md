@@ -1,5 +1,13 @@
 # Changelog
 
+## 13 Dec 2026: location pages, new sections and sample catalog pictures
+
+- Every location page now has more than 3,000 characters of text (3,742 to 6,522; before, 16 were under). New `src/data/locationContent.js`: an industry overview, four business benefits, three more FAQs and a closing line for the 16 website, brochure and packaging pages (Nashik, Namakkal, Guntur, Baddi, Kannauj, Sriperumbudur, Ratnagiri-Sindhudurg, Sivakasi, Rourkela, Kolhapur, Chennai, Belagavi, Hyderabad, Bharuch-Ankleshwar, Noida, Pune), plus a six-step process and "Why Choose Coding Media" (verified facts only) on all 44 non-hub pages, and a "Start Your ... Project" box with Project Enquiry and WhatsApp on all 46. The extra FAQs are merged into `LOCATION_FAQS`, so the FAQPage schema matches the page.
+- The 16 non-catalog pages show real work of their own type from the homepage portfolio (live client websites, brochures, packaging); live website cards link to the client's site.
+- The 30 catalog and industrial pages use the owner's sample catalog layouts (13 Dec 2026) as the desktop hero picture, labelled "Sample catalog layout" (`public/brand/location-heroes/`, see `docs/ASSET_SOURCES.md`).
+- Shared process copy run through the humanizer.
+- Files: `src/data/locationContent.js` (new), `src/data/locations.js`, `src/pages/LocationPage.jsx`, `src/styles/locations.css`, `public/brand/location-heroes/` (60 files), `docs/ASSET_SOURCES.md`.
+
 ## 13 Dec 2026: build no longer marks locationLinks.json as changed; location SEO map
 
 - `scripts/gen-service-nav.mjs` ignores CRLF line endings when it compares the old file, so a build on a Windows checkout no longer rewrites `src/data/locationLinks.json` and blocks `npm run deploy` ("commit your changes first"). New `.gitattributes` keeps both generated JSON files LF.

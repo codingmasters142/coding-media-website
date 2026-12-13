@@ -89,3 +89,7 @@ Sample illustrations until real project screens exist; alt text says "Sample". R
 ## Icons (6 Dec 2026)
 
 All site icons are [Flaticon UIcons](https://www.flaticon.com/uicons) 3.3.1, from the npm package `@flaticon/flaticon-uicons` (free Flaticon licence, which requires crediting Flaticon: "Icon credits" section of the Terms and Conditions page; the owner did not want it in the footer). Only the glyphs listed in `scripts/uicons/map.py` are converted from the package's font files into SVG paths (`src/components/ui/icons/fill.js`, `line.js`) with `scripts/uicons/gen.py`; the package itself is not installed or shipped. Free icons only, no Flaticon Premium (owner, 6 Dec 2026).
+
+## Location page sample catalogs (13 Dec 2026)
+
+`public/brand/location-heroes/<slug>.webp` (800x533) and `<slug>-640.webp`: one sample catalog layout (printed cover and open spread) for each of the 30 catalog and industrial location pages. Supplied by the owner on 13 Dec 2026 as PNG files named `<slug>-catalog-hero.png`, converted to WebP with Pillow. They are designed samples, not client work: the alt text starts with "Sample" and the picture carries the caption "Sample catalog layout". Never use them in a portfolio section. Listed in `LOCATION_HEROES` in `src/data/locationContent.js`.

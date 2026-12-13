@@ -8,6 +8,8 @@ import { ROUTES, SITE } from '../data/site'
 import { navService } from '../data/services/nav'
 import { PROJECTS } from '../data/projects'
 import { HERO_VISUALS } from '../data/services/heroVisuals'
+import { HOME_PORTFOLIO } from '../data/portfolio'
+import { LOCATION_CONTENT, LOCATION_HEROES, WHY_POINTS, processSteps } from '../data/locationContent'
 import NotFoundPage from './NotFoundPage'
 import '../styles/locations.css'
 
@@ -131,8 +133,72 @@ const FAMILY_PICTURE = {
 const isRealWork = (v) => v && /(designed|built) by Coding Media/.test(v.alt)
 
 function heroPicture(page) {
+  // Owner-supplied sample catalog layout for this city (13 Dec 2026), labelled as a sample.
+  if (LOCATION_HEROES.has(page.slug)) {
+    return {
+      sample: true,
+      src: `/brand/location-heroes/${page.slug}.webp`,
+      srcSmall: `/brand/location-heroes/${page.slug}-640.webp`,
+      width: 800,
+      height: 533,
+      alt: `Sample ${(page.titleService || page.service).toLowerCase()} layout: printed catalog cover and open pages`,
+    }
+  }
   const id = page.related.find((r) => isRealWork(HERO_VISUALS[r]))
   return HERO_VISUALS[id] || HERO_VISUALS[FAMILY_PICTURE[page.family]]
+}
+
+// Real website, brochure and packaging work for the other location pages
+// (homepage portfolio cards, src/data/portfolio.js). Only live website cards
+// link, to the client's site; the rest are plain pictures.
+const WORK_TITLE = { website: 'Website Design', brochure: 'Brochure Design', packaging: 'Packaging Design' }
+
+function WorkPortfolio({ page, bg }) {
+  const items = HOME_PORTFOLIO.items.filter((c) => c.type === page.family)
+  if (!items.length) return null
+  return (
+    <section className={`section${bg}`} aria-labelledby="loc-portfolio">
+      <div className="container">
+        <Head
+          id="loc-portfolio"
+          title={WORK_TITLE[page.family]}
+          accent="Portfolio"
+          desc={`Real ${page.noun} work for our clients. Your ${page.city} project is planned the same way, around what your buyers check.`}
+        />
+        <ul className="loc-work">
+          {items.map((c) => (
+            <li key={c.key} className="loc-work__item">
+              <figure>
+                <img src={c.image.src} width={c.image.width} height={c.image.height} loading="lazy" decoding="async" alt={c.image.alt} />
+                <figcaption>
+                  <h3>{c.href ? <a href={c.href} target="_blank" rel="noopener noreferrer">{c.title}</a> : c.title}</h3>
+                  <p>{c.line}</p>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+function IconCards({ items }) {
+  return (
+    <ul className="loc-cards">
+      {items.map((item) => (
+        <li key={item.title} className="loc-cards__item">
+          <h3>
+            <span className="loc-cards__icon">
+              <Icon name={item.icon || 'CheckCircle'} size={20} />
+            </span>
+            {item.title}
+          </h3>
+          <p>{item.text}</p>
+        </li>
+      ))}
+    </ul>
+  )
 }
 
 // Real catalogs from projects.js (covers only), for every catalog design
@@ -210,6 +276,8 @@ export default function LocationPage() {
   const faqs = LOCATION_FAQS[page.slug] || []
   const pic = heroPicture(page)
   const showWork = SHOWS_CATALOGS.includes(page.family)
+  const extra = LOCATION_CONTENT[page.slug]
+  const helps = page.family === 'packaging' ? 'Good Packaging' : `a ${Noun}`
   // Sections alternate white and tint in the order they render.
   let bgIndex = 0
   const bg = () => (bgIndex++ % 2 ? ' section--tint' : '')
@@ -250,7 +318,7 @@ export default function LocationPage() {
             </div>
           </div>
           {pic && (
-            <figure className="loc-hero__photo">
+            <figure className={`loc-hero__photo${pic.sample ? ' loc-hero__photo--sample' : ''}`}>
               <img
                 src={pic.src}
                 srcSet={`${pic.srcSmall} 640w, ${pic.src} ${pic.width}w`}
@@ -260,6 +328,7 @@ export default function LocationPage() {
                 alt={pic.alt}
                 decoding="async"
               />
+              {pic.sample && <figcaption>Sample catalog layout</figcaption>}
             </figure>
           )}
         </div>
@@ -303,6 +372,24 @@ export default function LocationPage() {
         </>
       ) : (
         <>
+      {extra && (
+        <section className={`section${bg()}`} aria-labelledby="loc-overview">
+          <div className="container">
+            <Head
+              id="loc-overview"
+              title="What Buyers Check Before Contacting"
+              accent={`${page.city} Suppliers`}
+              desc={`The ${page.city} industry in brief, and what its buyers want to see.`}
+            />
+            <div className="loc-overview">
+              {extra.overview.map((p) => (
+                <p key={p.slice(0, 24)}>{p}</p>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       <section className={`section${bg()}`} aria-labelledby="loc-receive">
         <div className="container">
           <Head id="loc-receive" title="What You Get With" accent={short} desc={`Every ${page.noun} we make for ${page.audience} includes these four parts.`} />
@@ -322,7 +409,21 @@ export default function LocationPage() {
         </div>
       </section>
 
-      {showWork && <CatalogPortfolio page={page} bg={bg()} />}
+      {showWork ? <CatalogPortfolio page={page} bg={bg()} /> : <WorkPortfolio page={page} bg={bg()} />}
+
+      {extra && (
+        <section className={`section${bg()}`} aria-labelledby="loc-benefits">
+          <div className="container">
+            <Head
+              id="loc-benefits"
+              title={`How ${helps} Helps`}
+              accent={`${page.city} Businesses`}
+              desc="What changes for your sales team and for the buyers you send it to."
+            />
+            <IconCards items={extra.benefits} />
+          </div>
+        </section>
+      )}
 
       <section className={`section${bg()}`} aria-labelledby="loc-include">
         <div className="container">
@@ -361,6 +462,30 @@ export default function LocationPage() {
               </Button>
             </aside>
           </div>
+        </div>
+      </section>
+
+      <section className={`section${bg()}`} aria-labelledby="loc-process">
+        <div className="container">
+          <Head
+            id="loc-process"
+            title={`How Your ${Noun} Project`}
+            accent="Works"
+            desc={`Six steps from first message to final files, all handled online with ${page.city} clients.`}
+          />
+          <IconCards items={processSteps(page.family)} />
+        </div>
+      </section>
+
+      <section className={`section${bg()}`} aria-labelledby="loc-why">
+        <div className="container">
+          <Head
+            id="loc-why"
+            title="Why Choose"
+            accent="Coding Media"
+            desc="Facts you can check before you send a brief."
+          />
+          <IconCards items={WHY_POINTS} />
         </div>
       </section>
         </>
@@ -437,6 +562,29 @@ export default function LocationPage() {
                   <Link to={ROUTES.locations}>All locations</Link>
                 </li>
               </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className={`section${bg()}`} aria-labelledby="loc-cta">
+        <div className="container">
+          <div className="loc-cta">
+            <div>
+              <h2 id="loc-cta" className="loc-cta__title">
+                Start Your <span className="text-accent">{page.hub ? `${page.city} Project` : `${Noun} Project`}</span>
+              </h2>
+              <p>{extra?.cta || 'Send your details on WhatsApp or through the enquiry form, and get a fixed price and delivery date before any work starts.'}</p>
+            </div>
+            <div className="loc-actions">
+              <Button to={ROUTES.contact} size="lg">
+                Project Enquiry
+                <Icon name="ArrowRight" size={18} />
+              </Button>
+              <Button href={SITE.whatsappHref} variant="whatsapp" size="lg" target="_blank" rel="noopener noreferrer">
+                <Icon name="WhatsappLogo" size={18} />
+                Chat on WhatsApp
+              </Button>
             </div>
           </div>
         </div>

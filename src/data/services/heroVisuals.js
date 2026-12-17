@@ -57,6 +57,8 @@ HERO_VISUALS['electrical-catalogue-design'] = h('electrical-catalogue-design', '
 // The Soft Comfort brochure picture was too low-resolution (600x480, blurry), so
 // this page shows the sharp Nakhtal home furniture catalog instead (7 Dec 2026).
 HERO_VISUALS['mattress-catalogue-design'] = h('furniture-catalog-design', 'Nakhtal Furniture The Living Collection catalog designed by Coding Media: printed covers with a sofa set', { width: 666, height: 533 })
+HERO_VISUALS['digital-catalog-design'] = h('lighting-catalog-design', 'AG Light LED lighting catalog designed by Coding Media: printed cover next to the Hanging Light Series spread')
+HERO_VISUALS['luxury-catalog-lookbook-design'] = h('furniture-catalog-design', 'Nakhtal Furniture The Living Collection catalog designed by Coding Media: printed covers with a sofa set', { width: 666, height: 533 })
 HERO_VISUALS['company-profile-design'] = h('company-profile-design', 'Intellibyte Digital Systems company profile designed by Coding Media: printed covers', { width: 666, height: 533 })
 
 // Industry pages (6 Dec 2026): pictures made from our own client work, or the

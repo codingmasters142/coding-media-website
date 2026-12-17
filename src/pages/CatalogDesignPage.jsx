@@ -241,7 +241,7 @@ export default function CatalogDesignPage() {
                 <span className="cd-card__icon">
                   <Icon name={o.icon} size={24} />
                 </span>
-                <h3>{o.title}</h3>
+                <h3>{o.to ? <Link to={o.to}>{o.title}</Link> : o.title}</h3>
                 <p>{o.text}</p>
               </li>
             ))}

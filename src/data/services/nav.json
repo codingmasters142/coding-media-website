@@ -103,6 +103,22 @@
       "footerGroup": "brochure"
     },
     {
+      "id": "digital-catalog-design",
+      "path": "/digital-catalog-design-service/",
+      "name": "Digital Catalog Design",
+      "footerLabel": "Digital catalog design",
+      "menu": false,
+      "footerGroup": "catalog"
+    },
+    {
+      "id": "luxury-catalog-lookbook-design",
+      "path": "/luxury-catalog-lookbook-design-service/",
+      "name": "Luxury Catalog and Lookbook Design",
+      "footerLabel": "Luxury catalog and lookbook design",
+      "menu": false,
+      "footerGroup": "catalog"
+    },
+    {
       "id": "custom-website",
       "path": "/custom-website-development-service/",
       "name": "Custom Website Development"

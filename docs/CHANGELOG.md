@@ -1,5 +1,14 @@
 # Changelog
 
+## 17 Dec 2026: catalog keyword coverage, digital and luxury catalog pages
+
+- Owner's catalog keyword lists checked against all pages. /online-catalog-designing-service/: "Types of Catalog Design" now covers B2B and wholesale, digital and interactive e-catalogs, WhatsApp catalogs, price lists and price guides, modern and minimalist layouts and luxury catalogs and lookbooks (9 types, three linking to their own pages), plus 3 new FAQs (B2B and wholesale, digital-only catalogs, price lists).
+- New footer-only pages (`menu: false`, footer group catalog) in `src/data/services/landing.js`: /digital-catalog-design-service/ (interactive PDF e-catalog, WhatsApp catalog, flipbook-ready, digital wholesale catalog, interactive product presentation; ₹959 per page) and /luxury-catalog-lookbook-design-service/ (Custom quote, no owner price). Only real work in the portfolios; the luxury page says there is no jewellery or fashion lookbook in the portfolio yet. Flipbook hosting is not promised: the PDF is made for flipbook viewers and the client uploads it to their own account.
+- Owner rule, 17 Dec 2026: no duplicate content or pages. The new pages have their own "what you get" lists and FAQs; the main page points to them in one line instead of repeating them. A sentence check against the other catalog pages finds only the shared template lines used on every service page.
+- `public/sitemap.xml` has the two new URLs (150 in all).
+- Files: `src/data/catalogDesign.js`, `src/pages/CatalogDesignPage.jsx`, `src/data/services/landing.js`, `pricing.js`, `industry-own.js`, `heroVisuals.js`, `src/data/ctaImages.js`, `public/sitemap.xml`.
+- Tests: eslint, `npm run build` (150 pages), `npm run check:seo` (0 issues), both pages and the catalog types section checked in the browser, no console errors.
+
 ## 13 Dec 2026: location pages, new sections and sample catalog pictures
 
 - Every location page now has more than 3,000 characters of text (3,742 to 6,522; before, 16 were under). New `src/data/locationContent.js`: an industry overview, four business benefits, three more FAQs and a closing line for the 16 website, brochure and packaging pages (Nashik, Namakkal, Guntur, Baddi, Kannauj, Sriperumbudur, Ratnagiri-Sindhudurg, Sivakasi, Rourkela, Kolhapur, Chennai, Belagavi, Hyderabad, Bharuch-Ankleshwar, Noida, Pune), plus a six-step process and "Why Choose Coding Media" (verified facts only) on all 44 non-hub pages, and a "Start Your ... Project" box with Project Enquiry and WhatsApp on all 46. The extra FAQs are merged into `LOCATION_FAQS`, so the FAQPage schema matches the page.

@@ -68,6 +68,8 @@ export const SERVICE_CTA_IMAGES = {
   'industrial-catalogue-design': mockup('microtek-transformers', 'Microtek Transformers brochure'),
   'electrical-catalogue-design': mockup('ag-light-catalogue', 'AG Light LED lighting catalog'),
   'mattress-catalogue-design': mockup('nakhtal-living', 'Nakhtal Living catalog'),
+  'digital-catalog-design': mockup('ag-light-catalogue', 'AG Light LED lighting catalog'),
+  'luxury-catalog-lookbook-design': mockup('nakhtal-living', 'Nakhtal Living catalog'),
   'company-profile-design': mockup('intellibyte', 'Intellibyte company profile'),
   'label-design': pack('one-mint-mouth-freshener-sachets', 'One Mint mouth freshener sachet labels'),
   // Industry pages (6 Dec 2026)

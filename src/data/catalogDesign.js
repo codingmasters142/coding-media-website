@@ -105,11 +105,14 @@ export const CATALOG_OFFERS = {
   sub: 'Pick the format your buyers use. Many clients order a print catalog and a WhatsApp PDF together.',
   items: [
     { icon: 'BookOpen', title: 'Product catalogs', text: 'Product pages with photos, codes, sizes and prices in one grid that repeats page after page, so buyers can scan a large range quickly.' },
-    { icon: 'Gear', title: 'Industrial and technical catalogs', text: 'Machines, parts and materials with specification tables, section drawings and model numbers that engineers and purchase teams can compare side by side.' },
-    { icon: 'FilePdf', title: 'Digital PDF catalogs', text: 'A light PDF that opens fast on a phone, with tap-to-call, WhatsApp, email and website links on every page for buyers who order on mobile.' },
+    { icon: 'Handshake', title: 'B2B and wholesale catalogs', text: 'Codes, pack sizes, minimum order quantities and dealer details laid out for trade buyers who reorder, with the wholesale rates kept in a separate price list if you prefer.' },
+    { icon: 'Gear', title: 'Industrial and technical catalogs', text: 'Machines, parts and materials with specification tables and model numbers that engineers and purchase teams can compare side by side.', to: '/industrial-catalogue-design-service/' },
     { icon: 'Globe', title: 'Export catalogs', text: 'Clear English layouts for importers and trade fairs, with your company profile, certifications and export markets on the opening pages.' },
-    { icon: 'Receipt', title: 'Price lists', text: 'Short price lists with codes and rates that are easy to update each season, sent with your catalog or on their own to dealers.' },
-    { icon: 'ArrowsClockwise', title: 'Catalog redesign', text: 'A new layout for an old or cluttered catalog. Products are regrouped, photos cleaned up and pages rebuilt so new and old items fit one system.' },
+    { icon: 'DeviceMobile', title: 'Digital and interactive e-catalogs', text: 'Screen-first catalogs for buyers who never see paper. Covered on its own page, with formats and prices.', to: '/digital-catalog-design-service/' },
+    { icon: 'WhatsappLogo', title: 'WhatsApp product catalogs', text: 'Every print catalog also comes as a smaller copy for dealers to forward from their phones.' },
+    { icon: 'Receipt', title: 'Price lists and price guides', text: 'Codes and rates in tables that are easy to update each season, sent with your catalog or on their own to dealers.' },
+    { icon: 'Layout', title: 'Modern and minimalist layouts', text: 'Clean pages with more white space, fewer colours and one strong photo per product, for a new catalog or a redesign of an old, cluttered one.' },
+    { icon: 'Diamond', title: 'Luxury catalogs and lookbooks', text: 'Fewer products per page and bigger photos, for premium ranges. Covered on its own page.', to: '/luxury-catalog-lookbook-design-service/' },
   ],
 }
 
@@ -246,6 +249,18 @@ export const CATALOG_FAQS = {
     {
       q: 'What file formats will I receive?',
       a: 'You get three things: a print-ready PDF in CMYK with bleed, a light PDF for WhatsApp and email, and the editable source files. If your printer asks for a different setup, share their requirements and the print file is prepared to match.',
+    },
+    {
+      q: 'Do you design B2B and wholesale product catalogs?',
+      a: 'Yes. A B2B or wholesale catalog lists each product with its code, pack size and minimum order quantity, so trade buyers can reorder without calling. Dealer rates can sit in the catalog or in a separate price list that you update each season without changing the catalog.',
+    },
+    {
+      q: 'Do you also design digital-only catalogs?',
+      a: 'Yes. If your buyers only ever open the catalog on a phone, it can be designed for the screen from the start rather than shrunk from a print file. The digital catalog design page explains the formats and what is included.',
+    },
+    {
+      q: 'Can you design a price list or price guide with the catalog?',
+      a: 'Yes. The price list uses the same codes and design as the catalog, laid out as tables by range. Keeping it separate means you can change rates without reprinting the catalog.',
     },
     {
       q: 'Can you redesign my existing catalog?',

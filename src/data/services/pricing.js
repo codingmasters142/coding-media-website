@@ -245,6 +245,19 @@ export const SERVICE_PRICING = {
     title: 'Electrical Product Catalog Design | ₹959 per Page',
     desc: 'Electrical product catalog design for lighting, cable, switchgear and panel makers: product tables and specifications. ₹959 per page. Get a quote on WhatsApp.',
   },
+  // Keyword pages (owner, 17 Dec 2026). Digital catalogs are catalog design
+  // at the owner's per-page rate; luxury catalogs and lookbooks have no owner
+  // price yet, so they show "Custom quote".
+  'digital-catalog-design': {
+    from: CAT_PAGE, per: 'page', time: '1 week',
+    title: 'Digital Catalog & E-Catalog Design | ₹959 per Page',
+    desc: 'Digital product catalog design: interactive PDF e-catalogs with clickable links, made for WhatsApp, phones and flipbook viewers. ₹959 per page. Get a quote.',
+  },
+  'luxury-catalog-lookbook-design': {
+    from: null, time: '1 week',
+    title: 'Luxury Catalog and Lookbook Design Services | Coding Media',
+    desc: 'Luxury catalog and lookbook design for jewellery, fashion, furniture and home décor brands: editorial layouts, print file and PDF. Ask for a custom quote.',
+  },
   'mattress-catalogue-design': {
     from: CAT_PAGE, per: 'page', time: '1 week',
     title: 'Mattress Catalog Design Services | ₹959 per Page',

@@ -42,6 +42,29 @@ export const INDUSTRY_OWN = {
     },
     pricePages: 36,
   },
+  'digital-catalog-design': {
+    steps: {
+      sub: 'How a product range becomes an e-catalog buyers can tap through on a phone.',
+      items: [
+        s('Plan the screen version', 'You send your product list and photos and say where the catalog will be read: WhatsApp, email, a flipbook link or your website.'),
+        s('Design for the screen', 'Pages are laid out so text and prices are readable on a phone, with one product grid used throughout.'),
+        s('Add the links', 'A clickable contents page, links to each section, and tap-to-call, WhatsApp, email and website buttons are added and tested.'),
+        s('Check and hand over', 'You check every page and link. You get the interactive PDF, a print version if you need one, and the editable files.'),
+      ],
+    },
+    pricePages: 12,
+  },
+  'luxury-catalog-lookbook-design': {
+    steps: {
+      sub: 'How a premium collection becomes a catalog or lookbook that sells the look as well as the product.',
+      items: [
+        s('Agree the mood', 'You share the collection, your best photos and two or three catalogs or lookbooks you admire, and we agree the look before any page is designed.'),
+        s('Choose the hero pages', 'The strongest photos are picked for full-page and opening spreads; product detail pages follow in a quieter grid.'),
+        s('Set the type and finish', 'Fonts, spacing and paper or finish notes for the printer are fixed so the catalog feels premium in the hand.'),
+        s('Proof and deliver', 'You check names, codes and prices. You get the print-ready file, a PDF to share and the editable files.'),
+      ],
+    },
+  },
   'mattress-catalogue-design': {
     steps: {
       sub: 'How a mattress range becomes a catalog that helps a dealer close a sale.',

@@ -339,4 +339,510 @@ export const LOCATION_CONTENT = {
     ],
     cta: 'Send your part families, processes and machine list for a website plan and a fixed price.',
   },
+  // Catalog location pages (owner's SEO brief, 17 Dec 2026): general, public
+  // facts about each cluster; no client, office or result is claimed.
+  makrana: {
+    overview: [
+      'Makrana, in Nagaur district, has been quarried for white marble for centuries, and the stone in the Taj Mahal came from here. Today the town supplies slabs, tiles, temple work, murtis and inlay to builders, architects and temple trusts across India.',
+      'Buyers usually see the stone on a phone first. They want to know the quality or trade name, how white and how veined it is, the sizes and thickness you cut, and the finishes you offer. A catalog that shows every quality the same way saves a trip to the yard.',
+    ],
+    benefits: [
+      s('Qualities compared fairly', 'Each grade photographed with the same light, so buyers see real differences in whiteness and veining.'),
+      s('Temple trusts and architects served', 'Slab pages for builders, a separate section for temple and inlay work.'),
+      s('Fewer yard visits for samples', 'Sizes, thickness and finishes are clear before a buyer travels.'),
+      s('A name buyers remember', 'Your firm’s name on the cover, not just “Makrana marble”.'),
+    ],
+    faqs: [
+      q('How many pages does a Makrana marble catalog usually need?', 'Most suppliers start with 8 to 16 pages: a cover, a page on the company and the quarry, one page per quality or a pair of qualities per spread, and a final page for sizes and contact details. At ₹599 per page, a 12-page catalog costs ₹7,188.'),
+      q('Can the catalog show slabs that change from block to block?', 'Yes. Natural stone varies, so each quality page says that the photo is a representative piece. Many suppliers keep a separate WhatsApp stock list for the slabs in the yard this week.'),
+      q('Is a catalog useful for murti and handicraft orders?', 'Yes. Murtis, jaalis and inlay pieces get their own pages with height, finish and a note on custom orders, so temple committees can shortlist before they call.'),
+    ],
+    cta: 'Send your marble qualities, sizes and a few yard photos, and get a page plan and a fixed price for your catalog.',
+  },
+  jalore: {
+    overview: [
+      'Jalore is one of Rajasthan’s main granite processing centres. Gangsaws and cutting units here turn blocks into slabs, tiles and monument stone for builders across India and for export buyers.',
+      'A granite buyer compares colour, grain and finish across many suppliers. They also ask about slab sizes, thickness, edge profiles and how stock is packed for the truck or container. When these answers sit in a catalog, the first call is about the order, not about basics.',
+    ],
+    benefits: [
+      s('Colours side by side', 'Every granite shown at the same scale so buyers can tell close shades apart.'),
+      s('Export questions answered', 'Packing, container loading and sizes on one page for overseas buyers.'),
+      s('Ready for dealer counters', 'Printed copies for showrooms and a PDF for builders and contractors.'),
+      s('Monument and tile ranges kept apart', 'Each product line has its own section, so the right buyer finds it.'),
+    ],
+    faqs: [
+      q('Should a granite catalog include prices?', 'Most Jalore suppliers leave prices out because rates move with block cost and size. A short rate sheet sent on WhatsApp works better, and the catalog stays usable for longer.'),
+      q('Can the catalog show granite in finished rooms?', 'Yes, if you have photos from real projects. Application photos sit next to the close-up, so buyers see the colour in a kitchen or floor as well as on a slab.'),
+      q('How do you photograph polished granite without glare?', 'Usually you send the photos, and we advise on angle and light before the shoot. Reflections are cleaned up in editing, but the stone colour itself is never changed.'),
+    ],
+    cta: 'Send your granite colours, slab sizes and finishes for a catalog plan and a fixed price.',
+  },
+  jhalawar: {
+    overview: [
+      'Jhalawar and the nearby Ramganj Mandi belt are where most Kota stone is mined and dressed. The limestone is used for flooring in homes, factories, schools and paving, and buyers come from across India.',
+      'Kota stone looks similar from supplier to supplier, so buyers decide on colour, finish, size and price. A clear catalog shows the green and brown shades, the natural, polished and leather finishes, and the sizes you cut, so a contractor can order without a site visit.',
+    ],
+    benefits: [
+      s('Finishes buyers can tell apart', 'Natural, polished and other finishes shown on the same stone.'),
+      s('Sizes and thickness in one table', 'Contractors read the options at a glance.'),
+      s('Project photos for trust', 'Floors and paving you supplied, placed next to the raw stone.'),
+      s('A stronger name in a common product', 'Your own brand on every page sets you apart from traders.'),
+    ],
+    faqs: [
+      q('Who uses a Kota stone catalog?', 'Contractors, builders, architects and building material dealers. Dealers often keep a printed copy at the counter, and contractors use the PDF on site with the client.'),
+      q('Can you design a small catalog for a new Kota stone unit?', 'Yes. A 6 to 8 page catalog with colours, finishes, sizes and contact details is enough to start. More project pages can be added as you complete work.'),
+      q('Can the catalog show other stones we sell?', 'Yes. Sandstone, granite or marble you trade can sit in a later section, so Kota stone stays the main focus.'),
+    ],
+    cta: 'Send your Kota stone shades, finishes and sizes, and get a fixed price for your catalog.',
+  },
+  khurja: {
+    overview: [
+      'Khurja, in Bulandshahr district, is one of India’s oldest pottery towns. Its units make ceramic tableware, crockery, decorative pottery and also ceramic insulators for the electrical trade.',
+      'Tableware buyers are hotels, restaurants, retailers and corporate gifting firms. They look at shape, glaze, size and how many pieces come in a set, and many ask whether a design is microwave or dishwasher safe. A catalog with these details turns a sample request into an order.',
+    ],
+    benefits: [
+      s('Sets shown as buyers use them', 'Plates, bowls and cups styled together, with piece counts.'),
+      s('Hotel and retail ranges separated', 'Each buyer goes straight to the section made for them.'),
+      s('Care and use details on the page', 'Oven, microwave and dishwasher notes where you provide them.'),
+      s('Corporate gifting enquiries', 'Gift sets and logo options make the catalog useful for gifting firms.'),
+    ],
+    faqs: [
+      q('What sizes should a ceramic tableware catalog list?', 'Diameter or length for plates and platters, capacity in millilitres for cups and bowls, and the piece count of each set. Weight helps buyers who ship in bulk.'),
+      q('Can you design a catalog for our insulator range too?', 'Yes, but as a separate catalog. Electrical buyers need ratings and drawings, which do not belong next to dinner sets.'),
+      q('How long does a tableware catalog take?', 'A catalog with ready photos takes about one week for a short range. Larger ranges or new photo editing take longer; the timeline is fixed in your quote.'),
+    ],
+    cta: 'Send your tableware range and photos, and get a fixed price for your catalog.',
+  },
+  firozabad: {
+    overview: [
+      'Firozabad is known across India as the glass city. Its furnaces and workshops make bangles, glassware, decorative glass items, lighting glass and gift pieces for wholesalers, retailers and exporters.',
+      'Glass is hard to sell from a phone photo, because colour, clarity and finish are lost easily. Buyers want clean photos, sizes and capacities, colour options and how each item is packed. A good catalog shows all of this without making every piece look the same.',
+    ],
+    benefits: [
+      s('Clear, accurate product photos', 'Glass shown on clean backgrounds with true colour.'),
+      s('Range by product type', 'Bangles, tumblers, decor and lighting each get their own section.'),
+      s('Packing details for wholesalers', 'Pieces per box and carton notes beside each item.'),
+      s('Export-ready version', 'An English catalog for importers and trade fairs.'),
+    ],
+    faqs: [
+      q('Can bangles and glassware be in one catalog?', 'They can, but buyers are usually different. Many Firozabad firms keep one catalog per trade, which keeps each one shorter and easier to forward.'),
+      q('Do you edit glass photos for the catalog?', 'Basic cleanup is included: background, dust and reflections. Colours are matched to the real product, because buyers return goods that look different.'),
+      q('Can we show colour options without photographing every one?', 'Yes. One main photo per item with colour swatches below it is common, as long as the swatches are matched to real samples.'),
+    ],
+    cta: 'Send your glass product list and photos for a catalog plan and a fixed price.',
+  },
+  tiruppur: {
+    overview: [
+      'Tiruppur is India’s best-known knitwear cluster. Its units make T-shirts, polo shirts, innerwear, babywear and sportswear, and a large share goes to brands and retailers abroad.',
+      'Knitwear buyers check fabric, GSM, sizes, colours, minimum order quantities and the certifications a unit holds. Brands also want to see the factory. A catalog that answers these questions helps a merchandiser shortlist you before the sampling stage.',
+    ],
+    benefits: [
+      s('Styles with full specs', 'Fabric, GSM, sizes and colours on every style page.'),
+      s('Factory and compliance pages', 'Capacity, machines and certifications you hold, up front.'),
+      s('Private label made clear', 'Label, tag and packing options shown for brand buyers.'),
+      s('Quick seasonal updates', 'Editable files so new styles are added each season.'),
+    ],
+    faqs: [
+      q('Should a knitwear catalog show the factory?', 'Yes, if you can. Brand buyers want proof of capacity: knitting, dyeing or stitching photos, machine counts and certifications you actually hold. One or two pages is enough.'),
+      q('How do you show size charts in a knitwear catalog?', 'One standard size chart per product type, placed once in each section, rather than repeated on every page. Custom size sets are noted as available on request.'),
+      q('Can the catalog be sent to buyers before a trade fair?', 'Yes. A digital PDF is ready before the printed copies, so you can email it to buyers ahead of the show and bring print copies to the stand.'),
+    ],
+    cta: 'Send your styles, fabrics and factory photos, and get a fixed price for your knitwear catalog.',
+  },
+  ludhiana: {
+    overview: [
+      'Ludhiana is Punjab’s largest industrial city and the centre of India’s woollen hosiery trade. Its units make sweaters, thermals, socks, shawls and knitwear for winter, alongside a large bicycle and auto parts industry.',
+      'Hosiery sales follow the season. Distributors and retailers book winter stock months ahead, and they compare designs, sizes, fabrics and pack quantities. A catalog that reaches them early, in print and on WhatsApp, helps you get into their order list first.',
+    ],
+    benefits: [
+      s('Ready before booking season', 'A planned timeline so the catalog reaches buyers on time.'),
+      s('Design codes buyers can order by', 'Every style has a code, size range and colour options.'),
+      s('Pack details for distributors', 'Pieces per pack and per carton beside each design.'),
+      s('Men, women and kids kept separate', 'Each range is easy to find and forward.'),
+    ],
+    faqs: [
+      q('What does a hosiery catalog cost in Ludhiana?', 'Catalog design costs ₹599 per page. A 20-page winter catalog therefore costs ₹11,980, and the page count depends on how many designs you place on each page.'),
+      q('Can you design catalogs for our bicycle parts range too?', 'Yes, as a separate industrial catalog with part numbers and specifications, laid out the way the industrial catalog design page describes.'),
+      q('How many designs fit on one catalog page?', 'Usually four to six for hosiery, with photo, code, sizes and colours. Fewer per page looks more premium; more per page keeps the catalog short.'),
+    ],
+    cta: 'Send your season’s designs and pack details, and get a fixed price before the booking season.',
+  },
+  panipat: {
+    overview: [
+      'Panipat is one of India’s largest home furnishing and textile recycling centres. Its weavers and exporters make blankets, rugs, bath mats, cushion covers, curtains and throws for importers and retailers in many countries.',
+      'Importers buy by collection, size, material and price band, and they often want custom colours. A catalog that groups products into clear collections, with sizes, composition and packing, helps their buying teams pick ranges for the next season.',
+    ],
+    benefits: [
+      s('Collections buyers can pick from', 'Products grouped by theme and season, not just by item.'),
+      s('Composition and care on each page', 'Material, weight and wash care where you provide them.'),
+      s('Custom options made clear', 'Colours, sizes and labels you can change, shown once.'),
+      s('A catalog per importer when needed', 'Selected ranges for one buyer, from the same design files.'),
+    ],
+    faqs: [
+      q('Do importers expect sustainability details in the catalog?', 'Many do. If you use recycled yarn or hold certifications, a short page explaining the material and the certificates you hold helps. Only include certifications you actually have.'),
+      q('Can you show the same product in several colours?', 'Yes. One styled photo per product, plus swatches or small flat photos for the other colours, keeps the page clean.'),
+      q('How often should a home furnishing catalog be updated?', 'Most exporters update once or twice a year, before the main buying seasons. Editable files make each update faster than the first catalog.'),
+    ],
+    cta: 'Send your collections, sizes and photos, and get a fixed price for your home furnishing catalog.',
+  },
+  bhilwara: {
+    overview: [
+      'Bhilwara is called the textile city of Rajasthan. Its mills and processing houses make suiting and shirting fabrics, polyester-viscose blends and yarn, sold to wholesalers, garment makers and traders across India.',
+      'Fabric buyers decide on quality, composition, width, weight and shade. They also want to know the minimum order and how quickly a quality can be repeated. A catalog and shade card that answer these questions make trade meetings and agent visits shorter.',
+    ],
+    benefits: [
+      s('Qualities with full specs', 'Composition, weight and width beside each quality.'),
+      s('Shades shown accurately', 'Swatch pages planned with your printer so colours match.'),
+      s('Agents carry one clear catalog', 'A printed copy for visits and a PDF for WhatsApp.'),
+      s('Suiting and shirting separated', 'Each fabric family has its own section.'),
+    ],
+    faqs: [
+      q('Can a fabric catalog replace physical swatches?', 'Not fully. Buyers still want to feel the fabric. The catalog helps them shortlist qualities so you send fewer, better-targeted swatches.'),
+      q('How do you keep printed shades accurate?', 'We set up the files for your printer and recommend a printed proof before the full run, because screen colour and paper colour differ.'),
+      q('Can yarn and fabric be in the same catalog?', 'They can share a company section, but yarn buyers and fabric buyers are different, so separate product sections or separate catalogs work better.'),
+    ],
+    cta: 'Send your qualities, compositions and shade list, and get a fixed price for your fabric catalog.',
+  },
+  varanasi: {
+    overview: [
+      'Varanasi is home to the Banarasi saree, woven in silk with zari and brocade work. Banaras brocades and sarees carry a GI tag, and weavers, master weavers and traders sell to retailers and wedding buyers across India.',
+      'A Banarasi saree is bought on detail: the weave, the zari, the border and the pallu. Buyers want close-ups as well as the full drape, plus fabric, weave type and colour options. A catalog that shows this properly respects the craft and the price.',
+    ],
+    benefits: [
+      s('Weave and zari in close-up', 'Border, pallu and body shown in detail, not only the drape.'),
+      s('Organised by weave and occasion', 'Katan, organza, wedding and festive ranges in clear sections.'),
+      s('Retail and wedding buyers served', 'A WhatsApp PDF for quick shortlists, print for showrooms.'),
+      s('Your house name on the work', 'Buyers remember who made the saree, not only where.'),
+    ],
+    faqs: [
+      q('How many photos does each Banarasi saree need?', 'Usually three: the full drape, a close-up of the border or pallu, and a detail of the weave or zari. Fewer photos hide the work buyers are paying for.'),
+      q('Can the catalog mention the GI tag?', 'Only if you are a registered user or sell GI-certified products. In that case a short note and your registration details can go on the company page.'),
+      q('Should saree catalogs show prices?', 'Many traders share prices separately, because rates change with silk and zari costs. A catalog without prices stays usable for a full season.'),
+    ],
+    cta: 'Send your saree range and photos, and get a fixed price for a catalog that shows the weave properly.',
+  },
+  bhadohi: {
+    overview: [
+      'Bhadohi, with nearby Mirzapur, is India’s best-known carpet belt, and Bhadohi handmade carpets carry a GI tag. Hand-knotted, hand-tufted and flat-woven rugs are made here mainly for importers and retailers in the US and Europe.',
+      'Carpet buyers look at design, construction, material, knot count or pile, sizes and lead times, and most want custom colours or sizes. A catalog that shows each design with its construction details and options helps importers pick designs for their next collection.',
+    ],
+    benefits: [
+      s('Construction shown clearly', 'Hand-knotted, tufted and flat-weave ranges labelled and kept apart.'),
+      s('Design and detail photos', 'Full rug, corner close-up and pile detail for each design.'),
+      s('Customisation in one place', 'Sizes, colours and materials buyers can change.'),
+      s('Ready for trade fairs', 'A print run for the stand and a PDF for follow-ups.'),
+    ],
+    faqs: [
+      q('Can a carpet catalog show room settings?', 'Yes, if you have styled photos or approved room renders. Importers like both: the rug flat for detail and in a room for scale.'),
+      q('Should the catalog include the weaving process?', 'One or two pages on looms, materials and quality checks build trust with importers, especially if you hold compliance or child-labour-free certifications.'),
+      q('How do you name designs so importers can reorder?', 'Each design gets a code, used the same way in the catalog, the price list and your samples, so a buyer can reorder by code alone.'),
+    ],
+    cta: 'Send your carpet designs, constructions and sizes, and get a fixed price for your catalog.',
+  },
+  agra: {
+    overview: [
+      'Agra is one of India’s largest footwear clusters. Units here make leather shoes, sandals, chappals and safety footwear for brands, wholesalers and exporters, alongside a large domestic market.',
+      'Footwear buyers check the model, upper and sole material, construction, size run and colour options. Brands and importers also ask about lasts, minimum quantities and private label. A catalog that lays this out model by model makes the sampling stage faster.',
+    ],
+    benefits: [
+      s('Each model shown fully', 'Side, top and sole views, so buyers see the construction.'),
+      s('Size runs and materials clear', 'Upper, lining and sole on every page.'),
+      s('Domestic and export ranges', 'Separate sections or catalogs, from the same files.'),
+      s('Private label buyers served', 'Logo, packaging and minimums explained once.'),
+    ],
+    faqs: [
+      q('Should men’s, women’s and kids’ footwear be in one catalog?', 'For a small range, one catalog with three sections is fine. Larger ranges work better as separate catalogs, so each buyer gets a shorter file.'),
+      q('Can you design a catalog from factory sample photos?', 'Yes, if the photos are sharp and on a plain background. We clean up the background and colour, and tell you early if a model needs a reshoot.'),
+      q('How do importers order from a footwear catalog?', 'By model code, colour and size run. Each page carries the code clearly, and a closing page explains minimums and how to request samples.'),
+    ],
+    cta: 'Send your models, materials and size runs, and get a fixed price for your footwear catalog.',
+  },
+  kanpur: {
+    overview: [
+      'Kanpur has long been one of India’s main leather centres. Its tanneries and factories make finished leather, saddlery, bags, belts, wallets and safety footwear, much of it for export.',
+      'Leather goods buyers care about the leather itself: type, finish, stitching and hardware. Brands and importers also ask about dimensions, colours, lining and branding options. A catalog with close-ups and clear specifications answers these before the first sample.',
+    ],
+    benefits: [
+      s('Leather and stitching in close-up', 'Detail photos that show quality, not only shape.'),
+      s('Specs for brand buyers', 'Dimensions, materials, lining and hardware on each page.'),
+      s('Saddlery and fashion kept apart', 'Each buyer type reads its own section.'),
+      s('Branding options shown', 'Embossing and private label noted where you offer them.'),
+    ],
+    faqs: [
+      q('Can tanneries use a catalog for finished leather?', 'Yes. A finished leather catalog shows each article with its finish, thickness, colours and uses, laid out like a swatch book, separate from any product catalog.'),
+      q('Should the catalog mention compliance or certifications?', 'If you hold them, yes, on the company page. Importers often ask first about environmental and social compliance. Never list a certificate you do not hold.'),
+      q('How many pages does a leather goods catalog need?', 'Small ranges fit in 12 to 16 pages. With several product groups, 24 pages or more is common. At ₹599 per page, a 16-page catalog costs ₹9,584.'),
+    ],
+    cta: 'Send your product groups, leathers and photos, and get a fixed price for your leather catalog.',
+  },
+  rajkot: {
+    overview: [
+      'Rajkot is one of Gujarat’s main engineering centres. Its units make diesel engines, pumps, machine tools, castings, auto parts and bearings, and sell to dealers, OEMs and buyers in India and abroad.',
+      'Machinery buyers compare models by specification, not by photo alone. They want power, capacity, dimensions, weight and model differences in a table, plus the applications each machine suits. A catalog built around clear spec tables helps dealers sell your range correctly.',
+    ],
+    benefits: [
+      s('Model comparison tables', 'Buyers see which model fits their job at a glance.'),
+      s('Dealer-ready layout', 'One machine per page, easy to explain at the counter.'),
+      s('Export and trade fair use', 'English catalog with company, testing and service pages.'),
+      s('Spare parts in a later section', 'Part numbers kept separate from the main range.'),
+    ],
+    faqs: [
+      q('What files do you need for a machinery catalog?', 'Product photos, a spec sheet or Excel for each model, any drawings you want shown, and your logo. If photos are poor, we point out which machines need a reshoot.'),
+      q('Can the catalog be in Hindi or Gujarati as well?', 'Yes. The layout can be repeated in a second language, provided you supply the translated text or approve a translation before printing.'),
+      q('How long does a machinery catalog take?', 'A 12 to 20 page catalog with ready specs and photos usually takes one to two weeks. Redrawing technical drawings adds time, which is set out in your quote.'),
+    ],
+    cta: 'Send your models and spec sheets, and get a fixed price for your machinery catalog.',
+  },
+  jamnagar: {
+    overview: [
+      'Jamnagar is known as India’s brass city. Thousands of units here make brass parts: fittings, fasteners, electrical and sanitary components, and precision turned parts for buyers in India and around the world.',
+      'Brass buyers order by part number, size, thread and material grade, often from drawings. A catalog that groups hundreds of parts into families, with sizes and standards in tables, lets a purchase team find the right part and send an enquiry with the code.',
+    ],
+    benefits: [
+      s('Hundreds of parts, easy to find', 'Parts grouped by family with an index at the front.'),
+      s('Sizes and threads in tables', 'Buyers read the spec instead of asking for it.'),
+      s('Custom work shown as a capability', 'Machining and finishing options for drawing-based orders.'),
+      s('Export buyers covered', 'Material grades, finishes and packing in English.'),
+    ],
+    faqs: [
+      q('Can a brass parts catalog work without a photo of every part?', 'Yes. One photo per family with a size table often works better than hundreds of small photos. Key parts can still have their own image.'),
+      q('Should material grades go in the catalog?', 'Yes, if buyers ask for them. List the brass grades you actually work with and the finishes you offer, such as nickel or chrome plating.'),
+      q('How do you handle custom parts in a standard catalog?', 'A capability section shows your machines, tolerances you work to and sample custom parts, so buyers know they can send drawings.'),
+    ],
+    cta: 'Send your part families and size lists, and get a fixed price for your brass parts catalog.',
+  },
+  coimbatore: {
+    overview: [
+      'Coimbatore is one of India’s largest centres for pumps and motors, and also makes textile machinery, wet grinders and foundry products. Its pump makers sell to dealers, farmers, builders and industry across India and abroad.',
+      'Pump buyers and dealers choose by head, flow, power and application: agriculture, domestic, borewell or industrial. A catalog with clear model groups and performance data helps a dealer recommend the right pump instead of the cheapest one.',
+    ],
+    benefits: [
+      s('Models grouped by use', 'Agricultural, domestic, borewell and industrial ranges kept apart.'),
+      s('Performance data that reads easily', 'Head, flow and power in tables and curves you supply.'),
+      s('Dealer and farmer friendly', 'Simple language on application pages, full specs in tables.'),
+      s('Service and warranty pages', 'Support details that help dealers sell with confidence.'),
+    ],
+    faqs: [
+      q('Can a pump catalog be made in Tamil as well as English?', 'Yes. The layout can be set in two languages if you provide or approve the Tamil text. Many dealers prefer a local-language catalog for farmers.'),
+      q('Do we need a separate catalog for motors?', 'If motors are sold to a different buyer, yes. If they are sold with the pumps, a motor section at the back of the pump catalog is enough.'),
+      q('What does a pump catalog cost?', 'Catalog design costs ₹599 per page. A 16-page pump catalog costs ₹9,584. Redrawing many performance curves can add time, which is fixed in your quote.'),
+    ],
+    cta: 'Send your pump models and performance data, and get a fixed price for your catalog.',
+  },
+  aligarh: {
+    overview: [
+      'Aligarh is India’s lock city. Its makers produce padlocks, door locks, mortise locks and builders’ hardware such as handles, hinges and fittings, sold through hardware dealers across the country.',
+      'Hardware dealers stock hundreds of items and order by code, size, finish and pack quantity. They also want to show customers the range. A catalog that is organised the way a dealer’s shelf is organised makes reordering simple.',
+    ],
+    benefits: [
+      s('Range organised like a dealer shelf', 'Padlocks, door locks and fittings in clear sections.'),
+      s('Codes, sizes and finishes together', 'Everything a dealer needs to reorder.'),
+      s('Counter copies for customers', 'A printed catalog customers can browse in the shop.'),
+      s('Security features explained', 'Levers, keys and mechanism notes in plain words.'),
+    ],
+    faqs: [
+      q('Should a lock catalog show keys and mechanisms?', 'For premium locks, yes: a cutaway or key photo helps explain the security level. For basic ranges, a short line on lever count or mechanism is enough.'),
+      q('How do we show finishes like brass, chrome and black?', 'One product photo with small finish swatches beside it, so the page stays short and dealers still see every option.'),
+      q('Can you make a price list to go with the catalog?', 'Yes. A separate price list with the same codes lets you change rates without reprinting the catalog.'),
+    ],
+    cta: 'Send your lock and hardware range with codes, and get a fixed price for your catalog.',
+  },
+  jalandhar: {
+    overview: [
+      'Jalandhar is one of India’s main sports goods centres. Its manufacturers make balls, protective gear, fitness equipment, team wear and accessories for many sports, and also supply hand tools and rubber goods.',
+      'Sports goods buyers include retailers, distributors, schools, clubs and exporters. They want to find products by sport, see sizes and materials, and know about team or logo customisation. A catalog organised by sport helps each buyer get to their part quickly.',
+    ],
+    benefits: [
+      s('Organised by sport', 'Each sport has its own section and colour code.'),
+      s('Specs that buyers check', 'Sizes, materials and grades on each product.'),
+      s('Customisation shown clearly', 'Team names, logos and colours explained once.'),
+      s('School and club orders', 'A section for institutional buyers and bulk orders.'),
+    ],
+    faqs: [
+      q('How long can a sports goods catalog be?', 'Large ranges run to 40 pages or more. Splitting by sport, or keeping a short best-sellers catalog for WhatsApp, makes it easier to share.'),
+      q('Can the catalog show approval or certification marks?', 'Only those you actually hold, such as approvals from a sports body. They go on the product page with the approval name.'),
+      q('Can we have a catalog for retailers and one for exporters?', 'Yes. Both can come from the same design, with different sections, prices or languages for each version.'),
+    ],
+    cta: 'Send your sports range and photos, and get a fixed price for your sports goods catalog.',
+  },
+  jamshedpur: {
+    overview: [
+      'Jamshedpur grew around Tata Steel and is one of India’s oldest steel cities. With the Adityapur industrial area next door, it has many fabricators, forging and casting units and auto component suppliers that work with large plants.',
+      'Steel product buyers check grades, sizes, weights per metre and standards. Fabrication buyers want to see capacity, machines and past projects. A catalog that covers stock products and fabrication work separately serves both kinds of enquiry.',
+    ],
+    benefits: [
+      s('Product data buyers trust', 'Grades, sizes and weight tables in a clear layout.'),
+      s('Capability pages for projects', 'Machines, capacity and project photos for fabrication buyers.'),
+      s('Vendor registration made easier', 'A catalog to attach to supplier and tender forms.'),
+      s('Stock and custom work apart', 'Each buyer finds the right section quickly.'),
+    ],
+    faqs: [
+      q('Can a steel catalog help with vendor registration?', 'Yes. Large plants and contractors often ask for a company profile or catalog with the vendor form. A clear document with capacity, certifications you hold and past work helps.'),
+      q('Can you design an industrial brochure instead of a full catalog?', 'Yes. A 4 to 8 page brochure covering the company, capabilities and main products suits fabricators who do mostly custom work.'),
+      q('Should weight tables follow a standard?', 'Yes. Use the standard you supply to and the figures from your own data sheets; we lay them out but do not change the numbers.'),
+    ],
+    cta: 'Send your products, grades and project photos, and get a fixed price for your steel catalog.',
+  },
+  bhilai: {
+    overview: [
+      'Bhilai is home to the SAIL Bhilai Steel Plant, one of India’s major integrated steel plants, known for rails and structural steel. Around it, fabricators, engineering firms and steel traders supply structures, sections and services to industry and infrastructure projects.',
+      'Structural steel buyers and consultants read section sizes, weights and properties, and want proof that a fabricator can deliver at scale. A catalog with clean section drawings, tables and project pages gives them what they need for approvals.',
+    ],
+    benefits: [
+      s('Section drawings that print well', 'Clean, consistent drawings for each section.'),
+      s('Tables engineers can use', 'Sizes, weights and properties from your data.'),
+      s('Project pages for consultants', 'Completed structures with scope and tonnage you confirm.'),
+      s('Use for tenders and vendor lists', 'A professional document to attach to bids.'),
+    ],
+    faqs: [
+      q('Can you show project tonnage and clients in the catalog?', 'Yes, if you confirm the figures and have permission to name clients. Otherwise we describe the project type and scope without names.'),
+      q('Is a catalog or a company profile better for fabricators?', 'Fabricators doing project work usually need a company profile with capabilities and projects. Traders and stockists need a product catalog. Some need both.'),
+      q('How long does a structural steel catalog take?', 'With data and drawings ready, a 12 to 20 page catalog takes one to two weeks. Redrawing many sections takes longer; the time is fixed in your quote.'),
+    ],
+    cta: 'Send your sections, data sheets and projects, and get a fixed price for your catalog.',
+  },
+  jaipur: {
+    overview: [
+      'Jaipur is one of the world’s largest centres for coloured gemstone cutting, and its jewellers make silver, gold, kundan, meenakari and gemstone jewellery for buyers in India and abroad. Johari Bazaar and the city’s export houses sell to retailers, wholesalers and private clients.',
+      'Jewellery buyers decide on design, stone, metal and finish, and they need close, sharp photos. Wholesale buyers also want design codes, weights and order minimums. A catalog that shows each piece clearly, with codes and details, helps them order without a showroom visit.',
+    ],
+    benefits: [
+      s('Sharp, true-colour photos', 'Stones and metal shown the way they look in hand.'),
+      s('Codes, weights and metal on every piece', 'Wholesale buyers order by code.'),
+      s('Lookbook or wholesale, or both', 'A styled lookbook for retail, a code catalog for trade.'),
+      s('Meet in Jaipur if you prefer', 'Our studio is in Sanganer, so local jewellers can sit with us.'),
+    ],
+    faqs: [
+      q('Can a jewellery catalog show gemstone details?', 'Yes: stone name, cut, approximate size and the metal and finish, as you provide them. Certification details can be added for pieces that carry a certificate.'),
+      q('Should a jewellery catalog be kept private?', 'Many wholesale catalogs are shared only with known buyers by PDF. Designs can carry codes without prices, and prices can go in a separate list.'),
+      q('What does a jewellery catalog cost?', 'Catalog design costs ₹599 per page. A 16-page jewellery catalog costs ₹9,584. Photo retouching for many pieces can add to the quote, which you get before work starts.'),
+    ],
+    cta: 'Send your collection, codes and photos, or visit the Sanganer studio, and get a fixed price for your jewellery catalog.',
+  },
+  jodhpur: {
+    overview: [
+      'Jodhpur is one of India’s main furniture and handicraft export hubs. Its makers work in sheesham, mango and acacia wood, iron and reclaimed timber, and ship furniture and decor to importers and retailers worldwide.',
+      'Furniture importers choose by design, material, finish and dimensions, and they need to know CBM, packing and how many pieces fit a container. A catalog that gives these details for every item helps buyers plan orders before and after a trade fair.',
+    ],
+    benefits: [
+      s('Dimensions and finishes on every item', 'Buyers compare without asking for each spec.'),
+      s('CBM and packing for importers', 'Container planning made easier.'),
+      s('Collections by style', 'Industrial, rustic or modern ranges in clear sections.'),
+      s('Trade fair and follow-up ready', 'Print for the stand, PDF for emails after the show.'),
+    ],
+    faqs: [
+      q('Should a furniture export catalog include CBM?', 'Yes. Importers plan containers by CBM and pieces per container, so adding packed dimensions and CBM per item saves many emails.'),
+      q('Can you design for both export and Indian buyers?', 'Yes. The same design can have an export version in English with CBM and FOB notes, and a domestic version with sizes in feet and inches.'),
+      q('How do you show wood and finish options?', 'One main photo per item, plus a finishes page with wood and colour swatches, referenced by code on each product page.'),
+    ],
+    cta: 'Send your furniture range, dimensions and packing details, and get a fixed price for your catalog.',
+  },
+  saharanpur: {
+    overview: [
+      'Saharanpur is known for its hand-carved woodwork. Carpenters and exporters here make carved furniture, boxes, screens, frames and decor in sheesham and other woods, for buyers in India and abroad.',
+      'Carving is the selling point, so buyers want to see detail, not just shape. They also ask about wood type, finish, sizes and whether a design can be changed. A catalog that shows the carving up close, with dimensions, helps buyers trust the work from a distance.',
+    ],
+    benefits: [
+      s('Carving shown up close', 'Detail photos next to the full piece.'),
+      s('Wood, finish and size listed', 'Every item has the specs buyers check.'),
+      s('Custom work explained', 'Sizes and designs you can change, shown once.'),
+      s('Gift and decor ranges', 'Small items grouped for retailers and gifting buyers.'),
+    ],
+    faqs: [
+      q('How do you photograph carved wood for a catalog?', 'Side light brings out the carving. If you shoot the photos yourself, we send a short guide; editing then corrects colour without hiding the wood grain.'),
+      q('Can small items and furniture share one catalog?', 'Yes, in separate sections. Gift and decor buyers rarely want large furniture, so some makers keep two short catalogs instead.'),
+      q('Do importers need packing details for wooden items?', 'Yes, especially for export: packed dimensions, weight and pieces per carton help buyers plan shipping.'),
+    ],
+    cta: 'Send your carved range and photos, and get a fixed price for your woodcraft catalog.',
+  },
+  moradabad: {
+    overview: [
+      'Moradabad is India’s brass city for metal handicrafts. Its exporters make decor, lighting, tableware, planters and gift items in brass, iron, aluminium and steel, and ship them to retailers and importers in many countries.',
+      'Metal decor buyers choose by design, material, finish and size, and they plan orders by carton and container. A catalog that shows scale, finishes and packing for every item makes buying meetings and trade fair follow-ups much faster.',
+    ],
+    benefits: [
+      s('Finishes shown accurately', 'Antique, polished and coated finishes in true colour.'),
+      s('Scale buyers can understand', 'Sizes and styled photos show how big each piece is.'),
+      s('Packing for container planning', 'Carton sizes and pieces per carton on each item.'),
+      s('Seasonal collections', 'Christmas, garden or tableware ranges in their own sections.'),
+    ],
+    faqs: [
+      q('How often do Moradabad exporters update their catalog?', 'Most update before each main trade fair or buying season. With editable files, new designs are added and old ones removed without starting again.'),
+      q('Can the catalog show materials other than brass?', 'Yes. Iron, aluminium and steel items can sit in their own sections, with the material named on every page so buyers are never unsure.'),
+      q('Can you make a catalog for a single buyer’s selection?', 'Yes. A short catalog with only the items one importer picked is quick to make from the main catalog files.'),
+    ],
+    cta: 'Send your metal decor range, finishes and packing details, and get a fixed price for your catalog.',
+  },
+  meerut: {
+    overview: [
+      'Meerut is one of India’s major sports goods centres, best known for cricket equipment: bats, balls, pads, gloves and helmets, along with other sports gear, sold to dealers, academies and exporters.',
+      'Cricket buyers compare willow type and grade, weight, size and the protective gear range. Academies and clubs ask about team orders and branding. A catalog that lists each product by grade and size helps dealers explain the difference between ranges.',
+    ],
+    benefits: [
+      s('Bats listed by willow and grade', 'Buyers see why one bat costs more than another.'),
+      s('Sizes and weights in tables', 'Junior to senior sizes in one clear layout.'),
+      s('Protective gear grouped', 'Pads, gloves and helmets as matched sets.'),
+      s('Academy and club orders', 'Team branding and bulk options explained.'),
+    ],
+    faqs: [
+      q('Should English willow and Kashmir willow bats be in separate sections?', 'Yes. Buyers shop by willow first, so separate sections with grades inside each make the range easier to understand.'),
+      q('Can the catalog carry player or team endorsements?', 'Only endorsements you have in writing. Without them, the catalog should show the product and its specs, not player names.'),
+      q('Is a WhatsApp catalog useful for cricket gear?', 'Yes. Dealers and coaches forward PDFs before the season. A light PDF version of the catalog is part of the delivery.'),
+    ],
+    cta: 'Send your cricket range with grades and sizes, and get a fixed price for your catalog.',
+  },
+  chittoor: {
+    overview: [
+      'Chittoor district in Andhra Pradesh is a major mango-growing area, and its processing units turn Totapuri and other varieties into pulp and concentrate for beverage makers in India and overseas.',
+      'Pulp buyers are food and beverage companies. They buy on variety, Brix, acidity, packing (aseptic or canned) and the food safety certifications a plant holds. A product catalog that sets out each product’s specifications and packing helps their purchase and quality teams shortlist you.',
+    ],
+    benefits: [
+      s('Specifications buyers check', 'Brix, acidity and packing beside each product.'),
+      s('Plant and quality pages', 'Processing, testing and certifications you hold.'),
+      s('Export-ready English layout', 'For importers and international trade fairs.'),
+      s('Season planning', 'Availability windows shown so buyers book early.'),
+    ],
+    faqs: [
+      q('What should a fruit pulp catalog include?', 'Each product’s variety, Brix, acidity and other specifications you test for, packing formats and shelf life, plus a plant and quality section with certifications you actually hold.'),
+      q('Can the catalog show other fruits we process?', 'Yes. Guava, papaya or other pulps can each have a product page in the same format as mango.'),
+      q('Should prices be in a pulp catalog?', 'Usually not. Pulp prices change with each season’s crop, so they are better sent as a separate offer.'),
+    ],
+    cta: 'Send your products, specifications and plant photos, and get a fixed price for your catalog.',
+  },
+  'yamunanagar-jagadhri': {
+    overview: [
+      'Yamunanagar is one of India’s largest plywood and veneer centres, with hundreds of units making plywood, blockboard, flush doors and veneers. Neighbouring Jagadhri is known for metal utensils and metal sheet products.',
+      'Plywood buyers are dealers, contractors and interior designers. They check grade, thickness, sizes, core and the standard each board meets. Utensil buyers check material, gauge and sizes. A clear catalog for each trade helps dealers sell the right product.',
+    ],
+    benefits: [
+      s('Grades and thickness in one table', 'Dealers read options without calling.'),
+      s('Standards and warranties stated', 'Only the standards and warranties you offer.'),
+      s('Utensil ranges by material', 'Steel, aluminium and brass items kept apart.'),
+      s('Counter copies for dealers', 'Printed catalogs for showrooms and a WhatsApp PDF.'),
+    ],
+    faqs: [
+      q('What does a plywood catalog cost?', 'Catalog design costs ₹599 per page. A 12-page plywood catalog costs ₹7,188. Most plywood catalogs are short, because grades and sizes fit in tables.'),
+      q('Can laminates and doors go in the plywood catalog?', 'Yes. Flush doors, blockboard and laminates can each have a section, with the main plywood grades first.'),
+      q('How do you show utensils with many sizes?', 'One photo per product with a size and gauge table below it, so a 20-size range fits on one page.'),
+    ],
+    cta: 'Send your plywood grades or utensil range, and get a fixed price for your catalog.',
+  },
+  surat: {
+    overview: [
+      'Surat is India’s largest centre for synthetic textiles and one of the world’s biggest diamond cutting and polishing centres. Textile traders sell sarees, dress materials and fabrics, while diamond firms and jewellers sell to the trade.',
+      'Textile buyers look at fabric, design, colours and set sizes, and order fast through agents and WhatsApp. Diamond and jewellery buyers want sharp images and exact specifications, shared privately. Each trade needs its own catalog style.',
+    ],
+    benefits: [
+      s('Fast catalogs for textile launches', 'New designs ready for WhatsApp and agents quickly.'),
+      s('Set and colour details clear', 'Pieces per set and colour options on each design.'),
+      s('Private diamond and jewellery catalogs', 'Shared by PDF only with known buyers.'),
+      s('One team for both trades', 'Separate catalogs, the same reliable process.'),
+    ],
+    faqs: [
+      q('How quickly can a saree or dress material catalog be ready?', 'A short catalog with ready photos takes about one week. For regular launches, a fixed template makes each new catalog faster.'),
+      q('What does a textile catalog cost in Surat?', 'Catalog design costs ₹599 per page. A 20-page design catalog costs ₹11,980, and each later launch on the same template is quicker.'),
+      q('Can a diamond catalog show grading details?', 'Yes: shape, carat, colour, clarity and certificate number for stones that carry one, laid out in a table and shared privately.'),
+    ],
+    cta: 'Send your designs or stone list, and get a fixed price for your Surat catalog.',
+  },
 }

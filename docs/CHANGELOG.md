@@ -1,5 +1,11 @@
 # Changelog
 
+## 17 Dec 2026: city-specific content on the 28 catalog location pages
+
+- `src/data/locationContent.js`: industry overview (2 paragraphs), 4 business benefits, 3 new FAQs and a closing line for Makrana, Jalore, Jhalawar, Khurja, Firozabad, Tiruppur, Ludhiana, Panipat, Bhilwara, Varanasi, Bhadohi, Agra, Kanpur, Rajkot, Jamnagar, Coimbatore, Aligarh, Jalandhar, Jamshedpur, Bhilai, Jaipur, Jodhpur, Saharanpur, Moradabad, Meerut, Chittoor, Yamunanagar-Jagadhri and Surat. All 44 non-hub location pages now have their own sections; the FAQs feed the FAQPage schema. Facts are general, public knowledge of each cluster (GI tags named only for Banaras sarees and Bhadohi carpets); no client, office or result claimed; prices use the ₹599 rate.
+- Uniqueness (unique 6-word phrases among location pages): lowest page 31% to 47%, average 42% to 52%; catalog city pages grew from about 800 to 1,050 words.
+- Tests: build, check:seo (153 pages, 0 issues), Varanasi page at 375px (sections, 5 FAQ schema entries, no overflow, no console errors).
+
 ## 17 Dec 2026: full SEO, AEO, GEO, AIO and SXO audit and fixes
 
 - Audit with nine claude-seo specialist agents: `docs/SEO_AUDIT_2026-12-17.md` (scores, owner actions, open items).

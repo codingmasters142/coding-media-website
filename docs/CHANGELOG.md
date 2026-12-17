@@ -1,5 +1,11 @@
 # Changelog
 
+## 17 Dec 2026: full SEO, AEO, GEO, AIO and SXO audit and fixes
+
+- Audit with nine claude-seo specialist agents: `docs/SEO_AUDIT_2026-12-17.md` (scores, owner actions, open items).
+- Fixed: Markdown copies keep FAQ questions (`scripts/build-markdown.mjs`); pages link their Markdown copy; 404.html has its own description (`scripts/prerender-head.mjs`); Quick Answers say India, name Coding Media in cost answers, show worked totals for page and slide rates, and PPT, pitch deck and magazine pages have their own "who provides it" answer (`src/data/services/answers.js`, `landing.js`, `industry-own.js`); brochure cost guide states the ₹599 starting price (`src/data/buyingGuides.js`); lastmod on location URLs in the sitemap.
+- Tests: build, check:seo (153 pages, 0 issues), no empty FAQ headings in index.md, worked totals and India questions present in the built HTML.
+
 ## 17 Dec 2026: ₹599 rate, PPT, pitch deck and magazine pages, Google 5.0
 
 - Owner: every ₹959 rate is now ₹599 on old and new pages (catalog and brochure design, catalog industry pages, location pages, buying guide). 8-page catalog example now ₹4,792. Schema, llms.txt and the Markdown copies are built from the same data. Not applied to video work (owner).

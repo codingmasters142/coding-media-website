@@ -11,7 +11,7 @@ export const buyingGuides = [
     description:
       'What decides brochure design cost in India: page count, ready copy and photos, image editing and print files. Plus a checklist before you approve a quote.',
     intro: [
-      'The cost of professional brochure design in India depends on four things: how many pages or panels the brochure has, whether your text and photos are ready, how much image editing is needed, and which files you need for print and digital use. Coding Media does not use a fixed brochure price list. We quote each brochure after seeing your content, so the figure matches the work your brochure actually needs.',
+      'The cost of professional brochure design in India depends on four things: how many pages or panels the brochure has, whether your text and photos are ready, how much image editing is needed, and which files you need for print and digital use. Brochure design at Coding Media starts from ₹599 per page. The final quote comes after seeing your content, so the figure matches the work your brochure actually needs.',
       'This guide is for the person signing off the budget, whether you are the owner, the marketing head or the purchase manager comparing agencies. It explains how each factor moves the quotation, compares a brief with finished content against one where the agency builds the content, and ends with what to check before you approve a proposal.',
     ],
     article: [

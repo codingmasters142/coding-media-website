@@ -64,6 +64,7 @@ export const INDUSTRY_OWN = {
         s('Proof and deliver', 'You check names, codes and prices. You get the print-ready file, a PDF to share and the editable files.'),
       ],
     },
+    pricePages: 16,
   },
   'ppt-presentation-design': {
     steps: {
@@ -75,6 +76,7 @@ export const INDUSTRY_OWN = {
         s('Review and hand over', 'You check the deck in PowerPoint, ask for changes, then get the editable PPTX and a PDF copy.'),
       ],
     },
+    pricePages: 15,
   },
   'pitch-deck-design': {
     steps: {
@@ -86,6 +88,7 @@ export const INDUSTRY_OWN = {
         s('Send-ahead and pitch versions', 'You get an editable deck to present and a PDF that reads well when an investor opens it alone.'),
       ],
     },
+    pricePages: 12,
   },
   'magazine-design': {
     steps: {
@@ -97,6 +100,7 @@ export const INDUSTRY_OWN = {
         s('Proof and deliver', 'You mark corrections on the PDF. You get the print-ready file, a digital PDF and the open files.'),
       ],
     },
+    pricePages: 24,
   },
   'mattress-catalogue-design': {
     steps: {

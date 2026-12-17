@@ -398,6 +398,7 @@ try {
   let notFound = setTag(base, /<title>[\s\S]*?<\/title>/, '<title>Page Not Found | Coding Media</title>', 'title')
   notFound = setTag(notFound, /<meta name="robots" content="[^"]*" \/>/, '<meta name="robots" content="noindex, follow" />', 'robots')
   notFound = setTag(notFound, /\s*<link rel="canonical" href="[^"]*" \/>/, '', 'canonical')
+  notFound = setTag(notFound, /<meta name="description" content="[^"]*" \/>/, '<meta name="description" content="This page does not exist on the Coding Media website. Use the links below to find our services, work and contact details." />', 'description')
   await writeFile(new URL('404.html', DIST), await optimise(withBody(notFound, await render('/404/')), '/404/'))
   console.log('prerender-head: wrote 404.html')
 

@@ -84,7 +84,7 @@ export function quickAnswers(s, cat) {
   const inds = s.industries.items.slice(0, 5).map((i) => low(i.label))
   return [
     {
-      q: `Who provides ${l} in Jaipur?`,
+      q: `Who provides ${l} in India?`,
       a: `Coding Media is a design, website development and digital marketing company based in Jaipur, Rajasthan, India. It provides ${l} for ${low(s.audience)}. Work includes ${list(types)}. Projects run fully online over WhatsApp, email and calls, so businesses in Mumbai, Delhi, Pune, all over Rajasthan and the rest of India work with the same team without visiting the studio.`,
     },
     {
@@ -125,16 +125,23 @@ const sentence = (x) => `${x.title || x.label}: ${(x.text || '').replace(/.?$/, 
 export function uniqueAnswers(s) {
   const l = s.faqName ? low(s.faqName) : low(s.name)
   const out = [
+    // who: a page's own answer to "who provides it" (written per page, so it
+    // is not shared boilerplate)
+    ...(s.who ? [{ q: `Who provides ${l} in India?`, a: s.who }] : []),
     { q: `What does ${l} include?`, a: s.types.items.slice(0, 4).map(sentence).join(' ') },
   ]
   const p = s.price
-  const example = p?.from && (p.per === 'page' && !p.starting) && s.pricePages
-    ? ` For example, a ${s.pricePages}-page ${l.replace(/ design$/, '')} costs ₹${(p.from * s.pricePages).toLocaleString('en-IN')} (${s.pricePages} pages at ${p.label}).`
+  // Worked total for page and slide rates (pricePages in industry-own.js);
+  // a starting rate gives a starting total.
+  const unit = p?.per === 'slide' ? 'slide' : 'page'
+  const fixed = p?.per === 'page' && !p.starting
+  const example = p?.from && (p.per === 'page' || p.per === 'slide') && s.pricePages
+    ? ` For example, ${s.pricePages} ${unit}s ${fixed ? 'cost' : 'start from'} ₹${(p.from * s.pricePages).toLocaleString('en-IN')} (${s.pricePages} × ₹${p.from.toLocaleString('en-IN')}).`
     : ''
   out.push({
-    q: `How much does ${l} cost?`,
+    q: `How much does ${l} cost in India?`,
     a: p?.from
-      ? `${(p.per === 'page' && !p.starting) ? `It costs ${p.label}.` : `It starts from ${p.label.replace('Starts from ', '')}.`}${example} ${(p.per === 'page' && !p.starting) ? s.costLead.replace(/^Catalog design is priced per page. /, '') : s.costLead}`
+      ? `At Coding Media, ${l} ${fixed ? `costs ${p.label}` : `starts from ${p.label.replace('Starts from ', '')}`}.${example} ${fixed ? s.costLead.replace(/^Catalog design is priced per page. /, '') : s.costLead}`
       : `${s.costLead} You get a fixed quote on WhatsApp before any work starts.`,
   })
   const steps = s.steps.items.map((x) => x.title.charAt(0).toLowerCase() + x.title.slice(1))
@@ -143,6 +150,6 @@ export function uniqueAnswers(s) {
     a: `${s.steps.sub} The work runs in ${steps.length} steps: ${list(steps)}.${p?.time ? ` ${p.start ? 'Work starts within' : 'A simple project is ready from'} ${p.time}.` : ''}`,
   })
   if (s.inputs?.length) out.push({ q: `What do I need to send for ${l}?`, a: `${cap(list(s.inputs.map((x) => x.charAt(0).toLowerCase() + x.slice(1))))}. If something is missing, we tell you before the work starts.` })
-  out.push({ q: `Who is ${l} for?`, a: s.industries.items.slice(0, 4).map(sentence).join(' ') })
+  out.push({ q: `Which businesses use ${l}?`, a: s.industries.items.slice(0, 4).map(sentence).join(' ') })
   return out
 }

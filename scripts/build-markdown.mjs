@@ -46,7 +46,9 @@ function toMarkdown(html) {
     if (!close) {
       const isVoid = VOID.has(tag) || selfClose === '/'
       if (!isVoid) {
-        const entry = { tag, skip: SKIP.has(tag), hidden: /\saria-hidden="true"/.test(attrs) }
+        // FAQ questions sit in <h3><button>: keep a button's text inside a heading
+        const inHeading = stack.some((e) => /^h[1-6]$/.test(e.tag))
+        const entry = { tag, skip: SKIP.has(tag) && !(tag === 'button' && inHeading), hidden: /\saria-hidden="true"/.test(attrs) }
         stack.push(entry)
         if (entry.skip) skip++
         if (entry.hidden) hidden++
@@ -133,6 +135,9 @@ for await (const file of htmlFiles(DIST)) {
   const url = `${SITE}/${rel ? `${rel}/` : ''}`
   const head = [`> ${title}`, description && `> ${description}`, `> Source: ${url}`].filter(Boolean).join('\n>\n')
   await writeFile(join(file, '..', 'index.md'), `${head}\n\n${toMarkdown(main)}\n`)
+  // Point agents at the Markdown copy (audit, 17 Dec 2026)
+  const alt = `<link rel="alternate" type="text/markdown" href="/${rel ? `${rel}/` : ''}index.md" />`
+  if (!html.includes('type="text/markdown"')) await writeFile(file, html.replace('</head>', `${alt}\n</head>`))
   count++
 }
 console.log(`build-markdown: wrote ${count} Markdown copies`)

@@ -1,5 +1,10 @@
 # Changelog
 
+## 17 Dec 2026: local proof on the Jaipur location page
+
+- `src/data/locationContent.js`: Jaipur gets the FAQ "Have you designed for Jaipur businesses?" naming Helium Foils (Jaipur, from `src/data/projects.js`). It is the only client in the project data based in a location-page city; other clients are in Vasai, Mumbai, New Delhi and Mandideep, or have no city recorded. Shown as text, not a case study card (owner rule: case study cards only on the homepage and /case-studies/).
+- Tests: build, check:seo (153 pages, 0 issues), FAQ in the page and its FAQPage schema.
+
 ## 17 Dec 2026: founder and CEO is Tushar Kumawat
 
 - Owner: the founder and CEO is Tushar Kumawat, not "Lokesh". Changed `SITE.founder` (`src/data/site.js`, feeds blog bylines and the blog Person schema), the Organization founder in `index.html` and the byline wording in `src/pages/BlogPage.jsx` ("founder and CEO of Coding Media").

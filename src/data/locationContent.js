@@ -715,6 +715,7 @@ export const LOCATION_CONTENT = {
     faqs: [
       q('Can a jewellery catalog show gemstone details?', 'Yes: stone name, cut, approximate size and the metal and finish, as you provide them. Certification details can be added for pieces that carry a certificate.'),
       q('Should a jewellery catalog be kept private?', 'Many wholesale catalogs are shared only with known buyers by PDF. Designs can carry codes without prices, and prices can go in a separate list.'),
+      q('Have you designed for Jaipur businesses?', 'Yes. Coding Media designed the 2026 product brochure for Helium Foils, the packaging division of Jaipur-based Helium Export Private Limited: an A4 brochure presenting 15 pharma, food and FMCG packaging lines with photos and spec tables. The work is shown in the case studies section of this site.'),
       q('What does a jewellery catalog cost?', 'Catalog design costs ₹599 per page. A 16-page jewellery catalog costs ₹9,584. Photo retouching for many pieces can add to the quote, which you get before work starts.'),
     ],
     cta: 'Send your collection, codes and photos, or visit the Sanganer studio, and get a fixed price for your jewellery catalog.',

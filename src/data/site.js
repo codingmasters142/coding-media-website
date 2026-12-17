@@ -39,7 +39,8 @@ export const SITE = {
   // and matched by openingHoursSpecification in index.html; keep them identical.
   hours: 'Monday to Saturday, 10am to 7pm',
   // Owner, 7 Dec 2026: the founder writes the blog posts (byline and Person schema).
-  founder: { name: 'Lokesh', jobTitle: 'Founder, Coding Media' },
+  // Owner, 17 Dec 2026: the founder and CEO is Tushar Kumawat (was "Lokesh").
+  founder: { name: 'Tushar Kumawat', jobTitle: 'Founder and CEO, Coding Media' },
   logo: '/brand/coding-media-logo.webp',
   // Ratings and delivery record given by the owner (6 Dec 2026), shown in the
   // footer on every page. Visible text only: no AggregateRating schema, as

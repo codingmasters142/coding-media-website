@@ -1,5 +1,10 @@
 # Changelog
 
+## 17 Dec 2026: founder and CEO is Tushar Kumawat
+
+- Owner: the founder and CEO is Tushar Kumawat, not "Lokesh". Changed `SITE.founder` (`src/data/site.js`, feeds blog bylines and the blog Person schema), the Organization founder in `index.html` and the byline wording in `src/pages/BlogPage.jsx` ("founder and CEO of Coding Media").
+- Tests: build, check:seo (153 pages, 0 issues), no "Lokesh" left in dist; schema and byline checked on a blog post.
+
 ## 17 Dec 2026: city-specific content on the 28 catalog location pages
 
 - `src/data/locationContent.js`: industry overview (2 paragraphs), 4 business benefits, 3 new FAQs and a closing line for Makrana, Jalore, Jhalawar, Khurja, Firozabad, Tiruppur, Ludhiana, Panipat, Bhilwara, Varanasi, Bhadohi, Agra, Kanpur, Rajkot, Jamnagar, Coimbatore, Aligarh, Jalandhar, Jamshedpur, Bhilai, Jaipur, Jodhpur, Saharanpur, Moradabad, Meerut, Chittoor, Yamunanagar-Jagadhri and Surat. All 44 non-hub location pages now have their own sections; the FAQs feed the FAQPage schema. Facts are general, public knowledge of each cluster (GI tags named only for Banaras sarees and Bhadohi carpets); no client, office or result claimed; prices use the ₹599 rate.

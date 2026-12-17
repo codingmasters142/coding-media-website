@@ -67,7 +67,7 @@ const withPricing = (s) => {
     ? ''
     : isFixedPage(pr)
       ? `Design costs ${inr(pr.from)} per page. `
-      : pr.per === 'product' || pr.per === 'page'
+      : ['product', 'page', 'slide'].includes(pr.per)
       ? `Prices start from ${inr(pr.from)} per ${pr.per}. `
       : pr.per
       ? `Plans start from ${inr(pr.from)} a ${pr.per}. `

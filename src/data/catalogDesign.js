@@ -18,9 +18,9 @@ import { PROJECTS } from './projects'
 // and /catalog-website-development-service/ (catalog as a website).
 export const CATALOG_SEO = {
   path: '/online-catalog-designing-service/',
-  title: 'Catalog Design Company & Services in India | ₹959/Page',
+  title: 'Catalog Design Company & Services in India | ₹599/Page',
   description:
-    'Catalog design company for manufacturers and exporters in India. Product catalog design services at ₹959 per page, with print file and WhatsApp PDF. Get a quote.',
+    'Catalog design company for manufacturers and exporters in India. Product catalog design services at ₹599 per page, with print file and WhatsApp PDF. Get a quote.',
   // Real catalog from the AG Light case study, cropped to 1200x630.
   image: '/brand/og/online-catalog-designing-service.jpg',
   imageAlt: 'AG Light LED lighting catalog designed by Coding Media: cover page between two product table pages',
@@ -30,9 +30,9 @@ export const CATALOG_SEO = {
 // same; "online catalog designing service" is kept in the intro.
 export const CATALOG_NAME = 'Product Catalog Design Services in India'
 
-// Price and delivery time (owner, 4 Dec 2026). ₹959 is the rate per page
+// Price and delivery time (owner, 4 Dec 2026). ₹599 is the rate per page
 // (owner's keyword plan: "catalog design price per page").
-const PER_PAGE = 959
+const PER_PAGE = 599
 const inr = (n) => `₹${n.toLocaleString('en-IN')}`
 export const CATALOG_PRICE = { from: PER_PAGE, per: 'page', label: `${inr(PER_PAGE)} per page`, timeLabel: 'Delivery from 1 week' }
 
@@ -201,7 +201,7 @@ export const CATALOG_COST = {
   t: ['Catalog Design', 'Price Per Page', 'in India'],
   sub: 'What one page costs, what an 8-page catalog costs, and what changes the total.',
   paras: [
-    'Catalog design at Coding Media costs ₹959 per page, and a short catalog is delivered from 1 week. The total is the page rate times your number of pages, so an 8-page product catalog costs ₹7,672.',
+    'Catalog design at Coding Media costs ₹599 per page, and a short catalog is delivered from 1 week. The total is the page rate times your number of pages, so an 8-page product catalog costs ₹4,792.',
     'Send your product list and the number of pages you have in mind, and you get a fixed quote before any work starts.',
     'When you compare quotes for a catalog design service, check what each one includes. Ours covers the print file, the WhatsApp PDF, the cover and back cover, basic photo cleanup and the editable source files.',
   ],
@@ -224,11 +224,11 @@ export const CATALOG_FAQS = {
     },
     {
       q: 'What is the catalog design price per page in India?',
-      a: 'Coding Media charges ₹959 per page for catalog design. The total depends on how many pages your catalog needs, which depends on the number of products and how much detail each one has. Send your product list on WhatsApp and you get a fixed quote before any work starts.',
+      a: 'Coding Media charges ₹599 per page for catalog design. The total depends on how many pages your catalog needs, which depends on the number of products and how much detail each one has. Send your product list on WhatsApp and you get a fixed quote before any work starts.',
     },
     {
       q: 'How much does an 8-page product catalog design cost?',
-      a: 'An 8-page product catalog costs ₹7,672 (8 pages at ₹959). A typical plan is a front cover, an about page, five product pages and a back cover with your contact details. You get the print-ready PDF, a WhatsApp PDF, basic photo cleanup and the editable source files.',
+      a: 'An 8-page product catalog costs ₹4,792 (8 pages at ₹599). A typical plan is a front cover, an about page, five product pages and a back cover with your contact details. You get the print-ready PDF, a WhatsApp PDF, basic photo cleanup and the editable source files.',
     },
     {
       q: 'How long does it take to design a product catalog?',

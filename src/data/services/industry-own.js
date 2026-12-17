@@ -65,6 +65,39 @@ export const INDUSTRY_OWN = {
       ],
     },
   },
+  'ppt-presentation-design': {
+    steps: {
+      sub: 'How your content becomes a deck your team can present and edit.',
+      items: [
+        s('Share the content', 'You send your existing slides, notes or document, your logo and the meeting the deck is for.'),
+        s('Plan the slides', 'The content is split into one idea per slide and the order is agreed before design starts.'),
+        s('Design the master and slides', 'A slide master with your fonts and colours is built first, then every slide, charts and icons included.'),
+        s('Review and hand over', 'You check the deck in PowerPoint, ask for changes, then get the editable PPTX and a PDF copy.'),
+      ],
+    },
+  },
+  'pitch-deck-design': {
+    steps: {
+      sub: 'How a founder\'s story and numbers become a deck investors can follow in a few minutes.',
+      items: [
+        s('Read your story and numbers', 'You send your current deck or notes: problem, product, market, traction, team and how much you are raising.'),
+        s('Fix the slide order', 'The story is set in the order investors expect, one point per slide, before any design work.'),
+        s('Design the deck', 'Numbers become charts, the product gets clear screenshots or photos, and every slide uses one consistent style.'),
+        s('Send-ahead and pitch versions', 'You get an editable deck to present and a PDF that reads well when an investor opens it alone.'),
+      ],
+    },
+  },
+  'magazine-design': {
+    steps: {
+      sub: 'How articles and photos become a finished issue ready for print or screen.',
+      items: [
+        s('Plan the issue', 'You share the articles, photos, ads and page count, and the flat plan for the issue is agreed.'),
+        s('Set the design system', 'Cover style, page grid, fonts and section openers are designed once, so every issue looks related.'),
+        s('Lay out the pages', 'Each article is set with its photos, headings and pull quotes, and ads go into their agreed spaces.'),
+        s('Proof and deliver', 'You mark corrections on the PDF. You get the print-ready file, a digital PDF and the open files.'),
+      ],
+    },
+  },
   'mattress-catalogue-design': {
     steps: {
       sub: 'How a mattress range becomes a catalog that helps a dealer close a sale.',

@@ -160,7 +160,7 @@ const pages = [
   {
     slug: 'yamunanagar-jagadhri', city: 'Yamunanagar and Jagadhri', state: 'Haryana', family: 'catalog',
     service: 'Product Catalog Design for Plywood and Metalware Suppliers', titleService: 'Plywood and Metalware Catalog Design', metaTitle: 'Plywood and Metalware Catalog Design, Yamunanagar-Jagadhri',
-    metaDesc: 'Plywood and metalware catalog design in Yamunanagar and Jagadhri: grades, sheet sizes, gauges and finishes. Print and PDF, ₹959 per page.', audience: 'plywood and metalware suppliers',
+    metaDesc: 'Plywood and metalware catalog design in Yamunanagar and Jagadhri: grades, sheet sizes, gauges and finishes. Print and PDF, ₹599 per page.', audience: 'plywood and metalware suppliers',
     intro: 'Catalogs for Yamunanagar plywood makers and Jagadhri metalware units, with grades, sizes and gauges set out in tables dealers can quote from.',
     hook: 'grades, sheet sizes, gauges and finishes',
     include: ['Plywood grades, thickness range and sheet sizes', 'Core, glue type and any certification you hold', 'Utensils and metalware by capacity, gauge and finish', 'Pack sizes and dealer order quantities'],
@@ -550,8 +550,8 @@ export const LOCAL_SERVICES = {
 }
 
 const TAIL = {
-  catalog: 'Print and PDF, ₹959 per page.',
-  industrial: 'Print and PDF, ₹959 per page.',
+  catalog: 'Print and PDF, ₹599 per page.',
+  industrial: 'Print and PDF, ₹599 per page.',
   website: 'Sites from ₹24,000.',
   brochure: 'Print file and PDF.',
   packaging: 'From ₹4,000 per product.',

@@ -72,6 +72,7 @@ export function serviceSchema(s) {
               ...(s.price.per === 'month' && { unitCode: 'MON', unitText: 'month' }),
               ...(s.price.per === 'page' && { unitText: 'page' }),
               ...(s.price.per === 'product' && { unitText: 'product' }),
+              ...(s.price.per === 'slide' && { unitText: 'slide' }),
               description: s.price.label,
             },
           },

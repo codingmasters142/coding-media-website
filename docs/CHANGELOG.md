@@ -1,5 +1,14 @@
 # Changelog
 
+## 17 Dec 2026: ₹599 rate, PPT, pitch deck and magazine pages, Google 5.0
+
+- Owner: every ₹959 rate is now ₹599 on old and new pages (catalog and brochure design, catalog industry pages, location pages, buying guide). 8-page catalog example now ₹4,792. Schema, llms.txt and the Markdown copies are built from the same data. Not applied to video work (owner).
+- New footer-only pages (graphic design group) in `src/data/services/landing.js`: /ppt-presentation-design-service/ and /pitch-deck-design-service/ (from ₹599 per slide, new `per: 'slide'` unit in pricing, index and schema) and /magazine-design-service/ (from ₹599 per page). No portfolio section: there is no real PPT, deck or magazine work yet, and each page says so. Hero, share and CTA pictures are real Seizo, Intellibyte and Robotek print work, labelled as what they are. No 3D walkthrough page (owner: not for video).
+- Luxury catalog and lookbook page: Custom quote replaced by from ₹599 per page.
+- Google rating 5.0 (was 4.9) in `SITE.trust` and on location pages; IndiaMART 4.7 unchanged.
+- Sitemap: 3 new URLs (153), lastmod 2026-12-17 on every repriced page.
+- Tests: eslint, build (153 pages), check:seo 0 issues, no "959" left in dist, schema price 599 with unitText slide/page, sentence duplicate check against related pages (template lines only), pitch deck page at 1366px and magazine page at 375px, no overflow or console errors.
+
 ## 17 Dec 2026: catalog keyword coverage, digital and luxury catalog pages
 
 - Owner's catalog keyword lists checked against all pages. /online-catalog-designing-service/: "Types of Catalog Design" now covers B2B and wholesale, digital and interactive e-catalogs, WhatsApp catalogs, price lists and price guides, modern and minimalist layouts and luxury catalogs and lookbooks (9 types, three linking to their own pages), plus 3 new FAQs (B2B and wholesale, digital-only catalogs, price lists).

@@ -179,11 +179,11 @@ export const DESIGN_SERVICES = [
     costLead: 'A corporate brochure is priced per page, plus the work behind it. A two-page leaflet costs less than a 16-page corporate brochure with written text and many photos.',
         costIncludes: 'the print file, the WhatsApp PDF, help with the text, basic photo editing and the editable source files',
     // Worked example for "corporate brochure design cost": 8 pages at the
-    // owner's starting rate of ₹959 per page (10 Dec 2026).
+    // owner's starting rate of ₹599 per page (10 Dec 2026).
     package: {
       heading: 'Example: 8-page A4 corporate brochure',
-      totalLabel: 'From ₹7,672',
-      calc: '8 pages × ₹959 per page, before text help or photo editing',
+      totalLabel: 'From ₹4,792',
+      calc: '8 pages × ₹599 per page, before text help or photo editing',
       plan: [
         { pages: 'Page 1', text: 'Cover with your logo, one strong photo and a contact strip' },
         { pages: 'Page 2', text: 'About the company, key figures and certifications' },

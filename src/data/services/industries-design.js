@@ -2,7 +2,7 @@
 // Portfolio pictures are real client work already on the site (mockups.js,
 // projects.js, public/portfolio/). Captions say what each project really was,
 // so related work is never presented as work for that exact industry.
-// Catalog design is ₹959 per page, brochure design from ₹959 per page and
+// Catalog design is ₹599 per page, brochure design from ₹599 per page and
 // packaging design from ₹4,000 per product (pricing.js).
 import { industryPage, g, i, f, q, r, P, work } from './industries-shared'
 import { MOCKUPS as M } from '../mockups'

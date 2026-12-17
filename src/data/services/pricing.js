@@ -3,9 +3,9 @@
 //
 // - from: starting price in INR as given by the owner. null = no price given,
 //   the page asks for a quote instead. Never invent a price here.
-//     Catalog design ₹959, websites ₹24,000, SEO and GEO ₹18,000 a month,
+//     Catalog design ₹599, websites ₹24,000, SEO and GEO ₹18,000 a month,
 //     AI agents ₹96,000, packaging design ₹4,000 per product, book design
-//     ₹600 per page, brochure design ₹959 per page (owner, 10 Dec 2026).
+//     ₹600 per page, brochure design ₹599 per page (owner, 10 Dec 2026).
 // - per: 'month' for monthly plans, 'page' for catalogs, 'product' for packaging.
 // - time: shortest delivery time for a simple project ("from 1 week").
 //   start: true means it is when the monthly work starts, not a delivery date.
@@ -19,13 +19,13 @@ const WEB = 24000
 const AI = 96000
 // Catalog design is priced per page (same rate as CATALOG_PRICE in
 // src/data/catalogDesign.js). The three catalog landing pages use it.
-const CAT_PAGE = 959
+const CAT_PAGE = 599
 // Packaging design starts from ₹4,000 per product and book design from ₹600
 // per page (owner, 10 Dec 2026).
 export const PACK_PRODUCT = 4000
 export const BOOK_PAGE = 600
-// Brochure design starts from ₹959 per page (owner, 10 Dec 2026).
-export const BROCHURE_PAGE = 959
+// Brochure design starts from ₹599 per page (owner, 10 Dec 2026).
+export const BROCHURE_PAGE = 599
 
 export const SERVICE_PRICING = {
   // Business software (owner, 6 Dec 2026): quoted per project, no owner price yet.
@@ -80,9 +80,9 @@ export const SERVICE_PRICING = {
     desc: 'School management software for admissions, fees, attendance, timetables, exams, report cards and WhatsApp updates to parents. Get a quote.',
   },
   // Industry pages (owner's 60-topic brief, 6 Dec 2026). Same owner prices as
-  // the parent service: websites from ₹24,000, catalog design ₹959 per page,
+  // the parent service: websites from ₹24,000, catalog design ₹599 per page,
   // AI agents from ₹96,000, packaging from ₹4,000 per product, brochures from
-  // ₹959 per page; social media is quoted.
+  // ₹599 per page; social media is quoted.
   'real-estate-website': {
     from: WEB, time: '2 weeks',
     title: 'Real Estate Website Development Agency in Jaipur',
@@ -130,28 +130,28 @@ export const SERVICE_PRICING = {
   },
   'furniture-catalog-design': {
     from: CAT_PAGE, per: 'page', time: '1 week',
-    title: 'Furniture Catalog Design Company | ₹959 per Page',
-    desc: 'Furniture product catalog design with dimensions, finishes and product codes for dealers. ₹959 per page, print file and WhatsApp PDF. Get a quote.',
+    title: 'Furniture Catalog Design Company | ₹599 per Page',
+    desc: 'Furniture product catalog design with dimensions, finishes and product codes for dealers. ₹599 per page, print file and WhatsApp PDF. Get a quote.',
   },
   'lighting-catalog-design': {
     from: CAT_PAGE, per: 'page', time: '1 week',
-    title: 'Lighting Catalog Design with Spec Tables | ₹959/Page',
-    desc: 'LED and lighting product catalog design with wattage, size, CCT and IP rating tables for each series. ₹959 per page, print file and WhatsApp PDF. Get a quote.',
+    title: 'Lighting Catalog Design with Spec Tables | ₹599/Page',
+    desc: 'LED and lighting product catalog design with wattage, size, CCT and IP rating tables for each series. ₹599 per page, print file and WhatsApp PDF. Get a quote.',
   },
   'textile-catalog-design': {
     from: CAT_PAGE, per: 'page', time: '1 week',
-    title: 'Textile Fabric Catalog Design in India | ₹959/Page',
-    desc: 'Textile and fabric catalog design with close-ups, composition, GSM and article numbers for buyers. ₹959 per page, print file and WhatsApp PDF. Get a quote.',
+    title: 'Textile Fabric Catalog Design in India | ₹599/Page',
+    desc: 'Textile and fabric catalog design with close-ups, composition, GSM and article numbers for buyers. ₹599 per page, print file and WhatsApp PDF. Get a quote.',
   },
   'tile-sanitaryware-catalog-design': {
     from: CAT_PAGE, per: 'page', time: '1 week',
-    title: 'Tile and Sanitaryware Catalog Design | ₹959/Page',
-    desc: 'Tile and sanitaryware catalog design for manufacturers: series pages, sizes, finishes, codes and room photos. ₹959 per page, print file and PDF. Get a quote.',
+    title: 'Tile and Sanitaryware Catalog Design | ₹599/Page',
+    desc: 'Tile and sanitaryware catalog design for manufacturers: series pages, sizes, finishes, codes and room photos. ₹599 per page, print file and PDF. Get a quote.',
   },
   'handicraft-export-catalog-design': {
     from: CAT_PAGE, per: 'page', time: '1 week',
-    title: 'Handicraft Export Catalog Design in Jaipur | ₹959/Page',
-    desc: 'Export catalog design for Jaipur handicraft and home decor businesses: item codes, sizes, materials and MOQ for overseas buyers. ₹959 per page. Get a quote.',
+    title: 'Handicraft Export Catalog Design in Jaipur | ₹599/Page',
+    desc: 'Export catalog design for Jaipur handicraft and home decor businesses: item codes, sizes, materials and MOQ for overseas buyers. ₹599 per page. Get a quote.',
   },
   'cosmetics-packaging-design': {
     from: PACK_PRODUCT, per: 'product', time: '1 week',
@@ -161,7 +161,7 @@ export const SERVICE_PRICING = {
   'pharma-brochure-design': {
     from: BROCHURE_PAGE, per: 'page', starting: true, time: '1 week',
     title: 'Pharmaceutical Brochure Design Agency | Coding Media',
-    desc: 'Pharmaceutical product brochure design: composition, pack sizes and certifications in one clear format, print file and WhatsApp PDF. From ₹959 per page.',
+    desc: 'Pharmaceutical product brochure design: composition, pack sizes and certifications in one clear format, print file and WhatsApp PDF. From ₹599 per page.',
   },
   'car-service-whatsapp-agent': {
     from: AI, time: '2 weeks',
@@ -232,36 +232,52 @@ export const SERVICE_PRICING = {
   'brochure-design': {
     from: BROCHURE_PAGE, per: 'page', starting: true, time: '1 week',
     title: 'Brochure Design Company in India | Coding Media',
-    desc: 'Brochure design company for corporate brochures, company profiles and product brochures across India. From ₹959 per page, print file and WhatsApp PDF.',
+    desc: 'Brochure design company for corporate brochures, company profiles and product brochures across India. From ₹599 per page, print file and WhatsApp PDF.',
   },
   // Footer-only landing pages (owner's keyword plan, 4 Dec 2026).
   'industrial-catalogue-design': {
     from: CAT_PAGE, per: 'page', time: '1 week',
-    title: 'Industrial Catalog Design for Manufacturers | ₹959/Page',
-    desc: 'Industrial catalog design services for manufacturers: machine pages, spec tables and model charts. ₹959 per page, print file and WhatsApp PDF. Get a quote.',
+    title: 'Industrial Catalog Design for Manufacturers | ₹599/Page',
+    desc: 'Industrial catalog design services for manufacturers: machine pages, spec tables and model charts. ₹599 per page, print file and WhatsApp PDF. Get a quote.',
   },
   'electrical-catalogue-design': {
     from: CAT_PAGE, per: 'page', time: '1 week',
-    title: 'Electrical Product Catalog Design | ₹959 per Page',
-    desc: 'Electrical product catalog design for lighting, cable, switchgear and panel makers: product tables and specifications. ₹959 per page. Get a quote on WhatsApp.',
+    title: 'Electrical Product Catalog Design | ₹599 per Page',
+    desc: 'Electrical product catalog design for lighting, cable, switchgear and panel makers: product tables and specifications. ₹599 per page. Get a quote on WhatsApp.',
   },
-  // Keyword pages (owner, 17 Dec 2026). Digital catalogs are catalog design
-  // at the owner's per-page rate; luxury catalogs and lookbooks have no owner
-  // price yet, so they show "Custom quote".
+  // Keyword pages (owner, 17 Dec 2026). Owner, 17 Dec 2026: every rate that was
+  // ₹959 is now ₹599, and new design services start from ₹599 (not video).
   'digital-catalog-design': {
     from: CAT_PAGE, per: 'page', time: '1 week',
-    title: 'Digital Catalog & E-Catalog Design | ₹959 per Page',
-    desc: 'Digital product catalog design: interactive PDF e-catalogs with clickable links, made for WhatsApp, phones and flipbook viewers. ₹959 per page. Get a quote.',
+    title: 'Digital Catalog & E-Catalog Design | ₹599 per Page',
+    desc: 'Digital product catalog design: interactive PDF e-catalogs with clickable links, made for WhatsApp, phones and flipbook viewers. ₹599 per page. Get a quote.',
   },
   'luxury-catalog-lookbook-design': {
-    from: null, time: '1 week',
-    title: 'Luxury Catalog and Lookbook Design Services | Coding Media',
-    desc: 'Luxury catalog and lookbook design for jewellery, fashion, furniture and home décor brands: editorial layouts, print file and PDF. Ask for a custom quote.',
+    from: CAT_PAGE, per: 'page', starting: true, time: '1 week',
+    title: 'Luxury Catalog and Lookbook Design | From ₹599/Page',
+    desc: 'Luxury catalog and lookbook design for jewellery, fashion, furniture and home décor brands: editorial layouts, print file and PDF. From ₹599 per page.',
+  },
+  // Presentation, pitch deck and magazine design (owner, 17 Dec 2026): from
+  // ₹599 per slide or page.
+  'ppt-presentation-design': {
+    from: CAT_PAGE, per: 'slide', time: '3 days',
+    title: 'PPT & Presentation Design Company in India | From ₹599',
+    desc: 'PowerPoint presentation design for companies: corporate decks, company profile PPTs and sales presentations in editable PPTX. From ₹599 per slide. Get a quote.',
+  },
+  'pitch-deck-design': {
+    from: CAT_PAGE, per: 'slide', time: '3 days',
+    title: 'Pitch Deck Design Agency in India | From ₹599 per Slide',
+    desc: 'Investor pitch deck design for startups: problem, market, traction and ask laid out on clear slides, plus redesign of an existing deck. From ₹599 per slide.',
+  },
+  'magazine-design': {
+    from: CAT_PAGE, per: 'page', starting: true, time: '1 week',
+    title: 'Magazine Design Services in India | From ₹599 per Page',
+    desc: 'Magazine layout design for corporate, B2B, school and college magazines and newsletters: cover, page grid, print file and digital PDF. From ₹599 per page.',
   },
   'mattress-catalogue-design': {
     from: CAT_PAGE, per: 'page', time: '1 week',
-    title: 'Mattress Catalog Design Services | ₹959 per Page',
-    desc: 'Mattress catalog design for manufacturers and brands: size charts, model comparison pages and layer details. ₹959 per page, print and WhatsApp PDF. Get a quote.',
+    title: 'Mattress Catalog Design Services | ₹599 per Page',
+    desc: 'Mattress catalog design for manufacturers and brands: size charts, model comparison pages and layer details. ₹599 per page, print and WhatsApp PDF. Get a quote.',
   },
   'company-profile-design': {
     from: null, time: '1 week',
@@ -382,10 +398,11 @@ export const SERVICE_PRICING = {
 }
 
 // Short labels used on the page and in the schema.
-// A fixed page rate (catalogs) reads "₹959 per page"; a starting page rate
+// A fixed page rate (catalogs) reads "₹599 per page"; a starting page rate
 // (book design, starting: true) and product rates read "Starts from ...".
 export const isFixedPage = (p) => p.per === 'page' && !p.starting
-export const unitSuffix = (p) => (p.per === 'product' || p.per === 'page' ? ` per ${p.per}` : p.per ? ` a ${p.per}` : '')
+const PER_UNIT = ['product', 'page', 'slide']
+export const unitSuffix = (p) => (PER_UNIT.includes(p.per) ? ` per ${p.per}` : p.per ? ` a ${p.per}` : '')
 export const priceLabel = (p) =>
   p.from
     ? isFixedPage(p)

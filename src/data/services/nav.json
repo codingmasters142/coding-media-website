@@ -119,6 +119,30 @@
       "footerGroup": "catalog"
     },
     {
+      "id": "ppt-presentation-design",
+      "path": "/ppt-presentation-design-service/",
+      "name": "PPT and Presentation Design",
+      "footerLabel": "PPT and presentation design",
+      "menu": false,
+      "footerGroup": "graphic"
+    },
+    {
+      "id": "pitch-deck-design",
+      "path": "/pitch-deck-design-service/",
+      "name": "Pitch Deck Design",
+      "footerLabel": "Pitch deck design",
+      "menu": false,
+      "footerGroup": "graphic"
+    },
+    {
+      "id": "magazine-design",
+      "path": "/magazine-design-service/",
+      "name": "Magazine Design",
+      "footerLabel": "Magazine design",
+      "menu": false,
+      "footerGroup": "graphic"
+    },
+    {
       "id": "custom-website",
       "path": "/custom-website-development-service/",
       "name": "Custom Website Development"

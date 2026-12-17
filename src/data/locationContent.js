@@ -47,7 +47,7 @@ export const WHY_POINTS = [
   { icon: 'FolderOpen', ...s('Real work you can check', 'The portfolio and case studies on this site are real client projects.') },
   { icon: 'CurrencyInr', ...s('Price agreed first', 'The price and delivery date are fixed in writing before work starts.') },
   { icon: 'WhatsappLogo', ...s('One contact on WhatsApp', 'Drafts, changes and approvals go through one person, so nothing gets lost.') },
-  { icon: 'Star', ...s('Rated by past clients', 'Rated 4.9 on Google and 4.7 on IndiaMART.') },
+  { icon: 'Star', ...s('Rated by past clients', 'Rated 5.0 on Google and 4.7 on IndiaMART.') },
 ]
 
 export const LOCATION_CONTENT = {

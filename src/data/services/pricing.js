@@ -26,6 +26,16 @@ export const PACK_PRODUCT = 4000
 export const BOOK_PAGE = 600
 // Brochure design starts from ₹599 per page (owner, 10 Dec 2026).
 export const BROCHURE_PAGE = 599
+// International pages (owner, 17 Dec 2026): USD prices for buyers outside
+// India. Catalog design USD 20 per page; packaging design USD 120 per master
+// design (size and SKU versions extra or quoted). GBP, AED and AUD are shown
+// as approximate conversions at the rates below (AED is pegged to the USD).
+export const INTL_PRICE = {
+  catalogPage: 20,
+  packagingMaster: 120,
+  rates: { GBP: 0.77, AED: 3.6725, AUD: 1.51 },
+  ratesDate: 'December 2026',
+}
 
 export const SERVICE_PRICING = {
   // Business software (owner, 6 Dec 2026): quoted per project, no owner price yet.

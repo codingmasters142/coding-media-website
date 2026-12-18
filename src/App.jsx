@@ -25,6 +25,7 @@ const AboutStudioPage = lazy(() => import('./pages/AboutStudioPage'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 const FaqPage = lazy(() => import('./pages/FaqPage'))
 const LocationPage = lazy(() => import('./pages/LocationPage'))
+const InternationalPage = lazy(() => import('./pages/InternationalPage'))
 const LocationsIndex = named(() => import('./pages/LocationPage'), 'LocationsIndex')
 const LegalPage = lazy(() => import('./pages/LegalPage'))
 const BlogIndex = named(loadBlog, 'BlogIndex')
@@ -64,6 +65,8 @@ export default function App() {
         <Route path={ROUTES.faq} element={<FaqPage />} />
         <Route path={ROUTES.locations} element={<LocationsIndex />} />
         <Route path="/locations/:city/" element={<LocationPage />} />
+        <Route path="/international/" element={<InternationalPage slug="" />} />
+        <Route path="/international/:slug/" element={<InternationalPage />} />
         {LEGAL_PAGES.map((doc) => (
           <Route key={doc.path} path={doc.path} element={<LegalPage key={doc.id} doc={doc} />} />
         ))}

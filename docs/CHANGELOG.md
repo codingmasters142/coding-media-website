@@ -1,5 +1,14 @@
 # Changelog
 
+## 18 Dec 2026: 20 international pages for catalog and packaging buyers outside India
+
+- New pages under `/international/` (owner's brief): hub, pricing, white-label for agencies, 7 catalog pages, 6 packaging pages and USA, UK, UAE and Australia pages. New pages only; no existing page changed.
+- Files: `src/data/intl/{hub,catalog,packaging,countries}.js` (copy), `src/data/international.js` (shared data, real work list, trust terms, JSON-LD), `src/pages/InternationalPage.jsx`, `src/styles/international.css`, routes in `src/App.jsx`, build-time HTML and llms.txt section in `scripts/prerender-head.mjs`, 20 URLs in `public/sitemap.xml`, `INTL_PRICE` in `src/data/services/pricing.js`.
+- Prices (owner): catalog design USD 20 per page, packaging design USD 120 per master design; GBP, AED and AUD shown as approximate December 2026 conversions. "Catalogue" on UK and Australia pages only.
+- Each page: unique title and meta (no "India" in titles), one H1, body sections, USD price block, real client work only, trust terms (NDA, free sample page, 50% advance, Wise/PayPal/bank, client owns files), 6 or 7 FAQs, related links and CTA. JSON-LD: WebPage, BreadcrumbList, Service with USD offers, FAQPage from the visible FAQs.
+- Review doc: `docs/INTERNATIONAL_PAGES.md` (summary table, keywords, Google Ads top 10, research sources, open items).
+- Tests: eslint, build (172 prerendered pages), check:seo (173 pages, 0 issues), titles at most 60 and descriptions at most 155 characters, 805 to 1,330 words per page, at least 68% unique 8-word phrases per page across the 20; browser: UK page at desktop width (prices, work images, schema), food packaging page at 375px (no overflow, no console errors).
+
 ## 17 Dec 2026: local proof on the Jaipur location page
 
 - `src/data/locationContent.js`: Jaipur gets the FAQ "Have you designed for Jaipur businesses?" naming Helium Foils (Jaipur, from `src/data/projects.js`). It is the only client in the project data based in a location-page city; other clients are in Vasai, Mumbai, New Delhi and Mandideep, or have no city recorded. Shown as text, not a case study card (owner rule: case study cards only on the homepage and /case-studies/).

@@ -46,6 +46,7 @@ const pageModule = (path) => {
     (path.startsWith('/blog/') && 'BlogPage') ||
     (path.startsWith('/case-studies/') && 'CaseStudyPage') ||
     (path.startsWith('/locations/') && 'LocationPage') ||
+    (path.startsWith('/international/') && 'InternationalPage') ||
     (legalPaths.has(path) && 'LegalPage') ||
     'ServiceDetailPage'
   return `src/pages/${name}.jsx`
@@ -380,6 +381,14 @@ try {
     // before this they were served the homepage's title and canonical until
     // JavaScript ran. The page's own fuller JSON-LD replaces this one on load.
     ...(await companyPages({ SITE, esc, box, contact, qa })),
+    // International pages (17 Dec 2026): the page renders its own JSON-LD
+    // (intlSchema), so the static copy here is only a fallback.
+    ...(await server.ssrLoadModule('/src/data/international.js')).INTL_PAGES.map((page) => ({
+      siteUrl: SITE.url,
+      seo: { ...DEFAULT_OG, title: page.title, description: page.description, path: page.path },
+      schema: {},
+      noscript: box(`<h1>${esc(page.h1.join(' '))}</h1><p>${esc(page.intro)}</p>${contact}`),
+    })),
   ]
 
   const { render } = await server.ssrLoadModule('/src/entry-server.jsx')
@@ -432,6 +441,10 @@ try {
     '',
     `- [All locations](${SITE.url}${llmRoutes.locations})`,
     ...llmPlaces.map((p) => `- [${p.titleService || p.service} in ${p.city}](${SITE.url}${p.path}): ${p.intro}`),
+    '',
+    '## International (catalog and packaging design for buyers outside India, priced in USD)',
+    '',
+    ...(await server.ssrLoadModule('/src/data/international.js')).INTL_PAGES.map((p) => `- [${p.linkText}](${SITE.url}${p.path}): ${p.description}`),
     '',
     '## Buying guides',
     '',

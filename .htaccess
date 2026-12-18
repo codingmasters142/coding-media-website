@@ -1,0 +1,48 @@
+# Apache only (cPanel, Hostinger and similar); other hosts ignore this file.
+# Every real page is a prerendered folder with its own index.html, so the
+# site needs no catch-all rewrite. Unknown paths get a real 404 status with
+# the not-found page, instead of the homepage with 200 (a soft 404).
+DirectoryIndex index.html
+AddType application/manifest+json .webmanifest
+ErrorDocument 404 /404.html
+
+# One host only (7 Dec 2026): www.codingmedia.in served full pages with a
+# 200, a duplicate copy of the site. Send it to codingmedia.in with a 301,
+# keeping the path and query string.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.codingmedia\.in$ [NC]
+  RewriteRule ^(.*)$ https://codingmedia.in/$1 [R=301,L]
+</IfModule>
+
+# Markdown for AI agents (7 Dec 2026). scripts/build-markdown.mjs writes an
+# index.md beside every page's index.html. A request that asks for
+# "Accept: text/markdown" gets that file; browsers never send it, so they get
+# the normal HTML. The .md copies are never cached by the CDN (so a browser
+# can never be handed one) and are kept out of Google's index.
+AddType "text/markdown; charset=utf-8" .md
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteCond %{DOCUMENT_ROOT}/$1index.md -f
+  RewriteRule ^((?:[^/]+/)*)$ $1index.md [L]
+</IfModule>
+<FilesMatch "\.md$">
+  <IfModule mod_headers.c>
+    Header always set Cache-Control "private, no-store"
+    Header always set X-Robots-Tag "noindex"
+  </IfModule>
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header always merge Vary "Accept"
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  # HSTS: browsers use HTTPS only for a year. No includeSubDomains, because other
+  # subdomains (astechnologyorg) are hosted elsewhere and may not have HTTPS.
+  Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>

@@ -62,15 +62,19 @@ export const WORK = {
   'one-mint': { image: { src: '/portfolio/packaging/one-mint-mouth-freshener-sachets.webp', alt: 'One Mint Punjabi Mint mouth freshener sachet label design, printed sachets with mint leaves', width: 1200, height: 800 }, title: 'Sachet packaging for One Mint', line: 'A mouth freshener sachet with front and back panels, ingredients in two languages and the batch details.' },
 }
 
-// The owner's terms for buyers abroad (17 Dec 2026), on every page.
+// The owner's terms for buyers abroad (17 Dec 2026), on every page. The free
+// sample is for catalogs only (owner, 18 Dec 2026): trustFor() drops it on
+// packaging pages.
 export const TRUST = [
   { icon: 'ShieldCheck', title: 'NDA on request', text: 'Sign your NDA, or ours, before you send product files.' },
-  { icon: 'Star', title: 'Free sample page', text: 'See a sample page before you pay, so you can judge the quality first.' },
+  { icon: 'Star', title: 'Free sample catalog page', text: 'For catalogs, see one page designed from your content before you pay.', catalogOnly: true },
   { icon: 'CreditCard', title: '50% advance', text: 'Half to start, the rest when the final files are ready.' },
   { icon: 'Bank', title: 'Wise, PayPal or bank transfer', text: 'Pay in USD by the method that suits your accounts team.' },
   { icon: 'Certificate', title: 'You own the final files', text: 'Full rights to the approved design pass to you on final payment.' },
   { icon: 'ChatCircleDots', title: 'WhatsApp, email and video call', text: 'Talk on the channel you prefer, with decisions confirmed in writing.' },
 ]
+
+export const trustFor = (page) => TRUST.filter((t) => !(t.catalogOnly && page.kind === 'packaging'))
 
 // JSON-LD for one page: WebPage, breadcrumb, the Service with its USD offer,
 // and the FAQPage built from the visible FAQs.

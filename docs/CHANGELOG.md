@@ -1,5 +1,11 @@
 # Changelog
 
+## 18 Dec 2026: Free sample is for catalogs only
+
+- Owner: no free sample for packaging. The 6 packaging pages no longer offer one (CTAs say "get a fixed USD quote"); the trust card is now "Free sample catalog page" and is hidden on packaging pages (`trustFor()` in `src/data/international.js`). Hub, pricing, white-label and country pages say the free sample is for catalogs. Owner also confirmed the white-label portfolio promise and asked to keep the UAE Arabic wording as it is.
+- Files: `src/data/international.js`, `src/pages/InternationalPage.jsx`, `src/data/intl/{hub,packaging,countries}.js`, `docs/INTERNATIONAL_PAGES.md`.
+- Tests: lint, build, check:seo (173 pages, 0 issues); built packaging pages have no "free sample", catalog and country pages keep it.
+
 ## 18 Dec 2026: City links show 6, then "See more"
 
 - "This service in your city" on service pages now shows the first 6 city links and a "See more (N)" button that opens the rest ("See fewer" closes them), at the owner's request. All links stay in the prerendered HTML for crawlers; the extra ones are hidden with CSS. Files: `src/components/catalog/LocationLinks.jsx`, `src/styles/catalog-page.css`.

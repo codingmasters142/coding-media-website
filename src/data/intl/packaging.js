@@ -73,7 +73,7 @@ export const PACKAGING_PAGES = [
     ],
     links: ['pricing', 'food-beverage-packaging-design', 'cosmetic-packaging-design', 'label-design', 'amazon-packaging-design'],
     ctaTitle: ['Start Your', 'Packaging Design'],
-    cta: 'Send your product, dieline and a pack you like, and get a free sample and a fixed USD quote.',
+    cta: 'Send your product, dieline and a pack you like, and get a fixed USD quote.',
   },
   {
     slug: 'food-beverage-packaging-design',
@@ -138,7 +138,7 @@ export const PACKAGING_PAGES = [
     ],
     links: ['packaging-design', 'label-design', 'supplement-packaging-design', 'pricing'],
     ctaTitle: ['Design Your', 'Food Packaging'],
-    cta: 'Send your product, flavors and pack format, and get a free sample and a fixed USD quote.',
+    cta: 'Send your product, flavors and pack format, and get a fixed USD quote.',
   },
   {
     slug: 'cosmetic-packaging-design',
@@ -204,7 +204,7 @@ export const PACKAGING_PAGES = [
     ],
     links: ['packaging-design', 'label-design', 'supplement-packaging-design', 'amazon-packaging-design'],
     ctaTitle: ['Design Your', 'Beauty Range'],
-    cta: 'Send your product list, containers and brand guidelines, and get a free sample and a fixed USD quote.',
+    cta: 'Send your product list, containers and brand guidelines, and get a fixed USD quote.',
   },
   {
     slug: 'supplement-packaging-design',
@@ -251,7 +251,7 @@ export const PACKAGING_PAGES = [
         h: ['Our Related', 'Work'],
         d: 'Honest about what we have and have not designed.',
         p: [
-          'We have not yet published a supplement packaging project. The closest work on this site is bottle and jar labelling for beauty brands: Cleome’s skincare range and Earth Shine’s hair treatment labels, which deal with the same small-surface, text-heavy problem. The free sample before you pay lets you judge our work on your own product first.',
+          'We have not yet published a supplement packaging project. The closest work on this site is bottle and jar labelling for beauty brands: Cleome’s skincare range and Earth Shine’s hair treatment labels, which deal with the same small-surface, text-heavy problem.',
         ],
       },
     ],
@@ -263,13 +263,13 @@ export const PACKAGING_PAGES = [
       ['How much does supplement label design cost?', 'Coding Media charges USD 120 per master design. Other products, flavors and sizes in the range are quoted together once we see the range.'],
       ['Do you create the supplement facts panel?', 'We lay out the panel from data you supply, in the format your market requires. The values, claims and warnings must come from you or your regulatory adviser.'],
       ['Can you make labels that work as thumbnails?', 'Yes. We check the front of the label at thumbnail size, so the brand and product name stay readable in online listings.'],
-      ['Have you designed supplement packaging before?', 'Not yet as a published project. Our related work is bottle and jar labelling for beauty brands, and the free sample lets you judge us on your own product.'],
+      ['Have you designed supplement packaging before?', 'Not yet as a published project. Our related work is bottle and jar labelling for beauty brands, shown on this page.'],
       ['Can you design for several markets at once?', 'Yes, when you supply the text for each market. Shared labels need more space, so tell us the markets at the brief stage.'],
       ['How long does it take?', 'A master design usually takes about a week from the advance. A full range is scheduled in the quote.'],
     ],
     links: ['packaging-design', 'cosmetic-packaging-design', 'amazon-packaging-design', 'label-design'],
     ctaTitle: ['Design Your', 'Supplement Range'],
-    cta: 'Send your product list, container sizes and label text, and get a free sample and a fixed USD quote.',
+    cta: 'Send your product list, container sizes and label text, and get a fixed USD quote.',
   },
   {
     slug: 'amazon-packaging-design',
@@ -334,7 +334,7 @@ export const PACKAGING_PAGES = [
     ],
     links: ['packaging-design', 'cosmetic-packaging-design', 'supplement-packaging-design', 'usa'],
     ctaTitle: ['Design Packaging That', 'Sells Online'],
-    cta: 'Send your product, box size and a listing you compete with, and get a free sample and a fixed USD quote.',
+    cta: 'Send your product, box size and a listing you compete with, and get a fixed USD quote.',
   },
   {
     slug: 'label-design',
@@ -401,6 +401,6 @@ export const PACKAGING_PAGES = [
     ],
     links: ['packaging-design', 'food-beverage-packaging-design', 'cosmetic-packaging-design', 'pricing'],
     ctaTitle: ['Design Your', 'Product Label'],
-    cta: 'Send your container size, label text and logo, and get a free sample and a fixed USD quote.',
+    cta: 'Send your container size, label text and logo, and get a fixed USD quote.',
   },
 ]

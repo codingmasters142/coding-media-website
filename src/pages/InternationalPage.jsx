@@ -3,7 +3,7 @@ import Seo from '../components/ui/Seo'
 import Button from '../components/ui/Button'
 import Icon from '../components/ui/Icon'
 import { ROUTES, SITE } from '../data/site'
-import { INTL_BASE, intlPage, intlSchema, priceRows, RATE_NOTE, WORK, TRUST, localize } from '../data/international'
+import { INTL_BASE, intlPage, intlSchema, priceRows, RATE_NOTE, WORK, trustFor, localize } from '../data/international'
 import NotFoundPage from './NotFoundPage'
 import '../styles/locations.css'
 import '../styles/international.css'
@@ -186,7 +186,7 @@ export default function InternationalPage({ slug: fixedSlug }) {
         <div className="container">
           <Head id="intl-trust" title="Working With Us" accent="From Abroad" desc={page.trustNote} />
           <ul className="loc-cards">
-            {TRUST.map((item) => (
+            {trustFor(page).map((item) => (
               <li key={item.title} className="loc-cards__item">
                 <h3>
                   <span className="loc-cards__icon">

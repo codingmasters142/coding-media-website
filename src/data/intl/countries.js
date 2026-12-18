@@ -81,7 +81,7 @@ export const COUNTRY_PAGES = [
     ],
     links: ['catalog-design', 'packaging-design', 'amazon-packaging-design', 'supplement-packaging-design', 'pricing'],
     ctaTitle: ['Start a Project', 'From the US'],
-    cta: 'Send your brief tonight and get a free sample page and a fixed USD quote by your morning.',
+    cta: 'Send your brief tonight and get a free sample catalog page and a fixed USD quote by your morning.',
   },
   {
     slug: 'uk',
@@ -158,7 +158,7 @@ export const COUNTRY_PAGES = [
     ],
     links: ['catalog-design', 'white-label-design', 'food-beverage-packaging-design', 'pricing', 'australia'],
     ctaTitle: ['Start a Project', 'From the UK'],
-    cta: 'Send your brief this morning and get a free sample page and a fixed quote, with prices shown in USD and pounds.',
+    cta: 'Send your brief this morning and get a free sample catalog page and a fixed quote, with prices shown in USD and pounds.',
   },
   {
     slug: 'uae',
@@ -235,7 +235,7 @@ export const COUNTRY_PAGES = [
     ],
     links: ['industrial-catalog-design', 'jewelry-catalog-design', 'food-beverage-packaging-design', 'pricing'],
     ctaTitle: ['Start a Project', 'From the UAE'],
-    cta: 'Send your brief in the morning and get a free sample page and a fixed quote, in USD and dirhams, the same week.',
+    cta: 'Send your brief in the morning and get a free sample catalog page and a fixed quote, in USD and dirhams, the same week.',
   },
   {
     slug: 'australia',
@@ -310,6 +310,6 @@ export const COUNTRY_PAGES = [
     ],
     links: ['furniture-catalog-design', 'cosmetic-packaging-design', 'food-beverage-packaging-design', 'pricing', 'uk'],
     ctaTitle: ['Start a Project', 'From Australia'],
-    cta: 'Send your brief after lunch and get a free sample page and a fixed quote, in USD and Australian dollars.',
+    cta: 'Send your brief after lunch and get a free sample catalog page and a fixed quote, in USD and Australian dollars.',
   },
 ]

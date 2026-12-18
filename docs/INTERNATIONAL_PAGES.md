@@ -8,7 +8,7 @@ Built 18 Dec 2026 from the owner's brief (20 pages to win clients outside India 
 - "Catalogue" spelling on the UK and Australia pages only; "catalog" everywhere else.
 - GBP, AED and AUD shown as approximate conversions of the USD price, dated December 2026. Rates used: 1 USD = 0.77 GBP, 3.6725 AED (pegged), 1.51 AUD.
 - Prices: catalog design USD 20 per page; packaging design USD 120 per master design, extra sizes and flavor/SKU versions quoted.
-- Terms on every page: NDA available, free sample page before payment, 50% advance, Wise, PayPal or bank transfer, client owns the final files.
+- Terms on every page: NDA available, 50% advance, Wise, PayPal or bank transfer, client owns the final files. Free sample page before payment for catalogs only; no free sample for packaging (owner, 18 Dec 2026).
 
 ## The 20 pages
 
@@ -90,8 +90,8 @@ Use exact or phrase match, exclude "free", "template", "jobs", "course" and "Can
 
 ## Open items for the owner
 
-- Confirm what the "free sample page" means for packaging pages (the copy says "free sample" without defining it).
-- Confirm the white-label promise that agency work stays out of our portfolio without written permission.
-- Confirm whether Arabic layout can be handled (the UAE page says this is confirmed before quoting).
+- Settled 18 Dec 2026: no free sample for packaging (removed from those pages).
+- Settled 18 Dec 2026: the white-label portfolio promise stays (owner confirmed).
+- Arabic layout: owner chose to keep "confirmed before quoting" on the UAE page (18 Dec 2026).
 - Refresh the GBP, AED and AUD amounts when rates move (`INTL_PRICE.rates`, and the amounts written in `src/data/intl/countries.js`).
 - The pages are linked to each other, listed in the sitemap and llms.txt, and reached site-wide from the footer Quick links "International" link (owner, 18 Dec 2026).

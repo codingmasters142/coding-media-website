@@ -76,6 +76,7 @@ export const ROUTES = {
   careers: '/careers/',
   contact: '/contact-us/',
   locations: '/locations/',
+  international: '/international/',
   blog: '/blog/', // new page, not on the old site
   faq: '/faq/', // new page (4 Dec 2026)
   privacy: '/privacy-policy/', // new page (4 Dec 2026)
@@ -95,6 +96,8 @@ export const FOOTER_LINKS = [
   { label: 'Services', to: ROUTES.servicesHub },
   { label: 'Case Studies', to: ROUTES.caseStudies },
   { label: 'Locations', to: ROUTES.locations },
+  // Owner, 18 Dec 2026: the only site-wide link to the /international/ pages.
+  { label: 'International', to: ROUTES.international },
   { label: 'About Us', to: ROUTES.about },
   { label: 'Careers', to: ROUTES.careers },
   { label: 'Blogs', to: ROUTES.blog },

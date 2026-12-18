@@ -94,4 +94,4 @@ Use exact or phrase match, exclude "free", "template", "jobs", "course" and "Can
 - Confirm the white-label promise that agency work stays out of our portfolio without written permission.
 - Confirm whether Arabic layout can be handled (the UAE page says this is confirmed before quoting).
 - Refresh the GBP, AED and AUD amounts when rates move (`INTL_PRICE.rates`, and the amounts written in `src/data/intl/countries.js`).
-- The pages are linked to each other and listed in the sitemap and llms.txt, but no existing page links to them (owner asked not to change other pages). A footer or header link would help Google find them.
+- The pages are linked to each other, listed in the sitemap and llms.txt, and reached site-wide from the footer Quick links "International" link (owner, 18 Dec 2026).

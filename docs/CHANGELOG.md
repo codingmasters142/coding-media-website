@@ -1,5 +1,10 @@
 # Changelog
 
+## 18 Dec 2026: International link in the footer
+
+- Footer Quick links now include "International" (`/international/`), after Locations, at the owner's request. `ROUTES.international` and `FOOTER_LINKS` in `src/data/site.js`. This is the only site-wide link to the 20 international pages.
+- Tests: build, check:seo (173 pages, 0 issues), link present in the built homepage, a service page, a location page and an international page.
+
 ## 18 Dec 2026: 20 international pages for catalog and packaging buyers outside India
 
 - New pages under `/international/` (owner's brief): hub, pricing, white-label for agencies, 7 catalog pages, 6 packaging pages and USA, UK, UAE and Australia pages. New pages only; no existing page changed.

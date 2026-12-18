@@ -2407,3 +2407,12 @@
   color: #248acc;
   border-color: #248acc;
 }
+
+/* Only the first six cities show until "See more" (owner, 18 Dec 2026). */
+.cd-locs__list:not(.is-open) .cd-locs__more {
+  display: none;
+}
+
+.cd-locs__toggle {
+  margin-top: 20px;
+}

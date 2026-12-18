@@ -1,5 +1,10 @@
 # Changelog
 
+## 18 Dec 2026: City links show 6, then "See more"
+
+- "This service in your city" on service pages now shows the first 6 city links and a "See more (N)" button that opens the rest ("See fewer" closes them), at the owner's request. All links stay in the prerendered HTML for crawlers; the extra ones are hidden with CSS. Files: `src/components/catalog/LocationLinks.jsx`, `src/styles/catalog-page.css`.
+- Tests: lint, build, check:seo (173 pages, 0 issues); browser on the catalog page: 6 of 19 visible, button opens all 19 and closes again, aria-expanded updates, no console errors.
+
 ## 18 Dec 2026: International link in the footer
 
 - Footer Quick links now include "International" (`/international/`), after Locations, at the owner's request. `ROUTES.international` and `FOOTER_LINKS` in `src/data/site.js`. This is the only site-wide link to the 20 international pages.

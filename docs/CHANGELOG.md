@@ -1,5 +1,10 @@
 # Changelog
 
+## 21 Dec 2026: Google Analytics 4
+
+- GA4 tag `G-PWTN1SKZPH` (owner's key) added to `<head>` in `index.html`, so every prerendered page and `404.html` carry it. Page views on in-app route changes come from GA4 enhanced measurement ("page changes based on browser history events", on by default in the GA4 web stream).
+- Tests: `npm run build`, tag present in all 91 prerendered pages and `404.html`.
+
 ## 6 Dec 2026: target markets, .gitignore, deployment guide
 
 - Target markets from the owner: Mumbai, Delhi, Pune, all of Rajasthan and all of India. `SITE.serviceAreas` and `SITE.areaServed` (`site.js`) feed the Service and catalog schema; Organization `areaServed` in `index.html`; city mentions in `answers.js`, `faqPage.js`, `faqs.js` and `catalogDesign.js`; CLAUDE.md updated. No new offices or city pages.

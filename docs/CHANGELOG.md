@@ -1,5 +1,10 @@
 # Changelog
 
+## 23 Dec 2026: Google Analytics 4
+
+- GA4 tag `G-PWTN1SKZPH` (owner's key, 21 Dec 2026) added to `<head>` in `index.html`, so every prerendered page and `404.html` carry it. In-app route changes count as page views through GA4 enhanced measurement (browser history events, on by default).
+- Tests: eslint clean, `npm run build`, tag present in every prerendered page and `404.html`.
+
 ## 18 Dec 2026: Free sample is for catalogs only
 
 - Owner: no free sample for packaging. The 6 packaging pages no longer offer one (CTAs say "get a fixed USD quote"); the trust card is now "Free sample catalog page" and is hidden on packaging pages (`trustFor()` in `src/data/international.js`). Hub, pricing, white-label and country pages say the free sample is for catalogs. Owner also confirmed the white-label portfolio promise and asked to keep the UAE Arabic wording as it is.

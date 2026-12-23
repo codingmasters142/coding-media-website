@@ -371,7 +371,7 @@ try {
       noscript: box(
         [
           `<h1>${esc(doc.name)}</h1>`,
-          `<p>Last updated: ${esc(legal.LEGAL_UPDATED)}</p>`,
+          `<p>Last updated: ${esc(doc.updated)}</p>`,
           `<p>${esc(doc.intro)}</p>`,
           ...doc.sections.map((sec) => `<h2>${esc(sec.h)}</h2>` + sec.body.flatMap(legal.bodyText).map((t) => `<p>${esc(t)}</p>`).join('')),
         ].join(''),

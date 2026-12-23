@@ -151,7 +151,7 @@ export const FAQ_GROUPS = [
       },
       {
         q: 'Does this website use cookies?',
-        a: 'Our website sets no advertising or tracking cookies. It keeps two small items in your browser, one to remember the cookie notice and one to load our Google reviews faster. Google may set its own cookies when the reviews load.',
+        a: 'Yes, but only if you accept them. We use Google Analytics cookies to see which pages people visit. If you press Reject, they are not set and the website works the same. We use no advertising cookies. You can change your choice with the Cookie settings link at the bottom of any page.',
         link: { to: ROUTES.cookies, label: 'Cookie Policy' },
       },
     ],

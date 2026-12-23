@@ -896,34 +896,61 @@
   list-style: none;
 }
 
-.site-footer__legal a {
+.site-footer__legal a,
+.site-footer__legal button {
   color: rgba(255, 255, 255, 0.85);
   text-decoration: none;
 }
 
-.site-footer__legal a:hover {
+.site-footer__legal button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.site-footer__legal a:hover,
+.site-footer__legal button:hover {
   color: #fff;
 }
 
-/* Cookie notice (src/components/layout/CookieNotice.jsx). Bottom left, clear
-   of the floating WhatsApp button on the right. */
+/* Cookie notice (src/components/layout/CookieNotice.jsx). A card at the bottom
+   left, clear of the floating WhatsApp button on the right. */
 .cookie-notice {
   position: fixed;
   left: 20px;
   bottom: 20px;
   z-index: 60;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  max-width: 460px;
-  padding: 1rem 1.1rem;
+  width: 400px;
+  max-width: calc(100vw - 24px);
+  padding: 20px;
   border: 1px solid var(--c-line);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   background: var(--c-white);
   color: var(--c-text);
   box-shadow: 0 18px 40px -18px rgba(18, 48, 74, 0.45);
   font-size: var(--fs-small);
   line-height: var(--lh-small);
+  animation: cookie-notice-in 0.35s var(--ease);
+}
+
+@keyframes cookie-notice-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.cookie-notice__title {
+  margin: 0 0 6px;
+  font-size: 1.125rem;
+  font-weight: var(--fw-bold);
+  line-height: 1.35;
+}
+
+.cookie-notice__title:focus {
+  outline: none;
 }
 
 .cookie-notice p {
@@ -933,23 +960,50 @@
 .cookie-notice a {
   color: var(--c-primary-strong);
   font-weight: var(--fw-semibold);
+  text-decoration: none;
 }
 
-.cookie-notice__btn {
-  flex: none;
-  padding: 0.55rem 1.3rem;
-  font-size: var(--fs-btn-sm);
+.cookie-notice a:hover {
+  color: var(--c-cta);
+}
+
+.cookie-notice .cookie-notice__current {
+  margin-top: 8px;
+  font-weight: var(--fw-semibold);
+}
+
+/* Same size for both, so rejecting is as easy as accepting. */
+.cookie-notice__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.cookie-notice__actions .btn--secondary {
+  border-color: #8a94a3; /* 3:1 on white, so the button edge is easy to see */
 }
 
 @media (max-width: 640px) {
   .cookie-notice {
     left: 12px;
-    right: 88px;
-    bottom: 12px;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.6rem;
-    max-width: none;
+    right: 12px;
+    width: auto;
+    padding: 16px;
+  }
+
+  .cookie-notice__title {
+    font-size: 1.25rem; /* 16px with the smaller phone root */
+  }
+
+  .cookie-notice__actions {
+    margin-top: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cookie-notice {
+    animation: none;
   }
 }
 
@@ -1044,7 +1098,6 @@
   }
 
   body .cookie-notice {
-    right: 12px;
     bottom: calc(var(--mbar-h) + 12px + env(safe-area-inset-bottom, 0px));
   }
 }

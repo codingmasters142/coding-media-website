@@ -1,5 +1,12 @@
 # Changelog
 
+## 23 Dec 2026: cookie notice with Accept and Reject
+
+- Google Analytics now loads only after the visitor presses Accept (new `src/lib/analytics.js`; tag removed from `index.html`). Reject after Accept stops it and deletes the `_ga` cookies. Google signals and ad features are off. Visitors who reject or ignore the notice are not counted in GA4.
+- `CookieNotice.jsx` redesigned: short question as the title, two equal 50px buttons, card on desktop, full width above the bottom bar on phones. The choice is kept in localStorage `cm-cookie-choice` and asked again after a year. "Cookie settings" in the footer opens it again.
+- Cookie Policy, Privacy Policy and the cookie FAQ said there were no tracking cookies; corrected. Each legal page now has its own "Last updated" date.
+- Tests: lint, build, check:seo (173 pages, 0 issues); Chromium at 1366, 820, 375 and 320px under the live security policy: no Google request before Accept or after Reject, choice remembered, no overflow, no console errors.
+
 ## 23 Dec 2026: security check and hardening
 
 - Checked: no keys or passwords in the code or Git history; live site serves no `.git`, `.env`, source maps or WordPress files; all 1,000 spam URLs in `docs/HACKED_URLS.md` return 404; Googlebot and visitors get the same pages (home, services, about, contact and one spam URL compared).

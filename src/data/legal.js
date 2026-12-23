@@ -3,26 +3,30 @@ import { SITE, ROUTES } from './site'
 // Privacy Policy, Terms and Conditions and Cookie Policy (added 4 Dec 2026).
 // Written for an Indian business under the Information Technology Act, 2000
 // and the Digital Personal Data Protection Act, 2023. The text only describes
-// what the site really does (checked in the code on 4 Dec 2026):
-// - no analytics, advertising or tracking cookies;
+// what the site really does (checked in the code on 23 Dec 2026):
+// - Google Analytics 4 loads only after Accept (src/lib/analytics.js), with
+//   Google signals and ad personalisation off; no advertising cookies;
 // - the enquiry form opens WhatsApp and stores nothing on our side;
 // - Google reviews load through the Google Maps JavaScript API and are cached
 //   in sessionStorage for 6 hours (src/lib/googlePlace.js);
 // - fonts are self-hosted;
-// - the cookie notice choice is kept in localStorage (CookieNotice.jsx).
-// If any of that changes (analytics, a backend form, a chat widget), update
+// - the cookie choice is kept in localStorage (cm-cookie-choice) and asked
+//   again after a year.
+// If any of that changes (an ad tag, a backend form, a chat widget), update
 // these pages in the same change. The owner should have a lawyer review the
 // final wording before launch.
 //
 // Body items: a string is a paragraph, { list: [...] } is a bullet list.
 
-export const LEGAL_UPDATED = '4 December 2026'
-export const LEGAL_UPDATED_ISO = '2026-12-04'
+// Each document has its own date: change it when that document changes.
+const DEC_4 = { updated: '4 December 2026', updatedIso: '2026-12-04' }
+const DEC_23 = { updated: '23 December 2026', updatedIso: '2026-12-23' }
 
 const contactLine = `Email ${SITE.email} or call or WhatsApp ${SITE.phone}.`
 
 export const PRIVACY = {
   id: 'privacy',
+  ...DEC_23,
   path: ROUTES.privacy,
   name: 'Privacy Policy',
   h1: ['Privacy', 'Policy', ''],
@@ -50,6 +54,7 @@ export const PRIVACY = {
             'Project material you send us as a client, such as logos, product photos, text, price lists and login details for your website, hosting or ad accounts.',
             'Payment details such as your billing name, GST number and payment reference. We do not collect card or UPI PINs on this website.',
             'Basic technical data that any web server records when a page loads: IP address, browser type, the page you asked for and the time. Our hosting provider may keep these logs for security.',
+            'If you accept analytics cookies: the pages you visit, how you reached the site, your device and browser type, and your approximate location (city or region). Google Analytics collects this for us.',
           ],
         },
         'We do not ask for sensitive data such as health, financial account passwords, caste, religion or biometric data, and we ask you not to send it.',
@@ -72,6 +77,7 @@ export const PRIVACY = {
             'To plan, build and deliver the work you hire us for, and to support you after delivery.',
             'To send invoices, keep accounts and meet tax and legal duties.',
             'To keep the website secure and find technical problems.',
+            'To see which pages people visit and improve them, if you accept analytics cookies.',
           ],
         },
         'We do not sell or rent your personal data, and we do not use it for advertising profiles. We only message you about your enquiry or project unless you ask for more.',
@@ -81,7 +87,7 @@ export const PRIVACY = {
       id: 'legal-basis',
       h: 'Consent and lawful use',
       body: [
-        'Under the DPDP Act we use your data with your consent, which you give when you contact us or sign a quote, or for legitimate uses the Act allows, such as following the law or keeping records you asked us to keep. You can withdraw your consent at any time by writing to us. Withdrawing consent does not affect work already done, and we may need to stop a project that cannot continue without the data.',
+        'Under the DPDP Act we use your data with your consent, which you give when you contact us or sign a quote, or for legitimate uses the Act allows, such as following the law or keeping records you asked us to keep. You can withdraw your consent at any time by writing to us. For analytics cookies, use the Cookie settings link at the bottom of any page. Withdrawing consent does not affect work already done, and we may need to stop a project that cannot continue without the data.',
       ],
     },
     {
@@ -92,6 +98,7 @@ export const PRIVACY = {
         {
           list: [
             'Service providers that run our tools, such as WhatsApp, email, cloud storage and our web hosting company.',
+            'Google, which runs Google Analytics for us, if you accept analytics cookies.',
             'Platforms you ask us to set up for you, such as domain registrars, hosting, Shopify, WordPress plugins, Google Business Profile, Google Ads or Meta ads.',
             'Our accountant, and government or legal authorities when the law requires it.',
           ],
@@ -162,6 +169,7 @@ export const PRIVACY = {
 
 export const TERMS = {
   id: 'terms',
+  ...DEC_4,
   path: ROUTES.terms,
   name: 'Terms and Conditions',
   h1: ['Terms and', 'Conditions', ''],
@@ -278,14 +286,15 @@ export const TERMS = {
 
 export const COOKIES = {
   id: 'cookies',
+  ...DEC_23,
   path: ROUTES.cookies,
   name: 'Cookie Policy',
   h1: ['Cookie', 'Policy', ''],
   title: 'Cookie Policy | Coding Media',
   description:
-    'Which cookies, browser storage and cache codingmedia.in uses. No advertising or tracking cookies. How to clear stored data and cache in your browser.',
+    'Which cookies codingmedia.in uses, including Google Analytics cookies that load only if you accept them. How to change your choice or clear stored data.',
   intro:
-    'This page lists the cookies and browser storage codingmedia.in uses and how your browser caches the site. We do not use advertising or tracking cookies.',
+    'This page lists the cookies and browser storage codingmedia.in uses and how your browser caches the site. Google Analytics cookies are set only if you accept them. We do not use advertising cookies.',
   sections: [
     {
       id: 'what-are-cookies',
@@ -298,17 +307,28 @@ export const COOKIES = {
       id: 'what-we-use',
       h: 'What this website stores',
       body: [
-        'Coding Media does not set any cookies of its own. The site keeps two small items in your browser:',
+        'The two Google Analytics cookies are set only after you press Accept in the cookie notice. The other two items are kept in your browser storage and are not cookies.',
         {
           table: {
             head: ['Name', 'Type', 'What it does', 'How long'],
             rows: [
-              ['cm-cookie-notice', 'Local storage', 'Remembers that you closed the cookie notice, so it does not show again.', 'Until you clear it'],
+              ['_ga', 'Analytics cookie', 'Google Analytics uses it to tell one visitor from another, with a random number.', 'Up to 2 years'],
+              ['_ga_PWTN1SKZPH', 'Analytics cookie', 'Google Analytics uses it to keep track of one visit.', 'Up to 2 years'],
+              ['cm-cookie-choice', 'Local storage', 'Remembers whether you pressed Accept or Reject.', 'We ask again after 1 year'],
               ['cm-google-place-v2', 'Session storage', 'Keeps our Google rating and reviews so they load faster as you move between pages.', '6 hours, or until you close the tab'],
             ],
           },
         },
-        'Neither item contains personal data.',
+        'None of these holds your name, phone number or email address.',
+      ],
+    },
+    {
+      id: 'analytics',
+      h: 'Google Analytics and your choice',
+      body: [
+        'If you press Accept, Google Analytics tells us which pages people visit, how they found the site, what kind of device they use and roughly where they are. We use this to improve our pages. Google signals and ad personalisation are switched off in our setup.',
+        'If you press Reject, or make no choice, Google Analytics does not load and its cookies are not set. The website works the same either way.',
+        'To change your mind, press Cookie settings at the bottom of any page. If you switch to Reject, we stop Google Analytics and delete its cookies from your browser.',
       ],
     },
     {
@@ -317,7 +337,7 @@ export const COOKIES = {
       body: [
         'To show our Google reviews, the site loads the Google Maps JavaScript API. Google may set or read its own cookies and receives your IP address when this happens. How Google uses that data is covered by the Google Privacy Policy.',
         'Links to WhatsApp, email and social media open those services, which use their own cookies under their own policies.',
-        'We do not use Google Analytics, Meta Pixel or any other tracking or advertising tags. If we add one later, we will update this page and ask for your consent first.',
+        'We do not use Meta Pixel or any other advertising tags. If we add one later, we will update this page and ask for your consent first.',
       ],
     },
     {
@@ -381,7 +401,7 @@ export function legalSchema(doc) {
         url,
         name: doc.name,
         description: doc.description,
-        dateModified: LEGAL_UPDATED_ISO,
+        dateModified: doc.updatedIso,
         inLanguage: 'en-IN',
         isPartOf: { '@id': `${SITE.url}/#website` },
         publisher: { '@id': `${SITE.url}/#organization` },

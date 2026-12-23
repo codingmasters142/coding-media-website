@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router-dom'
 import Wordmark from '../ui/Wordmark'
 import Icon from '../ui/Icon'
 import { FOOTER_LINKS, ROUTES, SITE } from '../../data/site'
+import { openCookieSettings } from '../../lib/analytics'
 import { servicePath, FOOTER_ONLY_SERVICES, footerGroupFor } from '../../data/services/nav'
 
 const SERVICE_LINKS = [
@@ -175,6 +176,11 @@ export default function Footer() {
                   <Link to={l.to}>{l.label}</Link>
                 </li>
               ))}
+              <li>
+                <button type="button" onClick={openCookieSettings}>
+                  Cookie settings
+                </button>
+              </li>
             </ul>
           </div>
         </div>

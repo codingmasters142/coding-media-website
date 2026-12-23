@@ -4,7 +4,7 @@ import Seo from '../components/ui/Seo'
 import Icon from '../components/ui/Icon'
 import { T } from '../components/catalog/CdBlocks'
 import { ROUTES, SITE } from '../data/site'
-import { LEGAL_PAGES, LEGAL_UPDATED, LEGAL_UPDATED_ISO, legalSchema } from '../data/legal'
+import { LEGAL_PAGES, legalSchema } from '../data/legal'
 import '../styles/catalog-page.css'
 import '../styles/legal.css'
 
@@ -77,7 +77,7 @@ export default function LegalPage({ doc }) {
             </h1>
             <p className="cd-hero__intro">{doc.intro}</p>
             <p className="legal__updated">
-              Last updated: <time dateTime={LEGAL_UPDATED_ISO}>{LEGAL_UPDATED}</time>
+              Last updated: <time dateTime={doc.updatedIso}>{doc.updated}</time>
             </p>
           </div>
         </div>

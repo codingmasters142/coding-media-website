@@ -76,7 +76,8 @@ the contents of `dist/` as above. Set up 6 Dec 2026: the `deploy` branch and
   add its domain to the Content-Security-Policy line first, or the browser
   blocks it. Do not write `onclick=""` style handlers in HTML; the build stops.
 - **Always deploy a build.** `npm run build` fills in the script hashes. An
-  `.htaccess` copied straight from `public/` would block Google Analytics.
+  `.htaccess` copied straight from `public/` would block the script that loads
+  the full styles.
 - **Installing WordPress or any PHP app on codingmedia.in** will not work until
   the PHP rule is changed.
 - After a deploy, check that the home page, contact form and Google Analytics

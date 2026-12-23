@@ -1,5 +1,13 @@
 # Changelog
 
+## 23 Dec 2026: security check and hardening
+
+- Checked: no keys or passwords in the code or Git history; live site serves no `.git`, `.env`, source maps or WordPress files; all 1,000 spam URLs in `docs/HACKED_URLS.md` return 404; Googlebot and visitors get the same pages (home, services, about, contact and one spam URL compared).
+- `public/.htaccess`: Content-Security-Policy, Cross-Origin-Opener-Policy, no directory listing, and a 403 for PHP and other server scripts, hidden files and backup or archive files.
+- New `scripts/secure-html.mjs` (last build step): replaces the inline stylesheet `onload` handlers and writes the inline script hashes into `dist/.htaccess`.
+- `package-lock.json`: `npm audit fix` (react-router 7.18.8, vite 6.4.6, cross-spawn 7.1.2). `npm audit` went from 4 known issues to 0.
+- Tests: lint, build, check:seo (173 pages, 0 issues). Built site served by a local Apache: 173 pages and an unknown address opened in Chromium with no policy violations; an injected script, `onerror` handler and outside request were blocked. Not tested on Hostinger's own server until deployed.
+
 ## 23 Dec 2026: Google Analytics 4
 
 - GA4 tag `G-PWTN1SKZPH` (owner's key, 21 Dec 2026) added to `<head>` in `index.html`, so every prerendered page and `404.html` carry it. In-app route changes count as page views through GA4 enhanced measurement (browser history events, on by default).

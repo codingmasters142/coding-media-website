@@ -67,3 +67,17 @@ loads `/src/main.jsx` (blank page), every inner page returns 404, and
 the contents of `dist/` as above. Set up 6 Dec 2026: the `deploy` branch and
 `npm run deploy`; Hostinger's Git branch must be switched from `main` to
 `deploy`.
+
+## Security rules on hosting (23 Dec 2026)
+
+`public/.htaccess` sets a Content-Security-Policy and refuses PHP files.
+
+- **Adding an outside service** (chat widget, Meta Pixel, YouTube or map embed):
+  add its domain to the Content-Security-Policy line first, or the browser
+  blocks it. Do not write `onclick=""` style handlers in HTML; the build stops.
+- **Always deploy a build.** `npm run build` fills in the script hashes. An
+  `.htaccess` copied straight from `public/` would block Google Analytics.
+- **Installing WordPress or any PHP app on codingmedia.in** will not work until
+  the PHP rule is changed.
+- After a deploy, check that the home page, contact form and Google Analytics
+  work, and that `https://codingmedia.in/test.php` gives 403.

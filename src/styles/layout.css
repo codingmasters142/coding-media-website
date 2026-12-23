@@ -980,6 +980,12 @@
   margin-top: 16px;
 }
 
+/* No hover lift here: "Cookie settings" opens the notice under the pointer, and
+   a button that lifts off its own edge flickers. */
+.cookie-notice__actions .btn:hover {
+  transform: none;
+}
+
 .cookie-notice__actions .btn--secondary {
   border-color: #8a94a3; /* 3:1 on white, so the button edge is easy to see */
 }

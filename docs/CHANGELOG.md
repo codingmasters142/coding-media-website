@@ -1,5 +1,10 @@
 # Changelog
 
+## 24 Dec 2026: Accept button on the left
+
+- Cookie notice: Accept is now on the left and Reject on the right, at the owner's request (`CookieNotice.jsx`). Same size and behaviour as before. The two buttons no longer lift on hover, which could make them flicker when the notice opened under the pointer.
+- Tests: lint, build, check:seo; Chromium at 1366, 820, 375 and 320px (order, choice remembered, analytics only after Accept).
+
 ## 23 Dec 2026: cookie notice with Accept and Reject
 
 - Google Analytics now loads only after the visitor presses Accept (new `src/lib/analytics.js`; tag removed from `index.html`). Reject after Accept stops it and deletes the `_ga` cookies. Google signals and ad features are off. Visitors who reject or ignore the notice are not counted in GA4.

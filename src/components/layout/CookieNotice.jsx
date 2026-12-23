@@ -48,11 +48,11 @@ export default function CookieNotice() {
       </p>
       {current && <p className="cookie-notice__current">Your current choice: {current}.</p>}
       <div className="cookie-notice__actions">
-        <button type="button" className="btn btn--md btn--secondary" onClick={choose('rejected')}>
-          Reject
-        </button>
         <button type="button" className="btn btn--md btn--primary" onClick={choose('accepted')}>
           Accept
+        </button>
+        <button type="button" className="btn btn--md btn--secondary" onClick={choose('rejected')}>
+          Reject
         </button>
       </div>
     </section>

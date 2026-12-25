@@ -1,6 +1,7 @@
 // Client logos from codingmedia.in and the supplied catalog portfolio.
 
 // Era93, Microtek Transformers and Roadrock logos removed at the owner's request (5 Dec 2026).
+// Alpha Roofing removed and University of Delhi added in its place (owner, 25 Dec 2026).
 export const CLIENTS = [
   // Order set by the owner, 5 Dec 2026: DP World first, Seizo Technology 4th, TSS Vision 6th.
   { name: 'DP World', logo: '/clients/dp-world.webp', width: 640, height: 396 },
@@ -15,7 +16,7 @@ export const CLIENTS = [
   { name: 'HBI Multi-Super Speciality Hospital', logo: '/clients/hbi.webp', width: 240, height: 72 },
   { name: 'Akron', logo: '/clients/akron.webp', width: 320, height: 69 },
   { name: 'Vihan Child & Neuro Clinic', logo: '/clients/vihan-clinic.webp', width: 231, height: 96 },
-  { name: 'Alpha Roofing Industries', logo: '/clients/alpha-roofing.webp', width: 240, height: 88 },
+  { name: 'University of Delhi', logo: '/clients/university-of-delhi.webp', width: 320, height: 316 },
   { name: 'Vizata Group', logo: '/clients/vizata-group.webp', width: 240, height: 90 },
   { name: 'Shambhu Engineering Works', logo: '/clients/shambhu-engineering.webp', width: 200, height: 68 },
   { name: 'Splash', logo: '/clients/splash.webp', width: 200, height: 65 },

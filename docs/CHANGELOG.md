@@ -1,5 +1,10 @@
 # Changelog
 
+## 25 Dec 2026: University of Delhi logo
+
+- Client logos (`src/data/clients.js`, homepage and About page): University of Delhi (owner's file) replaces Alpha Roofing Industries, same position. Added `public/clients/university-of-delhi.webp`, deleted `alpha-roofing.webp`.
+- Tests: eslint clean, `npm run build`, homepage and About checked at 1366px and 390px.
+
 ## 25 Dec 2026: Christmas look on the header logo
 
 - Santa hat and a string of lights over the header logo, including the one in the phone menu (owner). Drawn in `src/components/ui/ChristmasTrim.jsx`, shown by the `festive` prop of `Wordmark.jsx`, styled by `.wordmark__festive` in `layout.css`. The logo files, footer logo, favicon and schema logo are unchanged.

@@ -99,6 +99,8 @@ export default function InternationalPage({ slug: fixedSlug }) {
   const bg = () => (bgIndex++ % 2 ? ' section--tint' : '')
   const rows = priceRows(page)
   const links = page.links.map(intlPage).filter(Boolean)
+  // Hero picture: the page's first real client project (owner, 25 Dec 2026).
+  const pic = page.work?.length ? WORK[page.work[0]].image : null
 
   return (
     <div className="loc-page intl-page">
@@ -106,7 +108,7 @@ export default function InternationalPage({ slug: fixedSlug }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(intlSchema(page)).replace(/</g, '\\u003c') }} />
 
       <section className="loc-hero" aria-labelledby="intl-title">
-        <div className="container">
+        <div className={`container${pic ? ' loc-hero__grid' : ''}`}>
           <div className="loc-hero__text">
             <Crumbs page={page} />
             <h1 id="intl-title" className="loc-hero__title">
@@ -123,6 +125,11 @@ export default function InternationalPage({ slug: fixedSlug }) {
             </ul>
             <Actions />
           </div>
+          {pic && (
+            <figure className="loc-hero__photo intl-hero__photo">
+              <img src={pic.src} width={pic.width} height={pic.height} alt={localize(pic.alt, sp)} decoding="async" fetchPriority="high" />
+            </figure>
+          )}
         </div>
       </section>
 

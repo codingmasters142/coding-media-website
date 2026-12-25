@@ -1,5 +1,10 @@
 # Changelog
 
+
+## 25 Dec 2026: Hero picture on the international pages
+
+- Every `/international/` page shows its first real client project as the hero picture, beside the text on desktop and under the buttons on phones (`src/pages/InternationalPage.jsx`, `src/styles/international.css`).
+- Tests: eslint, `npm run build`, browser check at desktop and 375px.
 ## 25 Dec 2026: University of Delhi logo
 
 - Client logos (`src/data/clients.js`, homepage and About page): University of Delhi (owner's file) replaces Alpha Roofing Industries and sits first, before DP World. Added `public/clients/university-of-delhi.webp`, deleted `alpha-roofing.webp`.

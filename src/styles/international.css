@@ -140,3 +140,13 @@
   border-radius: var(--radius);
   font-weight: var(--fw-semibold);
 }
+
+/* Hero picture (owner, 25 Dec 2026): beside the text on desktop, and under
+   the buttons on phones and tablets, unlike the location pages. */
+@media (max-width: 900px) {
+  .intl-page .intl-hero__photo {
+    display: block;
+    max-width: 520px;
+    margin: 1.75rem auto 0;
+  }
+}

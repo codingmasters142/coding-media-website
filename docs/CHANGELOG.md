@@ -1,5 +1,10 @@
 # Changelog
 
+## 25 Dec 2026: Christmas look on the header logo
+
+- Santa hat and a string of lights over the header logo, including the one in the phone menu (owner). Drawn in `src/components/ui/ChristmasTrim.jsx`, shown by the `festive` prop of `Wordmark.jsx`, styled by `.wordmark__festive` in `layout.css`. The logo files, footer logo, favicon and schema logo are unchanged.
+- To remove after the holidays: set `CHRISTMAS_LOGO` to `false` in `src/data/site.js`, rebuild and deploy.
+
 ## 24 Dec 2026: Accept button on the left
 
 - Cookie notice: Accept is now on the left and Reject on the right, at the owner's request (`CookieNotice.jsx`). Same size and behaviour as before. The two buttons no longer lift on hover, which could make them flicker when the notice opened under the pointer.

@@ -32,6 +32,21 @@
   height: 34px;
 }
 
+.wordmark--festive {
+  position: relative;
+}
+
+/* Laid over the logo without changing its size or the header height. */
+.wordmark__festive {
+  position: absolute;
+  left: 0;
+  top: -16px;
+  width: 156px;
+  height: 58px;
+  overflow: visible;
+  pointer-events: none;
+}
+
 .wordmark--light .wordmark__logo {
   filter: brightness(0) invert(1);
 }

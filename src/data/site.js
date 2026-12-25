@@ -1,5 +1,9 @@
 // Verified business facts only. Anything not confirmed by the business stays null
 // and is listed in docs/HOMEPAGE_CONTENT_NEEDED.md.
+// Christmas trim on the header logo only (owner, 25 Dec 2026). After the
+// holidays set this to false, then rebuild and deploy.
+export const CHRISTMAS_LOGO = true
+
 export const SITE = {
   name: 'Coding Media',
   url: 'https://codingmedia.in',

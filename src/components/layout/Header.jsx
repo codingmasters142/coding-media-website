@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import Wordmark from '../ui/Wordmark'
 import Icon from '../ui/Icon'
-import { NAV_LINKS, ROUTES, SITE } from '../../data/site'
+import { CHRISTMAS_LOGO, NAV_LINKS, ROUTES, SITE } from '../../data/site'
 import { SERVICE_GROUPS, SERVICE_PATHS as ALL_SERVICE_PATHS } from '../../data/services/nav'
 
 // Service detail pages keep "Services" highlighted in the menu.
@@ -161,11 +161,11 @@ export default function Header() {
         >
           <Icon name="List" size={25} weight="bold" />
         </button>
-        <Wordmark />
+        <Wordmark festive={CHRISTMAS_LOGO} />
         <div className="site-nav__backdrop" aria-hidden="true" onClick={() => setOpen(false)} />
         <nav id="site-nav" className="site-nav" aria-label="Main" onClick={onNavClick}>
           <div className="site-nav__head">
-            <Wordmark />
+            <Wordmark festive={CHRISTMAS_LOGO} />
             <button ref={closeRef} type="button" className="site-nav__close" aria-label="Close menu" onClick={() => setOpen(false)}>
               <Icon name="X" size={20} weight="bold" />
             </button>
